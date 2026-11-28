@@ -363,10 +363,10 @@ export const seasonalFrame: FamilyDef = {
     const z = zoneOf(p);
     const sq = p.spec.size === "square";
     paintPhoto(ctx, t, s, photos[0], 0);
-    finish(ctx, s, k.deep, 0.24, ["sun", "lantern"].includes(t.motif) ? k.a : undefined);
+    finish(ctx, s, k.deep, 0.12, ["sun", "lantern"].includes(t.motif) ? k.a : undefined);
     // a gentle seasonal wash: deep tone for night themes, the second accent for light ones
     ctx.save();
-    ctx.globalAlpha = isDark(t.palette.bg) ? 0.16 : 0.1;
+    ctx.globalAlpha = isDark(t.palette.bg) ? 0.07 : 0.04;
     ctx.fillStyle = isDark(t.palette.bg) ? t.palette.bg : t.palette.accent2;
     ctx.fillRect(0, 0, W, H);
     ctx.restore();
@@ -392,7 +392,7 @@ export const seasonalFrame: FamilyDef = {
         style: {
           w: 900,
           lines: 2,
-          size: p.story ? 78 : sq ? 60 : 68,
+          size: p.story ? 72 : sq ? 58 : 64,
           min: 40,
           font: displayFont(700),
           color: WHITE,
@@ -434,7 +434,7 @@ export const seasonalFrame: FamilyDef = {
       {
         text: p.memory,
         gap: 14,
-        style: noteStyle(ctx, p.memory, 820, p.story ? 3 : 2, WHITE, "center", 50),
+        style: noteStyle(ctx, p.memory, 820, 2, WHITE, "center", 48),
       },
     ];
     const by = brandY(p);
@@ -449,13 +449,13 @@ export const seasonalFrame: FamilyDef = {
       H - Math.max(0, bottom - h - 170),
       "bottom",
       k.deep,
-      0.6,
+      0.46,
     );
-    scrim(ctx, 0, 0, W, 300, "top", k.deep, 0.3);
+    scrim(ctx, 0, 0, W, 260, "top", k.deep, 0.14);
     // a feathered patch behind the caption, darker when the photo there is bright (cream or snowy fur)
     textHalo(ctx, photos[0], s, 40, bottom - h - 70, W - 80, h + 110, k.deep);
     seasonDecor(ctx, t, k, p);
-    edgeFrame(ctx, t, 34, 34, W - 68, H - 68, k.a, 0.5);
+    edgeFrame(ctx, t, 34, 34, W - 68, H - 68, k.a, 0.34);
     // top-down in the same order, with the rule between the title block and the name line
     const first = rows.slice(0, 3);
     const last = rows.slice(3);
@@ -691,7 +691,11 @@ function noteLines(m: string): number {
 /** Which optional handwritten lines the then-and-now strip carries: both when stacked, one when side by side. */
 function thenNowNotes(p: Prep): { sub: boolean; memory: boolean } {
   const sq = p.spec.size === "square";
-  return { sub: Boolean(p.sub) && (!sq || !p.memory), memory: Boolean(p.memory) };
+  // a short subhead only, and never next to the customer's own note: the two photographs carry the piece
+  return {
+    sub: Boolean(p.sub) && p.sub.length <= 40 && !p.memory && !sq,
+    memory: Boolean(p.memory),
+  };
 }
 
 /** Strip height from the text alone (geometry has no canvas): title and name, plus the notes. */
@@ -1208,9 +1212,7 @@ export const poster: FamilyDef = {
     const align: CanvasTextAlign = left ? "left" : "center";
     const by = brandY(p);
     const bottom = by - 42;
-    const line2 = [p.date ? `${word(p, "field2", "ON")} ${p.date}` : "", p.sub]
-      .filter(Boolean)
-      .join("  ·  ");
+    const line2 = [p.date, p.sub].filter(Boolean).join("  ·  ");
     const rows: Row[] = [
       {
         // framed prints keep their handwritten note in the caption, never over the photograph
@@ -1245,7 +1247,7 @@ export const poster: FamilyDef = {
         style: {
           w: 920,
           lines: 2,
-          size: p.story ? 88 : sq ? 66 : 76,
+          size: p.story ? 80 : sq ? 62 : 70,
           min: 42,
           font: displayFont(800),
           color: WHITE,
@@ -1291,18 +1293,19 @@ export const poster: FamilyDef = {
       },
     ];
     const h = stackHeight(ctx, rows);
-    scrim(ctx, 0, bottom - h - 170, W, H - (bottom - h - 170), "bottom", k.deep, 0.6);
-    scrim(ctx, 0, 0, W, 280, "top", k.deep, 0.26);
+    scrim(ctx, 0, bottom - h - 170, W, H - (bottom - h - 170), "bottom", k.deep, 0.55);
+    scrim(ctx, 0, 0, W, 240, "top", k.deep, 0.2);
     textHalo(ctx, photos[0], s, 40, bottom - h - 70, W - 80, h + 110, k.deep);
 
-    const topY = p.story ? 268 : 110;
+    // ornaments live in the outer corner margins (above the typical ear line), never beside the head
+    const topY = p.story ? 150 : 84;
     const hasBunting = t.motif === "bunting" || t.motif2 === "bunting";
     if (kind === "bold") {
       if (hasBunting) bunting(ctx, 40, W - 40, 22, 26, 9, [c.accent, c.accent2, c.card], 0.92, 42);
       tiltedMotif(ctx, t, "motif", 108, topY + 20, 84, -0.25, k.a, k.b, 0.9);
-      const rr = 80;
-      const rx = W - rr - 28;
-      const ry = topY + rr * 0.9;
+      const rr = 62;
+      const rx = W - rr - 40;
+      const ry = topY + rr * 0.6;
       rosette(ctx, rx, ry, rr, c.accent, inkOn(c.accent, t));
       ctx.save();
       ctx.translate(rx, ry);
@@ -1359,14 +1362,14 @@ export const poster: FamilyDef = {
       } else {
         tiltedMotif(ctx, t, "motif2", 232, topY + 52, 54, 0.3, k.b, k.a, 0.8);
       }
-      stampFrame(ctx, W - 135, topY + 52, 240, 104, 0.07, WHITE, 0.8);
+      stampFrame(ctx, W - 130, topY + 24, 200, 88, 0.07, WHITE, 0.8);
       ctx.save();
-      ctx.translate(W - 135, topY + 52);
+      ctx.translate(W - 130, topY + 24);
       ctx.rotate(0.07);
-      draw(ctx, word(p, "seal", "FOUND"), 0, -32, {
-        w: 200,
+      draw(ctx, word(p, "seal", "FOUND"), 0, -28, {
+        w: 170,
         lines: 2,
-        size: 30,
+        size: 28,
         min: 22,
         font: displayFont(800),
         color: WHITE,

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import "@/design/discover-v9.css";
 import { AppLink } from "@/components/shell/AppLink";
+import { AppIcon } from "@/components/ui/AppIcon";
 import { QuickSurprise, TodayMatches } from "./PaidDiscover";
 import { useDiscoverData } from "./discover-data";
 import {
@@ -109,7 +110,7 @@ export function DiscoverToday({
               onClick={() => onChange({ ...state, place: p.key })}
             >
               <span className="pa-chip-emoji" aria-hidden="true">
-                {p.emoji}
+                <AppIcon name={p.icon} size={26} />
               </span>
               {p.label}
             </button>
@@ -134,7 +135,7 @@ export function DiscoverToday({
                   aria-pressed={on}
                   onClick={() => onChange(togglePref(state, p.key))}
                 >
-                  <span aria-hidden="true">{p.emoji}</span> {p.label}
+                  <AppIcon name={p.icon} size={18} className="dt-chip-icon" /> {p.label}
                 </button>
               );
             })}

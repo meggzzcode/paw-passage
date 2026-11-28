@@ -55,7 +55,8 @@ export type PlaceOption = {
   key: PlaceKey;
   /** Honest displayed name (the tile label). */
   label: string;
-  emoji: string;
+  /** Icon key for AppIcon (lucide). */
+  icon: string;
   enabled: boolean;
   /** Rule over EXISTING adventure fields. */
   rule: Rule;
@@ -66,7 +67,8 @@ export type PlaceOption = {
 export type PrefOption = {
   key: PrefKey;
   label: string;
-  emoji: string;
+  /** Icon key for AppIcon (lucide). */
+  icon: string;
   enabled: boolean;
   /** Preferences in the same group are alternatives (any of them); different groups combine (all of them). */
   group: "kind" | "own";
@@ -79,7 +81,7 @@ export const PLACE_OPTIONS: PlaceOption[] = [
   {
     key: "home",
     label: "At home",
-    emoji: "🏡",
+    icon: "home",
     enabled: true,
     // Own yard, porch and balcony cards count as home. One street walk mis-tagged "transport none" is denied.
     rule: {
@@ -91,7 +93,7 @@ export const PLACE_OPTIONS: PlaceOption[] = [
   {
     key: "park",
     label: "At the park",
-    emoji: "🌳",
+    icon: "outdoors",
     enabled: true,
     // No field says "park": a reviewed list of ordinary leash-on public-park adventures. Never "outdoor and not car".
     rule: {
@@ -114,7 +116,7 @@ export const PLACE_OPTIONS: PlaceOption[] = [
   {
     key: "walk",
     label: "On a walk",
-    emoji: "🥾",
+    icon: "hike",
     enabled: true,
     rule: {
       ...all(
@@ -131,7 +133,7 @@ export const PLACE_OPTIONS: PlaceOption[] = [
   {
     key: "getaway",
     label: "On a day trip or getaway",
-    emoji: "🧳",
+    icon: "trip",
     enabled: true,
     rule: all({ f: "transport", op: "eq", v: "car" }),
     surprise: "Surprise us!",
@@ -139,7 +141,7 @@ export const PLACE_OPTIONS: PlaceOption[] = [
   {
     key: "anywhere",
     label: "Anywhere",
-    emoji: "🗺️",
+    icon: "map",
     enabled: true,
     rule: { all: [] },
     surprise: "Surprise us!",
@@ -150,7 +152,7 @@ export const PREF_OPTIONS: PrefOption[] = [
   {
     key: "quick",
     label: "Quick & easy",
-    emoji: "⏱️",
+    icon: "timer",
     enabled: true,
     group: "own",
     // 20 minutes or less (minutesMax, not the engine's minutesMin), little prep, a short supply list.
@@ -163,7 +165,7 @@ export const PREF_OPTIONS: PrefOption[] = [
   {
     key: "no-spend",
     label: "No spending",
-    emoji: "🆓",
+    icon: "free",
     enabled: true,
     group: "own",
     rule: all({ f: "costMax", op: "eq", v: 0 }),
@@ -171,7 +173,7 @@ export const PREF_OPTIONS: PrefOption[] = [
   {
     key: "no-treats",
     label: "No treats needed",
-    emoji: "🦴",
+    icon: "treat",
     enabled: true,
     group: "own",
     rule: {
@@ -182,7 +184,7 @@ export const PREF_OPTIONS: PrefOption[] = [
   {
     key: "brain",
     label: "Brain games",
-    emoji: "🧩",
+    icon: "puzzle",
     enabled: true,
     group: "kind",
     rule: {
@@ -202,7 +204,7 @@ export const PREF_OPTIONS: PrefOption[] = [
   {
     key: "quiet",
     label: "Quiet moments",
-    emoji: "🤫",
+    icon: "quiet",
     enabled: true,
     group: "own",
     rule: all(
@@ -217,7 +219,7 @@ export const PREF_OPTIONS: PrefOption[] = [
   {
     key: "play",
     label: "Let's play",
-    emoji: "🎾",
+    icon: "play",
     enabled: true,
     group: "kind",
     rule: {

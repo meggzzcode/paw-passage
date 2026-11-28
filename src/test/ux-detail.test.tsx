@@ -195,10 +195,8 @@ describe("completion", () => {
 describe("/unlock purchase clarity and entitled state", () => {
   it("free: two clear options, price once, no shipping, offer and checkout before the code form, honest disabled checkout", () => {
     render(<Unlock />);
-    expect(screen.getByRole("heading", { name: "Your first adventure — free." })).toBeTruthy();
-    expect(
-      screen.getByRole("heading", { name: /The full Adventure Passport — \$19\.99 once/ }),
-    ).toBeTruthy();
+    expect(screen.getByRole("columnheader", { name: "Your first adventure — free." })).toBeTruthy();
+    expect(screen.getByRole("columnheader", { name: "The full Adventure Passport" })).toBeTruthy();
     const t = document.body.textContent ?? "";
     expect(t).toMatch(/nothing is shipped/i);
     expect(t).toMatch(/No subscription\. No renewals\./);
@@ -217,7 +215,7 @@ describe("/unlock purchase clarity and entitled state", () => {
     // The h1 and the supporting paragraph do not repeat each other.
     expect(h1.nextElementSibling?.textContent ?? "").not.toContain(h1.textContent ?? "");
     // Existing customers: a real anchor near the top that opens the single form and focuses the input.
-    const link = screen.getByRole("link", { name: "Already have a code?" });
+    const link = screen.getByRole("link", { name: "Already purchased? Activate your code" });
     expect(link.getAttribute("href")).toBe("#activate-code");
     expect(code.id).toBe("activate-code");
     expect(follows(link, code)).toBe(true);
@@ -236,9 +234,11 @@ describe("/unlock purchase clarity and entitled state", () => {
     rerender(<Unlock />);
     const main = document.body.textContent ?? "";
     expect(main.match(/Enter your purchase code/g)).toHaveLength(1);
-    expect(main).not.toMatch(/Already have a code\?/); // the sales-state link is gone once entitled
+    expect(main).not.toMatch(/Already purchased\? Activate your code/); // the sales-state link is gone once entitled
     expect(screen.getAllByLabelText("Purchase code")).toHaveLength(1);
-    expect(screen.queryByRole("heading", { name: "Already have a code?" })).toBeNull();
+    expect(
+      screen.queryByRole("heading", { name: "Already purchased? Activate your code" }),
+    ).toBeNull();
   });
   it("entitled: no sales page, no Buy button, links to Discover, My Passport, restore and support", () => {
     ent.state = { ...ent.state, status: "entitled", signedIn: true };

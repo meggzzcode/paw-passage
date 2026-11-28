@@ -1,4 +1,4 @@
-import { cleanup, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderUi } from "./collections-fixtures";
 import { SiteHeader } from "@/components/shell/SiteHeader";
@@ -35,11 +35,14 @@ const labels = () =>
 const header = () => document.querySelector("header")!;
 
 describe("navigation by access state", () => {
-  it("free: Home, Explore Adventures, Journal, Our Story, with Get the Passport and a quieter Restore access", async () => {
+  it("free: Home, Explore Adventures, Journal, Our Story, with Get the Passport and a quiet Sign in or activate", async () => {
     await renderUi(<SiteHeader />);
     expect(labels()).toEqual(["Home", "Explore Adventures", "Journal", "Our Story"]);
     expect(within(header()).getByRole("link", { name: "Get the Passport" })).toBeInTheDocument();
-    expect(within(header()).getByRole("link", { name: "Restore access" })).toBeInTheDocument();
+    expect(within(header()).getByRole("link", { name: "Sign in or activate" })).toHaveAttribute(
+      "href",
+      "/restore-access",
+    );
   });
 
   it("free with an intro adventure started: adds My First Adventure", async () => {
@@ -67,6 +70,26 @@ describe("navigation by access state", () => {
     expect(screen.queryByRole("link", { name: "Get the Passport" })).toBeNull();
     expect(screen.queryByRole("link", { name: "Restore access" })).toBeNull();
     expect(screen.getByRole("button", { name: /More/ })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Sign in or activate" })).toBeNull();
+  });
+
+  it("paid: the Account menu explains restore access and both sign-out choices, with a chevron that flips", async () => {
+    ent.status = "entitled";
+    await renderUi(<SiteHeader />);
+    const btn = screen.getByRole("button", { name: /Account/ });
+    expect(btn).toHaveAttribute("aria-expanded", "false");
+    expect(btn.querySelector("svg.lucide-chevron-down")).not.toBeNull();
+    fireEvent.click(btn);
+    expect(btn).toHaveAttribute("aria-expanded", "true");
+    expect(btn.querySelector("svg.lucide-chevron-up")).not.toBeNull();
+    const menu = document.getElementById("account-nav")!;
+    for (const t of [
+      "Restore access on another device",
+      "Sign out of this device",
+      "Sign out and clear this device",
+    ])
+      expect(within(menu).getByRole("link", { name: new RegExp(t) })).toBeInTheDocument();
+    expect(menu.textContent).toMatch(/shared devices/);
   });
 
   it("loading (account flag, answer pending): a neutral skeleton, no free or paid links", async () => {

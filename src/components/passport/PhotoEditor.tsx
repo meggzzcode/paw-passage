@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef } from "react";
+import { MoveHorizontal, MoveVertical, RotateCcw, RotateCw, ZoomIn } from "lucide-react";
 import {
   ZOOM_MAX,
   ZOOM_MIN,
@@ -11,6 +12,8 @@ import {
 } from "@/passport/keepsake/photo";
 
 const VIEW_W = 640;
+const ICON = { "aria-hidden": true, focusable: false, strokeWidth: 2.25, size: 18 } as const;
+const LBL = { display: "inline-flex", alignItems: "center", gap: 6 } as const;
 
 /**
  * Crop and reposition one photo inside the frame the artwork will use for it.
@@ -127,7 +130,13 @@ export function PhotoEditor({
         onKeyDown={onKey}
       />
       <div className="kp-controls">
-        <label htmlFor={`${id}-zoom`}>Zoom</label>
+        <p className="pa-fine">
+          Drag the photo to reposition it. Pinch or use the sliders to zoom.
+        </p>
+        <label htmlFor={`${id}-zoom`} style={LBL}>
+          <ZoomIn {...ICON} />
+          Zoom
+        </label>
         <input
           id={`${id}-zoom`}
           type="range"
@@ -137,7 +146,10 @@ export function PhotoEditor({
           value={photo.zoom}
           onChange={(e) => onChange(clampPlacement({ ...photo, zoom: Number(e.target.value) }))}
         />
-        <label htmlFor={`${id}-x`}>Move left or right</label>
+        <label htmlFor={`${id}-x`} style={LBL}>
+          <MoveHorizontal {...ICON} />
+          Move left or right
+        </label>
         <input
           id={`${id}-x`}
           type="range"
@@ -147,7 +159,10 @@ export function PhotoEditor({
           value={photo.panX}
           onChange={(e) => onChange(clampPlacement({ ...photo, panX: Number(e.target.value) }))}
         />
-        <label htmlFor={`${id}-y`}>Move up or down</label>
+        <label htmlFor={`${id}-y`} style={LBL}>
+          <MoveVertical {...ICON} />
+          Move up or down
+        </label>
         <input
           id={`${id}-y`}
           type="range"
@@ -163,6 +178,7 @@ export function PhotoEditor({
             className="pp-btn pp-btn-secondary"
             onClick={() => onChange(rotateQuarter(photo))}
           >
+            <RotateCw {...ICON} />
             Rotate 90&deg;
           </button>
           <button
@@ -170,6 +186,7 @@ export function PhotoEditor({
             className="pp-btn pp-btn-ghost"
             onClick={() => onChange(resetPlacement(photo))}
           >
+            <RotateCcw {...ICON} />
             Reset
           </button>
         </div>

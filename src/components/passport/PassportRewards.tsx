@@ -2,6 +2,7 @@
 // Stamps and milestones, with the collectible artwork. A free visitor sees the intro stamp and badge, plus a small
 // selection of Full Passport artwork with a ribbon. A paying customer sees earned items, the one that is next up,
 // and the rest in full colour. Nothing unearned is ever drawn as earned.
+import { Check, Lock, Sparkles, CircleDashed } from "lucide-react";
 import { AppLink } from "@/components/shell/AppLink";
 import { achievements as achDefs, stamps as stampDefs } from "@/passport/content";
 import { StampArt } from "./art/StampArt";
@@ -35,6 +36,15 @@ function Tile({ item, kind }: { item: Item; kind: "stamp" | "badge" }) {
         {item.name}
       </span>
       <span className="pv8-tile-state" aria-hidden="true">
+        {item.state === "earned" ? (
+          <Check size={14} strokeWidth={3} />
+        ) : item.state === "next" ? (
+          <Sparkles size={14} />
+        ) : item.state === "full-passport" ? (
+          <Lock size={13} />
+        ) : (
+          <CircleDashed size={14} />
+        )}
         {STATE_CAPTION[item.state]}
       </span>
       {item.note && item.state !== "earned" && <span className="pv8-tile-note">{item.note}</span>}

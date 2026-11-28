@@ -1,6 +1,15 @@
 import { flags } from "@/config/commercial";
 import { BRAND } from "@/config/brand";
 import { useState } from "react";
+import {
+  Bookmark,
+  Download,
+  FolderHeart,
+  KeyRound,
+  ArchiveRestore,
+  Trash2,
+  ChevronRight,
+} from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Container } from "@/components/shell/Container";
 import { Button } from "@/components/shell/Button";
@@ -21,7 +30,7 @@ import { useAdventureLibrary } from "@/components/passport/collections-shared";
 import { TrustBlock } from "@/components/passport/TrustBlock";
 import { SyncStatus } from "@/components/passport/SyncStatus";
 import { isRevealed } from "@/passport/starter";
-import { achievements, has, members } from "@/passport/progress";
+import { achievements, listCollections, has, members } from "@/passport/progress";
 import { isSavedMystery } from "@/components/passport/RevealSurface";
 import { clearLocal, exportJson, importJson } from "@/passport/local-store";
 import { downloadBlob } from "@/passport/keepsake/download";
@@ -120,6 +129,7 @@ function PassportPage() {
   const milestonesReached =
     earned.milestones.length + (earned.collectionsComplete.length > 0 ? 1 : 0);
   const nextAch = achDefs.find((x) => x.kind === "count" && x.threshold === earned.next);
+  const listCount = listCollections(save).length;
   const showPlans = entitled || livePlans.length > 0 || view === "upcoming";
 
   return (
@@ -174,47 +184,15 @@ function PassportPage() {
         {saveState !== "saved" && (
           <p className="pa-fine" role="status">
             This browser couldn't save your progress, so it is only kept while this tab stays open.
-            Export a backup from Account and privacy before you leave.
+            Back up your data from Account and privacy before you leave.
           </p>
         )}
         {!accessError && <SyncStatus />}
 
         <div className="pv8-chapters">
           <PassportSection
-            id="bucket"
-            title="Our bucket list"
-            summary={
-              saved.length > 0
-                ? `${savedIds.length} saved for later`
-                : "Adventures you'd like to try together"
-            }
-          >
-            {saved.length > 0 ? (
-              <ul className="pv8-plain">
-                {saved.slice(0, 6).map((a) => (
-                  <li key={a.id}>
-                    {!has(save.done, a.id) && isSavedMystery(a.id)
-                      ? "A mystery adventure, saved and not revealed yet"
-                      : a.title}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="pa-fine">
-                Nothing saved yet. Tap the heart on an adventure to keep it here.
-              </p>
-            )}
-            <AppLink
-              to="/collections"
-              search={{ tab: "favorites" } as never}
-              className="pa-linkbtn"
-            >
-              {saved.length > 0 ? "See all saved adventures" : "Browse adventures"}
-            </AppLink>
-          </PassportSection>
-
-          <PassportSection
             id="memories"
+            defaultOpen
             title="Our little memories"
             summary={
               earned.count > 0
@@ -270,6 +248,51 @@ function PassportPage() {
             )}
           </PassportSection>
 
+          <PassportSection
+            id="bucket"
+            anchors={["saved"]}
+            title="Saved adventures"
+            summary={
+              saved.length > 0
+                ? `${savedIds.length} saved for later`
+                : "Adventures you'd like to try together"
+            }
+          >
+            {saved.length > 0 ? (
+              <ul className="pv8-plain">
+                {saved.slice(0, 6).map((a) => (
+                  <li key={a.id}>
+                    {!has(save.done, a.id) && isSavedMystery(a.id)
+                      ? "A mystery adventure, saved and not revealed yet"
+                      : a.title}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="pa-fine">
+                Nothing saved yet. Tap the heart on an adventure to keep it here.
+              </p>
+            )}
+            <div className="pv11-links">
+              <AppLink
+                to="/collections"
+                search={{ tab: "favorites" } as never}
+                className="pv11-link"
+              >
+                <Bookmark size={18} aria-hidden="true" />
+                <span>{saved.length > 0 ? "See all saved adventures" : "Browse adventures"}</span>
+                <ChevronRight size={18} aria-hidden="true" />
+              </AppLink>
+              {entitled && (
+                <AppLink to="/collections" search={{ tab: "mine" } as never} className="pv11-link">
+                  <FolderHeart size={18} aria-hidden="true" />
+                  <span>My lists ({listCount})</span>
+                  <ChevronRight size={18} aria-hidden="true" />
+                </AppLink>
+              )}
+            </div>
+          </PassportSection>
+
           {showPlans && (
             <PassportSection
               id="plans"
@@ -312,10 +335,12 @@ function PassportPage() {
           </p>
           <div className="pa-row">
             <button type="button" className="pp-btn pp-btn-secondary" onClick={doExport}>
-              Export my progress
+              <Download size={18} aria-hidden="true" />
+              Back up my data
             </button>
             <label className="pp-btn pp-btn-secondary">
-              Import backup
+              <ArchiveRestore size={18} aria-hidden="true" />
+              Restore data from a backup
               <input
                 type="file"
                 accept="application/json"
@@ -334,7 +359,8 @@ function PassportPage() {
                 className="pp-btn pp-btn-ghost"
                 onClick={() => setAskDelete(true)}
               >
-                Delete local data
+                <Trash2 size={18} aria-hidden="true" />
+                Delete data on this device
               </button>
             ) : (
               <>
@@ -360,6 +386,16 @@ function PassportPage() {
             )}
           </div>
           {msg && <p role="status">{msg}</p>}
+          <p className="pa-fine pv11-restore-note">
+            <strong>Restore data</strong> brings your progress back from a backup file.{" "}
+            <strong>Restore access</strong> re-activates the Full Passport on this or another device
+            with your purchase code.{" "}
+            {!entitled && (
+              <AppLink to="/restore-access" className="pv11-inline">
+                <KeyRound size={14} aria-hidden="true" /> Restore access
+              </AppLink>
+            )}
+          </p>
           {facts.length + prefs.length > 0 && (
             <ul className="pa-meta" aria-label="What we know">
               {[...facts, ...prefs].map((t) => (

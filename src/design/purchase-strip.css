@@ -97,3 +97,79 @@ html .pp-btn.pp-btn-soon:hover {
 [data-testid="buy-panel"] .pp-btn.pp-btn-soon {
   width: 100%;
 }
+
+/* Free vs full comparison: a three-column table from 640px, stacked cards below (roles keep the table semantics). */
+.ct-wrap {
+  display: grid;
+  gap: 0.75rem;
+  margin-block: 1rem;
+}
+.ct-head {
+  display: none;
+}
+.ct-row {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.9rem 1rem;
+  border: 1.5px solid var(--pp-hairline);
+  border-radius: 1rem;
+  background: var(--pp-card);
+}
+.ct-feature {
+  font-weight: 700;
+}
+.ct-cell {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ct-ico {
+  flex: none;
+  margin-top: 0.15rem;
+}
+.ct-yes .ct-ico {
+  color: var(--pp-pine, currentColor);
+}
+.ct-no {
+  color: var(--pp-muted);
+}
+[role="cell"][data-label]::before {
+  content: attr(data-label);
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pp-muted);
+  margin-bottom: 0.15rem;
+}
+@media (min-width: 640px) {
+  .ct-wrap {
+    gap: 0;
+    border: 1.5px solid var(--pp-hairline);
+    border-radius: 1rem;
+    overflow: hidden;
+    background: var(--pp-card);
+  }
+  .ct-head {
+    display: block;
+    font-weight: 700;
+    background: var(--pp-paper-2);
+  }
+  .ct-row {
+    grid-template-columns: 1.1fr 1fr 1.3fr;
+    gap: 1rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    border-top: 1px solid var(--pp-hairline);
+  }
+  .ct-head .ct-row {
+    border-top: 0;
+  }
+  [role="cell"][data-label]::before {
+    display: none;
+  }
+}

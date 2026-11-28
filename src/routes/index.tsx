@@ -9,6 +9,7 @@ import { site } from "@/config/site";
 import { BRAND, LIBRARY_CLAIM_MIN } from "@/config/brand";
 import { PhotoFilterExamples } from "@/components/site/PhotoFilterExamples";
 import { HOME_EXAMPLES } from "@/components/site/keepsake-examples";
+import { CompareTable } from "@/components/site/CompareTable";
 import { FaqList } from "@/components/site/FaqList";
 import { FAQS } from "@/components/site/faq-content";
 import { HeroCollage } from "@/components/site/HeroCollage";
@@ -151,6 +152,12 @@ function SalesHome() {
               </li>
             ))}
           </ul>
+          <CompareTable />
+          <p className="pa-fine">
+            <AppLink to="/unlock#activate-code" className="pp-textlink">
+              Already purchased? Activate your code
+            </AppLink>
+          </p>
           <p className="pp-invite-links">
             <AppLink to="/collections" className="pp-btn pp-btn-secondary">
               {homePromo.collectionsCta}

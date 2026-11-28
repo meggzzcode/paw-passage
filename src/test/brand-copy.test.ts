@@ -74,7 +74,7 @@ describe("approved brand copy", () => {
     expect(read("src/components/printables/PrintableSheet.tsx")).toContain("BRAND.lifetime");
     expect(read("src/routes/index.tsx")).toContain("BRAND.keepsakeHeadline");
     expect(read("src/routes/index.tsx")).toContain("BRAND.freeOption");
-    expect(read("src/routes/unlock.tsx")).toContain("BRAND.freeOption");
+    expect(read("src/components/site/CompareTable.tsx")).toContain("BRAND.freeOption");
     expect(read("src/config/commercial.ts")).toContain("BRAND.fullOptionName");
     expect(site.tagline).toContain(BRAND.lifetime.replace(".", "").toLowerCase());
     const manifest = JSON.parse(read("public/manifest.webmanifest")) as { description: string };

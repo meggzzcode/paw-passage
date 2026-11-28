@@ -1,13 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AppLink } from "@/components/shell/AppLink";
 import { Container } from "@/components/shell/Container";
-import { AccessForm } from "@/components/passport/AccessForms";
+import { AccessForm, LostCodeHelp } from "@/components/passport/AccessForms";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/restore-access")({
   head: () =>
     pageHead({
-      title: "Restore access",
+      title: "Sign in or activate",
       description: "Already have the Adventure Passport? Restore access on a new device.",
       path: "/restore-access",
       noindex: true,
@@ -15,10 +15,11 @@ export const Route = createFileRoute("/restore-access")({
   component: () => (
     <Container>
       <div className="pa-page">
-        <h1 className="pa-h1">Restore access on a new device</h1>
+        <h1 className="pa-h1">Sign in or activate</h1>
         <p className="pa-sub">
-          Bought the Passport already? Enter the code from your purchase email. No second purchase
-          needed.
+          Bought the Passport already? Enter the code from your purchase email to activate it, or to
+          restore access on a new device. No second purchase needed. Each device stays signed in for
+          about 30 days.
         </p>
         <p className="pa-fine" data-testid="restore-scope">
           Restoring brings back your access and the progress that was synced to your account.
@@ -27,9 +28,9 @@ export const Route = createFileRoute("/restore-access")({
           code.
         </p>
         <AccessForm kind="restore" />
+        <LostCodeHelp />
         <p className="pa-fine">
-          Can't find your code? It was emailed to you by our checkout provider when you paid. Still
-          stuck?{" "}
+          Still stuck?{" "}
           <AppLink to="/contact" className="pa-linkbtn">
             Contact support
           </AppLink>{" "}

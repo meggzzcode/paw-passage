@@ -9,6 +9,13 @@ const LINKS: Record<string, { to: string; label: string }> = {
   "try-first": { to: "/discover", label: "Find our first adventure" },
 };
 
+const EXTERNAL: Record<string, { href: string; label: string }> = {
+  recover: {
+    href: "https://gumroad.com/license-key-lookup",
+    label: "Find your license key (opens the checkout provider's lookup)",
+  },
+};
+
 export function FaqList({ items = FAQS }: { items?: readonly Faq[] }) {
   return (
     <div className="pp-faq">
@@ -21,6 +28,18 @@ export function FaqList({ items = FAQS }: { items?: readonly Faq[] }) {
               <AppLink to={LINKS[f.id]!.to} className="pp-textlink">
                 {LINKS[f.id]!.label}
               </AppLink>
+            </p>
+          )}
+          {EXTERNAL[f.id] && (
+            <p>
+              <a
+                href={EXTERNAL[f.id]!.href}
+                className="pp-textlink"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {EXTERNAL[f.id]!.label}
+              </a>
             </p>
           )}
         </details>

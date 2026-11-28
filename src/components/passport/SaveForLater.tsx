@@ -11,9 +11,9 @@ import { markMysterySaved } from "./RevealSurface";
 export const SAVE_LABEL = "Save for later";
 export const SAVED_LABEL = "Saved for later ✓";
 export const SAVED_WHERE =
-  "Saved for later. Find it in My Passport under Our bucket list, or in Collections under Saved.";
+  "Saved for later. Find it in My Passport under Our bucket list, or in Collections under Saved adventures.";
 export const SAVED_MYSTERY_WHERE =
-  "Saved for later, still a mystery. Find it in My Passport under Our bucket list, or in Collections under Saved, and reveal it when you're ready.";
+  "Saved for later, still a mystery. Find it in My Passport under Our bucket list, or in Collections under Saved adventures, and reveal it when you're ready.";
 export const UNSAVED_NOTE = "Removed from your saved adventures.";
 
 export function useSaveForLater(adventureId: string, mystery = false) {

@@ -1,7 +1,8 @@
-import { cleanup, fireEvent, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderUi } from "./collections-fixtures";
-import { AccessForm, FAILURE_TEXT } from "@/components/passport/AccessForms";
+import { AccessForm, FAILURE_TEXT, SESSION_LENGTH_TEXT } from "@/components/passport/AccessForms";
+import { SESSION_DAYS } from "@/server/passport/config";
 import { _resetForTests } from "@/passport/local-store";
 
 vi.mock("@/passport/content", async () => (await import("./collections-fixtures")).contentMock);
@@ -78,6 +79,31 @@ describe("access forms", () => {
       expect(screen.queryByText(/confirmed|restored/i)).not.toBeInTheDocument();
     });
 
+  it("a wrong code points to Gumroad's license key lookup and the receipt email, with no resend promise and no code in any link", async () => {
+    fetchMock.mockReturnValue(
+      reply(403, { ok: false, error: "invalid_code", reason: "invalid_code" }),
+    );
+    await submit("activate");
+    const help = await screen.findByTestId("lost-code-help");
+    const link = within(help).getByRole("link", { name: /license key lookup/i });
+    expect(link).toHaveAttribute("href", "https://gumroad.com/license-key-lookup");
+    expect(link.getAttribute("href")).not.toContain(CODE);
+    expect(help.textContent).toMatch(/receipt email/);
+    expect(help.textContent).not.toMatch(/we('| wi)ll (re)?send|we can resend it/i);
+  });
+
+  it("each refusal reads differently and names no other customer's data", () => {
+    const texts = Object.values(FAILURE_TEXT);
+    expect(new Set(texts).size).toBe(texts.length);
+    expect(FAILURE_TEXT.revoked).not.toBe(FAILURE_TEXT.refunded);
+    for (const t of texts)
+      expect(t).not.toMatch(/@|cus_|another customer|linked to (an?|another)/i);
+  });
+
+  it("the session length shown to customers matches the server", () => {
+    expect(SESSION_LENGTH_TEXT).toBe(`about ${SESSION_DAYS} days`);
+  });
+
   it("reports a network failure separately from a bad code", async () => {
     fetchMock.mockRejectedValue(new TypeError("offline"));
     await submit("activate");
@@ -97,7 +123,7 @@ describe("access forms", () => {
         reply(200, { ok: true, reason: "already_active", csrf: "c", save: null }),
       );
     await submit("activate");
-    expect(await screen.findByText(/already active/i)).toBeInTheDocument();
+    expect(await screen.findByText(/purchase is confirmed on this device/i)).toBeInTheDocument();
     expect(JSON.parse(fetchMock.mock.calls[1]![1].body)).toEqual({ code: CODE });
   });
 });

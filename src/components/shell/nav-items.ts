@@ -42,3 +42,28 @@ export const unlockCta = { to: "/unlock", label: "Get the Passport" } as const;
 export const restoreLink = { to: "/restore-access", label: "Restore access" } as const;
 /** Guides are not a primary destination: the footer and the home page link to them. */
 export const guidesLink = { to: "/guides", label: "Guides" } as const;
+
+/** Free visitors: a quiet entry for someone who already bought (activate with a code, or restore access on a new device). */
+export const signInLink = { to: "/restore-access", label: "Sign in or activate" } as const;
+
+export type AccountItem = { to: string; hash?: string; label: string; note: string };
+/** Paying customers: the account menu. The sign-out actions ask for confirmation on the account panel of My Passport. */
+export const accountMenu: readonly AccountItem[] = [
+  {
+    to: "/restore-access",
+    label: "Restore access on another device",
+    note: "Use your purchase code on a new phone or computer. Nothing changes here.",
+  },
+  {
+    to: "/passport",
+    hash: "acct-h",
+    label: "Sign out of this device",
+    note: "Hides the full Passport on this device only. Your progress stays here.",
+  },
+  {
+    to: "/passport",
+    hash: "acct-h",
+    label: "Sign out and clear this device",
+    note: "For shared devices. Also removes your saved progress from this browser.",
+  },
+];

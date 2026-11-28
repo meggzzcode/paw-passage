@@ -11,6 +11,8 @@ import {
   type KeepItem,
   type OwnerPrefs,
 } from "@/passport/profile";
+import { ChevronDown, ChevronUp } from "lucide-react";
+import { AppIcon } from "@/components/ui/AppIcon";
 import { Polaroid, QUIZ_PHOTOS } from "./journey-art";
 import { setOwner, setProfile } from "@/passport/local-store";
 import type { Save } from "@/passport/progress";
@@ -40,58 +42,58 @@ import {
 
 type Opt<T> = { value: T; label: string };
 
-/** Decorative emoji for the answer tiles (the Everyday Magic look). aria-hidden: the label alone names the button. */
-const TILE_EMOJI: Record<string, string> = {
-  Puppy: "🐶",
-  Adult: "🐕",
-  Senior: "🦮",
-  Gentle: "🌿",
-  Moderate: "🚶",
-  Lively: "⚡",
-  "It varies": "🎲",
-  Sniffing: "👃",
-  Games: "🎾",
-  Exploring: "🧭",
-  Food: "🦴",
-  Creative: "🎨",
-  Relaxing: "🛋️",
-  "A mix of ages": "🐾",
-  "A cozy day at home": "🛋️",
-  "A little outing": "🌳",
-  "Something quiet": "🤫",
-  "Something playful": "🎾",
-  "Surprise us": "🎁",
-  "Mobility limits": "🐾",
-  "Food restrictions": "🥣",
-  "Children joining": "🧒",
-  Water: "💧",
-  Noise: "🔊",
-  Crowds: "👥",
-  "Other dogs": "🐕‍🦺",
-  "Exercise or health limits": "🛑",
-  "Nothing in particular": "✨",
-  "Not sure": "🤔",
-  "Prefer not to say": "🤐",
-  "At home": "🏡",
-  "Nearby outdoors": "🌳",
-  "Anywhere suitable": "🗺️",
-  "I'd rather sit": "🪑",
-  "Very little walking": "🐢",
-  "A short walk": "🚶",
-  "Happy to walk further": "🥾",
-  "I have a car": "🚗",
-  "No car": "🚶‍♀️",
-  "Short (about 15 min)": "⏱️",
-  "Medium (about 30 min)": "⏳",
-  "Longer is fine": "🕰️",
-  Nothing: "🆓",
-  "Inexpensive (under $10)": "🪙",
-  Flexible: "🎈",
+/** Icon keys (see AppIcon) for the answer tiles. aria-hidden: the label alone names the button. */
+const TILE_ICON: Record<string, string> = {
+  Puppy: "puppy",
+  Adult: "adult",
+  Senior: "senior",
+  Gentle: "gentle",
+  Moderate: "walk",
+  Lively: "lively",
+  "It varies": "varies",
+  Sniffing: "sniff",
+  Games: "play",
+  Exploring: "explore",
+  Food: "treat",
+  Creative: "creative",
+  Relaxing: "relax",
+  "A mix of ages": "paw",
+  "A cozy day at home": "relax",
+  "A little outing": "outdoors",
+  "Something quiet": "quiet",
+  "Something playful": "play",
+  "Surprise us": "surprise",
+  "Mobility limits": "paw",
+  "Food restrictions": "food",
+  "Children joining": "kids",
+  Water: "water",
+  Noise: "noise",
+  Crowds: "crowds",
+  "Other dogs": "adult",
+  "Exercise or health limits": "stop",
+  "Nothing in particular": "sparkle",
+  "Not sure": "unsure",
+  "Prefer not to say": "private",
+  "At home": "home",
+  "Nearby outdoors": "outdoors",
+  "Anywhere suitable": "map",
+  "I'd rather sit": "sit",
+  "Very little walking": "slow",
+  "A short walk": "walk",
+  "Happy to walk further": "hike",
+  "I have a car": "car",
+  "No car": "walk",
+  "Short (about 15 min)": "timer",
+  "Medium (about 30 min)": "medium",
+  "Longer is fine": "long",
+  Nothing: "free",
+  "Inexpensive (under $10)": "coin",
+  Flexible: "flex",
 };
-const Emoji = ({ label }: { label: string }) =>
-  TILE_EMOJI[label] ? (
+const TileIcon = ({ label }: { label: string }) =>
+  TILE_ICON[label] ? (
     <span className="pa-chip-emoji" aria-hidden="true">
-      {TILE_EMOJI[label]}
+      {TILE_ICON[label]}
     </span>
   ) : null;
 
@@ -166,7 +168,7 @@ function Choices<T extends string>({
             aria-pressed={o.value === value}
             onClick={() => onPick(o.value)}
           >
-            <Emoji label={o.label} />
+            <TileIcon label={o.label} />
             {o.label}
           </button>
         ))}
@@ -187,7 +189,7 @@ function Group({ legend, children }: { legend: string; children: React.ReactNode
 function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: string }) {
   return (
     <button type="button" className="pa-chip" aria-pressed={on} onClick={onClick}>
-      <Emoji label={children} />
+      <TileIcon label={children} />
       {children}
     </button>
   );
@@ -463,7 +465,7 @@ export function IntroQuiz({
             onClick={() => setOpen((o) => !o)}
           >
             <span className="qr-plus" aria-hidden="true">
-              {open ? "−" : "+"}
+              {open ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
             </span>
             Make it more personal (optional)
           </button>

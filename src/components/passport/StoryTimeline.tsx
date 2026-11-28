@@ -1,6 +1,7 @@
 // Our Story: the adventures you have completed, newest first, with the memory you wrote and a keepsake on request.
 // Photos are never stored: a keepsake is drawn on this device from a photo you pick, then forgotten.
 import { useMemo, useState } from "react";
+import { Pencil, Plus, Sparkles, Trash2, Gift, ChevronDown } from "lucide-react";
 import type { Adventure } from "@/passport/schema";
 import { setMemory } from "@/passport/local-store";
 import { members } from "@/passport/progress";
@@ -22,8 +23,8 @@ function Entry({ a, at, dogName }: { a: Adventure; at: number; dogName: string |
   const [keepsake, setKeepsake] = useState(false);
   const canMake = useKeepsakeEntitled();
   return (
-    <li className="pa-card co-entry">
-      <p className="pa-kicker">
+    <li className="pa-card co-entry pv11-memory">
+      <p className="pv11-memory-date">
         {new Date(at).toLocaleDateString(undefined, { dateStyle: "medium" })}
       </p>
       <h3 className="pa-title">{a.title}</h3>
@@ -82,6 +83,11 @@ function Entry({ a, at, dogName }: { a: Adventure; at: number; dogName: string |
               setEditing(true);
             }}
           >
+            {memory ? (
+              <Pencil size={16} aria-hidden="true" />
+            ) : (
+              <Plus size={16} aria-hidden="true" />
+            )}
             {memory ? "Edit memory" : "Add a memory"}
             <span className="sr-only"> for {a.title}</span>
           </button>
@@ -94,6 +100,7 @@ function Entry({ a, at, dogName }: { a: Adventure; at: number; dogName: string |
                 setText("");
               }}
             >
+              <Trash2 size={16} aria-hidden="true" />
               Delete memory<span className="sr-only"> for {a.title}</span>
             </button>
           )}
@@ -103,7 +110,17 @@ function Entry({ a, at, dogName }: { a: Adventure; at: number; dogName: string |
             aria-expanded={keepsake}
             onClick={() => setKeepsake((v) => !v)}
           >
+            {canMake ? (
+              <Gift size={16} aria-hidden="true" />
+            ) : (
+              <Sparkles size={16} aria-hidden="true" />
+            )}
             {keepsake ? "Hide keepsake" : canMake ? "Create a keepsake" : "See the keepsake style"}
+            <ChevronDown
+              size={16}
+              aria-hidden="true"
+              className={keepsake ? "pv11-flip" : undefined}
+            />
             <span className="sr-only"> for {a.title}</span>
           </button>
         </div>
@@ -134,7 +151,16 @@ export function StoryTimeline() {
           ? "No adventures completed yet. Your story starts with the first one."
           : `${ids.length} ${ids.length === 1 ? "adventure" : "adventures"} completed. Each counts once, however many collections it sits in.`}
       </p>
-      {ids.length === 0 && <Button to="/discover">Find an adventure</Button>}
+      {ids.length === 0 && (
+        <div className="pv11-empty" data-testid="memories-empty">
+          <p className="pv11-empty-title">Your first memory is one adventure away</p>
+          <p className="pa-fine">
+            Pick a little adventure, do it together, then tap "We did it". It lands here with the
+            date and a line about how it went.
+          </p>
+          <Button to="/discover">Find an adventure</Button>
+        </div>
+      )}
       {known.length > 0 && (
         <ol className="co-timeline">
           {known.map(({ a, at }) => (

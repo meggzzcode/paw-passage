@@ -26,14 +26,22 @@ import {
 } from "@/lib/passport-api";
 import { downloadBlob } from "@/passport/keepsake/download";
 
+/** Gumroad's own page for finding a download or license key again. Our site never emails, stores or resends a code. */
+export const LICENSE_LOOKUP_URL = "https://gumroad.com/license-key-lookup";
+/** Shown to customers in plain words. The server value is SESSION_DAYS (src/server/passport/config.ts); a test pins the two together. */
+export const SESSION_LENGTH_TEXT = "about 30 days";
+
 export const FAILURE_TEXT: Record<AccessFailure, string> = {
   invalid_format:
-    "That doesn't look like a purchase code. Check the code in your purchase email and try again.",
+    "That doesn't look like a purchase code. It is one long string of letters, numbers and dashes, so check for spaces or a missing part, and copy it from your purchase email.",
   invalid_code:
-    "We couldn't match that code to a purchase. Check it for typos, or contact us if you think it's right.",
-  refunded: "This purchase was refunded, so it no longer unlocks the full Passport.",
-  disputed: "This purchase is under a payment dispute, so access is paused for now.",
-  revoked: "Access for this purchase has been withdrawn.",
+    "We couldn't match that code to a purchase. Check for typos or a missing part, or find your code again using the steps below.",
+  refunded:
+    "This purchase was refunded, so it no longer unlocks the full Passport. Your free adventure and your progress on this device are unaffected.",
+  disputed:
+    "This purchase is under a payment dispute, so access is paused for now. Contact us if you think that is a mistake.",
+  revoked:
+    "Access for this purchase has been withdrawn, so this code can't unlock the full Passport. Contact us if you think that is a mistake.",
   unavailable:
     "We couldn't reach the checkout provider to confirm your code. Nothing is wrong with the code: please try again in a little while.",
   rate_limited: "Too many tries just now. Please wait a minute and try again.",
@@ -41,6 +49,27 @@ export const FAILURE_TEXT: Record<AccessFailure, string> = {
   network: "We couldn't reach the site. Check your connection and try again.",
   error: "Something went wrong on our side. Please try again in a little while.",
 };
+
+/** Failures where finding the code again is the useful next step. */
+const NEEDS_CODE_HELP: readonly AccessFailure[] = ["invalid_format", "invalid_code"];
+
+/** Where to find a lost code. Points to the checkout provider's own lookup and the receipt email; promises no resend from us. */
+export function LostCodeHelp() {
+  return (
+    <div className="pa-fine" data-testid="lost-code-help">
+      <p>
+        <strong>Can't find your code?</strong> It is the license key in the receipt email from our
+        checkout provider (Gumroad), so search your inbox and spam folder for that receipt. You can
+        also look it up with{" "}
+        <a href={LICENSE_LOOKUP_URL} target="_blank" rel="noopener noreferrer">
+          Gumroad's license key lookup
+        </a>{" "}
+        (opens in a new tab), using the email you bought with. We can't see or resend your code
+        ourselves. Keep it somewhere safe, and never send it to anyone by email.
+      </p>
+    </div>
+  );
+}
 
 export function AccessForm({
   kind,
@@ -94,8 +123,8 @@ export function AccessForm({
         : r.reason === "activated"
           ? "Your purchase is confirmed and your progress is now linked to it."
           : r.reason === "restored"
-            ? "Welcome back. Access is restored on this device and your saved progress has been merged in."
-            : "This purchase was already active. Access is confirmed on this device.",
+            ? "Welcome back. Access is restored on this device and your saved progress has been restored and merged in."
+            : "Your purchase is confirmed on this device. Welcome back.",
     );
   }
 
@@ -110,7 +139,7 @@ export function AccessForm({
       )}
       <p className="pa-fine">
         {restoring
-          ? "Enter the code from your purchase email. No second purchase needed."
+          ? "Restore access: enter the code from your purchase email to use the full Passport on this device. No second purchase needed."
           : "Enter the code from your purchase email to unlock the full Passport on this device."}
       </p>
       <label className="pa-field">
@@ -141,6 +170,13 @@ export function AccessForm({
         {error && <p className="co-error">{FAILURE_TEXT[error]}</p>}
         {done && <p>{done}</p>}
       </div>
+      {error && NEEDS_CODE_HELP.includes(error) && <LostCodeHelp />}
+      {done && (
+        <p className="pa-fine">
+          This device stays signed in for {SESSION_LENGTH_TEXT}, or until you sign out of it. After
+          that, Restore access with the same code.
+        </p>
+      )}
       {done && (
         <p className="pa-row">
           <AppLink to="/welcome" className="pp-btn pp-btn-primary">
@@ -154,6 +190,12 @@ export function AccessForm({
         Your code is only sent to confirm your purchase. It is never added to a web address or saved
         in this browser.
       </p>
+      {restoring && (
+        <p className="pa-fine">
+          Restore access signs this device in with your code. Restore data, bringing back the saved
+          progress that was synced to your account, happens as part of it.
+        </p>
+      )}
     </form>
   );
 }
@@ -196,7 +238,9 @@ export function AccountPanel() {
       </h2>
       <p className="pa-fine">
         Access status: {ent.status === "entitled" ? "active" : "not active"}. This copy is separate
-        from the one stored in this browser.
+        from the one stored in this browser. This device stays signed in for {SESSION_LENGTH_TEXT},
+        or until you sign out of it. To use the Passport on another device, open Restore access
+        there with your purchase code.
       </p>
       <div className="pa-row">
         <button

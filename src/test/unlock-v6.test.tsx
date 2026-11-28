@@ -75,7 +75,7 @@ describe("/unlock: refund terms and the full demonstration adventure", () => {
     expect(container.querySelector('[data-testid="benefits"]')).toBeTruthy();
     expect(container.querySelectorAll('[data-testid="compare"]').length).toBe(1);
     expect(container.querySelectorAll('[data-testid="code-section"]').length).toBe(1);
-    expect(container.textContent).toMatch(/Supported progress sync across devices/);
+    expect(container.textContent).toMatch(/Supported progress sync/);
     expect(container.textContent).not.toMatch(/\b(tier|membership)\b/i);
     const primary = container
       .querySelector('[data-testid="buy-panel"]')!
@@ -189,7 +189,9 @@ describe("keepsake claims: free means examples only", () => {
   });
   it("the unlock page lists the matching style as an example for free and creation for paid", () => {
     const u = readFileSync("src/routes/unlock.tsx", "utf8").replace(/\s+/g, " ");
-    expect(u).toMatch(/Public previews/);
+    const t = readFileSync("src/components/site/CompareTable.tsx", "utf8").replace(/\s+/g, " ");
+    expect(t).toMatch(/Selected public previews only/);
+    expect(t).toMatch(/Example style only/);
     expect(u).toMatch(/Personalized keepsakes/);
   });
   it("the demo stepper says making your own is part of the full Passport", async () => {

@@ -9,16 +9,28 @@ import { worldBySlug } from "@/passport/worlds";
 import { pageHead } from "@/lib/seo";
 
 export type CollectionsTab = "curated" | "mine" | "favorites";
-// Plain words: Browse (our collections), Saved (bookmarked), My collections (your own lists, full Passport only).
-const TABS: { tab: CollectionsTab; label: string; paid?: boolean }[] = [
-  { tab: "curated", label: "Browse" },
-  { tab: "favorites", label: "Saved" },
-  { tab: "mine", label: "My collections", paid: true },
+// Organised around what a visitor wants to do: explore our collections, revisit what they saved, or keep their own lists
+// (full Passport only). Each tab carries a one-line purpose.
+const TABS: { tab: CollectionsTab; label: string; hint: string; paid?: boolean }[] = [
+  {
+    tab: "curated",
+    label: "Explore collections",
+    hint: "Browse our collections of little adventures.",
+  },
+  { tab: "favorites", label: "Saved adventures", hint: "Adventures you saved for later." },
+  {
+    tab: "mine",
+    label: "My lists",
+    hint: "Your own lists of adventures, made your way.",
+    paid: true,
+  },
 ];
 
 export const Route = createFileRoute("/collections/")({
-  validateSearch: (s: Record<string, unknown>): { tab: CollectionsTab; world?: string } => ({
-    tab: s["tab"] === "mine" || s["tab"] === "favorites" ? s["tab"] : "curated",
+  // The default tab (curated) is left OUT of the search so /collections is not normalised into a 307 redirect to
+  // /collections?tab=curated (the indexable page must answer 200 at its canonical URL).
+  validateSearch: (s: Record<string, unknown>): { tab?: CollectionsTab; world?: string } => ({
+    ...(s["tab"] === "mine" || s["tab"] === "favorites" ? { tab: s["tab"] as CollectionsTab } : {}),
     ...(worldBySlug(typeof s["world"] === "string" ? s["world"] : undefined)
       ? { world: s["world"] as string }
       : {}),
@@ -37,7 +49,8 @@ export const Route = createFileRoute("/collections/")({
 });
 
 function CollectionsPage() {
-  const { tab, world } = Route.useSearch();
+  const { tab: tabParam, world } = Route.useSearch();
+  const tab: CollectionsTab = tabParam ?? "curated";
   const { unlocked } = useAccessLibrary();
   const inWorld = tab === "curated" && !!world;
   return (
@@ -59,6 +72,7 @@ function CollectionsPage() {
                 </AppLink>
               ))}
             </nav>
+            <p className="pa-fine co-tab-hint">{TABS.find((t) => t.tab === tab)?.hint}</p>
           </>
         )}
         {tab === "mine" ? (

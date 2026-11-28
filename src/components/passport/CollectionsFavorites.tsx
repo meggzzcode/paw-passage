@@ -1,4 +1,5 @@
-// Saved tab: everything hearted or saved for later, a surprise from just those, and a way to log doing one again.
+// Saved adventures: everything hearted or saved for later (the same saved set My Passport shows), a surprise from just
+// those, an optional "Add to list" on each, and a way to log doing one again.
 import { useState } from "react";
 import type { Adventure } from "@/passport/schema";
 import { pickSurprise } from "@/passport/engine";
@@ -8,6 +9,8 @@ import { usePassport } from "@/passport/usePassport";
 import { Button } from "@/components/shell/Button";
 import { SavedPublic } from "@/components/collections/Invites";
 import { RevealedCard } from "./AdventureCard";
+import { AddToCollection } from "./AddToCollection";
+import { isSavedMystery } from "./RevealSurface";
 import {
   AdventureRow,
   ctxFor,
@@ -36,13 +39,14 @@ function SavedFull() {
   return (
     <section aria-labelledby="fav-h" className="co-stack">
       <h2 id="fav-h" className="pa-h">
-        Saved
+        Saved adventures
       </h2>
       {favs.length === 0 ? (
         <div className="pa-card">
           <p>
             Nothing saved yet. Tap the heart on any adventure, or "Save for later" on a preview, and
-            it will wait for you here.
+            it will wait for you here. You can add saved adventures to a list afterwards if you
+            like.
           </p>
           <Button to="/discover">Find an adventure</Button>
         </div>
@@ -93,16 +97,21 @@ function SavedFull() {
                         : undefined
                   }
                   actions={
-                    suited.includes(a) && doneIds.has(a.id) ? (
-                      <button
-                        type="button"
-                        className="pp-btn pp-btn-secondary"
-                        onClick={() => repeatAdventure(a.id)}
-                      >
-                        Did it again
-                        <span className="sr-only"> {a.title}</span>
-                      </button>
-                    ) : undefined
+                    <>
+                      {!(isSavedMystery(a.id) && !doneIds.has(a.id)) && (
+                        <AddToCollection adventureId={a.id} title={a.title} />
+                      )}
+                      {suited.includes(a) && doneIds.has(a.id) && (
+                        <button
+                          type="button"
+                          className="pp-btn pp-btn-secondary"
+                          onClick={() => repeatAdventure(a.id)}
+                        >
+                          Did it again
+                          <span className="sr-only"> {a.title}</span>
+                        </button>
+                      )}
+                    </>
                   }
                 />
               );

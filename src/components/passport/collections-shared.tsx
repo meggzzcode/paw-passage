@@ -1,11 +1,15 @@
 // Small pieces shared by the Collections screens: the engine context, the library views and one adventure row.
 import { useMemo, useState, type ReactNode } from "react";
+import { useNavigate } from "@tanstack/react-router";
+import { CheckCircle2, ChevronDown, ChevronUp } from "lucide-react";
+import "@/design/lists.css";
 import { freeLibrary } from "@/passport/content";
 import { isRevealed, savedStarter } from "@/passport/starter";
 import { usePassport } from "@/passport/usePassport";
 import { useEntitlement } from "@/passport/useEntitlement";
 import { eligibility, smartMembers, type Ctx, type History } from "@/passport/engine";
-import { members, type Save } from "@/passport/progress";
+import { getSave, newCollection } from "@/passport/local-store";
+import { listCollections, members, newCollectionId, type Save } from "@/passport/progress";
 import type { CustomCollection, SessionFilters } from "@/passport/profile";
 import type { Adventure } from "@/passport/schema";
 import { MysteryCard, RevealedCard } from "@/components/passport/AdventureCard";
@@ -116,10 +120,12 @@ export function AdventureRow({
   // A saved adventure that was never revealed stays a mystery here: no title, no instructions, until it is revealed.
   const mystery = !done && isSavedMystery(a.id);
   return (
-    <li className="co-row" data-mystery={mystery ? "true" : undefined}>
+    <li className="co-row lst-row" data-mystery={mystery ? "true" : undefined}>
       <div className="co-row-main">
         <p className="co-row-title">
-          {done && <span aria-label="Completed">✓ </span>}
+          {done && (
+            <CheckCircle2 className="lst-done-icon" aria-label="Completed" role="img" size={18} />
+          )}
           {mystery ? "Mystery adventure, saved for later" : a.title}
         </p>
         <p className="pa-fine">
@@ -140,6 +146,11 @@ export function AdventureRow({
           >
             {open ? "Close" : mystery ? "Reveal" : "Open"}
             <span className="sr-only"> {mystery ? "this mystery adventure" : a.title}</span>
+            {open ? (
+              <ChevronUp size={18} aria-hidden="true" />
+            ) : (
+              <ChevronDown size={18} aria-hidden="true" />
+            )}
           </button>
         )}
       </div>
@@ -184,4 +195,101 @@ export function smartTemplates(dogName: string | undefined): FilterTemplate[] {
       filters: { transport: "none-or-walk" },
     },
   ];
+}
+
+/** What a list shows about itself: how many adventures, how many done, in plain words (never "0 of 10 done"). */
+export function plural(n: number, one: string, many: string) {
+  return `${n} ${n === 1 ? one : many}`;
+}
+export function listStatusText(total: number, done: number): string {
+  if (total === 0) return "No adventures yet";
+  const count = plural(total, "adventure", "adventures");
+  if (done === 0) return `${count} \u00b7 ${total === 1 ? "not done yet" : "none done yet"}`;
+  if (done >= total) return `${count} \u00b7 ${total === 1 ? "done" : "all done"}`;
+  return `${count} \u00b7 ${done} done`;
+}
+
+/**
+ * A ready-made list idea: the same one-tap starting points, now with a real description and a photograph. Tapping one makes
+ * an ordinary list holding the matching adventures right now, so it can be edited like any other list.
+ */
+export type ListIdea = FilterTemplate & { description: string; image: string };
+export function listIdeas(dogName: string | undefined): ListIdea[] {
+  const photo: Record<number, string> = {
+    0: "/journal/rainy-day-dog-activities.webp",
+    1: "/journal/free-things-to-do-with-your-dog.webp",
+    2: "/journal/fun-things-to-do-with-your-senior-dog.webp",
+    3: "/journal/things-to-do-with-your-dog-this-weekend.webp",
+    4: "/journal/activities-to-bond-with-your-dog.webp",
+    5: "/journal/things-to-do-with-your-dog-at-home.webp",
+  };
+  const text: string[] = [
+    "Cosy indoor adventures for wet days, so a grey forecast still ends in a good memory.",
+    "Little adventures that cost ten dollars or less, for days when you want fun without a big plan.",
+    "Slow, soft, low-energy adventures for gentle days and gentle dogs.",
+    "A bucket list of adventures you have not tried yet, ready for the next free weekend.",
+    "Quick wins for busy days: adventures that take five minutes or less.",
+    "Adventures that start at your front door, on foot or at home, with no car needed.",
+  ];
+  return smartTemplates(dogName).map((t, i) => ({
+    ...t,
+    description: text[i] ?? t.blurb,
+    image: photo[i] ?? "/journal/puppy-bucket-list.webp",
+  }));
+}
+
+/** The matching adventures for an idea, for this dog, right now (hard eligibility is applied by smartMembers). */
+export function ideaMemberIds(idea: ListIdea, lib: Lib, save: Save): string[] {
+  return smartMembers(
+    lib.all,
+    { id: "col-idea0000", kind: "smart", name: idea.name, filters: idea.filters },
+    ctxFor(save, lib.unlocked),
+    historyFor(save),
+  ).map((a) => a.id);
+}
+
+// One short message that follows the visitor from the screen that made a list to the list itself. It is set only after the
+// list really exists, and is shown once at the top of that list's screen.
+let flash: { id: string; text: string } | null = null;
+export const setListFlash = (id: string, text: string) => {
+  flash = { id, text };
+};
+export const peekListFlash = (id: string) => (flash && flash.id === id ? flash.text : "");
+export const clearListFlash = () => {
+  flash = null;
+};
+
+/** Creates a list and opens it, but only when it really was saved. Returns false (and opens nothing) otherwise. */
+export function useCreateAndOpen() {
+  const navigate = useNavigate();
+  return (c: Parameters<typeof newCollection>[0], message: (name: string) => string): boolean => {
+    const id = newCollectionId();
+    newCollection({ ...c, id } as Parameters<typeof newCollection>[0]);
+    const made = listCollections(getSave()).some((x) => x.id === id);
+    if (!made) return false;
+    setListFlash(id, message(c.name));
+    void navigate({ to: "/collections/mine/$id", params: { id } } as never);
+    return true;
+  };
+}
+
+/** The banner every list screen uses for confirmations: at the top, announced, and kept in view while scrolling. */
+export function Notice({ children }: { children: ReactNode }) {
+  return (
+    <div role="status" className="lst-notice-slot">
+      {children ? (
+        <p className="lst-notice">
+          <CheckCircle2 size={20} aria-hidden="true" />
+          <span>{children}</span>
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+/** One plain sentence about what a list is: its ready-made description, or how it fills. */
+export function listDescription(c: CustomCollection, dogName: string | undefined): string {
+  if (c.kind === "smart") return "Fills itself with every adventure that fits your filters.";
+  const idea = listIdeas(dogName).find((i) => i.name === c.name);
+  return idea ? idea.description : "Adventures you chose yourself.";
 }

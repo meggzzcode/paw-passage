@@ -1,0 +1,176 @@
+/* Interaction conventions (V11). Loaded LAST in styles.css so it wins over the older per-component rules.
+   Expandable sections: a visible chevron (down when collapsed, up when open, rotating), the whole summary row is the
+   target (44px+), a visible focus ring, hover tint, 12-16px between FAQ rows, 8-12px from heading to description.
+   Never put essential pricing, safety, access, recovery or data-loss information inside one of these. */
+:is(
+  .pp-faq summary,
+  .pa-fold > summary,
+  .pa-gtk > summary,
+  .ux-more > summary,
+  .ux-code > summary,
+  .pa-details > summary,
+  .it-details > summary,
+  .kx-credits > summary,
+  details.gearcard-details > summary,
+  details.group[data-howto] > summary,
+  details#sources-list > summary,
+  details.no-print.lg\:hidden > summary
+) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding-block: 0.4rem;
+  cursor: pointer;
+  list-style: none;
+  text-decoration: none;
+  border-radius: 0.75rem;
+  transition: background-color 0.15s ease;
+}
+:is(
+  .pp-faq summary,
+  .pa-fold > summary,
+  .pa-gtk > summary,
+  .ux-more > summary,
+  .ux-code > summary,
+  .pa-details > summary,
+  .it-details > summary,
+  .kx-credits > summary,
+  details.gearcard-details > summary,
+  details.group[data-howto] > summary,
+  details#sources-list > summary,
+  details.no-print.lg\:hidden > summary
+)::-webkit-details-marker {
+  display: none;
+}
+/* Replace the older "+" / minus glyphs with one rotating chevron. */
+:is(
+  .pp-faq summary,
+  .pa-fold > summary,
+  .pa-gtk > summary,
+  .ux-more > summary,
+  .ux-code > summary,
+  .pa-details > summary,
+  .it-details > summary,
+  .kx-credits > summary,
+  details.gearcard-details > summary,
+  details.group[data-howto] > summary,
+  details#sources-list > summary,
+  details.no-print.lg\:hidden > summary
+)::before {
+  content: none;
+  display: none;
+}
+:is(
+  .pp-faq summary,
+  .pa-fold > summary,
+  .pa-gtk > summary,
+  .ux-more > summary,
+  .ux-code > summary,
+  .pa-details > summary,
+  .it-details > summary,
+  .kx-credits > summary,
+  details.gearcard-details > summary,
+  details.group[data-howto] > summary,
+  details#sources-list > summary,
+  details.no-print.lg\:hidden > summary
+)::after {
+  content: "";
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-left: auto;
+  background-color: var(--pp-red, currentColor);
+  /* lucide chevron-down: collapsed. Open rotates it to point up. */
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  font-size: 0;
+  transition: transform 0.2s ease;
+}
+:is(
+  .pp-faq details[open] > summary,
+  .pa-fold[open] > summary,
+  .pa-gtk[open] > summary,
+  .ux-more[open] > summary,
+  .ux-code[open] > summary,
+  .pa-details[open] > summary,
+  .it-details[open] > summary,
+  .kx-credits[open] > summary,
+  details.gearcard-details[open] > summary,
+  details.group[data-howto][open] > summary,
+  details#sources-list[open] > summary,
+  details.no-print.lg\:hidden[open] > summary
+)::after {
+  content: "";
+  transform: rotate(180deg);
+}
+:is(
+  .pp-faq summary,
+  .pa-fold > summary,
+  .pa-gtk > summary,
+  .ux-more > summary,
+  .ux-code > summary,
+  .pa-details > summary,
+  .it-details > summary,
+  .kx-credits > summary
+):hover {
+  background-color: color-mix(in oklab, var(--pp-ochre, #e7c27a) 22%, transparent);
+}
+:is(
+  .pp-faq summary,
+  .pa-fold > summary,
+  .pa-gtk > summary,
+  .ux-more > summary,
+  .ux-code > summary,
+  .pa-details > summary,
+  .it-details > summary,
+  .kx-credits > summary,
+  details.gearcard-details > summary,
+  details.group[data-howto] > summary,
+  details#sources-list > summary,
+  details.no-print.lg\:hidden > summary
+):focus-visible {
+  outline: 3px solid var(--pp-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp-faq summary::after,
+  .pa-fold > summary::after,
+  .pa-gtk > summary::after,
+  .ux-more > summary::after,
+  .ux-code > summary::after {
+    transition: none;
+  }
+}
+
+/* FAQ rows: the whole card row is the target; 12-16px between rows; 8-12px from question to answer. */
+.pp-faq {
+  display: grid;
+  gap: 0.875rem;
+}
+.pp-faq details {
+  padding: 0;
+}
+.pp-faq summary {
+  padding: 0.5rem 1.25rem;
+  min-height: 3.25rem;
+  font-weight: 600;
+}
+.pp-faq details[open] > summary {
+  padding-bottom: 0.5rem;
+}
+.pp-faq details > p {
+  margin: 0 1.25rem 0.75rem;
+}
+.pp-faq details > p:last-child {
+  margin-bottom: 1rem;
+}
+.pa-panel .pp-faq {
+  gap: 0.75rem;
+}
+.pa-panel .pp-faq details {
+  padding: 0;
+}

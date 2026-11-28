@@ -1,0 +1,291 @@
+/* My lists: tabs hint, list cards, ready-made ideas, list screen, notices. Uses the tokens in passport.css only. */
+.co-tab-hint {
+  margin: 0;
+}
+.lst-page {
+  gap: 1.5rem;
+}
+.lst-head,
+.lst-block {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+}
+.lst-head .pa-h,
+.lst-block .pa-h {
+  margin: 0;
+}
+.lst-none {
+  margin: 0;
+}
+.lst-main .pa-h {
+  margin: 0 0 0.6rem;
+}
+.lst-create {
+  display: grid;
+  gap: 0.75rem;
+}
+.lst-error {
+  margin: 0;
+  color: var(--pp-red-hover);
+  font-weight: 600;
+}
+
+/* Cards that open something: a clear action row with a right chevron, and the whole card is the tap target. */
+.lst-cards,
+.lst-ideas {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+}
+.lst-card,
+.lst-idea {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  background: var(--pp-card);
+  border: 2px solid var(--pp-line);
+  border-radius: var(--pp-radius);
+  padding: 1rem;
+  overflow: hidden;
+}
+.lst-card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.lst-card-desc,
+.lst-card-count {
+  margin: 0;
+}
+.lst-card-count {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.lst-tag {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: var(--pp-powder);
+  color: var(--pp-ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.lst-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  min-height: 44px;
+  margin-top: 0.25rem;
+  padding: 0 0.25rem 0 0;
+  font-weight: 700;
+  color: var(--pp-red-hover);
+  text-decoration: none;
+}
+.lst-open:hover {
+  text-decoration: underline;
+}
+.lst-card .lst-open {
+  justify-content: space-between;
+  border-top: 1px solid var(--pp-hairline);
+  padding-top: 0.5rem;
+  margin-top: 0.5rem;
+}
+.lst-card .lst-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.lst-card:hover,
+.lst-card:focus-within {
+  box-shadow: var(--pp-shadow);
+}
+.lst-idea {
+  padding: 0;
+  grid-template-columns: 1fr;
+}
+.lst-idea-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+.lst-idea-body {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0 1rem 1rem;
+  justify-items: start;
+}
+@media (min-width: 640px) {
+  .lst-cards,
+  .lst-ideas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1000px) {
+  .lst-ideas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Auto-updating lists and other optional panels: a visible row that opens. */
+.lst-auto,
+.lst-add {
+  border: 2px solid var(--pp-hairline);
+  border-radius: var(--pp-radius);
+  background: var(--pp-card);
+}
+.lst-add {
+  padding: 0;
+}
+.lst-auto-toggle {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 0.5rem 1rem;
+  background: transparent;
+  border: 0;
+  border-radius: var(--pp-radius);
+  font: inherit;
+  font-weight: 700;
+  color: var(--pp-ink);
+  text-align: left;
+  cursor: pointer;
+}
+.lst-auto-toggle > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.lst-auto-toggle:focus-visible {
+  outline: 3px solid var(--pp-focus);
+  outline-offset: 2px;
+}
+.lst-auto-body,
+.lst-add-body {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0 1rem 1rem;
+}
+.lst-auto-body p {
+  margin: 0;
+}
+
+/* The list screen. */
+.lst-screen {
+  display: grid;
+  gap: 1rem;
+}
+.lst-screen > * {
+  margin-block: 0;
+}
+.lst-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--pp-ink);
+  justify-self: start;
+}
+.lst-stats {
+  margin: 0;
+  font-weight: 700;
+}
+.lst-tools,
+.lst-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+.lst-foot {
+  justify-content: space-between;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--pp-hairline);
+}
+.lst-rename {
+  display: grid;
+  gap: 0.5rem;
+}
+.lst-empty {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+.lst-empty p {
+  margin: 0;
+}
+.lst-row .lst-done-icon {
+  vertical-align: -3px;
+  margin-right: 0.3rem;
+  color: var(--pp-pine);
+}
+.lst-row .co-row-actions button {
+  min-height: 44px;
+}
+.lst-danger {
+  color: var(--pp-red-hover);
+}
+.lst-danger-solid {
+  background: var(--pp-red-hover);
+  color: var(--pp-on-red);
+}
+.lst-confirm {
+  display: grid;
+  gap: 0.75rem;
+  border-color: var(--pp-red-hover);
+}
+.lst-confirm p {
+  margin: 0;
+}
+
+/* Confirmation banner: always at the top of the screen, and kept in view while the page scrolls. */
+.lst-notice-slot {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 20;
+}
+.lst-notice {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  background: var(--pp-sage);
+  color: var(--pp-ink);
+  font-weight: 600;
+  box-shadow: var(--pp-shadow);
+}
+.lst-notice svg {
+  flex: none;
+  margin-top: 0.1rem;
+}
+
+/* Add to list. */
+.lst-pick {
+  display: grid;
+  gap: 0.25rem;
+}
+.lst-pick-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+}
+.lst-addto-note:empty {
+  display: none;
+}

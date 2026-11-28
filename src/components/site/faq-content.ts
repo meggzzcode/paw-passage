@@ -35,7 +35,7 @@ const BASE_FAQS: readonly Faq[] = [
     id: "keep-access",
     group: "buying",
     q: "How long do I keep access?",
-    a: `${ONE_TIME_LINE} ${KEEP_LINE} You can use it on your own devices and restore it with your purchase code. We aim to keep the Passport available and will tell customers well ahead of any significant change, but we cannot promise it will never change, so keep a copy of your purchase email and code, and download a backup of your progress now and then. We may add adventures over time, but we do not promise future additions. Access ends only if a purchase is refunded or reversed, as described in our refund policy.`,
+    a: `${ONE_TIME_LINE} ${KEEP_LINE} You can use it on your own devices and restore it with your purchase code. We aim to keep the Passport available and will tell customers well ahead of any significant change, but we cannot promise it will never change, so keep a copy of your purchase email and code, and download a backup of your progress now and then. We may add adventures over time, but we do not promise future additions. If a purchase is refunded or reversed, full access is switched off, as described in our refund policy.`,
   },
   {
     id: "digital-not-book",
@@ -125,7 +125,13 @@ const BASE_FAQS: readonly Faq[] = [
     id: "recover",
     group: "buying",
     q: "What if I lose access or switch devices?",
-    a: "There are no accounts. When you buy, you get a purchase code. If you open the site on a new device, use Restore access with that code. Keep the code somewhere safe, and never send it to anyone in an email.",
+    a: "Your purchase code is the license key from your receipt email, sent by our checkout provider when you paid. On a new device, use Restore access and enter that code. If you cannot find it, search your inbox for that receipt, or use the checkout provider's license key lookup, which finds your key from the email you bought with. Keep the code somewhere safe, and never send it to anyone by email.",
+  },
+  {
+    id: "promo-code",
+    group: "buying",
+    q: "What is the difference between a promo code and a purchase code?",
+    a: "A promo code, if you have one, is a discount: you enter it on the checkout page when you pay. A purchase code is the license key from your receipt, and you enter it on this site to activate the Passport, or to restore it on another device. They are not interchangeable.",
   },
   {
     id: "sync",
@@ -189,5 +195,6 @@ export const UNLOCK_FAQ_IDS = [
   "multi-dog",
   "keepsake-paid",
   "recover",
+  "promo-code",
   "refund",
 ] as const;

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { Check, Sparkles } from "lucide-react";
 import { PHOTO_EFFECTS, effectThumb, type PhotoEffectId } from "@/passport/keepsake/filter-effects";
 import type { PhotoSource } from "@/passport/keepsake/photo";
 
@@ -36,7 +37,13 @@ export function EffectPicker({
 }) {
   return (
     <fieldset className="kp-fx">
-      <legend>Photo look</legend>
+      <legend style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+        <Sparkles aria-hidden="true" focusable="false" size={18} strokeWidth={2.25} />
+        Effect
+      </legend>
+      <p className="pa-fine" style={{ margin: "0 0 6px" }}>
+        Tap a look to try it on your photo.
+      </p>
       <div className="kp-fx-row">
         {PHOTO_EFFECTS.map((e) => (
           <label key={e.id} className={`kp-fx-opt${value === e.id ? " kp-fx-on" : ""}`}>
@@ -47,7 +54,28 @@ export function EffectPicker({
               checked={value === e.id}
               onChange={() => onChange(e.id)}
             />
-            <Thumb source={source} id={e.id} />
+            <span style={{ position: "relative", display: "inline-block", lineHeight: 0 }}>
+              <Thumb source={source} id={e.id} />
+              {value === e.id && (
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    top: 4,
+                    right: 4,
+                    width: 22,
+                    height: 22,
+                    borderRadius: "50%",
+                    background: "var(--pp-ink)",
+                    color: "var(--pp-paper)",
+                    display: "grid",
+                    placeItems: "center",
+                  }}
+                >
+                  <Check size={14} strokeWidth={3} focusable="false" />
+                </span>
+              )}
+            </span>
             <span>{e.label}</span>
           </label>
         ))}

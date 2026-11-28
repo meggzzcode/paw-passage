@@ -38,21 +38,23 @@ afterEach(cleanup);
 const rowTitles = () =>
   [...document.querySelectorAll(".co-row-title")].map((n) => n.textContent?.trim());
 
-describe("hand-picked collection lifecycle through the UI", () => {
+describe("manual list lifecycle through the UI", () => {
   it("creates, adds, reorders, renames and deletes", async () => {
     const first = await renderUi(<MyCollections />);
-    expect(screen.getByText(/no collections of your own yet/i)).toBeInTheDocument();
-    const nameBox = screen.getByLabelText("Name a hand-picked collection");
+    expect(screen.getByText(/no lists yet/i)).toBeInTheDocument();
+    const nameBox = screen.getByLabelText("List name");
     fireEvent.change(nameBox, { target: { value: "Weekend List" } });
-    fireEvent.click(screen.getByRole("button", { name: "Create hand-picked collection" }));
+    fireEvent.click(screen.getByRole("button", { name: "Create a list" }));
     const [c] = listCollections(getSave());
     expect(c).toMatchObject({ kind: "handpicked", name: "Weekend List", ids: [] });
-    expect(await screen.findByText("Hand-picked")).toBeInTheDocument();
     first.unmount();
 
     await renderUi(<CollectionEditor id={c!.id} />);
     expect(screen.getByRole("heading", { level: 1, name: "Weekend List" })).toBeInTheDocument();
-    expect(screen.getByText("0 of 0 done")).toBeInTheDocument();
+    expect(screen.getByText("No adventures yet")).toBeInTheDocument();
+
+    // an empty list offers one obvious next step
+    fireEvent.click(screen.getByRole("button", { name: "Find adventures to add" }));
 
     // add two
     fireEvent.click(screen.getByRole("button", { name: /^Add Backyard Safari/ }));
@@ -77,24 +79,25 @@ describe("hand-picked collection lifecycle through the UI", () => {
     expect(listCollections(getSave())[0]).toMatchObject({ ids: [A1.id] });
 
     // rename
-    fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Rainy Plans" } });
-    fireEvent.click(screen.getByRole("button", { name: "Rename" }));
+    fireEvent.click(screen.getByRole("button", { name: /Rename list/ }));
+    fireEvent.change(screen.getByLabelText("List name"), { target: { value: "Rainy Plans" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save name" }));
     expect(listCollections(getSave())[0]!.name).toBe("Rainy Plans");
     expect(screen.getByRole("heading", { level: 1, name: "Rainy Plans" })).toBeInTheDocument();
 
     // progress counts a completion made anywhere
     act(() => completeAdventure(A1.id));
-    expect(screen.getByText("1 of 1 done")).toBeInTheDocument();
+    expect(screen.getByText("1 adventure · done")).toBeInTheDocument();
 
     // delete needs confirmation
-    fireEvent.click(screen.getByRole("button", { name: "Delete collection" }));
+    fireEvent.click(screen.getByRole("button", { name: "Delete list" }));
     expect(listCollections(getSave())).toHaveLength(1);
     fireEvent.click(screen.getByRole("button", { name: "Keep it" }));
     expect(listCollections(getSave())).toHaveLength(1);
-    fireEvent.click(screen.getByRole("button", { name: "Delete collection" }));
-    fireEvent.click(screen.getByRole("button", { name: "Yes, delete it" }));
+    fireEvent.click(screen.getByRole("button", { name: "Delete list" }));
+    fireEvent.click(screen.getByRole("button", { name: "Yes, delete the list" }));
     expect(listCollections(getSave())).toHaveLength(0);
-    expect(await screen.findByText("Collection deleted")).toBeInTheDocument();
+    expect(await screen.findByText("List deleted")).toBeInTheDocument();
     // completed adventures are untouched by deleting a collection
     expect(Object.keys(getSave().done.added)).toEqual([A1.id]);
   });
@@ -125,7 +128,7 @@ describe("shared completion", () => {
     view.unmount();
 
     await renderUi(<MyCollections />);
-    expect(screen.getByText("1 of 2 done")).toBeInTheDocument();
+    expect(screen.getByText("2 adventures · 1 done")).toBeInTheDocument();
   });
 
   it("the landing is short; one action opens the compact list of every collection with counts", async () => {
@@ -168,7 +171,9 @@ describe("saved", () => {
       completeAdventure(A2.id);
     });
     await renderUi(<FavoriteCollections />);
-    expect(rowTitles()).toEqual(["✓ Blanket Fort Picnic"]);
+    expect(rowTitles()).toEqual(["Blanket Fort Picnic"]);
+    expect(screen.getByRole("img", { name: "Completed" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Add to list/ })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Did it again/ }));
     expect(getSave().repeats[A2.id]).toBe(1);
     expect(Object.keys(getSave().done.added)).toEqual([A2.id]);

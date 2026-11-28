@@ -1,5 +1,7 @@
-// One custom collection: rename, add/remove/reorder (hand-picked), edit saved filters (smart), reveal a random one, delete.
-import { useState } from "react";
+// One of the visitor's lists: rename, add/remove/reorder adventures (a list you build), edit filters (an auto-updating list),
+// reveal a random one, delete. Confirmations appear in one banner at the top of the screen.
+import { useEffect, useId, useRef, useState } from "react";
+import { ChevronDown, ChevronLeft, ChevronUp, Pencil, Plus, Search, Trash2 } from "lucide-react";
 import type { Adventure } from "@/passport/schema";
 import { describeFilters, pickSurprise } from "@/passport/engine";
 import {
@@ -18,55 +20,85 @@ import { MineInvite } from "@/components/collections/Invites";
 import { RevealedCard } from "./AdventureCard";
 import {
   AdventureRow,
+  Notice,
+  clearListFlash,
   costText,
   ctxFor,
   historyFor,
+  listDescription,
+  listStatusText,
   memberIdsOf,
+  peekListFlash,
+  plural,
   timeText,
   useLibrary,
 } from "./collections-shared";
 
 const MAX_NAME = 60;
 
-function Rename({ c }: { c: CustomCollection }) {
+function Rename({ c, notify }: { c: CustomCollection; notify: (m: string) => void }) {
+  const [open, setOpen] = useState(false);
   const [name, setName] = useState(c.name);
-  const [msg, setMsg] = useState("");
+  const [err, setErr] = useState("");
+  const panel = useId();
   return (
-    <form
-      className="co-inline"
-      onSubmit={(e) => {
-        e.preventDefault();
-        const n = name.trim().slice(0, MAX_NAME);
-        if (!n) {
-          setMsg("A collection needs a name.");
-          return;
-        }
-        renameCustomCollection(c.id, n);
-        setName(n);
-        setMsg("Renamed.");
-      }}
-    >
-      <label className="pa-field co-grow">
-        <span>Name</span>
-        <input
-          value={name}
-          maxLength={MAX_NAME}
-          onChange={(e) => {
-            setName(e.target.value);
-            setMsg("");
-          }}
-          autoComplete="off"
-        />
-      </label>
-      <button type="submit" className="pp-btn pp-btn-secondary">
-        Rename
+    <div className="lst-rename">
+      <button
+        type="button"
+        className="pp-btn pp-btn-ghost"
+        aria-expanded={open}
+        aria-controls={panel}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <Pencil size={18} aria-hidden="true" />
+        Rename list
+        {open ? (
+          <ChevronUp size={18} aria-hidden="true" />
+        ) : (
+          <ChevronDown size={18} aria-hidden="true" />
+        )}
       </button>
-      {msg && (
-        <p role="status" className="pa-fine">
-          {msg}
-        </p>
+      {open && (
+        <form
+          id={panel}
+          className="co-inline"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const n = name.trim().slice(0, MAX_NAME);
+            if (!n) {
+              setErr("A list needs a name.");
+              return;
+            }
+            renameCustomCollection(c.id, n);
+            setName(n);
+            setErr("");
+            setOpen(false);
+            notify(`Renamed to “${n}”.`);
+          }}
+        >
+          <label className="pa-field co-grow">
+            <span>List name</span>
+            <input
+              value={name}
+              maxLength={MAX_NAME}
+              onChange={(e) => {
+                setName(e.target.value);
+                setErr("");
+              }}
+              autoComplete="off"
+            />
+          </label>
+          <button type="submit" className="pp-btn pp-btn-secondary">
+            Save name
+          </button>
+          {err && (
+            <p role="alert" className="lst-error">
+              {err}
+            </p>
+          )}
+        </form>
       )}
-    </form>
+    </div>
   );
 }
 
@@ -74,26 +106,27 @@ function DeleteControl({ c, onDeleted }: { c: CustomCollection; onDeleted: () =>
   const [ask, setAsk] = useState(false);
   if (!ask)
     return (
-      <button type="button" className="pp-btn pp-btn-ghost" onClick={() => setAsk(true)}>
-        Delete collection
+      <button type="button" className="pp-btn pp-btn-ghost lst-danger" onClick={() => setAsk(true)}>
+        <Trash2 size={18} aria-hidden="true" />
+        Delete list
       </button>
     );
   return (
-    <div className="pa-card" role="alertdialog" aria-label="Confirm delete">
+    <div className="pa-card lst-confirm" role="alertdialog" aria-label="Confirm delete">
       <p>
-        Delete “{c.name}”? The adventures themselves, and anything you completed, stay exactly as
-        they are.
+        Delete the list “{c.name}”? The adventures themselves, and anything you completed, stay
+        exactly as they are.
       </p>
       <div className="pa-row">
         <button
           type="button"
-          className="pp-btn pp-btn-primary"
+          className="pp-btn lst-danger-solid"
           onClick={() => {
             deleteCustomCollection(c.id);
             onDeleted();
           }}
         >
-          Yes, delete it
+          Yes, delete the list
         </button>
         <button type="button" className="pp-btn pp-btn-secondary" onClick={() => setAsk(false)}>
           Keep it
@@ -172,12 +205,16 @@ function Pick<T extends string | number>({
 }
 
 /** A compact filter editor (the full filter panel belongs to Discover). Saves one explicit change at a time. */
-function SmartFilterEditor({ c }: { c: Extract<CustomCollection, { kind: "smart" }> }) {
+function SmartFilterEditor({
+  c,
+  notify,
+}: {
+  c: Extract<CustomCollection, { kind: "smart" }>;
+  notify: (m: string) => void;
+}) {
   const f = c.filters;
   const [draft, setDraft] = useState<SessionFilters>(f);
-  const [msg, setMsg] = useState("");
   const set = <K extends keyof SessionFilters>(k: K, v: SessionFilters[K] | undefined) => {
-    setMsg("");
     setDraft((d) => {
       const n = { ...d };
       if (v === undefined || (Array.isArray(v) && v.length === 0)) delete n[k];
@@ -193,7 +230,7 @@ function SmartFilterEditor({ c }: { c: Extract<CustomCollection, { kind: "smart"
       onSubmit={(e) => {
         e.preventDefault();
         updateSmartFilters(c.id, draft);
-        setMsg("Filters saved. The list below has updated.");
+        notify("Filters saved. The list below has updated.");
       }}
     >
       <h3 className="pa-h">Filters</h3>
@@ -282,20 +319,31 @@ function SmartFilterEditor({ c }: { c: Extract<CustomCollection, { kind: "smart"
           Save filters
         </button>
       </div>
-      {msg && <p role="status">{msg}</p>}
     </form>
   );
 }
 
-function HandpickedMembers({ c }: { c: Extract<CustomCollection, { kind: "handpicked" }> }) {
+function HandpickedMembers({
+  c,
+  notify,
+}: {
+  c: Extract<CustomCollection, { kind: "handpicked" }>;
+  notify: (m: string) => void;
+}) {
   const { save, profile } = usePassport();
   const lib = useLibrary(save);
   const [q, setQ] = useState("");
+  const [adding, setAdding] = useState(false);
+  const search = useRef<HTMLInputElement>(null);
+  const panel = useId();
   const doneIds = new Set(members(save.done));
   const inSet = new Set(c.ids);
   const candidates = lib.eligible
     .filter((a) => !inSet.has(a.id))
     .filter((a) => a.title.toLowerCase().includes(q.trim().toLowerCase()));
+  useEffect(() => {
+    if (adding) search.current?.focus();
+  }, [adding]);
   const move = (i: number, d: -1 | 1) => {
     const next = [...c.ids];
     const j = i + d;
@@ -303,11 +351,20 @@ function HandpickedMembers({ c }: { c: Extract<CustomCollection, { kind: "handpi
     [next[i], next[j]] = [next[j]!, next[i]!];
     reorderCustomCollection(c.id, next);
   };
+  const empty = c.ids.length === 0;
   return (
     <>
-      <h3 className="pa-h">In this collection</h3>
-      {c.ids.length === 0 ? (
-        <p className="pa-fine">Nothing here yet. Add adventures from the list below.</p>
+      <h2 className="pa-h">In this list</h2>
+      {empty ? (
+        <div className="pa-card lst-empty">
+          <p>This list is empty. Choose a few adventures and they will wait for you here.</p>
+          {!adding && (
+            <button type="button" className="pp-btn pp-btn-primary" onClick={() => setAdding(true)}>
+              <Search size={18} aria-hidden="true" />
+              Find adventures to add
+            </button>
+          )}
+        </div>
       ) : (
         <ul className="co-list">
           {c.ids.map((id, i) => {
@@ -334,8 +391,11 @@ function HandpickedMembers({ c }: { c: Extract<CustomCollection, { kind: "handpi
                 </button>
                 <button
                   type="button"
-                  className="pp-btn pp-btn-ghost"
-                  onClick={() => removeFromCustomCollection(c.id, id)}
+                  className="pp-btn pp-btn-ghost lst-danger"
+                  onClick={() => {
+                    removeFromCustomCollection(c.id, id);
+                    notify(`Removed ${a ? `“${a.title}”` : "the adventure"} from this list.`);
+                  }}
                 >
                   Remove
                   <span className="sr-only"> {a?.title ?? "this adventure"}</span>
@@ -359,7 +419,7 @@ function HandpickedMembers({ c }: { c: Extract<CustomCollection, { kind: "handpi
               <li key={id} className="co-row">
                 <div className="co-row-main">
                   <p className="co-row-title">An adventure from the full Passport</p>
-                  <p className="pa-fine">Not in the free library, so it isn't counted here.</p>
+                  <p className="pa-fine">Not available here right now, so it isn't counted.</p>
                 </div>
                 <div className="co-row-actions">{controls}</div>
               </li>
@@ -368,55 +428,89 @@ function HandpickedMembers({ c }: { c: Extract<CustomCollection, { kind: "handpi
         </ul>
       )}
 
-      <div className="pa-card">
-        <h3 className="pa-h">Add adventures</h3>
-        <p className="pa-fine">Only adventures that suit your dog are offered.</p>
-        <label className="pa-field">
-          <span>Search by title</span>
-          <input value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" />
-        </label>
-        {candidates.length === 0 ? (
-          <p className="pa-fine">Nothing more to add{q ? " for that search" : ""}.</p>
-        ) : (
-          <ul className="co-list">
-            {candidates.map((a: Adventure) => (
-              <li key={a.id} className="co-row">
-                <div className="co-row-main">
-                  <p className="co-row-title">{a.title}</p>
-                  <p className="pa-fine">
-                    {timeText(a)} · {costText(a)}
-                  </p>
-                </div>
-                <div className="co-row-actions">
-                  <button
-                    type="button"
-                    className="pp-btn pp-btn-secondary"
-                    onClick={() => addToCustomCollection(c.id, a.id)}
-                  >
-                    Add<span className="sr-only"> {a.title}</span>
-                  </button>
-                </div>
-              </li>
-            ))}
-          </ul>
+      <div className="pa-card lst-add">
+        <button
+          type="button"
+          className="lst-auto-toggle"
+          aria-expanded={adding}
+          aria-controls={panel}
+          onClick={() => setAdding((v) => !v)}
+        >
+          <span>
+            <Plus size={18} aria-hidden="true" /> {empty ? "Add adventures" : "Add more adventures"}
+          </span>
+          {adding ? (
+            <ChevronUp size={20} aria-hidden="true" />
+          ) : (
+            <ChevronDown size={20} aria-hidden="true" />
+          )}
+        </button>
+        {adding && (
+          <div id={panel} className="lst-add-body">
+            <p className="pa-fine">Only adventures that suit your dog are offered.</p>
+            <label className="pa-field">
+              <span>Search by title</span>
+              <input
+                ref={search}
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                autoComplete="off"
+              />
+            </label>
+            {candidates.length === 0 ? (
+              <p className="pa-fine">Nothing more to add{q ? " for that search" : ""}.</p>
+            ) : (
+              <ul className="co-list">
+                {candidates.map((a: Adventure) => (
+                  <li key={a.id} className="co-row">
+                    <div className="co-row-main">
+                      <p className="co-row-title">{a.title}</p>
+                      <p className="pa-fine">
+                        {timeText(a)} · {costText(a)}
+                      </p>
+                    </div>
+                    <div className="co-row-actions">
+                      <button
+                        type="button"
+                        className="pp-btn pp-btn-secondary"
+                        onClick={() => {
+                          addToCustomCollection(c.id, a.id);
+                          notify(`Added “${a.title}” to this list.`);
+                        }}
+                      >
+                        <Plus size={18} aria-hidden="true" />
+                        Add<span className="sr-only"> {a.title}</span>
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         )}
       </div>
     </>
   );
 }
 
-function SmartMembers({ c }: { c: Extract<CustomCollection, { kind: "smart" }> }) {
+function SmartMembers({
+  c,
+  notify,
+}: {
+  c: Extract<CustomCollection, { kind: "smart" }>;
+  notify: (m: string) => void;
+}) {
   const { save, profile } = usePassport();
   const lib = useLibrary(save);
   const doneIds = new Set(members(save.done));
   const ids = memberIdsOf(c, lib, save);
   return (
     <>
-      <SmartFilterEditor key={JSON.stringify(c.filters)} c={c} />
-      <h3 className="pa-h">Matching right now</h3>
+      <SmartFilterEditor key={JSON.stringify(c.filters)} c={c} notify={notify} />
+      <h2 className="pa-h">Matching right now</h2>
       <p className="pa-fine">
-        Progress counts the adventures that match right now. Change your dog's profile or these
-        filters and the list changes with them.
+        This list fills itself. Change your dog's profile or these filters and the list changes with
+        them.
       </p>
       {ids.length === 0 ? (
         <p className="pa-fine">Nothing matches right now. Try loosening a filter.</p>
@@ -434,119 +528,123 @@ function SmartMembers({ c }: { c: Extract<CustomCollection, { kind: "smart" }> }
   );
 }
 
+const BackToLists = () => (
+  <AppLink to="/collections" search={{ tab: "mine" } as never} className="lst-back">
+    <ChevronLeft size={20} aria-hidden="true" />
+    Back to My lists
+  </AppLink>
+);
+
 export function CollectionEditor({ id }: { id: string }) {
   const { ready, save, profile } = usePassport();
   const lib = useLibrary(save);
   const [picked, setPicked] = useState<Adventure | null>(null);
   const [nothing, setNothing] = useState(false);
   const [deleted, setDeleted] = useState(false);
+  // The one-time "your list is ready" message from the screen that made this list (only set after a real save).
+  const [notice, setNotice] = useState(() => peekListFlash(id));
+  useEffect(() => {
+    clearListFlash();
+  }, []);
   const c = listCollections(save).find((x) => x.id === id);
 
   if (!ready) return <div aria-busy="true" />;
-  if (!lib.unlocked) return <MineInvite />; // deep links to a custom collection need the full Passport
+  if (!lib.unlocked) return <MineInvite />; // deep links to a list need the full Passport
   if (deleted)
     return (
       <>
-        <h1 className="pa-h1">Collection deleted</h1>
+        <h1 className="pa-h1">List deleted</h1>
         <p className="pa-sub" role="status">
           The adventures themselves are still in your passport.
         </p>
-        <AppLink
-          to="/collections"
-          search={{ tab: "mine" } as never}
-          className="pp-btn pp-btn-primary"
-        >
-          Back to my collections
-        </AppLink>
+        <BackToLists />
       </>
     );
   if (!c)
     return (
       <>
-        <h1 className="pa-h1">Collection not found</h1>
+        <BackToLists />
+        <h1 className="pa-h1">List not found</h1>
         <p className="pa-sub">
-          Collections live on the device that made them. It may have been deleted, or created on
-          another device.
+          Lists live on the device that made them. It may have been deleted, or created on another
+          device.
         </p>
-        <AppLink
-          to="/collections"
-          search={{ tab: "mine" } as never}
-          className="pp-btn pp-btn-primary"
-        >
-          Back to my collections
-        </AppLink>
       </>
     );
 
   const p = collectionProgress(save, c, memberIdsOf(c, lib, save));
+  const unavailable = c.kind === "handpicked" ? c.ids.length - p.total : 0;
   return (
-    <>
-      <p className="pa-kicker">
-        {c.kind === "smart" ? "Smart collection" : "Hand-picked collection"}
-      </p>
+    <div className="lst-screen">
+      <BackToLists />
+      <Notice>{notice}</Notice>
+      {c.kind === "smart" && <p className="pa-kicker">Fills itself</p>}
       <h1 className="pa-h1">{c.name}</h1>
-      <p className="pa-sub">
-        {c.kind === "smart"
-          ? "Fills itself from saved filters."
-          : "A list you choose and order yourself."}
-      </p>
+      <p className="pa-sub">{listDescription(c, profile.name)}</p>
       {c.kind === "smart" && (
-        <ul className="pa-meta" aria-label="Saved filters">
+        <ul className="pa-meta" aria-label="Filters">
           {describeFilters(c.filters).map((t) => (
             <li key={t}>{t}</li>
           ))}
         </ul>
       )}
-      <p role="status" className="pa-fine">
-        {p.done} of {p.total} done
-        {c.kind === "smart" ? ". Progress counts the adventures that match right now." : ""}
-      </p>
-      <progress
-        className="co-progress"
-        value={p.done}
-        max={Math.max(p.total, 1)}
-        aria-label={`${p.done} of ${p.total} done`}
-      />
+      <p className="lst-stats">{listStatusText(p.total, p.done)}</p>
+      {unavailable > 0 && (
+        <p className="pa-fine">
+          {plural(unavailable, "more adventure is", "more adventures are")} in this list but not
+          available for your dog right now.
+        </p>
+      )}
+      {p.done > 0 && p.total > 0 && (
+        <progress
+          className="co-progress"
+          value={p.done}
+          max={Math.max(p.total, 1)}
+          aria-label={`${p.done} done out of ${p.total} adventures`}
+        />
+      )}
 
-      <Rename key={c.name} c={c} />
-
-      <div className="pa-row">
-        <button
-          type="button"
-          className="pp-btn pp-btn-primary"
-          onClick={() => {
-            const a = pickSurprise(
-              lib.all,
-              { kind: "custom", id: c.id },
-              ctxFor(save, lib.unlocked),
-              {},
-              historyFor(save),
-              listCollections(save),
-              { seed: String(Date.now()) },
-            );
-            setPicked(a);
-            setNothing(a === null);
-          }}
-        >
-          Reveal a random one
-        </button>
+      <div className="lst-tools">
+        <Rename key={c.name} c={c} notify={setNotice} />
+        {p.total > 0 && (
+          <button
+            type="button"
+            className="pp-btn pp-btn-secondary"
+            onClick={() => {
+              const a = pickSurprise(
+                lib.all,
+                { kind: "custom", id: c.id },
+                ctxFor(save, lib.unlocked),
+                {},
+                historyFor(save),
+                listCollections(save),
+                { seed: String(Date.now()) },
+              );
+              setPicked(a);
+              setNothing(a === null);
+            }}
+          >
+            Reveal a random one
+          </button>
+        )}
       </div>
       {nothing && (
         <p role="status" className="pa-fine">
-          Nothing left to reveal: this collection is empty, or everything in it that suits your dog
-          is already done.
+          Nothing left to reveal: everything in this list that suits your dog is already done.
         </p>
       )}
       {picked && <RevealedCard a={picked} dogName={profile.name} />}
 
-      {c.kind === "smart" ? <SmartMembers c={c} /> : <HandpickedMembers c={c} />}
+      {c.kind === "smart" ? (
+        <SmartMembers c={c} notify={setNotice} />
+      ) : (
+        <HandpickedMembers c={c} notify={setNotice} />
+      )}
 
-      <DeleteControl c={c} onDeleted={() => setDeleted(true)} />
-      <p>
-        <AppLink to="/collections" search={{ tab: "mine" } as never} className="pa-linkbtn">
-          All my collections
-        </AppLink>
-      </p>
-    </>
+      <div className="lst-foot">
+        <DeleteControl c={c} onDeleted={() => setDeleted(true)} />
+        <BackToLists />
+      </div>
+    </div>
   );
 }

@@ -1,4 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  Camera,
+  Check,
+  Download,
+  Image as ImageIcon,
+  Move,
+  Share2,
+  Shuffle,
+  Trash2,
+} from "lucide-react";
 import type { Adventure } from "@/passport/schema";
 import {
   ART_SIZES,
@@ -39,7 +49,13 @@ import { PhotoEditor } from "./PhotoEditor";
 import { EffectPicker } from "./EffectPicker";
 import { applyPhotoEffect, type PhotoEffectId } from "@/passport/keepsake/filter-effects";
 
-const SIZE_IDS: SizeId[] = ["square", "portrait", "story"];
+const SIZE_IDS: SizeId[] = ["story", "portrait", "square"];
+const ICON = { "aria-hidden": true, focusable: false, strokeWidth: 2.25, size: 18 } as const;
+const FORMAT_HINT: Record<SizeId, string> = {
+  story: "Stories and Reels",
+  portrait: "Feed posts",
+  square: "Anywhere",
+};
 
 type Mode = "filter" | "card";
 
@@ -306,8 +322,8 @@ export function Keepsake({
         <legend>What would you like to make?</legend>
         {(
           [
-            ["filter", "Make my photo keepsake", "Your photo, with a cute sticker overlay"],
-            ["card", "Keepsake card", "The illustrated keepsake artwork"],
+            ["filter", "Make my photo keepsake", "Your photo with a small sticker"],
+            ["card", "Keepsake card", "Illustrated artwork"],
           ] as const
         ).map(([id, title, hint]) => (
           <label key={id} className={`kp-mode${mode === id ? " kp-mode-on" : ""}`}>
@@ -322,7 +338,10 @@ export function Keepsake({
               }}
             />
             <span>
-              {title}
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                {mode === id && <Check {...ICON} />}
+                {title}
+              </span>
               <small>{hint}</small>
             </span>
           </label>
@@ -335,8 +354,8 @@ export function Keepsake({
         </h3>
         <p className="pa-fine">
           {isFilter
-            ? "Take a new photo of your dog or choose one you have. No photo yet? A cute placeholder stands in."
-            : "Take a new photo, choose one you have, or skip it and use the illustrated version."}
+            ? "Take a photo or choose one. No photo yet? A placeholder stands in."
+            : "Take a photo or choose one. Or skip it for the illustrated version."}
         </p>
         <ul className="kp-slots">
           {names.map((n, i) => {
@@ -351,6 +370,7 @@ export function Keepsake({
                     className="pp-btn pp-btn-secondary"
                     onClick={() => pick(i, "camera")}
                   >
+                    <Camera {...ICON} />
                     Take a photo
                   </button>
                   <button
@@ -358,6 +378,7 @@ export function Keepsake({
                     className="pp-btn pp-btn-secondary"
                     onClick={() => pick(i, "gallery")}
                   >
+                    <ImageIcon {...ICON} />
                     Choose from photos
                   </button>
                   {has && (
@@ -367,14 +388,16 @@ export function Keepsake({
                         className="pp-btn pp-btn-ghost"
                         onClick={() => setActive(i)}
                       >
-                        Adjust
+                        <Move {...ICON} />
+                        Reposition
                       </button>
                       <button
                         type="button"
                         className="pp-btn pp-btn-ghost"
                         onClick={() => setSlot(i, null)}
                       >
-                        No photo
+                        <Trash2 {...ICON} />
+                        Remove photo
                       </button>
                     </>
                   )}
@@ -388,7 +411,7 @@ export function Keepsake({
       {activePhoto && (
         <section className="kp-step" aria-labelledby="kp-h-crop">
           <h3 id="kp-h-crop" className="kp-h">
-            2. Frame it
+            2. Reposition and zoom
           </h3>
           <PhotoEditor
             photo={activePhoto}
@@ -438,7 +461,7 @@ export function Keepsake({
           {activePhoto ? "4" : "3"}. Preview and save
         </h3>
         <fieldset className="kp-sizes">
-          <legend>Shape</legend>
+          <legend>Format</legend>
           {SIZE_IDS.map((s) => (
             <label key={s} className={`kp-size${size === s ? " kp-size-on" : ""}`}>
               <input
@@ -448,11 +471,12 @@ export function Keepsake({
                 checked={size === s}
                 onChange={() => setSize(s)}
               />
-              <span>
-                {ART_SIZES[s].label}
-                <small>
-                  {ART_SIZES[s].width} &times; {ART_SIZES[s].height}
-                </small>
+              <span className="kp-size-text">
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                  {size === s && <Check {...ICON} />}
+                  {ART_SIZES[s].label}
+                </span>
+                <small>{FORMAT_HINT[s]}</small>
               </span>
             </label>
           ))}
@@ -466,6 +490,7 @@ export function Keepsake({
                 setLookIdx((i) => looks.indexOf(nextLook(theme, looks[i % looks.length]!)))
               }
             >
+              <Shuffle {...ICON} />
               Try another look
             </button>
             <span className="pa-fine" aria-live="polite">
@@ -491,6 +516,7 @@ export function Keepsake({
             disabled={busy}
             onClick={onDownload}
           >
+            <Download {...ICON} />
             {busy ? "Making…" : "Download PNG"}
           </button>
           <button
@@ -499,12 +525,18 @@ export function Keepsake({
             disabled={busy}
             onClick={onShare}
           >
+            <Share2 {...ICON} />
             Share
           </button>
           <button type="button" className="pp-btn pp-btn-ghost" onClick={makeAnother}>
             Make another with a new photo
           </button>
         </div>
+        <p className="pa-fine">
+          {busy
+            ? "Making your image. The buttons wake up in a moment."
+            : "Download saves a PNG. Share opens your phone's share sheet."}
+        </p>
         <p role="status" className="pa-fine kp-status">
           {status}
         </p>

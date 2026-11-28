@@ -1,5 +1,6 @@
 // The front of the passport: whose it is, a short line of progress, and the stamps stuck on the cover so far.
 import type { ReactNode } from "react";
+import { Stamp } from "lucide-react";
 import { StampArt } from "./art/StampArt";
 
 /**
@@ -51,6 +52,15 @@ export function PassportCover({
           {shown.map((s, i) => (
             <li key={s} style={{ rotate: `${(i - 1) * 7}deg` }}>
               <StampArt id={s} state="earned" size={72} />
+            </li>
+          ))}
+        </ul>
+      )}
+      {shown.length === 0 && !(access === "unconfirmed") && (
+        <ul className="pv8-cover-stamps pv11-slots" aria-hidden="true">
+          {[0, 1, 2].map((i) => (
+            <li key={i} className="pv11-slot">
+              <Stamp size={22} strokeWidth={1.75} />
             </li>
           ))}
         </ul>

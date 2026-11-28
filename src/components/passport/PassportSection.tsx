@@ -1,7 +1,8 @@
-// One chapter of the passport journal: a native disclosure with a calm summary line. Content mounts the first time
+// One chapter of the passport journal: a native disclosure (whole row clickable, chevron down closed / up open). Content mounts the first time
 // it opens. A matching #hash (for example the old #acct-h link) opens the chapter and scrolls to it.
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
+import { ChevronDown } from "lucide-react";
 
 export function PassportSection({
   id,
@@ -57,7 +58,9 @@ export function PassportSection({
           <h2 className="pv8-h">{title}</h2>
           {summary && <span className="pv8-sumline">{summary}</span>}
         </div>
-        <span className="pv8-chev" aria-hidden="true" />
+        <span className="pv8-chev" aria-hidden="true">
+          <ChevronDown size={20} strokeWidth={2.25} />
+        </span>
       </summary>
       <div className="pv8-body">{seen ? children : null}</div>
     </details>

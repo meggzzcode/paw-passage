@@ -1,0 +1,38 @@
+# Customer data (V11)
+
+What the product keeps about a customer, where, why, for how long, and how it ends. Sources: `src/server/passport/*`, `src/routes/privacy.tsx`. Items not verifiable from code are marked UNVERIFIED.
+
+## Principles
+
+- Authentication is the purchase code, checked server-side with Gumroad. A verified email never grants premium and a purchase email alone is not proof.
+- The site never emails, stores in readable form, resends or logs a code. A lost code is recovered through Gumroad (see below).
+- Paying customers are never deleted automatically. A record ends only when the customer deletes it, or the owner removes it on request.
+
+## Data table
+
+| What                                                                                                        | Where stored                                                                                         | Why                                                                                        | Retention                                                 | Deletion or revocation                                                                                                              |
+| ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Purchase code (license key)                                                                                 | Sealed (encrypted) inside the customer record, Netlify Blobs `customers-production`                  | Re-check refunds and revocation (at most about once a day, only when the Passport is used) | Kept while the record exists. No automatic expiry         | "Delete account copy" removes it; the owner can remove the record on request                                                        |
+| Purchase fingerprint (one-way hash of the Gumroad purchase reference)                                       | Customer record and its lookup index, same store                                                     | Recognise the same purchase on a new device without storing the reference in the clear     | While the record exists                                   | Removed with the record. Deleting does not undo the purchase; restoring with the code later starts a new record                     |
+| Entitlement status (active, refunded, disputed, revoked) and last-verified time                             | Customer record                                                                                      | Decide server-side whether premium is served                                               | While the record exists                                   | Refund, dispute or revocation switches premium off within about a day; the record, free Passport and progress stay                  |
+| Synced progress (dog profile, saved and completed adventures, memories, collections, packing lists, stamps) | Customer record                                                                                      | Restore data on another device                                                             | While the record exists. Never auto-deleted               | "Download account data" exports it; "Delete account copy" removes it; "Sign out and clear this device" clears only the browser copy |
+| Session cookie `pp_session`                                                                                 | The customer's browser (HttpOnly, Secure, SameSite=Lax); holds only an opaque customer id and expiry | Keep this device signed in                                                                 | 30 days from sign-in (`SESSION_DAYS`), no sliding refresh | "Sign out of this device" clears it; cannot be cancelled remotely on other devices before expiry                                    |
+| Local progress and the account flag                                                                         | Browser storage on the device                                                                        | Offline use and the free Passport                                                          | Until the customer clears it                              | "Sign out and clear this device" or browser settings                                                                                |
+| Push subscription (if the owner ever enables notifications; currently paused)                               | Notification store, tied to the customer id                                                          | Deliver reminders                                                                          | While the record exists                                   | Removed on "Sign out and clear this device" and with the record                                                                     |
+| Photos and keepsakes                                                                                        | Never stored or sent. Handled in memory on the device only                                           | n/a                                                                                        | None                                                      | n/a                                                                                                                                 |
+| Gumroad receipt, email and payment details                                                                  | Held by Gumroad, not by this site                                                                    | Checkout and receipts                                                                      | Gumroad's terms                                           | Through Gumroad                                                                                                                     |
+
+## Session length
+
+Today: 30 days, fixed from sign-in, no refresh on use (no refresh code exists). Re-entering the code restores access in under a minute and the code is in the receipt email, so the cost of a new sign-in is low.
+
+Recommendation: keep 30 days. A longer session (about 90 days) mainly helps people who rarely return, but it extends the window in which a lost or borrowed device stays signed in, and sign-out on one device cannot cancel a session on another. Changing it also needs the privacy page, tests (`policies.test.ts`, `security-api.test.ts`, `access-forms.test.tsx`) and customer wording updated. If support shows many "had to sign in again" requests, prefer a silent refresh on use (re-sign the cookie when under half its life remains) over a longer fixed length. The customer-facing text says "about 30 days" (`SESSION_LENGTH_TEXT`, pinned to `SESSION_DAYS` by a test).
+
+## Lost code
+
+The code is the license key in Gumroad's receipt email. Customers are pointed to https://gumroad.com/license-key-lookup and their inbox. We promise no resend. Owner-run option: resend the receipt from Gumroad's customer panel (UNVERIFIED API route `resend_receipt`; see `docs/AUTH-DECISION.md`). Support never asks for the code itself.
+
+## Terminology
+
+- Restore access: sign in again on a device with the purchase code.
+- Restore data: bring back saved progress that was synced to the account. It happens as part of restoring access; progress that only existed on another device and never synced does not transfer.

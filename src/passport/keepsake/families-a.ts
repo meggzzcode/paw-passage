@@ -173,8 +173,8 @@ export const travelPostcard: FamilyDef = {
       x,
       {
         w,
-        lines: z.story ? 3 : 2,
-        size: z.sq ? 74 : 90,
+        lines: 2,
+        size: z.sq ? 74 : 84,
         min: 48,
         key: t.display,
         weight: 700,
@@ -189,15 +189,16 @@ export const travelPostcard: FamilyDef = {
       ctx,
       p.sub,
       x,
-      { w, lines: 2, size: 38, min: 34, key: t.body, weight: 600, color: SOFT_WHITE, lh: 1.2 },
+      { w, lines: 1, size: 38, min: 34, key: t.body, weight: 600, color: SOFT_WHITE, lh: 1.2 },
       { gap: 14, drop: 2 },
     );
+    // the customer's own note (optional): kept to two lines so it stays a caption, not a paragraph
     st.hand(
       ctx,
       p.memory,
       x,
-      { w, lines: z.story ? 4 : 3, size: 50, color: SOFT_WHITE, lh: 1.08 },
-      { gap: 16, drop: 1 },
+      { w, lines: 2, size: 48, color: SOFT_WHITE, lh: 1.08 },
+      { gap: 14, drop: 1 },
     );
     footerRow(ctx, st, p, x, w);
 
@@ -333,7 +334,7 @@ export const magazineCover: FamilyDef = {
       x,
       {
         w,
-        lines: z.story ? 3 : 2,
+        lines: 2,
         size: 52,
         min: 36,
         key: bold ? "condensed" : "serif",
@@ -348,17 +349,17 @@ export const magazineCover: FamilyDef = {
       ctx,
       p.sub,
       x,
-      { w, lines: 2, size: 38, min: 34, key: t.body, weight: 600, color: SOFT_WHITE, lh: 1.2 },
+      { w, lines: 1, size: 38, min: 34, key: t.body, weight: 600, color: SOFT_WHITE, lh: 1.2 },
       { gap: 12, drop: 2 },
     );
     st.hand(
       ctx,
       p.memory ? `“${p.memory}”` : "",
       x,
-      { w, lines: z.story ? 3 : 2, size: 48, color: SOFT_WHITE, lh: 1.08 },
-      { gap: 14, drop: 1 },
+      { w, lines: 2, size: 48, color: SOFT_WHITE, lh: 1.08 },
+      { gap: 12, drop: 1 },
     );
-    footerRow(ctx, st, p, x, w, { code: true });
+    footerRow(ctx, st, p, x, w);
     const h = st.height(z.maxStack);
     stackScrim(ctx, p, z.bottom, h, 0.66);
     shadowed(ctx, () => st.draw(z.bottom, z.maxStack), 16, 0.5);
@@ -403,19 +404,6 @@ export const idCard: FamilyDef = {
         }),
       { gap: 10, drop: 3 },
     );
-    st.add(
-      40,
-      (y) =>
-        void tracked(ctx, word(p, "name", "NAME"), x, y + 32, {
-          size: 34,
-          key: "sans",
-          weight: 600,
-          color: "rgba(255,255,255,0.8)",
-          maxW: w,
-          track: 6,
-        }),
-      { gap: 4 },
-    );
     st.para(
       ctx,
       cased(p, p.name),
@@ -423,40 +411,27 @@ export const idCard: FamilyDef = {
       {
         w,
         lines: 1,
-        size: z.sq ? 100 : 118,
+        size: z.sq ? 92 : 104,
         min: 56,
         key: t.display,
         weight: 800,
         color: WHITE,
         lh: 1,
       },
-      { gap: 12 },
-    );
-    st.add(
-      40,
-      (y) =>
-        void tracked(ctx, word(p, "code", "CODENAME"), x, y + 32, {
-          size: 34,
-          key: "sans",
-          weight: 600,
-          color: "rgba(255,255,255,0.8)",
-          maxW: w,
-          track: 6,
-        }),
-      { gap: 4, drop: 4 },
+      { gap: 8 },
     );
     st.hand(
       ctx,
       p.head,
       x,
-      { w, lines: z.story ? 2 : 1, size: 78, color: acc, lh: 1.05 },
+      { w, lines: z.story ? 2 : 1, size: 68, color: acc, lh: 1.05 },
       { gap: 10 },
     );
     st.add(
       42,
       (y) => {
         if (!p.sub) return;
-        tracked(ctx, `${word(p, "rank", "RANK")}: ${cased(p, p.sub)}`, x, y + 34, {
+        tracked(ctx, cased(p, p.sub), x, y + 34, {
           size: 34,
           key: "sans",
           weight: 600,
@@ -475,10 +450,12 @@ export const idCard: FamilyDef = {
       { w, lines: 2, size: 48, color: SOFT_WHITE, lh: 1.08 },
       { gap: 12, drop: 1 },
     );
-    footerRow(ctx, st, p, x, w, { code: true });
-    const h = st.height(z.maxStack);
-    stackScrim(ctx, p, z.bottom, h, 0.66);
-    shadowed(ctx, () => st.draw(z.bottom, z.maxStack), 16, 0.5);
+    footerRow(ctx, st, p, x, w);
+    // a lean stack: optional lines drop first so close-ups keep their muzzle and chin clear
+    const maxS = Math.round(p.H * (z.story ? 0.23 : z.sq ? 0.36 : 0.32));
+    const h = st.height(maxS);
+    stackScrim(ctx, p, z.bottom, h, 0.6);
+    shadowed(ctx, () => st.draw(z.bottom, maxS), 16, 0.5);
 
     // top corners: tiny badge and magnifier lens
     const topY = by + 112;
@@ -517,14 +494,14 @@ function cardBox(p: Prep): Slot {
   // nearly the whole canvas: about 90% of the width and 84-86% of the height on Story
   const [cw, ch, y] =
     p.spec.size === "square"
-      ? [900, 1010, 35]
+      ? [980, 1010, 35]
       : p.spec.size === "portrait"
-        ? [972, 1190, 80]
-        : [972, 1590, 90];
+        ? [1010, 1230, 60]
+        : [1008, 1690, 70];
   return { x: Math.round((W - cw) / 2), y, w: cw, h: ch };
 }
 
-const CARD_EDGE = 10;
+const CARD_EDGE = 6;
 
 export const tradingCard: FamilyDef = {
   slots(p) {
@@ -551,10 +528,10 @@ export const tradingCard: FamilyDef = {
 
     // card edge: a thin print border in the theme's own colour, with a soft drop shadow
     ctx.save();
-    ctx.shadowColor = "rgba(60,40,20,0.3)";
-    ctx.shadowBlur = 36;
-    ctx.shadowOffsetY = 12;
-    fillRound(ctx, b.x, b.y, b.w, b.h, 44, mix(c.bg, "#ffffff", 0.3));
+    ctx.shadowColor = "rgba(60,40,20,0.22)";
+    ctx.shadowBlur = 28;
+    ctx.shadowOffsetY = 8;
+    fillRound(ctx, b.x, b.y, b.w, b.h, 38, mix(c.bg, "#ffffff", 0.3));
     ctx.restore();
 
     // photo fills the card
@@ -564,7 +541,7 @@ export const tradingCard: FamilyDef = {
     basePhoto(ctx, p, photos[0], s);
     scrimV(ctx, s.y, s.y + 300, 0.5, 0, W);
     ctx.restore();
-    holoSheen(ctx, s.x, s.y, s.w, s.h, 32, [acc, "#ffffff", onDark(c.accent2, 4.5)], 0.14);
+    holoSheen(ctx, s.x, s.y, s.w, s.h, 32, [acc, "#ffffff", onDark(c.accent2, 4.5)], 0.08);
     ctx.save();
     ctx.strokeStyle = "rgba(255,255,255,0.35)";
     ctx.lineWidth = 2;
@@ -636,14 +613,14 @@ export const tradingCard: FamilyDef = {
       ctx,
       p.sub,
       ix,
-      { w: iw, lines: 2, size: 46, min: 36, key: t.display, weight: 700, color: WHITE, lh: 1.1 },
+      { w: iw, lines: 1, size: 44, min: 36, key: t.display, weight: 700, color: WHITE, lh: 1.1 },
       { gap: 8, drop: 2 },
     );
     st.hand(
       ctx,
       p.memory,
       ix,
-      { w: iw, lines: 3, size: 46, color: SOFT_WHITE, lh: 1.08 },
+      { w: iw, lines: 2, size: 46, color: SOFT_WHITE, lh: 1.08 },
       { gap: 10, drop: 1 },
     );
     st.add(
@@ -662,16 +639,15 @@ export const tradingCard: FamilyDef = {
       },
       { gap: 14 },
     );
-    const maxH = Math.round(s.h * 0.21);
+    const maxH = Math.round(s.h * 0.17);
     const h = st.height(maxH);
     ctx.save();
     roundRectPath(ctx, s.x, s.y, s.w, s.h, 32);
     ctx.clip();
-    scrimV(ctx, bottom - h - 260, s.y + s.h, 0, 0.74, W);
+    scrimV(ctx, bottom - h - 200, s.y + s.h, 0, 0.66, W);
     ctx.restore();
     shadowed(ctx, () => st.draw(bottom, maxH), 14, 0.5);
-    sparkle(ctx, s.x + s.w - 60, s.y + 150, 14, WHITE, 0.8);
-    sparkle(ctx, s.x + s.w - 100, s.y + 190, 8, acc, 0.8);
+    sparkle(ctx, s.x + s.w - 60, s.y + 150, 12, WHITE, 0.7);
     // shine for a hint of collectible foil
     void rnd;
   },
@@ -755,7 +731,7 @@ export const certificate: FamilyDef = {
       { gap: 6 },
     );
     const raw = cleanText(p.spec.headline, 60);
-    if (raw) {
+    if (raw && raw.toUpperCase() !== word(p, "title", "ADVENTURE").toUpperCase()) {
       // "has earned the title of" only for a title-like headline; otherwise "in recognition of"
       const phrase = TITLE_LIKE.test(raw) ? "has earned the title of" : "in recognition of";
       const start = 56 * k;
@@ -799,7 +775,7 @@ export const certificate: FamilyDef = {
       cx,
       {
         w,
-        lines: 2,
+        lines: 1,
         size: 38,
         min: 34,
         key: "serif",

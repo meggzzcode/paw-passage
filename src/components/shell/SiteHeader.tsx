@@ -1,12 +1,12 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, ChevronUp, Menu, X } from "lucide-react";
 import { site } from "@/config/site";
 import { AppLink } from "./AppLink";
 import { Button } from "./Button";
 import { LogoMark } from "./Logo";
 import { MobileNav } from "./MobileNav";
-import { freeNav, paidMore, restoreLink, unlockCta } from "./nav-items";
+import { accountMenu, freeNav, paidMore, signInLink, unlockCta } from "./nav-items";
 import { linkProps, primaryLinks, useNavMode } from "./useNavMode";
 
 function MoreMenu() {
@@ -36,7 +36,12 @@ function MoreMenu() {
         aria-controls="more-nav"
         onClick={() => setOpen((v) => !v)}
       >
-        More <ChevronDown size={16} aria-hidden="true" />
+        More{" "}
+        {open ? (
+          <ChevronUp size={16} aria-hidden="true" />
+        ) : (
+          <ChevronDown size={16} aria-hidden="true" />
+        )}
       </button>
       {open && (
         <ul id="more-nav" className="pp-more-list">
@@ -44,6 +49,60 @@ function MoreMenu() {
             <li key={n.label}>
               <AppLink {...linkProps(n)} className="pp-more-link" onClick={() => setOpen(false)}>
                 {n.label}
+              </AppLink>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function AccountMenu() {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onDown = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onDown);
+    };
+  }, [open]);
+  return (
+    <div className="pp-more pp-account" ref={ref}>
+      <button
+        type="button"
+        className="pp-navlink pp-more-btn"
+        aria-expanded={open}
+        aria-controls="account-nav"
+        onClick={() => setOpen((v) => !v)}
+      >
+        Account{" "}
+        {open ? (
+          <ChevronUp size={16} aria-hidden="true" />
+        ) : (
+          <ChevronDown size={16} aria-hidden="true" />
+        )}
+      </button>
+      {open && (
+        <ul id="account-nav" className="pp-more-list pp-account-list">
+          {accountMenu.map((n) => (
+            <li key={n.label}>
+              <AppLink
+                {...linkProps(n)}
+                className="pp-more-link pp-account-link"
+                onClick={() => setOpen(false)}
+              >
+                <span>{n.label}</span>
+                <small>{n.note}</small>
               </AppLink>
             </li>
           ))}
@@ -93,8 +152,8 @@ export function SiteHeader() {
         <div className="pp-header-actions">
           {mode === "free" && (
             <>
-              <AppLink to={restoreLink.to} className="pp-restore-link">
-                {restoreLink.label}
+              <AppLink to={signInLink.to} className="pp-restore-link">
+                {signInLink.label}
               </AppLink>
               <Button to={unlockCta.to} size="sm" className="pp-header-cta">
                 {unlockCta.label}
@@ -106,6 +165,7 @@ export function SiteHeader() {
               Retry access check
             </button>
           )}
+          {mode === "paid" && <AccountMenu />}
           <button
             type="button"
             className="pp-menu-btn"

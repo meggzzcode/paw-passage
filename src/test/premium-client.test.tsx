@@ -445,7 +445,9 @@ describe("account panel", () => {
     fireEvent.click(screen.getByRole("button", { name: "Sign out of this device" }));
     expect(srv.s.signedOut).toBe(false); // needs a second, explicit click
     expect(screen.getByText(/Your progress stays on this device/)).toBeInTheDocument();
-    expect(screen.getByText(/Restore access/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Sign back in anytime with your purchase code via Restore access/),
+    ).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Yes, sign out of this device" }));
     await waitFor(() => expect(srv.s.signedOut).toBe(true));
     const call = srv.s.lastBodies.find((b) => b.path === "/api/session/signout")!;

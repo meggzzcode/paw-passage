@@ -1,6 +1,7 @@
 // What shows under an adventure once it has been marked done. One calm moment: the memory, the stamp, and either the
 // keepsake maker (full Passport) or ONE static example with ONE invitation (free). It never sells to a paying customer.
 import { useEffect, useRef, useState } from "react";
+import { BookOpen, CircleCheck, Compass, Gift, ChevronDown } from "lucide-react";
 import { AppLink } from "@/components/shell/AppLink";
 import { KeepsakeExampleFigure } from "./KeepsakeUnlock";
 import { KeepsakeGate } from "./KeepsakeGate";
@@ -49,6 +50,7 @@ export function CompletionPanel({
   return (
     <section className="ux-done qr-done" aria-labelledby={`${a.id}-done`} data-testid="completion">
       <h3 className="pa-h" id={`${a.id}-done`} tabIndex={-1} ref={h}>
+        <CircleCheck size={24} aria-hidden="true" className="pv11-done-icon" />
         {COMPLETION_HEADING}
       </h3>
       {paid ? (
@@ -64,6 +66,19 @@ export function CompletionPanel({
         </>
       )}
       {memoryField}
+      <nav className="pv11-next" aria-label="What next">
+        <p className="pv11-next-h">What next</p>
+        <AppLink to="/passport" hash="memories" className="pv11-link">
+          <BookOpen size={18} aria-hidden="true" />
+          <span>See it in My Passport</span>
+        </AppLink>
+        {paid && (
+          <AppLink to="/discover" className="pv11-link">
+            <Compass size={18} aria-hidden="true" />
+            <span>Find another adventure</span>
+          </AppLink>
+        )}
+      </nav>
       {paid ? (
         <>
           <button
@@ -75,7 +90,13 @@ export function CompletionPanel({
               setShowKeepsake((v) => !v);
             }}
           >
+            <Gift size={18} aria-hidden="true" />
             {showKeepsake ? "Hide keepsake maker" : "Create a keepsake"}
+            <ChevronDown
+              size={16}
+              aria-hidden="true"
+              className={showKeepsake ? "pv11-flip" : undefined}
+            />
           </button>
           {showKeepsake && <KeepsakeGate adventure={a} dogName={dogName} memory={memory} />}
         </>

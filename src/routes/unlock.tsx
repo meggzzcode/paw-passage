@@ -21,6 +21,7 @@ import {
   price,
   REFUND_SUMMARY,
 } from "@/config/commercial";
+import { CompareTable } from "@/components/site/CompareTable";
 import { PurchaseStrip } from "@/components/site/PurchaseStrip";
 import { PhotoFilterExamples } from "@/components/site/PhotoFilterExamples";
 import { PURCHASE_EXAMPLES } from "@/components/site/keepsake-examples";
@@ -61,23 +62,6 @@ const BENEFITS: readonly (readonly [string, string])[] = [
     "Make a postcard, magazine cover or trading card from your dog's photo, on your device.",
   ],
   ["Save and plan", "Save favorites, build your own collections and plan an outing."],
-];
-const FREE_INCLUDES = [
-  "One complete personalized adventure",
-  "Your intro Passport stamp",
-  "Public previews, and bookmarks saved on this device",
-  "No account and no payment",
-];
-const FULL_INCLUDES = [
-  "The complete supported adventure library",
-  "Full contextual discovery and curated collections",
-  "Mystery adventures",
-  "Saving and your own collections",
-  "The complete collectible experience",
-  "Personalized photo keepsakes, made on your device",
-  "Adventure planning",
-  "Supported progress sync across devices",
-  "Digital delivery, restore access, support and refund terms",
 ];
 
 function Unlock() {
@@ -272,9 +256,13 @@ function Unlock() {
                   data-testid="have-code-link"
                   onClick={openCode}
                 >
-                  Already have a code?
+                  Already purchased? Activate your code
                 </a>{" "}
-                Enter it in the box below.
+                in the box below, or{" "}
+                <AppLink to="/restore-access" className="pa-linkbtn">
+                  restore access
+                </AppLink>{" "}
+                on a new device.
               </p>
               {flags.gifting && link && (
                 <p className="pa-fine">
@@ -314,35 +302,12 @@ function Unlock() {
               <h2 id="compare-h" className="pa-h">
                 Free and full, side by side
               </h2>
-              <div className="co-compare ux-options">
-                <div className="pa-card">
-                  <h3 className="pa-h">{BRAND.freeOption}</h3>
-                  <ul className="co-plain">
-                    {FREE_INCLUDES.map((t) => (
-                      <li key={t}>{t}</li>
-                    ))}
-                  </ul>
-                  <p>
-                    <AppLink to="/discover" className="pa-linkbtn inline-flex items-center">
-                      Find our first adventure
-                    </AppLink>
-                  </p>
-                </div>
-                <div className="pa-card">
-                  <h3 className="pa-h">{FULL_OPTION_LABEL}</h3>
-                  <p>
-                    <strong>{PASSPORT_PAYMENT}</strong> {KEEP_LINE}
-                  </p>
-                  <ul className="co-plain">
-                    {FULL_INCLUDES.map((t) => (
-                      <li key={t}>{t}</li>
-                    ))}
-                    {flags.notifications && (
-                      <li>Optional reminders in My Passport, only if you turn them on</li>
-                    )}
-                  </ul>
-                </div>
-              </div>
+              <CompareTable />
+              <p>
+                <AppLink to="/discover" className="pa-linkbtn inline-flex items-center">
+                  Find our first adventure, free
+                </AppLink>
+              </p>
             </section>
 
             <section className="pa-panel" aria-labelledby="delivery-h" data-testid="delivery">
@@ -352,9 +317,20 @@ function Unlock() {
               <p className="pa-fine">
                 Digital and browser-based, so nothing is shipped. One purchase covers your household
                 on your own devices, with one shared profile for one dog or several (for example,
-                Luna and Milo). After you pay, our checkout provider emails you a purchase code.
-                Enter it in the box below and the full Passport opens on this device. On a new
-                device, use Restore access with the same code. Questions?{" "}
+                Luna and Milo). After you pay, our checkout provider emails you a receipt with your
+                purchase code (the license key). Enter it in the box below and the full Passport
+                opens on this device. On a new device, use Restore access with the same code. If you
+                have a promo code, that is a discount you enter at the checkout, not here. Lost your
+                code? Check your receipt email, or use the{" "}
+                <a
+                  href="https://gumroad.com/license-key-lookup"
+                  className="pa-linkbtn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  checkout provider's license key lookup
+                </a>
+                . Questions?{" "}
                 <AppLink to="/contact" className="pa-linkbtn">
                   Contact support
                 </AppLink>

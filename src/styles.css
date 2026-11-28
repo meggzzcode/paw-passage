@@ -12,7 +12,9 @@
 @import "./design/notifications.css";
 @import "./design/everyday.css";
 @import "./design/passport-v8.css";
+@import "./design/passport-v11.css";
 @import "./design/ws-polish.css";
+@import "./design/interactions.css";
 
 @custom-variant dark (&:is(.dark *));
 

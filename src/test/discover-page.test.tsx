@@ -323,8 +323,8 @@ describe("discover: completion and cards", () => {
     expect(has(getSave().favorites, id)).toBe(true);
     fireEvent.click(within(card).getByRole("button", { name: "Not for us" }));
     expect(getSave().feedback[id]?.value).toBe("not-for-us");
-    fireEvent.click(within(card).getByRole("button", { name: "Add to collection" }));
-    fireEvent.change(within(card).getByLabelText(/new collection name/i), {
+    fireEvent.click(within(card).getByRole("button", { name: /^Add to list/ }));
+    fireEvent.change(within(card).getByLabelText(/start a new list/i), {
       target: { value: "Rainy day" },
     });
     fireEvent.click(within(card).getByRole("button", { name: "Create and add" }));

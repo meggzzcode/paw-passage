@@ -47,3 +47,13 @@ Canonical host (www or apex); the two flagged 301s (`docs/GOOGLE-SETUP.md` 2.3);
 - Still external: Lovable terms URL and date for the image rights record (owner confirmation is not independent verification); support mailbox reply; real iPhone and Android checks (including the keepsake editor and photo effects); consent network check on the production host; Google setup (`docs/GOOGLE-SETUP.md`); Gumroad dedicated-account setup, checkout URL and a live transaction test (until then the Buy button is an honest disabled "Checkout opens soon"); production authorization.
 
 - Preview build note: a push made while builds are stopped never builds. Activate builds first, then the lead pushes a commit; the preview then builds the newest code. Netlify previews show the synthetic "Sample:" catalogue.
+
+## Release candidate e40fe4d (final commercial pass) — notes for Cowork
+
+- Branch `claude/lucid-davinci-l2fixa`, commit **e40fe4d**. Not merged to main, not deployed. Local commits beyond origin until the owner authorizes a push.
+- **Before any build-triggering push:** confirm with the owner and in Netlify (a) whether branch deploys / deploy previews are currently active and (b) remaining credits. Do not use "Trigger deploy" (it builds main). Do not buy credits.
+- Private package for owner-only tests: `PREMIUM_DIR=<premium-content>/package/premium-2026-11-26-6/adventures` (100 files). The sibling `p6` folder is a different 14-adventure set and fails four owner checks.
+- Verified on this commit: tsc 0 errors, eslint 0 errors, prettier clean, vitest 2776 passed with the package (2767 + 9 skipped without), Netlify-preset build exit 0 with no source maps, leak check passed (1665 real fragments, `dist` and `.netlify`), sanitize-check 0 findings. Shared-device matrix 26/26 and authorization probes were run on the previous commit f7f0610 (only CSS/copy changed since).
+- New docs: `docs/AUTH-DECISION.md` (Netlify Identity vs purchase-code vs own email-code linking; owner decision pending), `docs/CUSTOMER-DATA.md`.
+- After a preview exists: run the matrix and API probes on the real preview (function routing, headers, CSP and Blobs are untested locally), verify the Gumroad license-key lookup page by hand, and do real iPhone/Android checks.
+- Known open items: premium text exists in pre-f4d37a2 git history on origin (owner accepted; repo stays public until the owner makes it private); stateless-cookie sign-out semantics; remaining P3s listed in the evidence FINDINGS.

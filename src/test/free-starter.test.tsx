@@ -197,14 +197,12 @@ describe("free Discover: the introductory flow", () => {
     const fetchSpy = vi.fn();
     vi.stubGlobal("fetch", fetchSpy);
     await show();
-    expect(
-      screen.getByRole("heading", { name: "Who is your little sidekick?" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Who is your sidekick?" })).toBeInTheDocument();
     expect(screen.getByText("Question 1 of 4")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Find Our First Adventure" })).toBeNull();
     expect(screen.queryByText(/How it works/)).toBeNull();
     expect(screen.queryByLabelText("About personalized keepsakes")).toBeNull();
-    const stage = screen.getByRole("group", { name: "Who is your little sidekick?" });
+    const stage = screen.getByRole("group", { name: "Who is your sidekick?" });
     fireEvent.click(within(stage).getByRole("button", { name: "Puppy" })); // auto-advances
     expect(screen.getByText("Question 2 of 4")).toBeInTheDocument();
     finishQuiz();
@@ -218,7 +216,7 @@ describe("free Discover: the introductory flow", () => {
   it("emits intro_started once, with no personal data, on the first quiz answer", async () => {
     await show();
     expect(flowSpy.mock.calls.filter((c) => c[0] === "intro_started")).toHaveLength(0);
-    const stage = screen.getByRole("group", { name: "Who is your little sidekick?" });
+    const stage = screen.getByRole("group", { name: "Who is your sidekick?" });
     fireEvent.click(within(stage).getByRole("button", { name: "Puppy" }));
     expect(flowSpy.mock.calls.filter((c) => c[0] === "intro_started")).toEqual([["intro_started"]]);
     finishQuiz();
@@ -272,7 +270,7 @@ describe("free Discover: the introductory flow", () => {
     expect(new Set(seen).size).toBe(3);
     // the last remaining fit: the button is gone, a friendly line says so, and the pick is kept
     expect(screen.queryByRole("button", { name: "Show me another" })).toBeNull();
-    expect(screen.getByText(/the little adventure that suits you best today/)).toBeInTheDocument();
+    expect(screen.getByText(/the adventure that suits you best today/)).toBeInTheDocument();
     expect(screen.queryByText(/That was every free fit/)).toBeNull();
     expect(getSave().starter?.id).toBe(seen[2]);
     expect(screen.getByRole("button", { name: "Scratch or tap to reveal." })).toBeInTheDocument();
@@ -299,9 +297,7 @@ describe("free Discover: the introductory flow", () => {
     expect(screen.queryByText(/Question \d of/)).toBeNull(); // no quiz repeat
     // a quiet way to edit preferences; re-taking never grants another reveal
     fireEvent.click(screen.getByRole("button", { name: "Edit preferences" }));
-    expect(
-      screen.getByRole("heading", { name: "Who is your little sidekick?" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Who is your sidekick?" })).toBeInTheDocument();
     for (let i = 0; i < 3; i++)
       fireEvent.click(screen.getByRole("button", { name: /^(Skip|Next)$/ }));
     fireEvent.click(screen.getByRole("button", { name: "Save preferences" }));
@@ -360,12 +356,9 @@ describe("free Discover: the introductory flow", () => {
   it("when nothing free suits the dog, says so warmly (no jargon) and offers editing, previews and the Passport", async () => {
     await show();
     fireEvent.click(
-      within(screen.getByRole("group", { name: "Who is your little sidekick?" })).getByRole(
-        "button",
-        {
-          name: "Senior",
-        },
-      ),
+      within(screen.getByRole("group", { name: "Who is your sidekick?" })).getByRole("button", {
+        name: "Senior",
+      }),
     ); // none of the fixture adventures is meant for a senior
     finishQuiz();
     expect(

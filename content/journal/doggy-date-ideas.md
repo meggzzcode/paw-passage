@@ -17,7 +17,7 @@ related:
   - things-to-do-with-your-dog-this-weekend
   - activities-to-bond-with-your-dog
 image: /journal/doggy-date-ideas.webp
-imageAlt: Illustration of a person and a dog on a picnic blanket at sunset
+imageAlt: A couple smiling at a cafe table with a small black dog beside them
 sources:
   - label: "ASPCA: People foods to avoid feeding your pets"
     url: "https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets"

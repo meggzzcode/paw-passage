@@ -326,7 +326,7 @@ describe("welcome page", () => {
     ent.state = { status: "free", premium: [], signedIn: false, csrf: "", message: null };
     await renderUi(<WelcomePage />);
     expect(document.body.textContent).not.toContain("Your purchase is confirmed");
-    expect(screen.getByRole("link", { name: "Restore access" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Sign in" })).toBeTruthy();
   });
   it("is a noindex route that is not in the sitemap", () => {
     expect(readFileSync("src/routes/welcome.tsx", "utf8")).toContain("noindex: true");

@@ -16,8 +16,6 @@ ctaContext: senior
 related:
   - activities-to-bond-with-your-dog
   - rainy-day-dog-activities
-image: /journal/fun-things-to-do-with-your-senior-dog.webp
-imageAlt: Illustration of a gray-muzzled dog enjoying a sunny spot on a garden bench with a person
 sources:
   - label: "Cornell Riney Canine Health Center: Senior dog enrichment"
     url: "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/senior-dog-enrichment"

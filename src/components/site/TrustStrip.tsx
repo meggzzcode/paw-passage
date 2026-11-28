@@ -21,7 +21,7 @@ export function TrustStrip({ heading = "Good to know before you buy" }: { headin
           Refund terms
         </AppLink>
         <AppLink to="/restore-access" className="pp-textlink">
-          Restore access
+          Already bought? Sign in
         </AppLink>
         <AppLink to="/contact" className="pp-textlink">
           Contact support

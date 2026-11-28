@@ -18,14 +18,16 @@ export function JournalIndex({ articles }: { articles: JournalArticle[] }) {
         {articles.map((a) => (
           <li key={a.slug}>
             <article className="jn-card">
-              <img
-                src={a.image}
-                alt={a.imageAlt}
-                width={1280}
-                height={720}
-                loading="lazy"
-                decoding="async"
-              />
+              {a.image && (
+                <img
+                  src={a.image}
+                  alt={a.imageAlt ?? ""}
+                  width={1280}
+                  height={720}
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
               <div className="jn-card-body">
                 <h2>
                   <AppLink to={articlePath(a.slug)}>{a.title}</AppLink>

@@ -17,7 +17,7 @@ related:
   - things-to-do-with-your-dog-at-home
   - fun-things-to-do-with-your-senior-dog
 image: /journal/activities-to-bond-with-your-dog.webp
-imageAlt: Illustration of a person and a dog sitting close together in soft evening light
+imageAlt: A woman laughing with a golden retriever on a picnic blanket in the sun
 sources:
   - label: "ASPCA: Canine DIY enrichment"
     url: "https://www.aspca.org/pet-care/dog-care/canine-diy-enrichment"

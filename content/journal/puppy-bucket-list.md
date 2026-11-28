@@ -16,8 +16,6 @@ ctaContext: puppy
 related:
   - family-activities-with-dogs
   - activities-to-bond-with-your-dog
-image: /journal/puppy-bucket-list.webp
-imageAlt: Illustration of a puppy exploring a garden path with a person kneeling beside it
 sources:
   - label: "AVSAB: Puppy socialization position statement (Purdue Canine Welfare)"
     url: "https://caninewelfare.centers.purdue.edu/resource/avsab-puppy-socialization-position-statement"

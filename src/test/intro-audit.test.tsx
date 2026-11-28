@@ -397,7 +397,7 @@ describe("empty results in the page", () => {
     }
     fireEvent.click(screen.getByRole("button", { name: /Find our adventure/ }));
   };
-  const NO_MATCH = "We haven't found the right little adventure yet";
+  const NO_MATCH = "We haven't found the right adventure yet";
 
   it("puppy + senior + children + nearby outdoors: warm, specific choices; nothing is relaxed silently; safety kept", async () => {
     setProfile({ lifeStages: ["puppy", "senior"], energyVariable: true });

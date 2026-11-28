@@ -25,22 +25,12 @@ import { ConsentNotice } from "../components/site/ConsentNotice";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="ws-state text-center" style={{ justifyItems: "center" }}>
-        <p
-          className="font-display text-7xl font-bold leading-none text-foreground"
-          aria-hidden="true"
-        >
-          404
-        </p>
-        <h1 className="font-display text-2xl font-bold text-foreground">Page not found</h1>
-        <p className="text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <Link to="/" className="pp-btn pp-btn-primary">
-          Go home
-        </Link>
-      </div>
+    <div className="ed-notfound ed-scope">
+      <h1 className="ed-h1">Page not found</h1>
+      <p className="ed-lede">The page may have moved, or the link may have a typo.</p>
+      <Link to="/" className="ed-btn ed-btn-primary">
+        Go home
+      </Link>
     </div>
   );
 }

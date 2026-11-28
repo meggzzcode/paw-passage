@@ -30,10 +30,12 @@ export const journalFrontmatterSchema = z.object({
   ctaLabel: z.string().min(3).max(60),
   ctaContext: z.enum(CTA_CONTEXTS),
   related: z.array(slug).max(3).default([]),
+  // Optional: articles without approved photography show a type-only header.
   image: z
     .string()
-    .regex(/^\/journal\/[a-z0-9-]+\.(webp|jpg|png)$/, "a path like /journal/<slug>.webp"),
-  imageAlt: z.string().min(10).max(200),
+    .regex(/^\/journal\/[a-z0-9-]+\.(webp|jpg|png)$/, "a path like /journal/<slug>.webp")
+    .optional(),
+  imageAlt: z.string().min(10).max(200).optional(),
   sources: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
 });
 

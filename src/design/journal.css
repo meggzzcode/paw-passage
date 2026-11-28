@@ -233,3 +233,11 @@
   text-decoration: underline;
   cursor: pointer;
 }
+
+/* Articles without approved photography show a type-only card, sized to its text. */
+.jn-grid > li:has(.jn-card:not(:has(img))) {
+  align-self: start;
+}
+.jn-card:not(:has(img)) {
+  height: auto;
+}

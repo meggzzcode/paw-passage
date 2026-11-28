@@ -141,15 +141,20 @@ export async function deleteAccount(csrf: string): Promise<boolean> {
 /**
  * Asks the server to end THIS device's session: it records a revocation marker for this session only (so a copied
  * cookie stops working) and clears the cookie. Other devices that have signed in keep their own sessions.
- * Returns true only when the server confirmed (a 503 or a network failure is false). Callers sign out locally either
- * way and tell the customer when this is false, with a Retry.
+ * `ok: true` only when the server confirmed with a 200. On any failure (503 while the marker could not be written, a stale
+ * CSRF token, no network) the server has NOT cleared the cookie and the session is still valid, so callers must not tell
+ * the customer they are signed out: they say so and offer Retry, which can still write the marker.
  */
-export async function signOutRequest(csrf: string): Promise<boolean> {
+export type SignOutResult =
+  { ok: true } | { ok: false; reason: "stale_csrf" | "unavailable" | "network" };
+
+export async function signOutRequest(csrf: string): Promise<SignOutResult> {
   try {
     const res = await post("/api/session/signout", csrf, {});
-    return res.ok;
+    if (res.ok) return { ok: true };
+    return { ok: false, reason: res.status === 403 ? "stale_csrf" : "unavailable" };
   } catch {
-    return false;
+    return { ok: false, reason: "network" };
   }
 }
 

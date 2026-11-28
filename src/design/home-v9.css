@@ -91,19 +91,15 @@ main .hm-h2::after {
 }
 .hm-shot {
   margin: 0;
-  display: grid;
-  place-items: center;
-  height: 22rem;
+  max-width: 20rem;
   overflow: hidden;
   border-radius: var(--ed-r-lg);
   background: var(--ed-surface-2);
 }
 .hm-shot img {
-  height: 100%;
-  width: auto;
-  max-width: 100%;
-  object-fit: cover;
-  object-position: top;
+  display: block;
+  width: 100%;
+  height: auto;
   border-radius: 0;
 }
 .hm-tiles {
@@ -450,20 +446,9 @@ main .bp-h1.bp-h1::after {
   max-width: var(--ed-form);
 }
 
-/* Phones: the three steps sit in a swipeable row instead of three tall screens in a stack. */
+/* Phones: the three screens stack, each shown whole at a modest width. */
 @media (max-width: 767px) {
-  .hm-steps {
-    display: flex;
-    gap: 1rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding-bottom: 0.5rem;
-  }
-  .hm-steps > li {
-    flex: 0 0 72%;
-    scroll-snap-align: start;
-  }
   .hm-shot {
-    height: 17rem;
+    max-width: 17rem;
   }
 }

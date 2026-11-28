@@ -798,6 +798,108 @@ describe("premium e2e: sign-out is enforced on the server", () => {
     expect(members((await b.progress()).json["save"].done)).toEqual([FREE_ID]);
   });
 
+  describe("a failed revocation write keeps the cookie so Retry can really revoke", () => {
+    /** Makes writes of revocation markers fail while `state.down` is true. */
+    const flaky = (w: World) => {
+      const state = { down: true, attempts: 0 };
+      const orig = w.customers.put.bind(w.customers);
+      w.customers.put = (async (k: string, v: unknown) => {
+        if (k.startsWith("revoked/")) {
+          state.attempts++;
+          if (state.down) throw new Error("blobs down");
+        }
+        return orig(k, v as never);
+      }) as typeof w.customers.put;
+      return state;
+    };
+
+    it("503 does not clear the cookie; Retry then revokes; a captured copy is dead after the retry", async () => {
+      const w = world();
+      const a = new Device(w);
+      await a.activate();
+      const captured = a.cookie;
+      const f = flaky(w);
+      const first = await a.call("POST", "/api/session/signout", {});
+      expect(first.status).toBe(503);
+      expect(first.res.headers.get("set-cookie")).toBeNull(); // the browser keeps its (still valid) cookie
+      expect(a.cookie).toBe(captured);
+      expect((await replay(w, captured)).status).toBe(200); // nothing was revoked, and we did not claim it was
+      f.down = false;
+      const retry = await a.call("POST", "/api/session/signout", {});
+      expect(retry.status).toBe(200);
+      expect(retry.res.headers.get("set-cookie")).toContain("Max-Age=0");
+      expect(a.cookie).toBe("");
+      expect(w.customers.keys().filter((k) => k.startsWith("revoked/"))).toHaveLength(1);
+      for (const p of ["/api/session", "/api/progress", "/api/premium/adventures"])
+        expect((await replay(w, captured, p)).status).toBe(401);
+    });
+
+    it("a successful first attempt is unchanged: one write, 200, cookie cleared, replay refused", async () => {
+      const w = world();
+      const a = new Device(w);
+      await a.activate();
+      const captured = a.cookie;
+      const f = flaky(w);
+      f.down = false;
+      const r = await a.call("POST", "/api/session/signout", {});
+      expect(r.status).toBe(200);
+      expect(r.res.headers.get("set-cookie")).toBe(
+        "pp_session=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax",
+      );
+      expect(f.attempts).toBe(1);
+      expect((await replay(w, captured)).status).toBe(401);
+    });
+
+    it("CSRF and origin checks still come first while the store is down, and other devices are untouched", async () => {
+      const w = world();
+      const a = new Device(w);
+      await a.activate();
+      const b = new Device(w);
+      await b.restore();
+      const f = flaky(w);
+      const csrf = a.csrf;
+      a.csrf = "x".repeat(csrf.length);
+      expect((await a.call("POST", "/api/session/signout", {})).status).toBe(403);
+      const noOrigin = await w.api.handle(
+        new Request(`${ORIGIN}/api/session/signout`, {
+          method: "POST",
+          headers: { cookie: a.cookie, "x-pp-csrf": csrf },
+        }),
+      );
+      expect(noOrigin.status).toBe(403);
+      expect(f.attempts).toBe(0); // refused before any write
+      a.csrf = csrf;
+      expect((await a.call("POST", "/api/session/signout", {})).status).toBe(503);
+      expect((await b.session()).status).toBe(200);
+    });
+
+    it("concurrent sign-outs while the store flaps all end consistent: 503s keep the cookie, one retry revokes", async () => {
+      const w = world();
+      const a = new Device(w);
+      await a.activate();
+      const captured = a.cookie;
+      const csrf = a.csrf;
+      const f = flaky(w);
+      const out = () => {
+        const d = new Device(w);
+        d.cookie = captured;
+        d.csrf = csrf;
+        return d.call("POST", "/api/session/signout", {});
+      };
+      const down = await Promise.all([out(), out(), out()]);
+      for (const r of down) {
+        expect(r.status).toBe(503);
+        expect(r.res.headers.get("set-cookie")).toBeNull();
+      }
+      expect((await replay(w, captured)).status).toBe(200);
+      f.down = false;
+      const up = await Promise.all([out(), out(), replay(w, captured)]);
+      for (const r of up) expect([200, 401]).toContain(r.status);
+      expect((await replay(w, captured)).status).toBe(401);
+      expect(w.customers.keys().filter((k) => k.startsWith("revoked/"))).toHaveLength(1);
+    });
+  });
+
   it("sign-out needs the CSRF header and a same-origin request", async () => {
     const w = world();
     const a = new Device(w);

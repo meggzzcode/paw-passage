@@ -20,7 +20,7 @@ export function TrustBlock({
           free passport.
         </li>
         <li>
-          <strong>Back up my data any time, free.</strong> It is a small file you can keep or move
+          <strong>Download my data any time, free.</strong> It is a small file you can keep or move
           to another device.
         </li>
         <li>

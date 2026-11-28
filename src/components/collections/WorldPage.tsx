@@ -39,7 +39,7 @@ export function WorldPage({ w }: { w: World }) {
           <p className="ed-lede">{w.intro}</p>
           <p className="ed-meta">
             {list.length} {list.length === 1 ? "collection" : "collections"}
-            {distinct !== null ? ` · ${adventureWord(distinct)} in all` : ""}
+            {distinct ? ` · ${adventureWord(distinct)} in all` : ""}
           </p>
         </div>
       </header>

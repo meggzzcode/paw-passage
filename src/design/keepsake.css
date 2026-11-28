@@ -11,12 +11,34 @@
   pointer-events: none;
   overflow: hidden;
 }
+/* Steps are plain sections divided by a hairline: no nested panels. */
 .kp-step {
   display: grid;
   gap: 0.7rem;
-  padding: 1rem;
-  background: var(--ed-surface);
-  border-radius: var(--ed-r);
+  padding: 1.1rem 0 0;
+  border-top: 1px solid var(--ed-rule);
+}
+.kp-adjust > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+}
+.kp-adjust > summary::-webkit-details-marker {
+  display: none;
+}
+.kp-adjust > summary:focus-visible {
+  outline: 3px solid var(--pp-focus);
+  outline-offset: 2px;
+}
+.kp-adjust[open] > summary svg {
+  transform: rotate(180deg);
+}
+.kp-adjust > .kp-editor {
+  margin-top: 0.7rem;
 }
 .kp-h {
   margin: 0;
@@ -345,11 +367,12 @@
 }
 
 /* Text fields: quiet hairline instead of a heavy outline. */
+/* Shared text-field treatment: 1px hairline, tinted fill, 11px radius, 3px focus ring. */
 .kp .pa-field input:not([type="checkbox"]):not([type="file"]),
 .kp .pa-field textarea {
-  border: 1px solid color-mix(in oklab, var(--pp-ink) 22%, transparent);
-  border-radius: var(--ed-r-sm);
-  background: var(--pp-card);
+  border: 1px solid color-mix(in oklab, var(--pp-ink) 28%, transparent);
+  border-radius: 0.7rem;
+  background: var(--ed-surface);
   min-height: 44px;
 }
 .kp .pa-field input:focus-visible,

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Camera,
   Check,
+  ChevronDown,
   Download,
   Image as ImageIcon,
   Move,
@@ -225,7 +226,7 @@ export function Keepsake({
       setSlot(family === "collage" ? Math.min(i, filled) : i, placed(src));
       setEffect("original");
       setActive(family === "collage" ? Math.min(i, filled) : i);
-      setStatus("Photo ready. Drag it to frame the picture.");
+      setStatus("Photo added.");
     } catch (err) {
       setStatus(photoErrorMessage(err));
     }
@@ -405,14 +406,16 @@ export function Keepsake({
                     </button>
                     {has && (
                       <>
-                        <button
-                          type="button"
-                          className="pp-btn pp-btn-ghost"
-                          onClick={() => setActive(i)}
-                        >
-                          <Move {...ICON} />
-                          Reposition
-                        </button>
+                        {names.length > 1 && (
+                          <button
+                            type="button"
+                            className="pp-btn pp-btn-ghost"
+                            onClick={() => setActive(i)}
+                          >
+                            <Move {...ICON} />
+                            Reposition
+                          </button>
+                        )}
                         <button
                           type="button"
                           className="pp-btn pp-btn-ghost"
@@ -431,17 +434,18 @@ export function Keepsake({
         </section>
 
         {activePhoto && (
-          <section className="kp-step" aria-labelledby="kp-h-crop">
-            <h3 id="kp-h-crop" className="kp-h">
-              2. Position and zoom
-            </h3>
+          <details className="kp-step kp-adjust">
+            <summary>
+              <span className="kp-h">Position and zoom</span>
+              <ChevronDown {...ICON} />
+            </summary>
             <PhotoEditor
               photo={activePhoto}
               aspect={editorAspect}
               label={names[activeIdx] ?? "Photo"}
               onChange={(next) => setSlot(activeIdx, next)}
             />
-          </section>
+          </details>
         )}
 
         {activePhoto && (
@@ -450,11 +454,12 @@ export function Keepsake({
 
         <section className="kp-step" aria-labelledby="kp-h-words">
           <h3 id="kp-h-words" className="kp-h">
-            {activePhoto ? "3" : "2"}. Names and words
+            2. Names and words
           </h3>
           <label className="pa-field">
             <span>Dog's name</span>
             <input
+              className="kp-input"
               type="text"
               value={name}
               maxLength={60}
@@ -466,6 +471,7 @@ export function Keepsake({
             <label className="pa-field">
               <span>A short memory (optional)</span>
               <textarea
+                className="kp-input"
                 rows={3}
                 maxLength={MEMORY_MAX}
                 value={note}
@@ -480,7 +486,7 @@ export function Keepsake({
 
         <section className="kp-step" aria-labelledby="kp-h-out">
           <h3 id="kp-h-out" className="kp-h">
-            {activePhoto ? "4" : "3"}. Format and save
+            3. Format and save
           </h3>
           <fieldset className="kp-sizes">
             <legend>Format</legend>
@@ -543,17 +549,13 @@ export function Keepsake({
               Make another with a new photo
             </button>
           </div>
-          <p className="pa-fine">
-            {busy
-              ? "Making your image. The buttons wake up in a moment."
-              : "Download saves a PNG. Share opens your phone's share sheet."}
-          </p>
           <p role="status" className="pa-fine kp-status">
             {status}
           </p>
           <p className="pa-fine">
-            Your photos and the images you download stay on this device. They are not uploaded and
-            do not sync to your other devices.
+            {busy
+              ? "Making your image. The buttons wake up in a moment."
+              : "Download saves a PNG; Share opens your phone's share sheet. Your photos and the images you download stay on this device. They are not uploaded and do not sync to your other devices."}
           </p>
         </section>
       </div>

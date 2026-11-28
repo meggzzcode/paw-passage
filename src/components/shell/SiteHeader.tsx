@@ -7,7 +7,14 @@ import { AppLink } from "./AppLink";
 import { Button } from "./Button";
 import { LogoMark } from "./Logo";
 import { MobileNav } from "./MobileNav";
-import { accountMenu, freeNav, paidMore, signInLink, unlockCta } from "./nav-items";
+import {
+  accountMenu,
+  firstAdventureLink,
+  freeNav,
+  paidMore,
+  signInLink,
+  unlockCta,
+} from "./nav-items";
 import { linkProps, primaryLinks, useNavMode } from "./useNavMode";
 
 function MoreMenu() {
@@ -128,7 +135,8 @@ export function SiteHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   useEffect(() => setOpen(false), [pathname]);
   const { mode, introStarted, retry } = useNavMode();
-  const links = primaryLinks(mode, introStarted);
+  // The free journey never changes the main nav: the way back to the first adventure is a quiet link beside Sign in.
+  const links = primaryLinks(mode, introStarted).filter((n) => n !== firstAdventureLink);
   return (
     <header className="pp-header no-print" data-nav={mode}>
       <div className="pp-container pp-header-row">
@@ -163,6 +171,11 @@ export function SiteHeader() {
         <div className="pp-header-actions">
           {mode === "free" && (
             <>
+              {introStarted && (
+                <AppLink to={firstAdventureLink.to} className="pp-first-link">
+                  {firstAdventureLink.label}
+                </AppLink>
+              )}
               <AppLink to={signInLink.to} className="pp-restore-link">
                 {signInLink.label}
               </AppLink>

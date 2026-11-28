@@ -41,7 +41,7 @@ describe("session notices", () => {
     completeAdventure("adv-aaa111", 1000); // there is saved progress on this device
     await renderUi(<SessionNotices />);
     expect(screen.getByText(EXPIRED_NOTICE)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Restore access" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Sign in" })).toHaveAttribute(
       "href",
       "/restore-access",
     );
@@ -53,7 +53,7 @@ describe("session notices", () => {
     expect(screen.queryByText(EXPIRED_NOTICE)).toBeNull();
     expect(screen.getByText(EXPIRED_NOTICE_EMPTY)).toBeInTheDocument();
     expect(EXPIRED_NOTICE_EMPTY).not.toMatch(/safe on this device|buy|purchase again/i);
-    expect(screen.getByRole("link", { name: "Restore access" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Sign in" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Not now" })).toBeInTheDocument();
   });
 

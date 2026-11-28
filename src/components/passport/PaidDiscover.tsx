@@ -73,12 +73,12 @@ export function TodayMatches({
         </p>
       )}
       <ul className="pd-list" aria-label="Matches for today">
-        {list.map((x) => {
+        {list.map((x, idx) => {
           const a = x.adventure;
           return (
             <li key={a.id}>
               {keep.has(a.id) ? (
-                <AdventureCard a={a} dogName={dog.name} why={x.why} focusOnMount />
+                <AdventureCard a={a} dogName={dog.name} why={x.why} focusOnMount scrollToCard />
               ) : (
                 <article className="pa-card" aria-label={a.title}>
                   <h3 className="pa-title">{a.title}</h3>
@@ -95,7 +95,7 @@ export function TodayMatches({
                     <div className="pa-actions">
                       <button
                         type="button"
-                        className="ed-btn ed-btn-primary"
+                        className={`ed-btn ${idx === 0 ? "ed-btn-primary" : "ed-btn-secondary"}`}
                         onClick={() => {
                           setOpen((o) => [...o, a.id]);
                           track("adventure_revealed", { adventure: a.id });

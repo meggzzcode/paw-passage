@@ -217,7 +217,7 @@ describe("/unlock purchase clarity and entitled state", () => {
     // The h1 and the supporting paragraph do not repeat each other.
     expect(h1.nextElementSibling?.textContent ?? "").not.toContain(h1.textContent ?? "");
     // Existing customers: a real anchor near the top that opens the single form and focuses the input.
-    const link = screen.getByRole("link", { name: "Already purchased? Activate your code" });
+    const link = screen.getByRole("link", { name: "Already purchased? Sign in" });
     expect(link.getAttribute("href")).toBe("#activate-code");
     expect(code.id).toBe("activate-code");
     expect(follows(link, code)).toBe(true);
@@ -238,9 +238,7 @@ describe("/unlock purchase clarity and entitled state", () => {
     expect(main.match(/Enter your purchase code/g)).toHaveLength(1);
     expect(main).not.toMatch(/Already purchased\? Activate your code/); // the sales-state link is gone once entitled
     expect(screen.getAllByLabelText("Purchase code")).toHaveLength(1);
-    expect(
-      screen.queryByRole("heading", { name: "Already purchased? Activate your code" }),
-    ).toBeNull();
+    expect(screen.queryByRole("heading", { name: "Already purchased? Sign in" })).toBeNull();
   });
   it("entitled: no sales page, no Buy button, links to Discover, My Passport, restore and support", () => {
     ent.state = { ...ent.state, status: "entitled", signedIn: true };
@@ -251,7 +249,7 @@ describe("/unlock purchase clarity and entitled state", () => {
     expect(screen.queryByTestId("code-section")).toBeNull();
     const href = (n: string) => screen.getByRole("link", { name: n }).getAttribute("href");
     expect(href("My Passport")).toBe("/passport");
-    expect(href("Restore access")).toBe("/restore-access");
+    expect(href("Sign in there")).toBe("/restore-access");
     expect(href("Contact support")).toBe("/contact");
     expect(screen.getByRole("link", { name: /today's adventure/i }).getAttribute("href")).toBe(
       "/discover",

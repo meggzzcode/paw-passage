@@ -17,7 +17,7 @@ related:
   - rainy-day-dog-activities
   - activities-to-bond-with-your-dog
 image: /journal/things-to-do-with-your-dog-at-home.webp
-imageAlt: Illustration of a person and a dog sharing a relaxed moment in a bright living room
+imageAlt: A scruffy dog curled up on a blanket beside a person's feet and a cup of coffee
 sources:
   - label: "ASPCA: Canine DIY enrichment"
     url: "https://www.aspca.org/pet-care/dog-care/canine-diy-enrichment"

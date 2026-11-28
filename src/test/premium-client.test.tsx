@@ -329,7 +329,7 @@ describe("activation and live sync", () => {
     );
     expect(srv.fn).not.toHaveBeenCalled();
     fireEvent.change(screen.getByLabelText("Purchase code"), { target: { value: CODE } });
-    fireEvent.click(screen.getByRole("button", { name: "Activate" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
     await waitFor(() => expect(screen.getByTestId("unlocked").textContent).toBe("true"));
     await waitFor(() => expect(screen.getByText("Saved on this device")).toBeInTheDocument());
     expect(has(getSave().done, "adv-aaa222")).toBe(true); // came from the server
@@ -387,7 +387,7 @@ describe("account panel", () => {
     flag();
     install(server());
     await renderUi(<AccountPanel />);
-    fireEvent.click(await screen.findByRole("button", { name: "Download account data" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Download account copy" }));
     await waitFor(() => expect(downloads).toHaveBeenCalled());
     const call = srv.s.lastBodies.find((b) => b.path === "/api/account/export")!;
     expect(call.csrf).toBe("csrf-1");
@@ -445,9 +445,7 @@ describe("account panel", () => {
     fireEvent.click(screen.getByRole("button", { name: "Sign out of this device" }));
     expect(srv.s.signedOut).toBe(false); // needs a second, explicit click
     expect(screen.getByText(/Your progress stays on this device/)).toBeInTheDocument();
-    expect(
-      screen.getByText(/Sign back in anytime with your purchase code via Restore access/),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/Sign back in anytime with your purchase code/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Yes, sign out of this device" }));
     await waitFor(() => expect(srv.s.signedOut).toBe(true));
     const call = srv.s.lastBodies.find((b) => b.path === "/api/session/signout")!;
@@ -474,7 +472,7 @@ describe("account panel", () => {
     expect(window.location.href).not.toMatch(/code|key|token/i);
   });
 
-  it("sign out still works locally when the server cannot record it: says so, offers Retry, and Retry can succeed", async () => {
+  it("when the server cannot record the sign-out the customer stays signed in, is told, and Retry (cookie kept) can succeed", async () => {
     flag();
     install(server());
     await renderUi(<AccountPanel />);
@@ -484,20 +482,27 @@ describe("account panel", () => {
     expect(
       await screen.findByText("We couldn't fully sign you out on the server. Try again."),
     ).toBeInTheDocument();
-    expect(screen.getByText(/You are signed out on this device/)).toBeInTheDocument();
-    expect(getEntitlement().status).toBe("free");
-    expect(window.localStorage.getItem(ACCOUNT_FLAG)).toBeNull();
-    // Retry still failing keeps the message; once the server answers it confirms.
+    expect(screen.getByText(/You are still signed in on this device/)).toBeInTheDocument();
+    // Not reset: the server session is still valid, so the UI must not claim a sign-out.
+    expect(getEntitlement().status).toBe("entitled");
+    expect(getEntitlement().signedIn).toBe(true);
+    expect(window.localStorage.getItem(ACCOUNT_FLAG)).not.toBeNull();
+    expect(screen.queryByText(/Signed out of this device\./)).toBeNull();
+    // Retry still failing keeps the message; once the server answers it confirms and only then resets.
     fireEvent.click(screen.getByRole("button", { name: "Retry" }));
     expect(
       await screen.findByText("We couldn't fully sign you out on the server. Try again."),
     ).toBeInTheDocument();
+    expect(getEntitlement().signedIn).toBe(true);
     srv.s.offline = false;
     fireEvent.click(screen.getByRole("button", { name: "Retry" }));
     expect(
       await screen.findByText(/Signed out of this device\. Your progress is still here/),
     ).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Retry" })).toBeNull();
+    expect(srv.s.signedOut).toBe(true);
+    expect(getEntitlement()).toMatchObject({ status: "free", signedIn: false, csrf: "" });
+    expect(window.localStorage.getItem(ACCOUNT_FLAG)).toBeNull();
   });
 
   it("explains accurately what signing out does: this device only, other devices stay signed in", async () => {

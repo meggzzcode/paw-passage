@@ -17,7 +17,7 @@ related:
   - doggy-date-ideas
   - free-things-to-do-with-your-dog
 image: /journal/things-to-do-with-your-dog-this-weekend.webp
-imageAlt: Illustration of a person and a dog heading out on a weekend morning walk
+imageAlt: A white and black dog in an orange harness sitting on a rocky trail
 sources:
   - label: "Cornell Riney Canine Health Center: Senior dog enrichment"
     url: "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/senior-dog-enrichment"

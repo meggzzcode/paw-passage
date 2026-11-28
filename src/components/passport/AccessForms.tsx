@@ -55,13 +55,13 @@ export const FAILURE_TEXT: Record<AccessFailure, string> = {
 const NEEDS_CODE_HELP: readonly AccessFailure[] = ["invalid_format", "invalid_code"];
 
 /** Where to find a lost code. Points to the checkout provider's own lookup and the receipt email; promises no resend from us. */
-export function LostCodeHelp() {
+export function LostCodeHelp({ bare = false }: { bare?: boolean } = {}) {
   return (
     <div className="ed-meta" data-testid="lost-code-help">
       <p>
-        <strong>Can't find your code?</strong> It is the license key in the receipt email from our
-        checkout provider (Gumroad), so search your inbox and spam folder for that receipt. You can
-        also look it up with{" "}
+        {!bare && <strong>Can't find your code? </strong>}
+        It is the license key in the receipt email from our checkout provider (Gumroad), so search
+        your inbox and spam folder for that receipt. You can also look it up with{" "}
         <a href={LICENSE_LOOKUP_URL} target="_blank" rel="noopener noreferrer">
           Gumroad's license key lookup
         </a>{" "}
@@ -131,18 +131,16 @@ export function AccessForm({
 
   return (
     <form
-      className="pa-card"
+      className={done ? "ed-stack" : "pa-card"}
       onSubmit={submit}
-      aria-label={restoring ? "Restore access" : "Activate your code"}
+      aria-label={restoring ? "Sign in" : "Activate your code"}
     >
       {!done && (
         <>
-          {!embedded && (
-            <h2 className="pa-h">{restoring ? "Restore access" : "Already have a code?"}</h2>
-          )}
+          {!embedded && <h2 className="pa-h">{restoring ? "Sign in" : "Already have a code?"}</h2>}
           <p className="pa-fine">
             {restoring
-              ? "Enter the code from your purchase email to get back into your Passport on this device. No second purchase needed, and the progress saved to your account comes back with it."
+              ? "Sign in with your purchase code to restore access on this device. No second purchase, and the progress saved to your account comes back with it."
               : "Enter the code from your purchase email to unlock the full Passport on this device."}
           </p>
           <label className="pa-field">
@@ -166,7 +164,7 @@ export function AccessForm({
           </label>
           <div className="pa-row">
             <button type="submit" className="pp-btn pp-btn-primary" disabled={busy}>
-              {busy ? "Checking…" : restoring ? "Restore access" : "Activate"}
+              {busy ? "Checking…" : "Sign in"}
             </button>
           </div>
         </>
@@ -179,12 +177,12 @@ export function AccessForm({
       {done && (
         <p className="pa-fine">
           This device stays signed in for {SESSION_LENGTH_TEXT}, or until you sign out of it. After
-          that, Restore access with the same code.
+          that, sign in again with the same code.
         </p>
       )}
-      {done && (
+      {done && (!embedded || restoring) && (
         <p className="pa-row">
-          <AppLink to="/welcome" className="pp-btn pp-btn-primary">
+          <AppLink to="/welcome" className="ed-btn ed-btn-primary">
             Continue to your welcome page
           </AppLink>
         </p>
@@ -197,13 +195,6 @@ export function AccessForm({
           saved in this browser.
         </p>
       )}
-      {restoring && !done && (
-        <p className="pa-fine">
-          That is all you need: signing in also brings back the progress saved to your account.
-          Restore data is a different thing. It imports a backup file you downloaded earlier, and is
-          only needed if you saved one.
-        </p>
-      )}
     </form>
   );
 }
@@ -211,7 +202,7 @@ export function AccessForm({
 /** Shown to the customer when the server could not record the sign-out. The device itself is already signed out. */
 export const SIGNOUT_FAILED_TEXT = "We couldn't fully sign you out on the server. Try again.";
 export const SIGNED_OUT_TEXT =
-  "Signed out of this device. Your progress is still here. Sign back in anytime with your purchase code via Restore access.";
+  "Signed out of this device. Your progress is still here. Sign back in anytime with your purchase code.";
 export const CLEARED_TEXT =
   "Signed out and cleared this device. Nothing from this account is left in this browser.";
 
@@ -224,35 +215,59 @@ export function AccountPanel() {
   const [askClear, setAskClear] = useState(false);
   const [outMsg, setOutMsg] = useState("");
   /** Set when the server could not record the sign-out: the token to retry with, and what to say once it works. */
-  const [failed, setFailed] = useState<{ csrf: string; done: string } | null>(null);
+  const [failed, setFailed] = useState<{ csrf: string; done: string; cleared: boolean } | null>(
+    null,
+  );
   const [retrying, setRetrying] = useState(false);
+  /** Asks the server to end this device's session; a stale CSRF token gets one fresh-token retry. */
+  async function endServerSession(first: string) {
+    let r = await signOutRequest(first);
+    let used = first;
+    if (!r.ok) {
+      const csrf = await refreshCsrf();
+      if (csrf) {
+        used = csrf;
+        r = await signOutRequest(csrf);
+      }
+    }
+    return { ok: r.ok, csrf: used };
+  }
+  const retryButton = (
+    <button
+      type="button"
+      className="pp-btn pp-btn-secondary"
+      disabled={retrying}
+      onClick={async () => {
+        if (!failed) return;
+        setRetrying(true);
+        const r = await endServerSession(failed.csrf);
+        setRetrying(false);
+        if (r.ok) {
+          // Only with the server's confirmation is this device signed out. clearEntitlement is idempotent.
+          clearEntitlement();
+          setOutMsg(failed.done);
+          setFailed(null);
+        } else setFailed({ ...failed, csrf: r.csrf });
+      }}
+    >
+      {retrying ? "Trying…" : "Retry"}
+    </button>
+  );
   if (!ent.signedIn && !outMsg && !failed) return null;
   if (!ent.signedIn)
     return (
       <SettingGroup title="Full Passport account" labelId="acct-h">
         {failed ? (
-          <SettingRow title={SIGNOUT_FAILED_TEXT} note="You are signed out on this device.">
-            <button
-              type="button"
-              className="pp-btn pp-btn-secondary"
-              disabled={retrying}
-              onClick={async () => {
-                setRetrying(true);
-                const ok = await signOutRequest(failed.csrf);
-                setRetrying(false);
-                if (ok) {
-                  setOutMsg(failed.done);
-                  setFailed(null);
-                }
-              }}
-            >
-              {retrying ? "Trying…" : "Retry"}
-            </button>
+          <SettingRow
+            title={SIGNOUT_FAILED_TEXT}
+            note="This device's saved data is cleared, but your sign-in on our server is still active until this works."
+          >
+            {retryButton}
           </SettingRow>
         ) : (
           <SettingRow title={outMsg}>
             <AppLink to="/restore-access" className="pp-btn pp-btn-secondary">
-              Restore access
+              Sign in
             </AppLink>
           </SettingRow>
         )}
@@ -266,29 +281,27 @@ export function AccountPanel() {
     if (!csrf || csrf === ent.csrf) return null;
     return (await run(csrf)) || null;
   }
-  /** Asks the server to end this device's session; a stale CSRF token gets one fresh-token retry. */
-  async function endServerSession() {
-    const first = ent.csrf;
-    let ok = await signOutRequest(first);
-    if (!ok) {
-      const csrf = await refreshCsrf();
-      if (csrf) ok = await signOutRequest(csrf);
-    }
-    return { ok, csrf: first };
-  }
   return (
     <SettingGroup title="Full Passport account" labelId="acct-h">
+      {failed && !failed.cleared && (
+        <SettingRow
+          title={SIGNOUT_FAILED_TEXT}
+          note="You are still signed in on this device. Nothing was changed."
+        >
+          {retryButton}
+        </SettingRow>
+      )}
       <SettingRow
         title={`Access: ${ent.status === "entitled" ? "active" : "not active"}`}
-        note={`This device stays signed in for ${SESSION_LENGTH_TEXT}, or until you sign out of it. To use the Passport on another device, open Restore access there with your purchase code.`}
+        note={`This device stays signed in for ${SESSION_LENGTH_TEXT}, or until you sign out of it. To use the Passport on another device, sign in there with your purchase code.`}
       />
       <SettingRow
-        title="Download account data"
-        note="A file with the progress kept in your account. It is separate from the copy saved in this browser."
+        title="Account copy"
+        note="The progress we keep in your account, as a file. It is separate from the file you get from Download my data."
       >
         <button
           type="button"
-          className="pp-btn pp-btn-secondary"
+          className="pp-btn pp-btn-ghost"
           onClick={async () => {
             const text = await withCsrf(exportAccount);
             if (text === null) {
@@ -302,7 +315,7 @@ export function AccountPanel() {
             setMsg("Account data downloaded.");
           }}
         >
-          Download account data
+          Download account copy
         </button>
       </SettingRow>
       <SettingRow
@@ -317,7 +330,7 @@ export function AccountPanel() {
           <>
             <p className="ed-meta" id="signout-note">
               Your progress stays on this device. This hides the premium adventures here until you
-              sign in again. Sign back in anytime with your purchase code via Restore access.
+              sign in again. Sign back in anytime with your purchase code.
             </p>
             <div className="pa-row">
               <button
@@ -325,13 +338,14 @@ export function AccountPanel() {
                 className="pp-btn pp-btn-secondary"
                 aria-describedby="signout-note"
                 onClick={async () => {
-                  // The device signs out locally whatever the server answers; if it could not record the
-                  // sign-out we say so and offer Retry.
-                  const { ok, csrf } = await endServerSession();
+                  // Only reset the signed-in state once the server confirmed. If it could not record the sign-out
+                  // the session cookie is still valid, so we stay signed in, say so and offer Retry.
+                  const { ok, csrf } = await endServerSession(ent.csrf);
                   setAskSignOut(false);
-                  clearEntitlement(); // flag, in-memory premium library and sync all reset; local progress untouched
-                  if (ok) setOutMsg(SIGNED_OUT_TEXT);
-                  else setFailed({ csrf, done: SIGNED_OUT_TEXT });
+                  if (ok) {
+                    clearEntitlement(); // flag, in-memory premium library and sync all reset; local progress untouched
+                    setOutMsg(SIGNED_OUT_TEXT);
+                  } else setFailed({ csrf, done: SIGNED_OUT_TEXT, cleared: false });
                 }}
               >
                 Yes, sign out of this device
@@ -362,9 +376,9 @@ export function AccountPanel() {
               saved adventures, lists and completed adventures, memories, planned adventures,
               packing lists, the progress stamps and the notification subscription. It cannot be
               undone on this device. Your account copy is not deleted (use "Delete account copy" for
-              that), and other devices stay signed in. Restore access with your purchase code and
-              your synced progress comes back. Photos and keepsake files you downloaded are not part
-              of this, and are not stored by us.
+              that), and other devices stay signed in. Sign in with your purchase code and your
+              synced progress comes back. Photos and keepsake files you downloaded are not part of
+              this, and are not stored by us.
             </p>
             <div className="pa-row">
               <button
@@ -373,13 +387,13 @@ export function AccountPanel() {
                 aria-describedby="clear-note"
                 onClick={async () => {
                   await removePushOnThisDevice(); // needs the session, so it goes first
-                  const { ok, csrf } = await endServerSession();
+                  const { ok, csrf } = await endServerSession(ent.csrf);
                   setAskClear(false);
                   stopSync();
                   clearEntitlement();
-                  await clearThisDevice();
+                  await clearThisDevice(); // local data is always wiped, whatever the server answered
                   if (ok) setOutMsg(CLEARED_TEXT);
-                  else setFailed({ csrf, done: CLEARED_TEXT });
+                  else setFailed({ csrf, done: CLEARED_TEXT, cleared: true }); // server session still valid: Retry
                 }}
               >
                 Yes, sign out and clear this device

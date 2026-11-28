@@ -73,16 +73,18 @@ export function JournalArticleView({
             )}
           </p>
         </header>
-        <figure className="jn-hero">
-          <img
-            src={a.image}
-            alt={a.imageAlt}
-            width={1280}
-            height={720}
-            decoding="async"
-            fetchPriority="high"
-          />
-        </figure>
+        {a.image && (
+          <figure className="jn-hero">
+            <img
+              src={a.image}
+              alt={a.imageAlt ?? ""}
+              width={1280}
+              height={720}
+              decoding="async"
+              fetchPriority="high"
+            />
+          </figure>
+        )}
         <div className="jn-prose" dangerouslySetInnerHTML={{ __html: html }} />
 
         {picks.length > 0 && (

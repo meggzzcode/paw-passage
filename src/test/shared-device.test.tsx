@@ -3,7 +3,12 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { adv, renderUi } from "./collections-fixtures";
-import { AccessForm, AccountPanel, SharedDeviceChoice } from "@/components/passport/AccessForms";
+import {
+  AccessForm,
+  AccountPanel,
+  CLEARED_TEXT,
+  SharedDeviceChoice,
+} from "@/components/passport/AccessForms";
 import { PassportRuntime, _resetSyncForTests } from "@/passport/useSync";
 import { ACCOUNT_FLAG, _resetEntitlementForTests, getEntitlement } from "@/passport/premium-client";
 import { _resetForTests, completeAdventure, getSave, setProfile } from "@/passport/local-store";
@@ -155,7 +160,7 @@ describe("a second customer on the same device", () => {
     fireEvent.change(screen.getByLabelText("Purchase code"), {
       target: { value: "TESTCODE-12345678" },
     });
-    fireEvent.click(screen.getByRole("button", { name: "Activate" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
     await screen.findByText(/nothing has been merged yet/);
     const call = s.calls.find((c) => c.url === "/api/access/activate")!;
     expect(JSON.stringify(call.body)).not.toContain("localSave");
@@ -181,7 +186,7 @@ describe("the real server tag and the browser agree", () => {
 describe("customer A signs out, customer B activates on the same device (real tags, full sequence)", () => {
   async function activateWith(code: string) {
     fireEvent.change(screen.getByLabelText("Purchase code"), { target: { value: code } });
-    fireEvent.click(screen.getByRole("button", { name: "Activate" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
   }
 
   it("tags A at activation (no sync needed), A signs out, B is offered the choice and A's records are never uploaded", async () => {
@@ -364,7 +369,24 @@ describe("Sign out and clear this device", () => {
       await screen.findByText("We couldn't fully sign you out on the server. Try again."),
     ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Retry" })).toBeInTheDocument();
+    // Local data is wiped, and the customer is told the server session is still active (its cookie was kept for Retry).
+    expect(screen.getByText(/your sign-in on our server is still active/)).toBeInTheDocument();
     expect(window.localStorage.getItem("pp.save.v1")).toBeNull();
+    expect(screen.queryByText(CLEARED_TEXT)).toBeNull();
+    // Retry succeeds once the site answers: only then does it confirm.
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (u: string) =>
+        u === "/api/session"
+          ? new Response(JSON.stringify({ ok: true, authenticated: true, csrf: "c2" }), {
+              status: 200,
+            })
+          : new Response(JSON.stringify({ ok: true }), { status: 200 }),
+      ),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    expect(await screen.findByText(CLEARED_TEXT)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Retry" })).toBeNull();
     void s;
   });
 });

@@ -135,8 +135,6 @@ export function validate(premiumDir = premiumDirFromEnv()) {
       "collection",
       "ctaLabel",
       "ctaContext",
-      "image",
-      "imageAlt",
     ]) {
       if (fm[k] === undefined || fm[k] === null || String(fm[k]).trim() === "") e(`missing ${k}`);
     }
@@ -157,7 +155,11 @@ export function validate(premiumDir = premiumDirFromEnv()) {
       fm.related.some((r) => !all.has(r) || r === slug)
     )
       e("related must be two other contract slugs");
-    if (!String(fm.image ?? "").startsWith("/journal/")) e("image must live under /journal/");
+    // The photo is optional: an article without approved photography shows a type-only header.
+    if (fm.image !== undefined) {
+      if (!String(fm.image).startsWith("/journal/")) e("image must live under /journal/");
+      if (!String(fm.imageAlt ?? "").trim()) e("missing imageAlt");
+    }
     if (
       !Array.isArray(fm.sources) ||
       fm.sources.length < 1 ||

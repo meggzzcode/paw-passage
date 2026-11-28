@@ -197,6 +197,7 @@ export function AdventureCard({
   onAnother,
   anotherLabel = "Try another",
   focusOnMount = false,
+  scrollToCard = false,
   entering = false,
 }: {
   a: Adventure;
@@ -208,6 +209,8 @@ export function AdventureCard({
   anotherLabel?: string | undefined;
   /** Move keyboard and screen-reader focus to the title when the card first appears (after a reveal). */
   focusOnMount?: boolean | undefined;
+  /** With focusOnMount: always scroll the opened card to the top of the screen (smoothly, instantly if the visitor prefers reduced motion). */
+  scrollToCard?: boolean | undefined;
   /** Play the short in-place "unwrap" fade (the mystery card has just turned into this adventure). */
   entering?: boolean | undefined;
 }) {
@@ -233,12 +236,17 @@ export function AdventureCard({
     // it into view (instantly, never animated) when the swap left it above or far below the viewport.
     el.focus({ preventScroll: true });
     const top = el.getBoundingClientRect().top;
-    if (top < 72 || top > (window.innerHeight || 800) * 0.8) {
+    if (scrollToCard) {
+      const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      const card = el.closest("article") ?? el;
+      const y = card.getBoundingClientRect().top + window.scrollY - 88;
+      window.scrollTo({ top: Math.max(0, y), behavior: calm ? "auto" : "smooth" });
+    } else if (top < 72 || top > (window.innerHeight || 800) * 0.8) {
       const card = el.closest("article") ?? el;
       const y = card.getBoundingClientRect().top + window.scrollY - 88;
       window.scrollTo({ top: Math.max(0, y), behavior: "auto" });
     }
-  }, [focusOnMount]);
+  }, [focusOnMount, scrollToCard]);
   // Restrictions first (yard, people, dogs), then the reassuring labels. Wording is shared with previews.
   const tags = (() => {
     // The fact row above already says cost, setting and effort, so the tags never repeat them.

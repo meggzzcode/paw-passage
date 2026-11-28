@@ -68,7 +68,7 @@ function PublicCollection({ c }: { c: Collection }) {
   return (
     <>
       <p className="pa-fine" role="status">
-        {total !== null ? `${adventureWord(total)} in this collection. ` : ""}
+        {total ? `${adventureWord(total)} in this collection. ` : ""}
         {status === "ready" && items.length > 0
           ? `${items.length} selected ${items.length === 1 ? "preview" : "previews"} below.`
           : status === "loading"

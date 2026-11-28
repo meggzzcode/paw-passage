@@ -142,7 +142,7 @@ function Recommendation({
   const who = dogName ? dogName : null;
   return (
     <>
-      <h1 className="pa-h1" tabIndex={-1} ref={headRef}>
+      <h1 className="ed-h1" tabIndex={-1} ref={headRef}>
         A little adventure awaits...
       </h1>
       <article className="pa-card pa-mystery qr-gift" aria-label="Recommended adventure">
@@ -155,11 +155,16 @@ function Recommendation({
         </p>
         <p className="qr-gift-line">
           {who
-            ? `A little something picked just for ${who}. Here is what to expect.`
-            : "A little something picked just for you and your dog. Here is what to expect."}
+            ? `Picked just for ${who}. Here is what to expect.`
+            : "Picked just for you and your dog. Here is what to expect."}
         </p>
         {a.teaser && <p className="pa-clue">“{a.teaser}”</p>}
         <Chips a={a} />
+        {widenedNote && (
+          <p className="ed-note" data-testid="widened-note">
+            {widenedNote}
+          </p>
+        )}
         {needsConfirm ? (
           <ConfirmBeforeReveal a={a} onAnother={another ? onAnother : onChange} another={another} />
         ) : (
@@ -175,7 +180,6 @@ function Recommendation({
             </ul>
           </div>
         )}
-        {widenedNote && <p className="pa-fine">{widenedNote}</p>}
         {why && (
           <p className="pd-why">
             <strong>Why this one:</strong> {why}.
@@ -183,12 +187,12 @@ function Recommendation({
         )}
         <div className="pa-actions qr-gift-actions">
           {another ? (
-            <button type="button" className="pp-btn pp-btn-ghost" onClick={onAnother}>
+            <button type="button" className="ed-btn ed-btn-quiet" onClick={onAnother}>
               Show me another
             </button>
           ) : (
             <p className="pa-fine" role="status">
-              This is the little adventure that suits you best today.
+              This is the adventure that suits you best today.
             </p>
           )}
         </div>
@@ -200,11 +204,9 @@ function Recommendation({
         )}
         {hasManyDogs(dogName) && <p className="pa-fine">{MULTI_DOG_NOTE}</p>}
       </article>
-      <p className="pa-fine">
-        <button type="button" className="pa-linkbtn" onClick={onChange}>
-          Edit preferences
-        </button>
-      </p>
+      <button type="button" className="ed-btn ed-btn-quiet" onClick={onChange}>
+        Edit preferences
+      </button>
     </>
   );
 }
@@ -236,13 +238,13 @@ const RELAX_TEXT: Record<
     ask: (o) =>
       o.where === "home"
         ? "Nothing cozy at home fits just yet. Would you like to try somewhere beyond home too?"
-        : "We haven't found the right little outdoor adventure yet. Would you like to try something indoors instead?",
+        : "We haven't found the right outdoor adventure yet. Would you like to try something indoors instead?",
     button: (o) => (o.where === "home" ? "Yes, beyond home is fine" : "Yes, try something indoors"),
     noted: "where",
   },
   time: {
-    ask: () => "Could you spare a little more time today?",
-    button: () => "Yes, a little longer is fine",
+    ask: () => "Could you spare more time today?",
+    button: () => "Yes, a longer one is fine",
     noted: "time",
   },
   spend: {
@@ -398,10 +400,10 @@ export function FreeStarter({ ctx }: { ctx?: CtxKey | undefined } = {}) {
   if (adventure && revealed && stage !== "survey") {
     body = (
       <>
-        <h1 className="pa-h1" tabIndex={-1} ref={head}>
+        <h1 className="ed-h1" tabIndex={-1} ref={head}>
           Your first adventure
         </h1>
-        <p className="pa-sub">
+        <p className="ed-lede">
           Picked for {dogWho(dogName)}. It stays here, free, so you can come back to it any time.
         </p>
         <AdventureCard
@@ -423,9 +425,9 @@ export function FreeStarter({ ctx }: { ctx?: CtxKey | undefined } = {}) {
     const editing = quizMode === "edit";
     body = (
       <>
-        <h1 className="pa-h1">{editing ? "Your preferences" : "Your first adventure is free"}</h1>
+        <h1 className="ed-h1">{editing ? "Your preferences" : "Your first adventure is free"}</h1>
         {!editing && (
-          <p className="pa-sub">
+          <p className="ed-lede">
             A few quick taps and we will pick one for you. No account needed.
           </p>
         )}
@@ -478,19 +480,19 @@ export function FreeStarter({ ctx }: { ctx?: CtxKey | undefined } = {}) {
     const keys = none.kind === "hard" ? [] : none.keys;
     body = (
       <>
-        <h1 className="pa-h1" tabIndex={-1} ref={head}>
+        <h1 className="ed-h1" tabIndex={-1} ref={head}>
           {none.kind === "hard"
             ? "We haven't found a free adventure for you just yet"
-            : "We haven't found the right little adventure yet"}
+            : "We haven't found the right adventure yet"}
         </h1>
-        <div className="pa-card" role="status">
+        <div className="ed-stack" role="status">
           {none.kind === "single" &&
-            keys.slice(0, 2).map((k) => (
-              <div key={k} className="pd-nomatch">
+            keys.slice(0, 2).map((k, i) => (
+              <div key={k} className="ed-ask">
                 <p>{RELAX_TEXT[k].ask(o)}</p>
                 <button
                   type="button"
-                  className="pp-btn pp-btn-primary"
+                  className={i === 0 ? "ed-btn ed-btn-primary" : "ed-btn ed-btn-secondary"}
                   onClick={() => again([...relaxed, k])}
                 >
                   {RELAX_TEXT[k].button(o)}
@@ -498,14 +500,14 @@ export function FreeStarter({ ctx }: { ctx?: CtxKey | undefined } = {}) {
               </div>
             ))}
           {none.kind === "several" && (
-            <div className="pd-nomatch">
+            <div className="ed-ask">
               <p>
                 Your {listOf(keys)} preferences are working together to keep us from finding one.
                 Would you like to set them aside for now?
               </p>
               <button
                 type="button"
-                className="pp-btn pp-btn-primary"
+                className="ed-btn ed-btn-primary"
                 onClick={() => again([...relaxed, ...keys])}
               >
                 {keys.includes("kids")
@@ -520,15 +522,13 @@ export function FreeStarter({ ctx }: { ctx?: CtxKey | undefined } = {}) {
               loosen them. If you picked something by mistake, you can change your answers.
             </p>
           )}
-          <div className="pa-row">
-            <button
-              type="button"
-              className={none.kind === "hard" ? "pp-btn pp-btn-primary" : "pp-btn pp-btn-secondary"}
-              onClick={editPrefs}
-            >
-              Edit preferences
-            </button>
-          </div>
+          <button
+            type="button"
+            className={none.kind === "hard" ? "ed-btn ed-btn-primary" : "ed-btn ed-btn-quiet"}
+            onClick={editPrefs}
+          >
+            Edit preferences
+          </button>
         </div>
         {none.kind === "hard" && (
           <p className="pa-fine">
@@ -553,7 +553,7 @@ export function FreeStarter({ ctx }: { ctx?: CtxKey | undefined } = {}) {
 
   return (
     <Container>
-      <div className="pa-page pd-page">{body}</div>
+      <div className="pa-page pd-page ed-scope">{body}</div>
     </Container>
   );
 }

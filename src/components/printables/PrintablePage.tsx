@@ -21,7 +21,7 @@ export function PrintablePage({ slug }: { slug: string }) {
     return (
       <Container>
         <div className="pa-page">
-          <h1 className="pa-h1">That printable is not here</h1>
+          <h1 className="ed-h1">That printable is not here</h1>
           <p>
             <AppLink to="/printables" className="pa-linkbtn">
               See all printables
@@ -43,7 +43,7 @@ export function PrintablePage({ slug }: { slug: string }) {
             <>
               <button
                 type="button"
-                className="pp-btn pp-btn-primary"
+                className="ed-btn ed-btn-primary"
                 onClick={() => window.print()}
               >
                 Print or save as PDF
@@ -57,18 +57,16 @@ export function PrintablePage({ slug }: { slug: string }) {
         {open ? (
           <PrintableSheet p={p} />
         ) : (
-          <div className="pa-card no-print" role="status">
-            <h1 className="pa-title">{p.title}</h1>
-            <p>{p.teaser}</p>
+          <div className="ed-stack ed-scope no-print" role="status">
+            <h1 className="ed-h1">{p.title}</h1>
+            <p className="ed-lede">{p.teaser}</p>
             <p>This printable comes with the full Passport. One-time purchase, no subscription.</p>
-            <div className="pa-row">
-              <AppLink to="/unlock" className="pp-btn pp-btn-primary">
-                See the full Passport
-              </AppLink>
-              <AppLink to="/printables" className="pp-btn pp-btn-ghost">
-                Try a free sample
-              </AppLink>
-            </div>
+            <AppLink to="/unlock" className="ed-btn ed-btn-primary">
+              See the full Passport
+            </AppLink>
+            <AppLink to="/printables" className="ed-btn ed-btn-quiet">
+              Try a free sample
+            </AppLink>
           </div>
         )}
         {open && (

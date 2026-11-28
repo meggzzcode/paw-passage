@@ -15,8 +15,8 @@ type Article = {
     related: string[];
     collection: string;
     ctaContext: string;
-    image: string;
-    imageAlt: string;
+    image?: string;
+    imageAlt?: string;
     title: string;
     primaryQuery: string;
   };
@@ -75,6 +75,8 @@ describe("journal link validator", () => {
       expect(collectionSlugs.has(a.fm.collection), `${a.slug} collection`).toBe(true);
       for (const r of a.fm.related)
         expect(slugs.has(r) && r !== a.slug, `${a.slug} related ${r}`).toBe(true);
+      // Photo is optional: an article without approved photography uses a type-only header.
+      if (!a.fm.image) continue;
       const img = String(a.fm.image);
       expect(existsSync(resolve(root, "public", img.slice(1))), `${a.slug} image ${img}`).toBe(
         true,
@@ -85,7 +87,9 @@ describe("journal link validator", () => {
 
   it("each article uses a distinct context key, collection and hero image", () => {
     for (const key of ["ctaContext", "collection", "image", "title", "primaryQuery"] as const) {
-      const vals = articles.map((a) => String(a.fm[key]));
+      const vals = articles
+        .filter((a) => key !== "image" || a.fm.image)
+        .map((a) => String(a.fm[key]));
       expect(new Set(vals).size, key).toBe(vals.length);
     }
   });
@@ -102,7 +106,7 @@ describe("journal link validator", () => {
   });
 
   it("hero images stay small", () => {
-    for (const a of articles) {
+    for (const a of articles.filter((x) => x.fm.image)) {
       const size = statSync(resolve(root, "public", String(a.fm.image).slice(1))).size;
       expect(size, a.slug).toBeLessThanOrEqual(60 * 1024);
     }

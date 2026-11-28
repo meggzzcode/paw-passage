@@ -55,7 +55,7 @@ describe("offer and premium summary", () => {
       }),
     ).toMatch(
       new RegExp(
-        `^Unlock 120 little adventures across ${allCollections.length} collections, for every kind of dog: puppies, seniors`,
+        `^Unlock 120 adventures across ${allCollections.length} collections, for every kind of dog: puppies, seniors`,
       ),
     );
     expect(unlockLine(null)).toMatch(/^Unlock a much larger library/);
@@ -70,10 +70,10 @@ describe("offer and premium summary", () => {
         for (const n of nums) expect(n).toBeGreaterThanOrEqual(LIBRARY_CLAIM_MIN);
         expect(t).not.toMatch(new RegExp(`\\b${count}\\b`));
       }
-      expect(unlockLine(s)).toMatch(/^Unlock 100\+ little adventures/);
+      expect(unlockLine(s)).toMatch(/^Unlock 100\+ adventures/);
     }
     const big = { count: 117, collections: [] };
-    expect(unlockLine(big)).toMatch(/^Unlock 117 little adventures/);
+    expect(unlockLine(big)).toMatch(/^Unlock 117 adventures/);
     expect(libraryLine(117, 25)).toMatch(/^117 adventures/);
   });
   it("formats the count, and falls back honestly", () => {
@@ -129,7 +129,7 @@ describe("trust block", () => {
     const t = document.body.textContent ?? "";
     for (const w of [
       "saved on your device",
-      "Back up my data",
+      "Download my data",
       "Photos never leave",
       "sync",
       "purchase code",

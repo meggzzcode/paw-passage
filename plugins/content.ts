@@ -152,7 +152,7 @@ export function loadJournal(root: string): {
       problems.push(
         `content/journal/${a.slug}.md: collection "${a.collection}" is not in content/collections.yml`,
       );
-    if (!existsSync(join(root, "public", a.image)))
+    if (a.image && !existsSync(join(root, "public", a.image)))
       problems.push(`content/journal/${a.slug}.md: image file public${a.image} is missing`);
   }
   articles.sort(

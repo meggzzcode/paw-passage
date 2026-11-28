@@ -26,9 +26,7 @@ afterEach(() => {
 async function submit(kind: "activate" | "restore", code = CODE) {
   await renderUi(<AccessForm kind={kind} />);
   fireEvent.change(screen.getByLabelText("Purchase code"), { target: { value: code } });
-  fireEvent.click(
-    screen.getByRole("button", { name: kind === "restore" ? "Restore access" : "Activate" }),
-  );
+  fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
 }
 
 describe("access forms", () => {
@@ -53,9 +51,9 @@ describe("access forms", () => {
       reply(200, { ok: true, reason: "restored", entitled: true, csrf: "c", save: null }),
     );
     await renderUi(<AccessForm kind="restore" />);
-    expect(screen.getByText(/No second purchase needed/)).toBeInTheDocument();
+    expect(screen.getByText(/restore access on this device/)).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("Purchase code"), { target: { value: CODE } });
-    fireEvent.click(screen.getByRole("button", { name: "Restore access" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
     expect(await screen.findByText(/Access is restored on this device/)).toBeInTheDocument();
     expect(fetchMock.mock.calls[0]![0]).toBe("/api/access/restore");
   });

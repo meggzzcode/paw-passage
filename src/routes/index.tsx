@@ -13,14 +13,7 @@ import { HeroCollage } from "@/components/site/HeroCollage";
 import { AccessCheckFailed, HomeSkeleton, ReturningHome } from "@/components/site/ReturningHome";
 import { EarlyTesters } from "@/components/site/EarlyTesters";
 import { useNavMode } from "@/components/shell/useNavMode";
-import {
-  DEMO_STEPS,
-  homePromo,
-  KEEP_LINE,
-  libraryLine,
-  ONE_TIME_LINE,
-  price,
-} from "@/config/commercial";
+import { homePromo, KEEP_LINE, libraryLine, ONE_TIME_LINE, price } from "@/config/commercial";
 import { unlockLine, usePremiumSummary } from "@/lib/premium-summary";
 import { track } from "@/passport/events";
 import { PREVIEWS_PATH } from "@/passport/starter";
@@ -63,24 +56,37 @@ const HOME_FAQ_IDS = [
   "photos-not-uploaded",
 ];
 
-const SCREEN = (id: string) => DEMO_STEPS.find((d) => d.id === id)!;
-
-/** Discover, Experience, Collect: each with a real screen from the free adventure (sample dog, nothing premium). */
+/** Discover, Experience, Collect: each with a whole, uncropped screen from the free adventure (sample dog, nothing premium). */
 const STEPS = [
   {
     h: "Discover",
     p: "Tell us about your dog and what feels right today. We suggest something that fits.",
-    shot: SCREEN("discover"),
+    shot: {
+      src: "/demo/home-1-discover.webp",
+      width: 560,
+      height: 851,
+      alt: "The free first adventure card before it is revealed: a cozy photo, the time, cost and setting, and a panel that says Scratch or tap to reveal.",
+    },
   },
   {
     h: "Experience",
     p: "Reveal your adventure, then go and do it together. Clear steps, and stop whenever your dog likes.",
-    shot: SCREEN("experience"),
+    shot: {
+      src: "/demo/home-2-experience.webp",
+      width: 560,
+      height: 950,
+      alt: "The revealed adventure: a photo, its title and twist, and the time, cost and supplies at a glance.",
+    },
   },
   {
     h: "Collect",
-    p: "Finish to earn a stamp for your Passport. The full Passport adds keepsakes made from your own photos.",
-    shot: SCREEN("collect"),
+    p: "Finish to earn a stamp for your Passport. Pick up where you left off, any day.",
+    shot: {
+      src: "/demo/home-3-stamp.webp",
+      width: 560,
+      height: 393,
+      alt: "A red paw-print stamp with the line: Your first stamp is in your passport.",
+    },
   },
 ] as const;
 

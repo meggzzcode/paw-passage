@@ -12,10 +12,10 @@ import { Container } from "./Container";
 
 /** Only shown when this device really holds saved progress (see hasLocalProgress). */
 export const EXPIRED_NOTICE =
-  "Your sign-in on this device has expired. Restore access with your purchase code. Your progress is safe on this device.";
+  "Your sign-in on this device has expired. Sign in with your purchase code to restore access on this device. Your progress is safe here.";
 /** Nothing is saved here (for example the device data was cleared): never claim progress is safe, point to what brings it back. */
 export const EXPIRED_NOTICE_EMPTY =
-  "Your sign-in on this device has expired. Restore access with your purchase code to bring back any progress saved to your account.";
+  "Your sign-in on this device has expired. Sign in with your purchase code to restore access and bring back any progress saved to your account.";
 export const CONFLICT_NOTICE =
   "Syncing is paused: this device holds someone else's saved progress.";
 
@@ -50,7 +50,7 @@ export function SessionNotices() {
             <KeyRound size={20} aria-hidden="true" />
             <p>{hasLocalProgress(save) ? EXPIRED_NOTICE : EXPIRED_NOTICE_EMPTY}</p>
             <AppLink to="/restore-access" className="pp-btn pp-btn-primary">
-              Restore access
+              Sign in
             </AppLink>
             <button type="button" className="pp-btn pp-btn-ghost" onClick={dismissLapsedNotice}>
               Not now

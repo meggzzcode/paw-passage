@@ -32,9 +32,9 @@ describe("privacy policy matches the code", () => {
   });
   it("points to buttons that exist for export and deletion", () => {
     const forms = readFileSync("src/components/passport/AccessForms.tsx", "utf8");
-    expect(forms).toContain("Download account data");
+    expect(forms).toContain("Download account copy");
     expect(forms).toContain("Delete account copy");
-    expect(privacy).toContain("Download account data");
+    expect(privacy).toContain("Download account copy");
     expect(privacy).toContain("Delete account copy");
   });
   it("describes push and the service worker as off only while they are off", () => {

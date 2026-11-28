@@ -11,7 +11,7 @@ export const freeNav: readonly NavItem[] = [
 ];
 
 /** Shown in the free nav once an intro adventure has been recommended or revealed: a way back to it. */
-export const firstAdventureLink: NavItem = { to: "/discover", label: "My First Adventure" };
+export const firstAdventureLink: NavItem = { to: "/discover", label: "My first adventure" };
 
 /**
  * Paying customers: three principal destinations. Saved is not a fourth tab: it lives in My Passport (our bucket list),
@@ -39,12 +39,12 @@ export const limitedNav: readonly NavItem[] = [
 ];
 
 export const unlockCta = { to: "/unlock", label: "Get the Passport" } as const;
-export const restoreLink = { to: "/restore-access", label: "Restore access" } as const;
+export const restoreLink = { to: "/restore-access", label: "Sign in" } as const;
 /** Guides are not a primary destination: the footer and the home page link to them. */
 export const guidesLink = { to: "/guides", label: "Guides" } as const;
 
-/** Free visitors: a quiet entry for someone who already bought (activate with a code, or restore access on a new device). */
-export const signInLink = { to: "/restore-access", label: "Sign in or activate" } as const;
+/** Free visitors: a quiet entry for someone who already bought (sign in with the purchase code). */
+export const signInLink = { to: "/restore-access", label: "Sign in" } as const;
 
 export type AccountItem = {
   to: string;
@@ -59,7 +59,7 @@ export type AccountItem = {
 export const accountMenu: readonly AccountItem[] = [
   {
     to: "/restore-access",
-    label: "Restore access on another device",
+    label: "Sign in on another device",
     icon: "restore",
     note: "Use your purchase code on a new phone or computer. This device stays signed in, and your synced progress comes with you.",
   },

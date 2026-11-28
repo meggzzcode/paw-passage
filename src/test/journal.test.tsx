@@ -77,7 +77,7 @@ describe("journal article rendering", () => {
       <JournalArticleView article={rainy} related={relatedArticles(rainy, fixtures)} />,
     );
     expect(container.querySelectorAll("h1")).toHaveLength(1);
-    expect(screen.getByAltText(rainy.imageAlt)).toBeTruthy();
+    expect(screen.getByAltText(rainy.imageAlt!)).toBeTruthy();
     expect(screen.getByText("Mystery Mat")).toBeTruthy();
     expect(screen.queryByText("Other Collection")).toBeNull();
     expect(screen.getByText(/Selected previews from a larger collection/)).toBeTruthy();
@@ -221,7 +221,10 @@ describe("published journal content", () => {
     const slugs = new Set(arts.map((a) => a.slug));
     for (const a of arts) {
       for (const r of a.related) expect(slugs.has(r), `${a.slug} -> ${r}`).toBe(true);
-      expect(statSync(join(root, "public", a.image)).size, a.image).toBeLessThanOrEqual(60 * 1024);
+      if (a.image)
+        expect(statSync(join(root, "public", a.image)).size, a.image).toBeLessThanOrEqual(
+          60 * 1024,
+        );
     }
   });
 });

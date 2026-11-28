@@ -34,10 +34,10 @@
 .lst-rename input,
 .lst-screen input[type="text"],
 .lst-screen input[type="search"] {
-  border: 0;
-  background: var(--pp-card);
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--pp-ink) 28%, transparent);
-  border-radius: var(--ed-r-sm);
+  border: 1px solid var(--ed-input-line, color-mix(in oklab, var(--pp-ink) 24%, transparent));
+  background: var(--ed-input-bg, var(--pp-card));
+  box-shadow: none;
+  border-radius: 0.7rem;
   min-height: 3rem;
 }
 .lst-main input:focus-visible,

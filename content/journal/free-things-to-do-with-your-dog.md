@@ -17,7 +17,7 @@ related:
   - things-to-do-with-your-dog-at-home
   - things-to-do-with-your-dog-this-weekend
 image: /journal/free-things-to-do-with-your-dog.webp
-imageAlt: Illustration of a person and a dog walking along a quiet neighborhood path
+imageAlt: A happy brown and white dog with a flower crown in a wildflower meadow
 sources:
   - label: "ASPCA: Canine DIY enrichment"
     url: "https://www.aspca.org/pet-care/dog-care/canine-diy-enrichment"

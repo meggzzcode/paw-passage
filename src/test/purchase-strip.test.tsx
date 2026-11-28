@@ -37,6 +37,6 @@ describe("purchase strip and offer button", () => {
           expect(n).toBeGreaterThanOrEqual(LIBRARY_CLAIM_MIN);
       }
     }
-    expect(unlockLine({ count: 117, collections: [] })).toMatch(/117 little adventures/);
+    expect(unlockLine({ count: 117, collections: [] })).toMatch(/117 adventures/);
   });
 });

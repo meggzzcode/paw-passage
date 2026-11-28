@@ -28,7 +28,7 @@ describe("clumsy filler phrases are gone", () => {
   it("no 'hyper dog(s)' or 'adventures and challenges' in customer-facing text", () => {
     for (const f of customerFiles())
       expect(read(f), f).not.toMatch(/hyper[ -]dogs?|adventures and challenges/i);
-    expect(unlockLine(null)).toMatch(/little adventures/);
+    expect(unlockLine(null)).toMatch(/library of adventures/);
     expect(unlockLine({ count: 100 } as never)).not.toMatch(/challenges/);
   });
 });

@@ -438,3 +438,26 @@ describe("sign-out revokes this device's session only", () => {
     expect((await call(h, "GET", "/api/session", { cookie: a2.cookie })).status).toBe(200);
   });
 });
+
+describe("sign-out when the revocation marker cannot be written", () => {
+  it("answers 503 WITHOUT clearing the cookie, keeps the session valid, and a retry then revokes it", async () => {
+    const h = setup();
+    const a = await signIn(h, "TEST-VALID-SIGNOUT03");
+    const orig = h.customers.put.bind(h.customers);
+    let down = true;
+    h.customers.put = (async (...args: Parameters<typeof orig>) => {
+      if (down && String(args[0]).startsWith("revoked/")) throw new Error("blobs down");
+      return orig(...args);
+    }) as typeof h.customers.put;
+    const bad = await call(h, "POST", "/api/session/signout", { cookie: a.cookie, csrf: a.csrf });
+    expect(bad.status).toBe(503);
+    expect(bad.res.headers.get("set-cookie")).toBeNull();
+    expect(bad.res.headers.get("retry-after")).toBe("1");
+    expect((await call(h, "GET", "/api/session", { cookie: a.cookie })).status).toBe(200);
+    down = false;
+    const ok = await call(h, "POST", "/api/session/signout", { cookie: a.cookie, csrf: a.csrf });
+    expect(ok.status).toBe(200);
+    expect(ok.res.headers.get("set-cookie")).toContain("Max-Age=0");
+    expect((await call(h, "GET", "/api/session", { cookie: a.cookie })).status).toBe(401);
+  });
+});

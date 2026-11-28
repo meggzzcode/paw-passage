@@ -17,7 +17,7 @@ related:
   - things-to-do-with-your-dog-this-weekend
   - puppy-bucket-list
 image: /journal/family-activities-with-dogs.webp
-imageAlt: Illustration of a family walking together in a park with a dog on a leash
+imageAlt: A family with a toddler petting a brown dog on an autumn path
 sources:
   - label: "AKC: 4 ways to teach kids and dogs to play together"
     url: "https://www.akc.org/expert-advice/training/4-ways-teach-kids-dogs-play-together/"

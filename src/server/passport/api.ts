@@ -218,9 +218,11 @@ export function createApi(deps: ApiDeps) {
           try {
             await revokeSession(deps.customers, secret, session);
           } catch {
-            // Could not record the revocation: say so (the cookie is still cleared on this device).
+            // Could not record the revocation. The cookie is deliberately NOT cleared: a retry from this browser must
+            // still carry a valid session so it can write the marker. Clearing it here would make the retry look like
+            // "nothing to sign out" (200) while a captured copy of the cookie stayed valid.
             log("signout_revoke_failed");
-            return fail(503, "busy_retry", {}, { "retry-after": "1" }, [clearCookie()]);
+            return fail(503, "busy_retry", {}, { "retry-after": "1" });
           }
         }
         return json(200, { ok: true }, {}, [clearCookie()]);

@@ -43,7 +43,7 @@ export function CountLine({
 }) {
   const n = stats.countOf(c.slug);
   const s = stats.suitedOf(c.slug);
-  if (n === null) return null;
+  if (n === null || n === 0) return null;
   return (
     <span className="co-count">
       {adventureWord(n)}

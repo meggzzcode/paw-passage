@@ -163,7 +163,7 @@ function PassportPage() {
                   Retry
                 </button>
                 <AppLink to="/restore-access" className="pv12-link">
-                  Restore access
+                  Sign in
                 </AppLink>
                 <AppLink to="/contact" className="pv12-link">
                   Contact support
@@ -340,12 +340,12 @@ function PassportPage() {
           </p>
           <SettingGroup title="Backup file">
             <SettingRow
-              title="Back up my data"
-              note="Downloads a file with your profile, completed and saved adventures, memories and lists, to keep somewhere safe or move to another device."
+              title="Download my data"
+              note="Saves a file with your profile, completed and saved adventures, memories and lists, to keep somewhere safe or move to another device."
             >
               <button type="button" className="pp-btn pp-btn-secondary" onClick={doExport}>
                 <Download size={18} aria-hidden="true" />
-                Back up my data
+                Download my data
               </button>
             </SettingRow>
             <SettingRow
@@ -353,11 +353,11 @@ function PassportPage() {
               note={
                 <>
                   Import a backup file you downloaded earlier. It is merged with what is already
-                  here. Only needed if you saved a file: Restore access (with your purchase code)
-                  already brings back progress that synced to your account.{" "}
+                  here. Only needed if you saved a file: signing in with your purchase code already
+                  brings back progress that synced to your account.{" "}
                   {!entitled && (
                     <AppLink to="/restore-access" className="pv11-inline">
-                      <KeyRound size={14} aria-hidden="true" /> Restore access
+                      <KeyRound size={14} aria-hidden="true" /> Sign in
                     </AppLink>
                   )}
                 </>

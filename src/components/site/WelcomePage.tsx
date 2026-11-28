@@ -61,17 +61,17 @@ export function WelcomePage() {
 
   if (ent.status !== "entitled") {
     return (
-      <div className="pa-page">
-        <h1 className="pa-h1">Welcome</h1>
-        <p className="pa-sub">
+      <div className="pa-page ed-page-col ed-scope">
+        <h1 className="ed-h1">Welcome</h1>
+        <p className="ed-lede">
           We could not find an active full Passport on this device. If you have already bought it,
-          restore access with your purchase code. Your first adventure works without any code.
+          sign in with your purchase code. Your first adventure works without any code.
         </p>
         <p className="pp-cta-row">
-          <AppLink to="/restore-access" className="pp-btn pp-btn-primary">
-            Restore access
+          <AppLink to="/restore-access" className="ed-btn ed-btn-primary">
+            Sign in
           </AppLink>
-          <AppLink to="/unlock" className="pp-btn pp-btn-secondary">
+          <AppLink to="/unlock" className="ed-btn ed-btn-quiet">
             See what is included
           </AppLink>
         </p>

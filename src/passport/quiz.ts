@@ -62,7 +62,7 @@ export const MAX_STEPS = 10;
 
 export const STEP_QUESTION: Record<StepId, string> = {
   names: "Who's coming on the adventure?",
-  life: "Who is your little sidekick?",
+  life: "Who is your sidekick?",
   energy: "What's their usual vibe?",
   mood: "What feels right today?",
   enjoy: "What do they enjoy?",

@@ -32,7 +32,7 @@ function WorldTile({ w, i, stats }: { w: World; i: number; stats: CollectionStat
           <span className="co-world-blurb">{w.blurb}</span>
           <span className="co-world-meta">
             {present.length} {present.length === 1 ? "collection" : "collections"}
-            {distinct !== null ? ` · ${adventureWord(distinct)}` : ""}
+            {distinct ? ` · ${adventureWord(distinct)}` : ""}
           </span>
         </span>
       </AppLink>

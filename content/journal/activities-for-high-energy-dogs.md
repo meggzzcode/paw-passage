@@ -17,7 +17,7 @@ related:
   - rainy-day-dog-activities
   - family-activities-with-dogs
 image: /journal/activities-for-high-energy-dogs.webp
-imageAlt: Illustration of an energetic dog mid-leap in a grassy field with a person nearby
+imageAlt: A reddish-brown dog in a pink quilted jacket running through bright snow
 sources:
   - label: "ASPCA: Canine DIY enrichment"
     url: "https://www.aspca.org/pet-care/dog-care/canine-diy-enrichment"

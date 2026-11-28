@@ -35,24 +35,24 @@ const labels = () =>
 const header = () => document.querySelector("header")!;
 
 describe("navigation by access state", () => {
-  it("free: Home, Explore Adventures, Journal, Our Story, with Get the Passport and a quiet Sign in or activate", async () => {
+  it("free: Home, Explore Adventures, Journal, Our Story, with Get the Passport and a quiet Sign in", async () => {
     await renderUi(<SiteHeader />);
     expect(labels()).toEqual(["Home", "Explore Adventures", "Journal", "Our Story"]);
     expect(within(header()).getByRole("link", { name: "Get the Passport" })).toBeInTheDocument();
-    expect(within(header()).getByRole("link", { name: "Sign in or activate" })).toHaveAttribute(
+    expect(within(header()).getByRole("link", { name: "Sign in" })).toHaveAttribute(
       "href",
       "/restore-access",
     );
   });
 
-  it("free with an intro adventure started: adds My First Adventure", async () => {
+  it("free with an intro adventure started: keeps the main nav and adds a quiet My first adventure link", async () => {
     act(() => {
       setStarter("adv-aaa222");
       revealStarter();
     });
     await renderUi(<SiteHeader />);
-    expect(labels()).toContain("My First Adventure");
-    expect(screen.getByRole("link", { name: "My First Adventure" })).toHaveAttribute(
+    expect(labels()).toEqual(["Home", "Explore Adventures", "Journal", "Our Story"]);
+    expect(within(header()).getByRole("link", { name: "My first adventure" })).toHaveAttribute(
       "href",
       "/discover",
     );
@@ -68,9 +68,9 @@ describe("navigation by access state", () => {
     );
     expect(labels()).toEqual(["Discover", "Collections", "My Passport"]);
     expect(screen.queryByRole("link", { name: "Get the Passport" })).toBeNull();
-    expect(screen.queryByRole("link", { name: "Restore access" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Sign in" })).toBeNull();
     expect(screen.getByRole("button", { name: /More/ })).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "Sign in or activate" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Sign in" })).toBeNull();
   });
 
   it("paid: the Account menu explains restore access and both sign-out choices, with a chevron that flips", async () => {
@@ -84,7 +84,7 @@ describe("navigation by access state", () => {
     expect(btn.querySelector("svg.lucide-chevron-up")).not.toBeNull();
     const menu = document.getElementById("account-nav")!;
     for (const t of [
-      "Restore access on another device",
+      "Sign in on another device",
       "Sign out of this device",
       "Sign out and clear this device",
     ])

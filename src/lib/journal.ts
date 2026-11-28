@@ -32,7 +32,7 @@ export function articleJsonLd(a: JournalArticle) {
       "@type": "BlogPosting",
       headline: a.title,
       description: a.description,
-      image: absoluteUrl(a.image),
+      ...(a.image ? { image: absoluteUrl(a.image) } : {}),
       datePublished: isoDate(a.datePublished),
       dateModified: isoDate(a.dateModified),
       author: org,

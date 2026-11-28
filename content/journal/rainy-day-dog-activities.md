@@ -17,7 +17,7 @@ related:
   - things-to-do-with-your-dog-at-home
   - activities-for-high-energy-dogs
 image: /journal/rainy-day-dog-activities.webp
-imageAlt: Illustration of a dog by a rain-streaked window with a person sitting nearby
+imageAlt: A fluffy corgi puppy in a yellow raincoat splashing through a puddle
 sources:
   - label: "ASPCA: Canine DIY enrichment"
     url: "https://www.aspca.org/pet-care/dog-care/canine-diy-enrichment"

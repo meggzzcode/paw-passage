@@ -1,11 +1,8 @@
-import { BRAND } from "@/config/brand";
 import { createFileRoute } from "@tanstack/react-router";
 import { Container } from "@/components/shell/Container";
-import { Button } from "@/components/shell/Button";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { FaqList } from "@/components/site/FaqList";
 import { TrustStrip } from "@/components/site/TrustStrip";
-import { PurchasePrompt } from "@/components/site/PurchasePrompt";
 import { FAQS } from "@/components/site/faq-content";
 import { breadcrumbLd, jsonLd, pageHead } from "@/lib/seo";
 
@@ -48,13 +45,6 @@ function Faq() {
         </p>
         <FaqList />
         <TrustStrip />
-        <p className="pp-cta-row">
-          <Button to="/discover">{BRAND.hero.primaryCta}</Button>
-          <Button to="/unlock" variant="secondary">
-            See what is included
-          </Button>
-        </p>
-        <PurchasePrompt where="faq" />
       </div>
     </Container>
   );

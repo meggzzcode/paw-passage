@@ -1,7 +1,6 @@
 // The home page for a verified customer: a warm welcome and the day's adventure, with no price, purchase action, free
 // pitch or restore link (a customer already has all of it). The visitor home stays in routes/index.tsx.
 import { Link } from "@tanstack/react-router";
-import { Button } from "@/components/shell/Button";
 import { Container } from "@/components/shell/Container";
 import { HeroCollage } from "@/components/site/HeroCollage";
 import { AppLink } from "@/components/shell/AppLink";
@@ -18,26 +17,22 @@ export function ReturningHome() {
     <section className="pp-hero pp-hero-returning" aria-labelledby="home-h1">
       <Container>
         <div className="pp-hero-grid">
-          <div>
-            <p className="pp-eyebrow">Welcome back</p>
-            <h1 id="home-h1" className="pp-h1">
+          <div className="ed-hero-copy">
+            <p className="ed-overline">Welcome back</p>
+            <h1 id="home-h1" className="ed-home-h1">
               What shall we do <em>today</em>?
             </h1>
-            <p className="pp-lede">
+            <p className="ed-lede">
               Your Passport is open and your dog is ready. Pick something fun and make another
               memory.
             </p>
-            <p className="pp-cta-row">
-              <Button to="/discover">Find today's adventure</Button>
-            </p>
-            <ul className="pp-returning-links pp-plainlist" aria-label="Your Passport">
+            <Link to="/discover" className="ed-btn ed-btn-primary">
+              Find today's adventure
+            </Link>
+            <ul className="ed-links pp-plainlist" aria-label="Your Passport">
               {QUIET_LINKS.map((l) => (
                 <li key={l.label}>
-                  <Link
-                    to={l.to}
-                    {...(l.search ? { search: l.search as never } : {})}
-                    className="pp-textlink"
-                  >
+                  <Link to={l.to} {...(l.search ? { search: l.search as never } : {})}>
                     {l.label}
                   </Link>
                 </li>

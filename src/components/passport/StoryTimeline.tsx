@@ -156,8 +156,8 @@ export function StoryTimeline() {
           <p className="pv11-empty-title">Your first memory is one adventure away</p>
           <p className="ed-meta">
             No adventures completed yet. Your story starts with the first one. Pick an adventure, do
-            it together, then tap "We did it". It lands here with the date and a line about how it
-            went.
+            it together, then tap "Complete adventure". It lands here with the date and a line about
+            how it went.
           </p>
           <Button to="/discover" variant="secondary">
             Find an adventure

@@ -106,7 +106,7 @@ function Unlock() {
   const code = showCode ? (
     <details
       key="code"
-      className="ux-code pa-card ed-disclosure bp-code"
+      className={`ux-code pa-card ed-disclosure bp-code${entitled && submitted ? " is-done" : ""}`}
       open={codeOpen}
       onSubmitCapture={() => setSubmitted(true)}
       id={ACTIVATE_ID}
@@ -159,9 +159,9 @@ function Unlock() {
         <p className="pa-fine">
           Using another device?{" "}
           <AppLink to="/restore-access" className="pa-linkbtn">
-            Restore access
-          </AppLink>
-          . Questions?{" "}
+            Sign in there
+          </AppLink>{" "}
+          with the same code. Questions?{" "}
           <AppLink to="/contact" className="pa-linkbtn">
             Contact support
           </AppLink>
@@ -252,7 +252,7 @@ function Unlock() {
               )}
               <ul className="bp-reassure">
                 <li>Your photos stay private, on your device.</li>
-                <li>Lost access? You can restore it with your purchase code.</li>
+                <li>Lost access? Sign in with your purchase code to restore it.</li>
                 <li>
                   Questions?{" "}
                   <AppLink to="/contact" className="bp-link">
@@ -269,13 +269,8 @@ function Unlock() {
                     data-testid="have-code-link"
                     onClick={openCode}
                   >
-                    Already purchased? Activate your code
+                    Already purchased? Sign in
                   </a>
-                </li>
-                <li>
-                  <AppLink to="/restore-access" className="pa-linkbtn">
-                    Or restore access on a new device
-                  </AppLink>
                 </li>
               </ul>
               {flags.gifting && link && (
@@ -353,9 +348,9 @@ function Unlock() {
                   household on your own devices, with one shared profile for one dog or several (for
                   example, Luna and Milo). After you pay, our checkout provider emails you a receipt
                   with your purchase code (the license key). Enter it in the box below and the full
-                  Passport opens on this device. On a new device, use Restore access with the same
-                  code. If you have a promo code, that is a discount you enter at the checkout, not
-                  here. Lost your code? Check your receipt email, or use the{" "}
+                  Passport opens on this device. On a new device, sign in with the same code. If you
+                  have a promo code, that is a discount you enter at the checkout, not here. Lost
+                  your code? Check your receipt email, or use the{" "}
                   <a
                     href="https://gumroad.com/license-key-lookup"
                     className="pa-linkbtn"

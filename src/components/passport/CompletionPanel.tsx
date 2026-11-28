@@ -81,7 +81,7 @@ export function CompletionPanel({
         <div className="qr-next">
           <button
             type="button"
-            className="ed-btn ed-btn-primary"
+            className={`ed-btn ${showKeepsake ? "ed-btn-quiet" : "ed-btn-primary"}`}
             aria-expanded={showKeepsake}
             onClick={() => {
               setMemory(a.id, memory);

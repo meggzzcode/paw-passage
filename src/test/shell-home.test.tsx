@@ -19,7 +19,7 @@ describe("shell navigation", () => {
       "Our Story",
     ]);
     expect(unlockCta).toEqual({ to: "/unlock", label: "Get the Passport" });
-    expect(restoreLink).toEqual({ to: "/restore-access", label: "Restore access" });
+    expect(restoreLink).toEqual({ to: "/restore-access", label: "Sign in" });
   });
   it("paid nav: Discover, Collections, My Passport; the rest is secondary and has no upsell", () => {
     expect(paidNav.map((n) => n.label)).toEqual(["Discover", "Collections", "My Passport"]);

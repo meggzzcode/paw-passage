@@ -85,8 +85,8 @@ describe("step count and the honest counter", () => {
 describe("single-choice screens move on by themselves", () => {
   it("auto-advances on tap with one heading and a labelled group (nothing is read twice)", async () => {
     await renderUi(<FreeStarter />);
-    expect(heading()).toBe("Who is your little sidekick?");
-    const group = screen.getByRole("group", { name: "Who is your little sidekick?" });
+    expect(heading()).toBe("Who is your sidekick?");
+    const group = screen.getByRole("group", { name: "Who is your sidekick?" });
     expect(group.querySelector("legend")).toBeNull();
     expect(group).toHaveAttribute("aria-labelledby", screen.getByRole("heading", { level: 2 }).id);
     fireEvent.click(within(group).getByRole("button", { name: "Senior" }));
@@ -446,9 +446,7 @@ describe("Starting from a Journal context", () => {
 
   it("works through the Discover page too", async () => {
     await renderUi(<DiscoverPage mode="made" onMode={() => undefined} ctx="at-home" />);
-    expect(
-      screen.getByRole("heading", { name: "Who is your little sidekick?" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Who is your sidekick?" })).toBeInTheDocument();
   });
 });
 

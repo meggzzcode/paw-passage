@@ -37,8 +37,8 @@ describe("approved brand copy", () => {
       "From cozy days at home to little outings and big adventures, discover 100+ personalized activities that fit your day and your dog.",
     );
     expect(BRAND.hero.primaryCta).toBe("Find our first adventure");
-    expect(BRAND.hero.primaryCtaFree).toBe("Find our first adventure — free.");
-    expect(BRAND.freeOption).toBe("Your first adventure — free.");
+    expect(BRAND.hero.primaryCtaFree).toBe("Find our first adventure for free.");
+    expect(BRAND.freeOption).toBe("Your first adventure is free.");
     expect(FULL_OPTION_LABEL).toBe("The full Adventure Passport — $19.99 once.");
     expect(BRAND.testersHeading).toBe("A little love from our early testers.");
     expect(BRAND.hero.ctaNote).toBe("Your first adventure is free.");

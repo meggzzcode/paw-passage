@@ -195,7 +195,9 @@ describe("completion", () => {
 describe("/unlock purchase clarity and entitled state", () => {
   it("free: two clear options, price once, no shipping, offer and checkout before the code form, honest disabled checkout", () => {
     render(<Unlock />);
-    expect(screen.getByRole("columnheader", { name: "Your first adventure — free." })).toBeTruthy();
+    expect(
+      screen.getByRole("columnheader", { name: "Your first adventure is free." }),
+    ).toBeTruthy();
     expect(screen.getByRole("columnheader", { name: "The full Adventure Passport" })).toBeTruthy();
     const t = document.body.textContent ?? "";
     expect(t).toMatch(/nothing is shipped/i);

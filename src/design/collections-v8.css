@@ -529,6 +529,10 @@
 .pp-account-list {
   min-width: 17rem;
 }
+.pp-header-actions a.pp-account-link {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .pp-account-link {
   flex-direction: column;
   align-items: flex-start;

@@ -24,13 +24,13 @@ export const BRAND = {
     support: `From cozy days at home to little outings and big adventures, discover ${LIBRARY_CLAIM_MIN}+ personalized activities that fit your day and your dog.`,
     primaryCta: "Find our first adventure",
     /** The home page's one primary action (starts the quiz directly). Other pages keep `primaryCta`. */
-    primaryCtaFree: "Find our first adventure — free.",
+    primaryCtaFree: "Find our first adventure for free.",
     ctaNote: "Your first adventure is free.",
     /** One plain line saying what the product is (home hero). */
     productLine: "Your digital Adventure Passport.",
   },
   /** The two options a visitor chooses between (home invitation and /unlock). The paid label adds the price in commercial.ts. */
-  freeOption: "Your first adventure — free.",
+  freeOption: "Your first adventure is free.",
   fullOptionName: "The full Adventure Passport",
   testersHeading: "A little love from our early testers.",
   discoverHeadline: "What shall we do today?",

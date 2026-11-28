@@ -888,3 +888,9 @@ a.pp-navlink.active {
   color: var(--pp-muted);
   margin: 1.5rem 0 0;
 }
+
+/* Confirmation sits right under the "Back up my data" button, before the other buttons wrap onto later lines. */
+.pv-msg {
+  flex: 1 1 100%;
+  margin: 0;
+}

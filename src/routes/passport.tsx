@@ -348,6 +348,11 @@ function PassportPage() {
               <Download size={18} aria-hidden="true" />
               Back up my data
             </button>
+            {msg && (
+              <p role="status" className="pv-msg">
+                {msg}
+              </p>
+            )}
             <label className="pp-btn pp-btn-secondary">
               <ArchiveRestore size={18} aria-hidden="true" />
               Restore data from a backup
@@ -396,7 +401,6 @@ function PassportPage() {
               </>
             )}
           </div>
-          {msg && <p role="status">{msg}</p>}
           <p className="pa-fine pv11-restore-note">
             <strong>Restore data</strong> brings your progress back from a backup file.{" "}
             <strong>Restore access</strong> re-activates the Full Passport on this or another device

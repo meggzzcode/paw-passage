@@ -214,13 +214,15 @@
 .pa-more {
   position: relative;
 }
+/* Open panel sits in the flow, full width on its own row under the action buttons, so it can never be clipped or overlap. */
+.pa-more:has(> .pa-more-panel) {
+  flex: 1 1 100%;
+  grid-column: 1 / -1;
+}
 .pa-more-panel {
-  position: absolute;
-  z-index: 5;
-  right: 0;
-  top: calc(100% + 0.3rem);
-  min-width: 15rem;
-  max-width: calc(100vw - 2rem);
+  margin-top: 0.3rem;
+  min-width: 0;
+  max-width: 100%;
   display: grid;
   gap: 0.15rem;
   padding: 0.4rem;
@@ -237,10 +239,6 @@
   display: grid;
 }
 @media (max-width: 30rem) {
-  .pa-more-panel {
-    top: auto;
-    bottom: calc(100% + 0.3rem);
-  }
   .pa-actions > .pp-btn {
     flex: 1 1 auto;
   }

@@ -23,9 +23,7 @@ function RestoreAccess() {
       <div className="pa-page">
         <h1 className="pa-h1">Sign in or activate</h1>
         <p className="pa-sub">
-          Bought the Passport already? Enter the code from your purchase email to activate it, or to
-          restore access on a new device. No second purchase needed. Each device stays signed in for
-          about 30 days.
+          Bought the Passport already? Each device stays signed in for about 30 days.
         </p>
         <p className="pa-fine" data-testid="restore-scope">
           Restoring brings back your access and the progress that was synced to your account.

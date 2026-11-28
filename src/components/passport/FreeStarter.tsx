@@ -541,7 +541,9 @@ export function FreeStarter({ ctx }: { ctx?: CtxKey | undefined } = {}) {
               const offer = offerFor(k, o, alt.ok ? alt.adventure : undefined, pending);
               return (
                 <div key={k} className="ed-ask">
-                  <p>{offer.ask}</p>
+                  <p>
+                    {i === 0 ? offer.ask : offer.ask.replace(`${gapSentence(o, pending)} `, "")}
+                  </p>
                   <button
                     type="button"
                     className={i === 0 ? "ed-btn ed-btn-primary" : "ed-btn ed-btn-secondary"}

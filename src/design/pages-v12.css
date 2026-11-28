@@ -244,3 +244,13 @@
   content: none;
   display: none;
 }
+
+/* FAQ page: five short groups. Headings are quiet; the rows keep their own spacing. */
+.pg-faq-groups {
+  display: grid;
+  gap: 2rem;
+}
+.pg-faq-group {
+  display: grid;
+  gap: 0.75rem;
+}

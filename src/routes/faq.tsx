@@ -43,7 +43,7 @@ function Faq() {
           What the Adventure Passport is, what is free, what you pay for, and how your dog and your
           photos are treated.
         </p>
-        <FaqList />
+        <FaqList grouped />
         <TrustStrip />
       </div>
     </Container>

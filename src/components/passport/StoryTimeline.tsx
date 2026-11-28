@@ -9,7 +9,6 @@ import { usePassport } from "@/passport/usePassport";
 import { Button } from "@/components/shell/Button";
 import { KeepsakeGate } from "./KeepsakeGate";
 import { useKeepsakeEntitled } from "@/passport/useKeepsakeEntitled";
-import { GoodToKnow } from "./ReadYourDog";
 import { useAdventureLibrary } from "./collections-shared";
 
 const MEMORY_MAX = 140;
@@ -67,7 +66,6 @@ function Entry({ a, at, dogName }: { a: Adventure; at: number; dogName: string |
       ) : (
         <p className="ed-meta">No memory written. That is perfectly fine.</p>
       )}
-      <GoodToKnow lines={a.safety} />
       {repeats > 0 && (
         <p className="ed-meta">
           Done again {repeats} {repeats === 1 ? "time" : "times"}.

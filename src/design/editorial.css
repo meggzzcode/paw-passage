@@ -711,3 +711,31 @@ main h1.ed-home-h1::after {
 details.bp-code.is-done > summary {
   display: none !important;
 }
+
+/* ---- Final pass: remaining heavy 2px outlines move to the hairline treatment. Focus rings and selected states stay. ---- */
+.pa-field input:not([type="checkbox"]):not([type="file"]):not([type="range"]),
+.pa-field textarea,
+.pd-select {
+  border: 1px solid var(--ed-input-line);
+  border-radius: 0.7rem;
+  box-shadow: none;
+  background: var(--ed-input-bg);
+}
+.pa-field input:not([type="checkbox"]):not([type="file"]):not([type="range"]):focus-visible,
+.pa-field textarea:focus-visible,
+.pd-select:focus-visible {
+  outline: 3px solid var(--pp-focus);
+  outline-offset: 2px;
+  border-color: var(--pp-ink);
+}
+.pd-popover {
+  border: 1px solid var(--ed-rule);
+  border-radius: var(--ed-r);
+  background: var(--ed-surface);
+  box-shadow: none;
+}
+.pp-more-list {
+  border: 1px solid var(--ed-rule);
+  border-radius: var(--ed-r);
+  box-shadow: 0 10px 28px -18px color-mix(in oklab, var(--pp-ink) 45%, transparent);
+}

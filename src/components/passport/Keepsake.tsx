@@ -125,7 +125,7 @@ export function Keepsake({
     const fit = () => {
       const short = vv.height < 600;
       el.dataset["short"] = short ? "true" : "false";
-      el.style.setProperty("--kp-pvh", `${Math.round(vv.height * (short ? 0.2 : 0.3))}px`);
+      el.style.setProperty("--kp-pvh", `${Math.round(vv.height * (short ? 0.2 : 0.38))}px`);
       el.parentElement?.style.setProperty(
         "--kp-clear",
         `${Math.round(el.getBoundingClientRect().height + 70)}px`,

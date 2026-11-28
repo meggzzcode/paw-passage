@@ -16,7 +16,72 @@ const EXTERNAL: Record<string, { href: string; label: string }> = {
   },
 };
 
-export function FaqList({ items = FAQS }: { items?: readonly Faq[] }) {
+/** The /faq page groups its questions under short headings. Anything not listed here lands in a final "More questions" group. */
+const GROUPS: { heading: string; ids: readonly string[] }[] = [
+  {
+    heading: "Buying and price",
+    ids: ["what-you-buy", "subscription", "pay-again", "promo-code", "refund"],
+  },
+  {
+    heading: "Signing in and recovery",
+    ids: ["keep-access", "recover", "sync", "household", "no-app", "phone-use"],
+  },
+  { heading: "Your dog's data and privacy", ids: ["keep-photos", "photos-not-uploaded"] },
+  {
+    heading: "Adventures and keepsakes",
+    ids: [
+      "digital-not-book",
+      "try-first",
+      "puppies",
+      "seniors",
+      "limited-mobility",
+      "quiet-dogs",
+      "backyard",
+      "car",
+      "spending",
+      "choose-own",
+      "multi-dog",
+      "keepsake-paid",
+    ],
+  },
+  { heading: "Support", ids: ["contact"] },
+];
+
+const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+export function FaqList({
+  items = FAQS,
+  grouped = false,
+}: {
+  items?: readonly Faq[];
+  grouped?: boolean;
+}) {
+  if (grouped) {
+    const used = new Set(GROUPS.flatMap((g) => g.ids));
+    const sections = [
+      ...GROUPS.map((g) => ({
+        heading: g.heading,
+        items: items.filter((f) => g.ids.includes(f.id)),
+      })),
+      { heading: "More questions", items: items.filter((f) => !used.has(f.id)) },
+    ].filter((g) => g.items.length > 0);
+    return (
+      <div className="pg-faq-groups">
+        {sections.map((g) => (
+          <section
+            key={g.heading}
+            className="pg-faq-group"
+            aria-labelledby={`faqg-${slug(g.heading)}`}
+          >
+            <h2 id={`faqg-${slug(g.heading)}`} className="ed-h2">
+              {g.heading}
+            </h2>
+            <FaqList items={g.items} />
+          </section>
+        ))}
+      </div>
+    );
+  }
   return (
     <div className="pp-faq pg-faq">
       {items.map((f) => (

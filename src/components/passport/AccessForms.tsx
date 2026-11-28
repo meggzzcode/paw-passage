@@ -44,8 +44,7 @@ export const SESSION_LENGTH_TEXT = "about 30 days";
 export const FAILURE_TEXT: Record<AccessFailure, string> = {
   invalid_format:
     "That doesn't look like a purchase code. It is one long string of letters, numbers and dashes, so check for spaces or a missing part, and copy it from your purchase email.",
-  invalid_code:
-    "We couldn't match that code to a purchase. Check for typos or a missing part, or find your code again using the steps below.",
+  invalid_code: "We couldn't match that code to a purchase. Check for typos or a missing part.",
   refunded:
     "This purchase was refunded, so it no longer unlocks the full Passport. Your free adventure and your progress on this device are unaffected.",
   disputed:
@@ -63,7 +62,21 @@ export const FAILURE_TEXT: Record<AccessFailure, string> = {
 const NEEDS_CODE_HELP: readonly AccessFailure[] = ["invalid_format", "invalid_code"];
 
 /** Where to find a lost code. Points to the checkout provider's own lookup and the receipt email; promises no resend from us. */
-export function LostCodeHelp({ bare = false }: { bare?: boolean } = {}) {
+export function LostCodeHelp({
+  bare = false,
+  short = false,
+}: { bare?: boolean; short?: boolean } = {}) {
+  if (short)
+    return (
+      <p className="ed-meta" data-testid="lost-code-help-short">
+        <strong>Can't find your code? </strong>
+        It is the license key in your Gumroad receipt email (check spam), or use{" "}
+        <a href={LICENSE_LOOKUP_URL} target="_blank" rel="noopener noreferrer">
+          Gumroad's license key lookup
+        </a>{" "}
+        (opens in a new tab). We can't see or resend it.
+      </p>
+    );
   return (
     <div className="ed-meta" data-testid="lost-code-help">
       <p>
@@ -181,7 +194,7 @@ export function AccessForm({
         {error && <p className="co-error">{FAILURE_TEXT[error]}</p>}
         {done && <p>{done}</p>}
       </div>
-      {error && NEEDS_CODE_HELP.includes(error) && <LostCodeHelp />}
+      {error && NEEDS_CODE_HELP.includes(error) && <LostCodeHelp short />}
       {done && (
         <p className="pa-fine">
           This device stays signed in for {SESSION_LENGTH_TEXT}, or until you sign out of it. After

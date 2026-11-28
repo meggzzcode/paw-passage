@@ -92,9 +92,15 @@ main .hm-h2::after {
 .hm-shot {
   margin: 0;
   max-width: 20rem;
+  aspect-ratio: 560 / 585;
+  display: grid;
+  align-items: center;
   overflow: hidden;
   border-radius: var(--ed-r-lg);
   background: var(--ed-surface-2);
+}
+.hm-steps li:last-child .hm-shot {
+  background: #faf4d2;
 }
 .hm-shot img {
   display: block;

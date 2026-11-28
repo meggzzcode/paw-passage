@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { BRAND } from "@/config/brand";
 import { site } from "@/config/site";
 import { hasApprovedAffiliates } from "@/lib/launch";
@@ -18,20 +18,27 @@ const about = [
   ["/affiliate-disclosure", "Affiliate disclosure"],
 ] as const;
 
+/** Task pages (signing in, My Passport, the welcome page) are quiet: the decorative band adds nothing there. */
+const QUIET_PATHS = ["/restore-access", "/passport", "/welcome"];
+
 export function SiteFooter() {
   const { mode } = useNavMode();
+  const path = useRouterState({ select: (st) => st.location.pathname });
+  const quiet = QUIET_PATHS.some((q) => path === q || path.startsWith(`${q}/`));
   const exploreLinks = mode === "paid" ? paidNav : freeNav;
   return (
     <footer className="pp-footer no-print mt-16">
-      <div className="pp-marquee" aria-hidden="true">
-        <div>
-          {Array(2)
-            .fill(
-              "Better adventures, together ✿ Everyday moments, lasting memories ✿ Made for the two of you ✿ ",
-            )
-            .join("")}
+      {!quiet && (
+        <div className="pp-marquee" aria-hidden="true">
+          <div>
+            {Array(2)
+              .fill(
+                "Better adventures, together ✿ Everyday moments, lasting memories ✿ Made for the two of you ✿ ",
+              )
+              .join("")}
+          </div>
         </div>
-      </div>
+      )}
       <div className="pp-container grid gap-8 py-12 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
           <p className="flex items-center gap-2 font-display text-2xl">

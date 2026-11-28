@@ -64,8 +64,8 @@ const STEPS = [
     shot: {
       src: "/demo/home-1-discover.webp",
       width: 560,
-      height: 851,
-      alt: "The free first adventure card before it is revealed: a cozy photo, the time, cost and setting, and a panel that says Scratch or tap to reveal.",
+      height: 585,
+      alt: "The free first adventure card before it is revealed: a cozy photo of a dog, its title, a one-line teaser and the time, cost and setting.",
     },
   },
   {
@@ -74,8 +74,8 @@ const STEPS = [
     shot: {
       src: "/demo/home-2-experience.webp",
       width: 560,
-      height: 950,
-      alt: "The revealed adventure: a photo, its title and twist, and the time, cost and supplies at a glance.",
+      height: 585,
+      alt: "The revealed adventure: its title, a short description and the time, cost and supplies at a glance.",
     },
   },
   {

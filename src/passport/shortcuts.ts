@@ -24,7 +24,7 @@ export type Shortcut = {
   slug: ShortcutSlug;
   label: string;
   blurb: string;
-  /** A plain symbol for the tile (decorative). */
+  /** The tile mark (decorative): short text like "10", or "icon:<name>" for a lucide icon chosen in Shortcuts.tsx. */
   mark: string;
   /** The engine preset. */
   filters: SessionFilters;
@@ -55,7 +55,7 @@ export const SHORTCUTS: readonly Shortcut[] = [
     slug: "rainy-day",
     label: "Rainy-day adventures",
     blurb: "Indoors, or fine in the rain",
-    mark: "☂",
+    mark: "icon:umbrella",
     filters: { setting: "indoor", weather: "rain" },
     preview: { filters: { setting: "indoor" } },
   },
@@ -72,7 +72,7 @@ export const SHORTCUTS: readonly Shortcut[] = [
     slug: "weekend",
     label: "Weekend adventures",
     blurb: "Longer outings, an hour or more",
-    mark: "☀",
+    mark: "icon:sun",
     filters: {},
     refine: (a) => a.minutesMax >= 60,
     preview: { filters: {}, refine: (i) => i.minutesMax >= 60 },
@@ -81,7 +81,7 @@ export const SHORTCUTS: readonly Shortcut[] = [
     slug: "doggy-dates",
     label: "Doggy dates",
     blurb: "Treat-yourselves time together",
-    mark: "♥",
+    mark: "icon:heart",
     filters: { collection: "doggy-date-club" },
     preview: { filters: {}, refine: (i) => i.collections.includes("doggy-date-club") },
   },
@@ -89,7 +89,7 @@ export const SHORTCUTS: readonly Shortcut[] = [
     slug: "family",
     label: "Family adventures",
     blurb: "Good for the whole household",
-    mark: "⌂",
+    mark: "icon:home",
     filters: { household: ["family"] },
     // Previews do not say who can join in, so free visitors start with the intro quiz.
     preview: null,
@@ -98,7 +98,7 @@ export const SHORTCUTS: readonly Shortcut[] = [
     slug: "gentle",
     label: "Gentle experiences",
     blurb: "Calm, easy and unhurried",
-    mark: "☾",
+    mark: "icon:moon",
     filters: { energy: ["gentle"], quiet: true },
     preview: { filters: {}, refine: (i) => i.effort === "gentle" },
   },
@@ -106,7 +106,7 @@ export const SHORTCUTS: readonly Shortcut[] = [
     slug: "playful",
     label: "Playful experiences",
     blurb: "Games and good silliness",
-    mark: "★",
+    mark: "icon:star",
     filters: { types: ["play-and-games"] },
     preview: { filters: {}, refine: (i) => i.category === "Play and games" },
   },
@@ -114,7 +114,7 @@ export const SHORTCUTS: readonly Shortcut[] = [
     slug: "creative",
     label: "Creative activities",
     blurb: "Make something together",
-    mark: "✎",
+    mark: "icon:pencil",
     filters: { types: ["creative-projects"] },
     preview: { filters: {}, refine: (i) => i.category === "Creative projects" },
   },

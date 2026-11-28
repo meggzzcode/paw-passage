@@ -37,13 +37,11 @@ export function EffectPicker({
 }) {
   return (
     <fieldset className="kp-fx">
-      <legend style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+      <legend className="kp-lab">
         <Sparkles aria-hidden="true" focusable="false" size={18} strokeWidth={2.25} />
         Effect
       </legend>
-      <p className="pa-fine" style={{ margin: "0 0 6px" }}>
-        Tap a look to try it on your photo.
-      </p>
+      <p className="pa-fine kp-fx-hint">Tap a look to try it on your photo.</p>
       <div className="kp-fx-row">
         {PHOTO_EFFECTS.map((e) => (
           <label key={e.id} className={`kp-fx-opt${value === e.id ? " kp-fx-on" : ""}`}>
@@ -54,24 +52,10 @@ export function EffectPicker({
               checked={value === e.id}
               onChange={() => onChange(e.id)}
             />
-            <span style={{ position: "relative", display: "inline-block", lineHeight: 0 }}>
+            <span className="kp-fx-wrap">
               <Thumb source={source} id={e.id} />
               {value === e.id && (
-                <span
-                  aria-hidden="true"
-                  style={{
-                    position: "absolute",
-                    top: 4,
-                    right: 4,
-                    width: 22,
-                    height: 22,
-                    borderRadius: "50%",
-                    background: "var(--pp-ink)",
-                    color: "var(--pp-paper)",
-                    display: "grid",
-                    placeItems: "center",
-                  }}
-                >
+                <span aria-hidden="true" className="kp-fx-check">
                   <Check size={14} strokeWidth={3} focusable="false" />
                 </span>
               )}

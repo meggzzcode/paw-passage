@@ -271,3 +271,54 @@
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
+
+/* Shared label row: icon + text with a steady gap (replaces inline styles). */
+.kp-lab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.kp-size-text,
+.kp-mode > span {
+  display: grid;
+  gap: 0.125rem;
+}
+.kp-lab svg {
+  flex: none;
+}
+.kp-fx-hint {
+  margin: 0 0 0.5rem;
+}
+.kp-fx-wrap {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+/* Selected effect: a check badge on the thumb plus a heavier border, so it is not colour alone. */
+.kp-fx-check {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--pp-ink);
+  color: var(--pp-paper);
+  display: grid;
+  place-items: center;
+}
+.kp-fx-opt {
+  min-height: 44px;
+  position: relative;
+}
+.kp-fx-on .kp-fx-thumb {
+  border-width: 3px;
+}
+.kp-mode-on,
+.kp-size-on {
+  border-color: var(--pp-ink);
+}
+.kp-size:not(.kp-size-on):hover,
+.kp-mode:not(.kp-mode-on):hover {
+  background: color-mix(in oklab, var(--pp-ochre) 14%, var(--pp-paper));
+}

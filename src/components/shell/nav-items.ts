@@ -46,7 +46,13 @@ export const guidesLink = { to: "/guides", label: "Guides" } as const;
 /** Free visitors: a quiet entry for someone who already bought (activate with a code, or restore access on a new device). */
 export const signInLink = { to: "/restore-access", label: "Sign in or activate" } as const;
 
-export type AccountItem = { to: string; hash?: string; label: string; note: string };
+export type AccountItem = {
+  to: string;
+  hash?: string;
+  label: string;
+  note: string;
+  danger?: boolean;
+};
 /** Paying customers: the account menu. The sign-out actions ask for confirmation on the account panel of My Passport. */
 export const accountMenu: readonly AccountItem[] = [
   {
@@ -64,6 +70,7 @@ export const accountMenu: readonly AccountItem[] = [
     to: "/passport",
     hash: "acct-h",
     label: "Sign out and clear this device",
+    danger: true,
     note: "For shared devices. Also removes your saved progress from this browser.",
   },
 ];

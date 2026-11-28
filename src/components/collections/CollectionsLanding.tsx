@@ -3,6 +3,7 @@
 // list of every collection. No second list of "relevant" collections, no inline list of all of them.
 // Worlds are presentation only: the 25 collections, their ids and their addresses are unchanged.
 import { useState } from "react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import { collections, type Collection } from "@/passport/content";
 import { AppLink } from "@/components/shell/AppLink";
 import { SHORTCUT_COLLECTIONS, WORLDS, featuredPick, worldOf, type World } from "@/passport/worlds";
@@ -104,6 +105,11 @@ export function CollectionsLanding() {
           onClick={() => setShowAll((v) => !v)}
         >
           {showAll ? `Hide the ${total} collections` : `Browse all ${total} collections`}
+          {showAll ? (
+            <ChevronUp size={18} aria-hidden="true" />
+          ) : (
+            <ChevronDown size={18} aria-hidden="true" />
+          )}
         </button>
         {showAll && (
           <div id="all-collections">

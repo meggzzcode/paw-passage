@@ -338,7 +338,7 @@ export function Keepsake({
               }}
             />
             <span>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+              <span className="kp-lab">
                 {mode === id && <Check {...ICON} />}
                 {title}
               </span>
@@ -472,7 +472,7 @@ export function Keepsake({
                 onChange={() => setSize(s)}
               />
               <span className="kp-size-text">
-                <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                <span className="kp-lab">
                   {size === s && <Check {...ICON} />}
                   {ART_SIZES[s].label}
                 </span>

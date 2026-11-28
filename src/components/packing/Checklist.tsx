@@ -463,10 +463,7 @@ export function Checklist({
       </Category>
       {removed.length > 0 && (
         <details className="pk-more no-print" data-removed>
-          <summary>
-            Removed from your list ({removed.length})
-            <ChevronDown aria-hidden="true" focusable="false" />
-          </summary>
+          <summary>Removed from your list ({removed.length})</summary>
           <ul>
             {removed.map((i) => (
               <li key={i.id}>

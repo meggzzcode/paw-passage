@@ -1,5 +1,6 @@
 // Small decorative pieces for the free journey (quiz, mystery gift, adventure header). They reuse the photography already in
 // the repo (src/assets/concept) and draw a few tiny vectors. Everything here is aria-hidden decoration: no text, no data.
+import { Gift } from "lucide-react";
 import cozy from "@/assets/concept/cozy.jpg";
 import picnic from "@/assets/concept/picnic.jpg";
 import puppy from "@/assets/concept/puppy.jpg";
@@ -33,31 +34,11 @@ export function Polaroid({ src, className = "" }: { src: string; className?: str
   );
 }
 
-/** A small hand-drawn ribbon bow: the "little gift" cue for the mystery card. */
-export function GiftBow() {
+/** A restrained "little gift" cue for the mystery card: a line icon in a round badge over the photo. */
+export function GiftBadge() {
   return (
-    <svg className="qr-bow" viewBox="0 0 64 40" width="64" height="40" aria-hidden="true">
-      <path
-        d="M32 24C22 8 6 4 6 14s14 14 26 10Z"
-        fill="var(--pp-red)"
-        stroke="var(--pp-ink)"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M32 24C42 8 58 4 58 14s-14 14-26 10Z"
-        fill="var(--pp-red)"
-        stroke="var(--pp-ink)"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <circle cx="32" cy="24" r="6" fill="var(--pp-ochre)" stroke="var(--pp-ink)" strokeWidth="2" />
-      <path
-        d="M30 29 24 38M34 29l6 9"
-        stroke="var(--pp-ink)"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
-    </svg>
+    <span className="qr-gift-badge" aria-hidden="true">
+      <Gift size={22} strokeWidth={1.75} />
+    </span>
   );
 }

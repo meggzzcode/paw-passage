@@ -34,7 +34,7 @@ import {
 import { usePassport } from "@/passport/usePassport";
 import type { Adventure } from "@/passport/schema";
 import { AdventureCard, Chips } from "./AdventureCard";
-import { GiftBow, journeyPhoto } from "./journey-art";
+import { GiftBadge, journeyPhoto } from "./journey-art";
 import "@/design/qr-journey.css";
 import { useAdventureLibrary } from "./collections-shared";
 import { flow } from "./flow-events";
@@ -148,7 +148,7 @@ function Recommendation({
       <article className="pa-card pa-mystery qr-gift" aria-label="Recommended adventure">
         <div className="qr-gift-art" aria-hidden="true">
           <img src={journeyPhoto(a)} alt="" width={640} height={200} decoding="async" />
-          <GiftBow />
+          <GiftBadge />
         </div>
         <p className="pa-kicker">
           {who ? `Your free first adventure for ${who}` : "Your free first adventure"}

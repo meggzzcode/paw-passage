@@ -9,7 +9,7 @@ import { premiumPreviews, savedIdCount, savedPreviews } from "@/passport/preview
 import { has } from "@/passport/progress";
 import { usePassport } from "@/passport/usePassport";
 
-/** My collections is a Passport feature: no creation UI, a short invitation instead. */
+/** My lists is a Passport feature: no creation UI, a short invitation instead. */
 export function MineInvite() {
   const { mode } = useNavMode();
   if (mode === "loading")
@@ -21,15 +21,16 @@ export function MineInvite() {
   return (
     <section aria-labelledby="mine-inv-h" className="co-stack">
       <h2 id="mine-inv-h" className="pa-h">
-        My collections
+        My lists
       </h2>
       <div className="pa-card co-invite">
         <p>
-          Your own collections, hand-picked lists and smart lists that fill themselves, come with
-          the full Passport.
+          Your own lists of adventures, including lists that fill themselves from your filters, come
+          with the full Passport.
         </p>
         <p className="pa-fine">
-          Until then you can save any preview with "Save for later" and find it under Saved.
+          Until then you can save any preview with "Save for later" and find it under Saved
+          adventures.
         </p>
         <div className="pa-row">
           <Button to="/unlock">See what's included</Button>
@@ -38,7 +39,7 @@ export function MineInvite() {
             search={{ tab: "favorites" } as never}
             className="pp-btn pp-btn-secondary"
           >
-            Go to Saved
+            Go to Saved adventures
           </AppLink>
         </div>
       </div>

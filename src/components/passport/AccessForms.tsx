@@ -345,8 +345,8 @@ export function AccountPanel() {
           <>
             <p className="pa-fine" id="clear-note">
               Use this on a shared or borrowed device. It signs this device out and removes from
-              this browser your dog's names and profile, favorites, saved and completed adventures,
-              memories, collections, planned adventures, packing lists, the progress stamps and the
+              this browser your dog's names and profile, saved adventures, lists and completed
+              adventures, memories, planned adventures, packing lists, the progress stamps and the
               notification subscription. It cannot be undone on this device. Your account copy on
               our server is not deleted (use "Delete account copy" for that), and other devices are
               not signed out. You can restore access with your purchase code and your synced

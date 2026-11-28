@@ -111,23 +111,6 @@
   color: var(--pp-muted);
   font-size: 0.9rem;
 }
-.pv8-chev {
-  width: 0.6rem;
-  height: 0.6rem;
-  flex: none;
-  border-right: 2.5px solid var(--pp-ink);
-  border-bottom: 2.5px solid var(--pp-ink);
-  rotate: 45deg;
-  transition: rotate 0.15s;
-}
-.pv8-sec[open] .pv8-chev {
-  rotate: -135deg;
-}
-@media (prefers-reduced-motion: reduce) {
-  .pv8-chev {
-    transition: none;
-  }
-}
 .pv8-body {
   display: grid;
   gap: 0.8rem;

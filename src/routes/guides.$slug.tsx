@@ -152,13 +152,8 @@ function GuidePage() {
               <h2 className="text-3xl">Questions people ask</h2>
               <div className="mt-6 divide-y divide-border border-y border-border print:hidden">
                 {g.faqs.map((f) => (
-                  <details key={f.q} className="group py-4">
-                    <summary className="cursor-pointer list-none font-display text-lg marker:hidden">
-                      {f.q}
-                      <span className="float-right text-terracotta group-open:rotate-45 transition">
-                        +
-                      </span>
-                    </summary>
+                  <details key={f.q} className="ix-fold group py-2">
+                    <summary className="font-display text-lg">{f.q}</summary>
                     <p
                       className="faq-answer mt-3 text-muted-foreground"
                       dangerouslySetInnerHTML={{ __html: renderInlineMarkdown(f.a) }}

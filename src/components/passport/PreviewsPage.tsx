@@ -82,10 +82,10 @@ export function PreviewsPage() {
   const collections = allCollections.length;
   const intro =
     status === "ready" && items.length > 0 && total > 0
-      ? `${items.length} hand-picked previews from a larger collection of ${total >= LIBRARY_CLAIM_MIN ? total : `${LIBRARY_CLAIM_MIN}+`} adventures${
+      ? `${items.length} selected previews from a larger collection of ${total >= LIBRARY_CLAIM_MIN ? total : `${LIBRARY_CLAIM_MIN}+`} adventures${
           collections > 0 ? ` across ${collections} collections` : ""
         }.`
-      : "A hand-picked selection from a larger collection of adventures.";
+      : "A selection of previews from a larger collection of adventures.";
 
   return (
     <Container>
@@ -94,7 +94,7 @@ export function PreviewsPage() {
         <h1 className="pa-h1">A peek at the full Passport</h1>
         <p className="pa-sub">
           {intro} These are previews only: each shows what to expect, and the full instructions are
-          part of the full Passport. You can browse and save favorites without an account.
+          part of the full Passport. You can browse and save previews for later without an account.
         </p>
         {entitlement === "entitled" && (
           <p className="pa-fine" role="status">

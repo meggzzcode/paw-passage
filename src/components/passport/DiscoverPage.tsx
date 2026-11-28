@@ -326,7 +326,7 @@ function MadeForYou({ onEditProfile }: { onEditProfile: () => void }) {
         <>
           <HeldQuestions held={result.held} onOpenProfile={onEditProfile} />
           {result.ranked.length === 0 ? (
-            <Empty reason="You have done everything suited to these answers. Try Browse All to revisit favorites." />
+            <Empty reason="You have done everything suited to these answers. Try Browse All to revisit saved adventures." />
           ) : (
             <ul className="pd-list" aria-label="Made for you">
               {result.ranked.slice(0, shown).map((r) => (
@@ -441,8 +441,8 @@ function SurpriseMe() {
             <option value="all">All suitable adventures</option>
             <option value="made-for-you">Made for you</option>
             <option value="curated">A curated collection</option>
-            <option value="custom">One of my collections</option>
-            <option value="favorites">Favorites</option>
+            <option value="custom">One of my lists</option>
+            <option value="favorites">Saved adventures</option>
             <option value="done">Previously completed</option>
           </select>
         </label>
@@ -465,11 +465,11 @@ function SurpriseMe() {
         {s.scopeKey === "custom" &&
           (mine.length === 0 ? (
             <p className="pa-fine">
-              You have no collections of your own yet. Use “Add to collection” on any adventure.
+              You have no lists of your own yet. Use “Add to list” on any adventure.
             </p>
           ) : (
             <label className="pa-field">
-              <span>Which of my collections</span>
+              <span>Which of my lists</span>
               <select
                 className="pd-select"
                 value={s.customId}
@@ -489,7 +489,7 @@ function SurpriseMe() {
             checked={s.repeats}
             onChange={(e) => update({ repeats: e.target.checked, skipped: new Set() })}
           />{" "}
-          Include favorites and repeats
+          Include saved adventures and repeats
         </label>
         <p className="pa-fine">
           {s.repeats

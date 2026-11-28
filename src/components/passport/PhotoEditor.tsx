@@ -13,7 +13,6 @@ import {
 
 const VIEW_W = 640;
 const ICON = { "aria-hidden": true, focusable: false, strokeWidth: 2.25, size: 18 } as const;
-const LBL = { display: "inline-flex", alignItems: "center", gap: 6 } as const;
 
 /**
  * Crop and reposition one photo inside the frame the artwork will use for it.
@@ -133,7 +132,7 @@ export function PhotoEditor({
         <p className="pa-fine">
           Drag the photo to reposition it. Pinch or use the sliders to zoom.
         </p>
-        <label htmlFor={`${id}-zoom`} style={LBL}>
+        <label htmlFor={`${id}-zoom`} className="kp-lab">
           <ZoomIn {...ICON} />
           Zoom
         </label>
@@ -146,7 +145,7 @@ export function PhotoEditor({
           value={photo.zoom}
           onChange={(e) => onChange(clampPlacement({ ...photo, zoom: Number(e.target.value) }))}
         />
-        <label htmlFor={`${id}-x`} style={LBL}>
+        <label htmlFor={`${id}-x`} className="kp-lab">
           <MoveHorizontal {...ICON} />
           Move left or right
         </label>
@@ -159,7 +158,7 @@ export function PhotoEditor({
           value={photo.panX}
           onChange={(e) => onChange(clampPlacement({ ...photo, panX: Number(e.target.value) }))}
         />
-        <label htmlFor={`${id}-y`} style={LBL}>
+        <label htmlFor={`${id}-y`} className="kp-lab">
           <MoveVertical {...ICON} />
           Move up or down
         </label>

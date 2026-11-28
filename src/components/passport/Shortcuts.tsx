@@ -3,6 +3,7 @@
 // and "Surprise us" uses pickSurprise with the same mystery and reveal surface as everywhere else. Free visitors get
 // the matching public previews, or a way into the free intro quiz; they never see premium content here.
 import { useMemo, useState } from "react";
+import { Heart, House, Moon, Pencil, Star, Sun, Umbrella, type LucideIcon } from "lucide-react";
 import "@/design/shortcuts.css";
 import { AppLink } from "@/components/shell/AppLink";
 import { AdventureCard, MysteryCard } from "./AdventureCard";
@@ -26,6 +27,22 @@ import { track } from "@/passport/events";
 
 const PAGE = 4;
 
+const MARKS: Record<string, LucideIcon> = {
+  umbrella: Umbrella,
+  sun: Sun,
+  heart: Heart,
+  home: House,
+  moon: Moon,
+  star: Star,
+  pencil: Pencil,
+};
+
+/** A shortcut tile's mark: a lucide icon for "icon:<name>", otherwise the short text itself ("10", "$0", "?"). */
+function Mark({ mark }: { mark: string }) {
+  const Icon = mark.startsWith("icon:") ? MARKS[mark.slice(5)] : undefined;
+  return Icon ? <Icon size={22} aria-hidden="true" /> : <>{mark}</>;
+}
+
 export function Shortcuts({ heading = "Quick ways in" }: { heading?: string }) {
   const { unlocked } = useAdventureLibrary();
   const [slug, setSlug] = useState<ShortcutSlug | null>(null);
@@ -47,7 +64,7 @@ export function Shortcuts({ heading = "Quick ways in" }: { heading?: string }) {
               onClick={() => choose(s)}
             >
               <span className="sc-mark" aria-hidden="true">
-                {s.mark}
+                <Mark mark={s.mark} />
               </span>
               <span className="sc-label">{s.label}</span>
               <span className="sc-blurb">{s.blurb}</span>

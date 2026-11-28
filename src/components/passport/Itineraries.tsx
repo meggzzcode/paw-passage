@@ -1,8 +1,9 @@
 // Curated itineraries: short suggested combinations of existing adventures. Free visitors see the title, the teaser and
 // how many adventures it holds, nothing else. Entitled customers see the adventures, can save the combination as an
-// ordinary handpicked collection (never twice) and can plan any adventure that suits their dog. Planning is optional,
+// ordinary list in My lists (never twice) and can plan any adventure that suits their dog. Planning is optional,
 // uses the existing planner, and an adventure that may not suit the dog is marked and never offered for planning.
 import { useState } from "react";
+import { Check, ChevronDown, ChevronRight, ChevronUp } from "lucide-react";
 import "@/design/shortcuts.css";
 import { AppLink } from "@/components/shell/AppLink";
 import { RevealedCard } from "./AdventureCard";
@@ -80,8 +81,8 @@ function EntitledItinerary({ it }: { it: Itinerary }) {
     });
     setNote(
       savedCollectionFor(it, listCollections(getSave()))
-        ? "Saved to My collections."
-        : "We could not save that collection. You may have reached the limit of collections.",
+        ? "Saved to My lists. Open it any time under Collections."
+        : "We could not save that list. You may have reached the limit of lists.",
     );
   }
 
@@ -98,6 +99,11 @@ function EntitledItinerary({ it }: { it: Itinerary }) {
           onClick={() => setOpen((v) => !v)}
         >
           {open ? "Hide the combination" : "View the combination"}
+          {open ? (
+            <ChevronUp size={18} aria-hidden="true" />
+          ) : (
+            <ChevronDown size={18} aria-hidden="true" />
+          )}
         </button>
         <button
           type="button"
@@ -105,7 +111,8 @@ function EntitledItinerary({ it }: { it: Itinerary }) {
           disabled={!!existing || usable.length === 0}
           onClick={saveCollection}
         >
-          {existing ? "Saved as a collection ✓" : "Save as a collection"}
+          {existing ? <Check size={18} aria-hidden="true" /> : null}
+          {existing ? "Saved as a list" : "Save as a list"}
         </button>
       </div>
       <p className="pa-fine" role="status">
@@ -121,7 +128,15 @@ function EntitledItinerary({ it }: { it: Itinerary }) {
             ) : (
               <li key={i.id} className="it-item">
                 <p className="co-row-title">
-                  {has(save.done, i.id) && <span aria-label="Completed">✓ </span>}
+                  {has(save.done, i.id) && (
+                    <span aria-label="Completed">
+                      <Check
+                        size={16}
+                        aria-hidden="true"
+                        style={{ verticalAlign: "-0.15em" }}
+                      />{" "}
+                    </span>
+                  )}
                   {i.adventure.title}
                 </p>
                 <p className="pa-fine">
@@ -162,10 +177,11 @@ function EntitledItinerary({ it }: { it: Itinerary }) {
           )}
         </ol>
       )}
-      {!open && (
+      {(existing || !open) && (
         <p className="pa-fine">
           <AppLink to="/collections" search={{ tab: "mine" } as never} className="pa-linkbtn">
-            My collections
+            {existing ? "Open My lists" : "My lists"}
+            <ChevronRight size={16} aria-hidden="true" style={{ verticalAlign: "-0.2em" }} />
           </AppLink>
         </p>
       )}

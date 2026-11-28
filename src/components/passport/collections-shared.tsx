@@ -3,6 +3,12 @@ import { useMemo, useState, type ReactNode } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { CheckCircle2, ChevronDown, ChevronUp } from "lucide-react";
 import "@/design/lists.css";
+import rainyImg from "@/assets/concept/puppy.jpg";
+import budgetImg from "@/assets/concept/picnic.jpg";
+import gentleImg from "@/assets/guide-packing-list-boots-card.jpg";
+import weekendImg from "@/assets/concept/trail.jpg";
+import quickImg from "@/assets/concept/portrait.jpg";
+import homeImg from "@/assets/concept/cozy.jpg";
 import { freeLibrary } from "@/passport/content";
 import { isRevealed, savedStarter } from "@/passport/starter";
 import { usePassport } from "@/passport/usePassport";
@@ -184,7 +190,7 @@ export function smartTemplates(dogName: string | undefined): FilterTemplate[] {
       filters: { energy: ["gentle"] },
     },
     {
-      name: "Our Weekend Bucket List",
+      name: "New Weekend Adventures",
       blurb: "Ones we have not done yet",
       filters: { novelty: "new-only" },
     },
@@ -213,28 +219,30 @@ export function listStatusText(total: number, done: number): string {
  * A ready-made list idea: the same one-tap starting points, now with a real description and a photograph. Tapping one makes
  * an ordinary list holding the matching adventures right now, so it can be edited like any other list.
  */
-export type ListIdea = FilterTemplate & { description: string; image: string };
+export type ListIdea = FilterTemplate & { description: string; image: string; alt: string };
 export function listIdeas(dogName: string | undefined): ListIdea[] {
-  const photo: Record<number, string> = {
-    0: "/journal/rainy-day-dog-activities.webp",
-    1: "/journal/free-things-to-do-with-your-dog.webp",
-    2: "/journal/fun-things-to-do-with-your-senior-dog.webp",
-    3: "/journal/things-to-do-with-your-dog-this-weekend.webp",
-    4: "/journal/activities-to-bond-with-your-dog.webp",
-    5: "/journal/things-to-do-with-your-dog-at-home.webp",
-  };
+  // Existing approved lifestyle photography, one fitting picture per idea (decorative, never shown as a customer's dog).
+  const photo: { src: string; alt: string }[] = [
+    { src: rainyImg, alt: "A corgi puppy in a yellow raincoat splashing through a puddle" },
+    { src: budgetImg, alt: "A woman and her golden retriever on a picnic blanket in the park" },
+    { src: gentleImg, alt: "A golden dog resting calmly on a bench in the sun" },
+    { src: weekendImg, alt: "A family and their dog walking together through an autumn wood" },
+    { src: quickImg, alt: "A happy dog wearing a daisy crown in a wildflower meadow" },
+    { src: homeImg, alt: "A small dog curled up on a cosy sofa beside a cup of coffee" },
+  ];
   const text: string[] = [
     "Cosy indoor adventures for wet days, so a grey forecast still ends in a good memory.",
     "Little adventures that cost ten dollars or less, for days when you want fun without a big plan.",
     "Slow, soft, low-energy adventures for gentle days and gentle dogs.",
-    "A bucket list of adventures you have not tried yet, ready for the next free weekend.",
+    "Adventures you have not tried yet, ready for the next free weekend.",
     "Quick wins for busy days: adventures that take five minutes or less.",
     "Adventures that start at your front door, on foot or at home, with no car needed.",
   ];
   return smartTemplates(dogName).map((t, i) => ({
     ...t,
     description: text[i] ?? t.blurb,
-    image: photo[i] ?? "/journal/puppy-bucket-list.webp",
+    image: photo[i]?.src ?? homeImg,
+    alt: photo[i]?.alt ?? "A dog enjoying a little adventure",
   }));
 }
 

@@ -1,5 +1,6 @@
 // One world: a short intro, its collections as compact rows, and (for visitors without the full Passport) one
 // section-level invitation with a relevant intro-quiz link. No purchase panel on each row.
+import { ArrowLeft } from "lucide-react";
 import { collections, type Collection } from "@/passport/content";
 import { AppLink } from "@/components/shell/AppLink";
 import { Button } from "@/components/shell/Button";
@@ -12,7 +13,8 @@ export function BackToDirectory() {
   return (
     <p className="co-back">
       <AppLink to="/collections" className="pa-linkbtn">
-        ← All collections
+        <ArrowLeft size={16} aria-hidden="true" style={{ verticalAlign: "-0.15em" }} /> All
+        collections
       </AppLink>
     </p>
   );

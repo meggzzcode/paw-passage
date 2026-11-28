@@ -2,6 +2,7 @@
 // an immediate, plain confirmation that says where it went. Saving never asks for a collection and never marks anything
 // done. Adding it to a personal collection stays a separate, optional step (the More menu on a revealed adventure).
 import { useState } from "react";
+import { Bookmark, BookmarkCheck } from "lucide-react";
 import { saveForLater, unsaveForLater } from "@/passport/local-store";
 import { has } from "@/passport/progress";
 import { track } from "@/passport/events";
@@ -9,11 +10,25 @@ import { usePassport } from "@/passport/usePassport";
 import { markMysterySaved } from "./RevealSurface";
 
 export const SAVE_LABEL = "Save for later";
-export const SAVED_LABEL = "Saved for later ✓";
-export const SAVED_WHERE =
-  "Saved for later. Find it in My Passport under Our bucket list, or in Collections under Saved adventures.";
+export const SAVED_LABEL = "Saved for later";
+export const SAVED_WHERE = "Saved for later. Find it in Collections under Saved adventures.";
 export const SAVED_MYSTERY_WHERE =
-  "Saved for later, still a mystery. Find it in My Passport under Our bucket list, or in Collections under Saved adventures, and reveal it when you're ready.";
+  "Saved for later, still a mystery. Find it in Collections under Saved adventures, and reveal it when you're ready.";
+
+/** The Save for later button's content: an outline bookmark to save, a filled-check bookmark once saved, plus the words. */
+export function SaveLabel({ saved }: { saved: boolean }) {
+  const Icon = saved ? BookmarkCheck : Bookmark;
+  return (
+    <>
+      <Icon
+        size={18}
+        aria-hidden="true"
+        style={{ verticalAlign: "-0.2em", marginRight: "0.4rem" }}
+      />
+      {saved ? SAVED_LABEL : SAVE_LABEL}
+    </>
+  );
+}
 export const UNSAVED_NOTE = "Removed from your saved adventures.";
 
 export function useSaveForLater(adventureId: string, mystery = false) {

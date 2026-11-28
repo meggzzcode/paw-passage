@@ -1,44 +1,29 @@
-import { Backpack, CarFront, CupSoda, House, MountainSnow } from "lucide-react";
+import { images } from "@/lib/images";
 
-/** Photo-free composition: five tonal tiles with line icons (car, bowl, bag, cabin, trail). Decorative only. */
-function HeroComposition() {
-  const tile = "flex items-center justify-center rounded-2xl border border-border/70 shadow-card";
-  const icon = "size-12 md:size-14";
+/** Three existing editorial photographs (Unsplash License, see docs/IMAGE-CREDITS.md). Alt text describes each photo. */
+function HeroPhotos() {
+  const shots = [
+    { key: "gear-car-safety", cls: "left-0 top-0 h-44 w-64", pos: "object-[50%_40%]" },
+    { key: "gear-portable-fence", cls: "right-0 top-24 h-44 w-60", pos: "object-[50%_35%]" },
+    { key: "gear-first-aid", cls: "bottom-0 left-16 h-36 w-56", pos: "object-center" },
+  ] as const;
   return (
-    <div
-      aria-hidden="true"
-      className="relative hidden h-[19rem] w-full max-w-md justify-self-end lg:block lg:h-[21rem]"
-    >
-      <svg
-        className="absolute inset-0 size-full text-primary/10"
-        viewBox="0 0 400 340"
-        fill="none"
-        focusable="false"
-      >
-        <defs>
-          <pattern id="gear-hero-dots" width="18" height="18" patternUnits="userSpaceOnUse">
-            <circle cx="2" cy="2" r="1.4" fill="currentColor" />
-          </pattern>
-        </defs>
-        <rect x="150" y="0" width="250" height="210" rx="28" fill="url(#gear-hero-dots)" />
-        <circle cx="70" cy="290" r="46" stroke="currentColor" strokeWidth="2" />
-        <circle cx="70" cy="290" r="28" stroke="currentColor" strokeWidth="2" />
-      </svg>
-      <div className={`${tile} absolute left-0 top-6 h-36 w-40 bg-secondary text-primary`}>
-        <CarFront className={icon} strokeWidth={1.25} />
-      </div>
-      <div className={`${tile} absolute left-44 top-0 h-28 w-36 bg-accent text-accent-foreground`}>
-        <CupSoda className={icon} strokeWidth={1.25} />
-      </div>
-      <div className={`${tile} absolute right-0 top-32 h-36 w-32 bg-sky text-primary`}>
-        <House className={icon} strokeWidth={1.25} />
-      </div>
-      <div className={`${tile} absolute bottom-0 left-12 h-32 w-36 bg-muted text-primary`}>
-        <MountainSnow className={icon} strokeWidth={1.25} />
-      </div>
-      <div className={`${tile} absolute bottom-6 left-52 h-28 w-28 bg-card text-terracotta`}>
-        <Backpack className={icon} strokeWidth={1.25} />
-      </div>
+    <div className="relative hidden h-[21rem] w-full max-w-md justify-self-end lg:block">
+      {shots.map(({ key, cls, pos }) => {
+        const img = images[key];
+        return (
+          <img
+            key={key}
+            src={img.card ?? img.src}
+            alt={img.alt}
+            width={960}
+            height={640}
+            loading="eager"
+            decoding="async"
+            className={`absolute ${cls} rounded-2xl border border-border/70 object-cover shadow-card ${pos}`}
+          />
+        );
+      })}
     </div>
   );
 }
@@ -73,7 +58,7 @@ export function GearHero({ tripHeading }: { tripHeading?: string | undefined } =
           </a>
         </div>
       </div>
-      <HeroComposition />
+      <HeroPhotos />
     </section>
   );
 }

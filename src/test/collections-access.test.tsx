@@ -62,7 +62,7 @@ describe("a free visitor and the free pool", () => {
     expect(screen.getByTestId("ids").textContent).toBe(`${A2.id}|${contentMock.adventures.length}`);
   });
 
-  it("My collections shows an invitation, never the builder", async () => {
+  it("My lists shows an invitation, never the builder", async () => {
     await renderUi(<MyCollections />);
     expect(screen.getByText(/come with the full Passport/)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Create/ })).toBeNull();

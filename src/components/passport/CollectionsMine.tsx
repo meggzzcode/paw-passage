@@ -179,7 +179,7 @@ function MyCollectionsFull() {
               <li key={idea.name} className="lst-idea">
                 <img
                   src={idea.image}
-                  alt=""
+                  alt={idea.alt}
                   loading="lazy"
                   decoding="async"
                   className="lst-idea-img"

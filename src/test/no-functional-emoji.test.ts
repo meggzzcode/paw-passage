@@ -9,10 +9,11 @@ const SRC = join(process.cwd(), "src");
 const BRAND = /❤️?|\u{1F43E}|✨|⭐|\u{1F31F}|\u{1F49B}/gu;
 const EMOJI = /\p{Emoji_Presentation}|\p{Extended_Pictographic}️/u;
 
-/** TODO(lead): files that still carry functional emoji and are owned by other workers; remove each entry once cleaned. */
-const ALLOW_FILES = new Set<string>([
-  "components/site/HeroCollage.tsx", // "coffee date" caption emoji (marketing collage)
-]);
+/** Files allowed to carry emoji. Empty on purpose: add an entry only with a reason. */
+const ALLOW_FILES = new Set<string>();
+/** Functional text glyphs that must be lucide icons in customer-facing UI (check, back arrow, outline heart, weather marks). */
+const FUNCTIONAL_GLYPHS = /[\u2713\u2714\u2190\u2661\u2602\u2600\u2302\u263E\u270E\u2606\u2615]/;
+const UI_FILES = [/^components\//, /^routes\//, /^passport\/shortcuts\.ts$/];
 /** Source that legitimately handles emoji as data (sanitisers, fixtures). */
 const DATA_FILES = [/^test\//, /^passport\/keepsake\//, /^passport\/schema\.ts$/];
 
@@ -35,6 +36,22 @@ describe("no functional emoji in UI source", () => {
         .split("\n")
         .forEach((line, i) => {
           if (EMOJI.test(line.replace(BRAND, "")))
+            bad.push(`${rel}:${i + 1}: ${line.trim().slice(0, 80)}`);
+        });
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it("uses icons, not text glyphs, for checks, back links, hearts and weather marks in UI text", () => {
+    const bad: string[] = [];
+    for (const f of walk(SRC)) {
+      const rel = relative(SRC, f);
+      if (!UI_FILES.some((r) => r.test(rel))) continue;
+      readFileSync(f, "utf8")
+        .split("\n")
+        .forEach((line, i) => {
+          if (/^\s*(\/\/|\*|\/\*)/.test(line)) return;
+          if (FUNCTIONAL_GLYPHS.test(line))
             bad.push(`${rel}:${i + 1}: ${line.trim().slice(0, 80)}`);
         });
     }

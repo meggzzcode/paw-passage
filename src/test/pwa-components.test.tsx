@@ -57,9 +57,9 @@ describe("install guide", () => {
     const figs = container.querySelectorAll("figure");
     expect(figs.length).toBeGreaterThanOrEqual(4);
     figs.forEach((f) =>
-      expect(f.textContent).toContain("Illustration, your screen may look different."),
+      expect(f.textContent).toContain("Wording and icons differ a little between devices."),
     );
-    expect(container.querySelectorAll("svg[role=img][aria-label]").length).toBe(figs.length);
+    expect(container.querySelectorAll("figure[aria-label]").length).toBe(figs.length);
     expect(container.textContent).not.toMatch(/screenshot/i);
   });
   it("the prompt is mounted only after activation, never in the free flow, discovery or checkout", () => {

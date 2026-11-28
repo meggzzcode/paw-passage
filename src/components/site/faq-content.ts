@@ -101,7 +101,7 @@ const BASE_FAQS: readonly Faq[] = [
     id: "choose-own",
     group: "buying",
     q: "Can I choose my own adventures?",
-    a: "Yes. With the full Passport you can browse the whole library with filters, save favorites, and make your own collections. You can also take the personalized picks, or ask for a surprise. Nothing is forced on you.",
+    a: "Yes. With the full Passport you can browse the whole library with filters, save adventures, and make your own lists. You can also take the personalized picks, or ask for a surprise. Nothing is forced on you.",
   },
   {
     id: "phone-use",

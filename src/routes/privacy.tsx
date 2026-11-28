@@ -29,7 +29,7 @@ export const Route = createFileRoute("/privacy")({
 
 The free Passport saves its state in your browser, on your device, and does not send it to us. It uses:
 
-- **Local storage:** your dog's profile and preferences, favorites, saved and completed adventures, memories, collections and the free introductory adventure (the main save, called "pp.save.v1"); the packing planner's checklist; planned adventures; which adventures you have already revealed; your hemisphere choice for seasonal ideas; and small flags such as whether you dismissed an install hint, or whether this browser has a purchase signed in. This is essential: the site cannot keep your progress without it.
+- **Local storage:** your dog's profile and preferences, saved and completed adventures, memories, lists and the free introductory adventure (the main save, called "pp.save.v1"); the packing planner's checklist; planned adventures; which adventures you have already revealed; your hemisphere choice for seasonal ideas; and small flags such as whether you dismissed an install hint, or whether this browser has a purchase signed in. This is essential: the site cannot keep your progress without it.
 - **Your analytics choice** ("pp.consent.v1"): "granted" or "denied" and the date you chose, kept on this device so we do not ask again.
 - **Session storage** (cleared when the tab closes): the adventures already offered during the introductory flow (essential). Only if you have allowed analytics, and you arrived from a link with campaign tags (utm_source, utm_medium, utm_campaign), those three short labels, so a purchase click can be counted by campaign. Without your permission they are not stored.
 

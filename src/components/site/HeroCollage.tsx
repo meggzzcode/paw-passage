@@ -20,7 +20,7 @@ export function HeroCollage() {
           style={{ width: "44%", height: "46%", right: "2%", top: "0%", rotate: "6deg" }}
         >
           <img src={dateImg} alt="" width={1024} height={1024} loading="lazy" />
-          <span>coffee date ☕</span>
+          <span>coffee date</span>
         </figure>
         <figure
           className="pp-polaroid"

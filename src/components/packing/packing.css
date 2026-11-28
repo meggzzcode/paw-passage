@@ -965,28 +965,6 @@
   border-radius: var(--radius-xl);
   background: transparent;
 }
-.pk-more > summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 2.75rem;
-  padding: 0 1rem;
-  cursor: pointer;
-  list-style: none;
-  font-size: 0.95rem;
-  font-weight: 500;
-}
-.pk-more > summary::-webkit-details-marker {
-  display: none;
-}
-.pk-more > summary svg {
-  width: 1rem;
-  height: 1rem;
-  transition: transform 0.2s;
-}
-.pk-more[open] > summary svg {
-  transform: rotate(180deg);
-}
 .pk-more ul {
   margin: 0;
   padding: 0 1rem 0.75rem;

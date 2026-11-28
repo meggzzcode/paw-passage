@@ -1,4 +1,4 @@
-// Saved adventures: everything hearted or saved for later (the same saved set My Passport shows), a surprise from just
+// Saved adventures: everything loved or saved for later (the same saved set My Passport shows), a surprise from just
 // those, an optional "Add to list" on each, and a way to log doing one again.
 import { useState } from "react";
 import type { Adventure } from "@/passport/schema";
@@ -44,9 +44,9 @@ function SavedFull() {
       {favs.length === 0 ? (
         <div className="pa-card">
           <p>
-            Nothing saved yet. Tap the heart on any adventure, or "Save for later" on a preview, and
-            it will wait for you here. You can add saved adventures to a list afterwards if you
-            like.
+            Nothing saved yet. Tap "Save for later" on any adventure or preview, or the heart on one
+            you love, and it will wait for you here. You can add saved adventures to a list
+            afterwards if you like.
           </p>
           <Button to="/discover">Find an adventure</Button>
         </div>

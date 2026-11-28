@@ -345,7 +345,7 @@ function score(
   if (enjoyed && !dogType) note(2.5, `Something they enjoy: ${ENJOY_LABELS[enjoyed]}`);
   else if (enjoyed) s += 1;
 
-  if (h.favorites.has(a.id)) note(2, "One of your favorites");
+  if (h.favorites.has(a.id)) note(2, "One you loved");
 
   for (const p of dog.personality ?? []) {
     const m = PERSONALITY_TYPES[p];
@@ -544,7 +544,7 @@ export const FILTER_LABELS: Record<keyof SessionFilters, string> = {
   foodFree: "No food",
   quiet: "Quiet",
   novelty: "New or done",
-  favoritesOnly: "Favorites only",
+  favoritesOnly: "Loved only",
   collection: "Collection",
   chair: "From a chair",
   quick: "Quick",
@@ -579,7 +579,7 @@ export function describeFilters(f: SessionFilters): string[] {
   if (f.quiet) out.push("Quiet");
   if (f.novelty === "new-only") out.push("Not done yet");
   if (f.novelty === "done-only") out.push("Already done");
-  if (f.favoritesOnly) out.push("Favorites only");
+  if (f.favoritesOnly) out.push("Loved only");
   if (f.collection) out.push(`Collection: ${humanize(f.collection)}`);
   if (f.chair) out.push("From a chair");
   if (f.quick) out.push("Quick (15 min or less)");

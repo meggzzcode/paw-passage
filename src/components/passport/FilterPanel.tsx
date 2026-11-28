@@ -213,8 +213,8 @@ export function FilterPanel({
             onChange={(v) => onChange(set(filters, "novelty", v))}
           />
           <Choice
-            legend="Favorites"
-            options={[ANY, { value: true, label: "Favorites only" }]}
+            legend="Loved adventures"
+            options={[ANY, { value: true, label: "Loved only" }]}
             value={filters.favoritesOnly ? true : undefined}
             onChange={(v) => onChange(set(filters, "favoritesOnly", v))}
           />
@@ -248,7 +248,7 @@ export function FilterPanel({
             const clean = name.trim().slice(0, 60);
             if (!clean) return;
             onSaveSmart(clean, filters);
-            setSaved(`Saved “${clean}” to My Collections.`);
+            setSaved(`Saved “${clean}” to My lists.`);
             setName("");
             setNaming(false);
           }}

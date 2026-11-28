@@ -5,6 +5,9 @@
 :is(
   .pp-faq summary,
   .pa-fold > summary,
+  .ix-fold > summary,
+  .pv8-sec > summary,
+  .pk-more > summary,
   .pa-gtk > summary,
   .ux-more > summary,
   .ux-code > summary,
@@ -31,6 +34,9 @@
 :is(
   .pp-faq summary,
   .pa-fold > summary,
+  .ix-fold > summary,
+  .pv8-sec > summary,
+  .pk-more > summary,
   .pa-gtk > summary,
   .ux-more > summary,
   .ux-code > summary,
@@ -48,6 +54,9 @@
 :is(
   .pp-faq summary,
   .pa-fold > summary,
+  .ix-fold > summary,
+  .pv8-sec > summary,
+  .pk-more > summary,
   .pa-gtk > summary,
   .ux-more > summary,
   .ux-code > summary,
@@ -65,6 +74,9 @@
 :is(
   .pp-faq summary,
   .pa-fold > summary,
+  .ix-fold > summary,
+  .pv8-sec > summary,
+  .pk-more > summary,
   .pa-gtk > summary,
   .ux-more > summary,
   .ux-code > summary,
@@ -93,6 +105,9 @@
 :is(
   .pp-faq details[open] > summary,
   .pa-fold[open] > summary,
+  .ix-fold[open] > summary,
+  .pv8-sec[open] > summary,
+  .pk-more[open] > summary,
   .pa-gtk[open] > summary,
   .ux-more[open] > summary,
   .ux-code[open] > summary,
@@ -110,6 +125,9 @@
 :is(
   .pp-faq summary,
   .pa-fold > summary,
+  .ix-fold > summary,
+  .pv8-sec > summary,
+  .pk-more > summary,
   .pa-gtk > summary,
   .ux-more > summary,
   .ux-code > summary,
@@ -122,6 +140,9 @@
 :is(
   .pp-faq summary,
   .pa-fold > summary,
+  .ix-fold > summary,
+  .pv8-sec > summary,
+  .pk-more > summary,
   .pa-gtk > summary,
   .ux-more > summary,
   .ux-code > summary,
@@ -173,4 +194,29 @@
 }
 .pa-panel .pp-faq details {
   padding: 0;
+}
+
+/* Account menu: open button reads as pressed, destructive item is visibly different, focus is always visible. */
+.pp-more-btn[aria-expanded="true"] {
+  background: var(--pp-paper-2);
+}
+.pp-more-btn:focus-visible,
+.pp-more-link:focus-visible {
+  outline: 3px solid var(--pp-focus, currentColor);
+  outline-offset: -3px;
+}
+.pp-account-link[data-danger="true"] {
+  border-top: 1.5px solid var(--pp-hairline);
+  margin-top: 0.25rem;
+  color: var(--pp-red);
+}
+.pp-account-link[data-danger="true"] > span {
+  font-weight: 700;
+}
+.pp-account-link[data-danger="true"] small {
+  color: var(--pp-muted);
+}
+.pp-sheetlink[data-danger="true"] {
+  color: var(--pp-red);
+  font-weight: 700;
 }

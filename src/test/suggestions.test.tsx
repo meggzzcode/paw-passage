@@ -241,7 +241,7 @@ describe("Smart collection picks", () => {
       adv("adv-sen111", "Senior Quick", { lifeStages: ["senior"], minutesMin: 5, minutesMax: 5 }),
     ];
     await show(lib);
-    const sec = screen.getByRole("region", { name: "From your collection Quick Wins" });
+    const sec = screen.getByRole("region", { name: "From your list Quick Wins" });
     fireEvent.click(within(sec).getByRole("button", { name: "Scratch or tap to reveal." }));
     expect(within(sec).getByText("Quick Thing")).toBeInTheDocument();
     fireEvent.click(within(sec).getByRole("button", { name: "Try another" }));
@@ -250,7 +250,7 @@ describe("Smart collection picks", () => {
   });
   it("shows nothing for visitors without smart collections", async () => {
     await show([FREE1]);
-    expect(screen.queryByRole("region", { name: /From your collection/ })).toBeNull();
+    expect(screen.queryByRole("region", { name: /From your list/ })).toBeNull();
   });
 });
 

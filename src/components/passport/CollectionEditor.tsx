@@ -312,7 +312,7 @@ function SmartFilterEditor({
           checked={draft.favoritesOnly === true}
           onChange={(e) => set("favoritesOnly", e.target.checked ? true : undefined)}
         />
-        Favorites only
+        Loved only
       </label>
       <div className="pa-row">
         <button type="submit" className="pp-btn pp-btn-primary">

@@ -204,16 +204,16 @@ describe("Save for later", () => {
   it("a saved unrevealed mystery says where it went, is never done, and keeps its id", () => {
     render(<MysteryCard a={A} onReveal={() => {}} />);
     fireEvent.click(screen.getByRole("button", { name: "Save for later" }));
-    expect(screen.getByRole("status").textContent).toMatch(/Our bucket list/);
+    expect(screen.getByRole("status").textContent).toMatch(/Saved adventures/);
     expect(screen.getByRole("status").textContent).toMatch(/Saved/);
-    expect(screen.getByRole("button", { name: "Saved for later ✓" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Saved for later" })).toBeTruthy();
     const s = getSave();
     expect(members(s.saved)).toEqual([A.id]);
     expect(members(s.done)).toEqual([]);
     expect(Object.keys(s.collections)).toEqual([]);
     expect(isSavedMystery(A.id)).toBe(true);
     // unsaving clears it
-    fireEvent.click(screen.getByRole("button", { name: "Saved for later ✓" }));
+    fireEvent.click(screen.getByRole("button", { name: "Saved for later" }));
     expect(isSavedMystery(A.id)).toBe(false);
     expect(members(getSave().saved)).toEqual([]);
   });

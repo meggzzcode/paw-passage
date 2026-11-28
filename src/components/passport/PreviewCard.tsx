@@ -7,6 +7,7 @@ import { has } from "@/passport/progress";
 import { usePassport } from "@/passport/usePassport";
 import { PreviewArt } from "./PreviewArt";
 import { flow } from "./flow-events";
+import { SaveLabel } from "./SaveForLater";
 import {
   costText,
   effortChips,
@@ -76,7 +77,7 @@ export function PreviewCard({ item }: { item: PreviewItem }) {
               }
             }}
           >
-            {saved ? "Saved for later ✓" : "Save for later"}
+            <SaveLabel saved={saved} />
           </button>
         </div>
         {saved && said && (

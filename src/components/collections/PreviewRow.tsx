@@ -2,6 +2,7 @@
 // bookmark. Only allowlisted preview fields are used; never instructions or anything about how the adventure works.
 import type { PreviewItem } from "@/lib/previews";
 import { flow } from "@/components/passport/flow-events";
+import { SaveLabel } from "@/components/passport/SaveForLater";
 import { costText, settingText, timeText } from "@/components/passport/labels";
 import { bookmarkPreview, unbookmarkPreview } from "@/passport/local-store";
 import { has } from "@/passport/progress";
@@ -39,7 +40,7 @@ export function PreviewRow({ item, accent }: { item: PreviewItem; accent: Collec
           }
         }}
       >
-        {saved ? "Saved for later ✓" : "Save for later"}
+        <SaveLabel saved={saved} />
       </button>
     </li>
   );

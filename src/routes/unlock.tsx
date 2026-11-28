@@ -61,7 +61,7 @@ const BENEFITS: readonly (readonly [string, string])[] = [
     "Personalized keepsakes",
     "Make a postcard, magazine cover or trading card from your dog's photo, on your device.",
   ],
-  ["Save and plan", "Save favorites, build your own collections and plan an outing."],
+  ["Save and plan", "Save adventures, build your own lists and plan an outing."],
 ];
 
 function Unlock() {

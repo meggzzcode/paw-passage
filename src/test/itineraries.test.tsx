@@ -87,7 +87,7 @@ describe("itineraries UI", () => {
     expect(container.innerHTML).not.toMatch(/adv-[a-z0-9]{6}/);
   });
 
-  it("entitled: view, save as a collection once, and plan an adventure that suits", () => {
+  it("entitled: view, save as a list once, and plan an adventure that suits", () => {
     ent.status = "entitled";
     ent.premium = synthetic;
     render(<Itineraries />);
@@ -96,11 +96,11 @@ describe("itineraries UI", () => {
     fireEvent.click(within(card).getByRole("button", { name: "View the combination" }));
     expect(within(card).getAllByRole("listitem")).toHaveLength(it.ids.length);
 
-    fireEvent.click(within(card).getByRole("button", { name: "Save as a collection" }));
+    fireEvent.click(within(card).getByRole("button", { name: "Save as a list" }));
     const mine = listCollections(getSave());
     expect(mine).toHaveLength(1);
     expect(mine[0]).toMatchObject({ kind: "handpicked", name: it.title });
-    expect(within(card).getByRole("button", { name: /Saved as a collection/ })).toBeDisabled();
+    expect(within(card).getByRole("button", { name: /Saved as a list/ })).toBeDisabled();
     expect(listCollections(getSave())).toHaveLength(1);
 
     fireEvent.click(within(card).getAllByRole("button", { name: /^Plan it/ })[0]!);

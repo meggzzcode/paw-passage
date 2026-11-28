@@ -26,13 +26,45 @@
   margin: 1rem 0;
   max-width: 22rem;
 }
-.ins-fig svg {
-  display: block;
-  width: 100%;
-  height: auto;
+.ins-look {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.25rem;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  list-style: none;
   border: 1.5px solid var(--pp-line);
   border-radius: var(--pp-radius);
   background: var(--pp-card);
+}
+.ins-look li {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.ins-look-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+}
+.ins-look-icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.75rem;
+  background: var(--pp-paper-2);
+  color: var(--pp-ink);
+  flex: none;
+}
+.ins-look-next {
+  color: var(--pp-muted);
+}
+.ins-appicon {
+  border-radius: 14px;
+  flex: none;
 }
 .ins-fig figcaption {
   font-size: 0.85rem;

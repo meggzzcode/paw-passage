@@ -1,5 +1,6 @@
 // Early-tester notes. Renders NOTHING until the owner adds an approved entry in src/config/testimonials.ts: no filler,
 // no invented quotes, no counts. Each note shows how the person is connected to us, and stars appear only when supplied.
+import { Star } from "lucide-react";
 import { Container } from "@/components/shell/Container";
 import { BRAND } from "@/config/brand";
 import { EARLY_TESTERS, type EarlyTester } from "@/config/testimonials";
@@ -38,11 +39,18 @@ export function EarlyTesters({
               {typeof e.rating === "number" && e.rating >= 1 && e.rating <= 5 && (
                 <p
                   className="pp-testers-stars"
+                  style={{ display: "flex", gap: "0.15rem" }}
                   role="img"
                   aria-label={`${e.rating} out of 5 stars`}
                 >
-                  {"★".repeat(e.rating)}
-                  <span aria-hidden="true">{"☆".repeat(5 - e.rating)}</span>
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <Star
+                      key={n}
+                      size={16}
+                      aria-hidden="true"
+                      fill={n <= (e.rating ?? 0) ? "currentColor" : "none"}
+                    />
+                  ))}
                 </p>
               )}
               <blockquote>{e.quote}</blockquote>

@@ -40,11 +40,12 @@
   rotate: 3deg;
 }
 
-/* Chapter rows: obviously interactive, chevron down closed / up open. */
+/* Chapter rows: obviously interactive. The chevron comes from the shared rule in interactions.css. */
 .pv8-page .pv8-sec {
   box-shadow: 0 1px 0 var(--pp-hairline);
 }
 .pv8-page .pv8-sum {
+  min-height: 56px;
   margin: 0 -1rem;
   padding: 0.5rem 1rem;
   border-radius: var(--pp-radius);
@@ -52,21 +53,6 @@
 }
 .pv8-page .pv8-sum:hover {
   background: color-mix(in oklab, var(--pp-ochre) 14%, transparent);
-}
-.pv8-page .pv8-chev {
-  display: inline-grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border: 0;
-  border-radius: 50%;
-  rotate: none;
-  background: color-mix(in oklab, var(--pp-ochre) 40%, var(--pp-card));
-  color: var(--pp-ink);
-  transition: rotate 0.15s;
-}
-.pv8-page .pv8-sec[open] .pv8-chev {
-  rotate: 180deg;
 }
 .pv11-flip {
   rotate: 180deg;

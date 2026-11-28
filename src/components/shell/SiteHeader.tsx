@@ -61,11 +61,16 @@ function MoreMenu() {
 function AccountMenu() {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const btnRef = useRef<HTMLButtonElement>(null);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      btnRef.current?.focus();
+    };
     const onDown = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     };
@@ -79,9 +84,11 @@ function AccountMenu() {
   return (
     <div className="pp-more pp-account" ref={ref}>
       <button
+        ref={btnRef}
         type="button"
         className="pp-navlink pp-more-btn"
         aria-expanded={open}
+        aria-haspopup="true"
         aria-controls="account-nav"
         onClick={() => setOpen((v) => !v)}
       >
@@ -99,6 +106,7 @@ function AccountMenu() {
               <AppLink
                 {...linkProps(n)}
                 className="pp-more-link pp-account-link"
+                data-danger={n.danger ? "true" : undefined}
                 onClick={() => setOpen(false)}
               >
                 <span>{n.label}</span>

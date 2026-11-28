@@ -103,7 +103,7 @@ describe("previews page", () => {
     expect(
       screen.getByText(
         new RegExp(
-          `3 hand-picked previews from a larger collection of 100\\+ adventures across ${allCollections.length} collections`,
+          `3 selected previews from a larger collection of 100\\+ adventures across ${allCollections.length} collections`,
         ),
       ),
     ).toBeInTheDocument();
@@ -115,7 +115,7 @@ describe("previews page", () => {
     state.data = { items: [A], total: 0, collections: 0 };
     await renderUi(<PreviewsPage />);
     expect(
-      screen.getByText(/A hand-picked selection from a larger collection/),
+      screen.getByText(/A selection of previews from a larger collection/),
     ).toBeInTheDocument();
     expect(screen.queryByText(/larger collection of \d/)).toBeNull();
   });

@@ -1,6 +1,7 @@
 // Plan an adventure: pick a date and time, get a calendar file, and (for paying customers who turned them on) a
 // Paws & Passage reminder. Scheduling again edits the same plan, so reminders never duplicate.
 import { useId, useState } from "react";
+import { CalendarPlus, ChevronDown, ChevronUp } from "lucide-react";
 import { site } from "@/config/site";
 import type { Adventure } from "@/passport/schema";
 import { useEntitlement } from "@/passport/useEntitlement";
@@ -102,7 +103,13 @@ export function ScheduleAdventure({ a }: { a: Adventure }) {
         aria-controls={id}
         onClick={() => setOpen((v) => !v)}
       >
+        <CalendarPlus size={18} aria-hidden="true" />
         {entitled ? (existing ? "Reschedule adventure" : "Schedule adventure") : "Add to calendar"}
+        {open ? (
+          <ChevronUp size={18} aria-hidden="true" />
+        ) : (
+          <ChevronDown size={18} aria-hidden="true" />
+        )}
       </button>
       {open && (
         <form

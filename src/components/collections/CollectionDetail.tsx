@@ -1,17 +1,13 @@
 // One collection. Entitled visitors: the adventures that suit their dog, with save and open (plan) actions.
 // Everyone else: the public preview cards only, with ONE section-level invitation and a relevant intro-quiz link.
 import { useEffect, useState } from "react";
+import { ArrowLeft } from "lucide-react";
 import type { Collection } from "@/passport/content";
 import { AppLink } from "@/components/shell/AppLink";
 import { Button } from "@/components/shell/Button";
 import { flow } from "@/components/passport/flow-events";
 import { AdventureRow, useAccessLibrary } from "@/components/passport/collections-shared";
-import {
-  SAVE_LABEL,
-  SAVED_LABEL,
-  SAVED_WHERE,
-  UNSAVED_NOTE,
-} from "@/components/passport/SaveForLater";
+import { SaveLabel, SAVED_WHERE, UNSAVED_NOTE } from "@/components/passport/SaveForLater";
 import { usePreviews } from "@/lib/usePreviews";
 import { PREVIEWS_ERROR_COPY } from "@/components/passport/PreviewsNotice";
 import { discoverHref } from "@/passport/journal-context";
@@ -31,7 +27,8 @@ function Header({ c }: { c: Collection }) {
     <>
       <p className="co-crumbs">
         <AppLink to="/collections" className="pa-linkbtn">
-          ← All collections
+          <ArrowLeft size={16} aria-hidden="true" style={{ verticalAlign: "-0.15em" }} /> All
+          collections
         </AppLink>
         {w && (
           <>
@@ -198,7 +195,7 @@ function FullCollection({ c }: { c: Collection }) {
                         setSaveNote(saved ? UNSAVED_NOTE : SAVED_WHERE);
                       }}
                     >
-                      {saved ? SAVED_LABEL : SAVE_LABEL}
+                      <SaveLabel saved={saved} />
                       <span className="sr-only"> {a.title}</span>
                     </button>
                   }

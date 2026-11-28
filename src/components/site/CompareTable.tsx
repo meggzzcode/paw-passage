@@ -36,9 +36,9 @@ const ROWS: readonly { id: string; label: string; free: Cell; full: Cell }[] = [
   },
   {
     id: "lists",
-    label: "Favorites and your own collections",
+    label: "Saved adventures and your own lists",
     free: { yes: false, text: "Bookmark previews on this device" },
-    full: { yes: true, text: "Save favorites and build your own collections" },
+    full: { yes: true, text: "Save adventures for later and build your own lists" },
   },
   {
     id: "stamps",

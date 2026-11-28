@@ -406,14 +406,14 @@ export function PostmarkRing({ id, ink }: { id: string; ink: string }) {
       <circle r="12.5" strokeWidth="0.9" />
       <Paw x={0} y={-5} s={0.3} fill={ink} />
       <text
-        y="8"
+        y="7.5"
         textAnchor="middle"
-        fontSize="5.5"
+        fontSize="3.6"
         fontWeight="700"
         fontFamily={SERIF}
         fill={ink}
         stroke="none"
-        letterSpacing="0.6"
+        letterSpacing="0.3"
       >
         VISITED
       </text>

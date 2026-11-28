@@ -48,6 +48,7 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
                 key={n.label}
                 {...linkProps(n)}
                 className="pp-sheetlink pp-sheetlink-quiet"
+                data-danger={n.danger ? "true" : undefined}
                 onClick={onClose}
               >
                 {n.label}

@@ -49,3 +49,22 @@ golden retriever in a forest) were removed from the repository.
 Guide photos are licensed from Unsplash (Unsplash License); see /editorial-standards. They are not part of this file's scope.
 Stamp and badge artwork: original SVG in this repo. `public/demo/*.webp` (5) are screenshots of the app, not photographs
 of dogs. `public/journal/*.webp` and `public/share/*.jpg` are guide photos (Unsplash License) and are not keepsake sources.
+
+## Gear hub hero (V11)
+
+`src/components/gear/GearHero.tsx` now shows three existing editorial photographs from `src/lib/images.ts`
+(`gear-car-safety`, `gear-portable-fence`, `gear-first-aid`; Unsplash License, shown for illustration only, never as
+customers) in place of the earlier line-icon tile composition. No new image files were added.
+
+## Install guide (V11)
+
+The geometric phone/browser drawings were removed. The steps now use the real glyphs the browser shows (lucide Share,
+SquarePlus, EllipsisVertical, Download, Monitor icons, ISC licence) beside the written steps, and the real app icon
+`public/icons/icon-192.png` (our own brand asset). Real browser screenshots were not captured: the install menus are
+operating-system and browser chrome that headless Chromium cannot show, and screenshots of other vendors' interfaces
+would not match the reader's device.
+
+## Free adventure card (V11)
+
+The cartoon ribbon bow was removed. The card keeps its existing photograph (`src/assets/concept/*.jpg`, already approved)
+with a lucide Gift badge.

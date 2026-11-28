@@ -34,7 +34,7 @@ describe("auto-updating lists", () => {
       "Rainy Days",
       "Adventures Under $10",
       "Gentle Golden Days",
-      "Our Weekend Bucket List",
+      "New Weekend Adventures",
       "Five-Minute Adventures",
       "No-Car Adventures",
     ])

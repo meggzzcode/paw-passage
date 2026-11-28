@@ -224,7 +224,7 @@ describe("discover: surprise me", () => {
     fireEvent.change(select, { target: { value: "done" } });
     expect(library.find((x) => x.clue === clueOf())?.id).toBe(did.id);
     fireEvent.change(select, { target: { value: "custom" } });
-    expect(screen.getByText(/no collections of your own yet/i)).toBeInTheDocument();
+    expect(screen.getByText(/no lists of your own yet/i)).toBeInTheDocument();
     fireEvent.change(select, { target: { value: "curated" } });
     expect(screen.getByLabelText("Which collection")).toBeInTheDocument();
     expect(screen.getByRole("option", { name: "All suitable adventures" })).toBeInTheDocument();
@@ -308,7 +308,7 @@ describe("discover: completion and cards", () => {
     expect(within(card).getByRole("button", { name: /Save for later/ })).toBeInTheDocument();
     // Overlapping buttons are gone: no separate Liked, no loose Favorite or Save until More is opened.
     expect(within(card).queryByRole("button", { name: "Liked" })).toBeNull();
-    expect(within(card).queryByRole("button", { name: /Favorite/ })).toBeNull();
+    expect(within(card).queryByRole("button", { name: /Love this|Loved/ })).toBeNull();
   });
 
   it("records not-for-us, merges liked into the heart, and offers collections", () => {
@@ -318,7 +318,7 @@ describe("discover: completion and cards", () => {
       (x) => x.title === within(card).getAllByRole("heading")[0]!.textContent,
     )!.id;
     openMore(card);
-    fireEvent.click(within(card).getByRole("button", { name: /Favorite/ }));
+    fireEvent.click(within(card).getByRole("button", { name: /Love this|Loved/ }));
     expect(getSave().feedback[id]?.value).toBe("liked");
     expect(has(getSave().favorites, id)).toBe(true);
     fireEvent.click(within(card).getByRole("button", { name: "Not for us" }));

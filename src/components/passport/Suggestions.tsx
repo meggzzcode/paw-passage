@@ -340,7 +340,7 @@ export function Suggestions({
       </Panel>
 
       {smart.map((c) => (
-        <Panel key={c.id} id={`sg-coll-${c.id}`} title={`From your collection ${c.name}`}>
+        <Panel key={c.id} id={`sg-coll-${c.id}`} title={`From your list ${c.name}`}>
           <PickSlot
             source="collection"
             resetKey={c.id}
@@ -356,7 +356,7 @@ export function Suggestions({
               )
             }
             dogName={dogName}
-            emptyText="Nothing in this collection suits your answers and is still new."
+            emptyText="Nothing in this list suits your answers and is still new."
           />
         </Panel>
       ))}

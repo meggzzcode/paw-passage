@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Check, Heart } from "lucide-react";
 import { RevealSurface, wasRevealed } from "./RevealSurface";
-import { SAVE_LABEL, SAVED_LABEL, useSaveForLater } from "./SaveForLater";
+import { SaveLabel, useSaveForLater } from "./SaveForLater";
 import { ScheduleAdventure } from "./ScheduleAdventure";
 import type { Adventure } from "@/passport/schema";
 import {
@@ -107,7 +108,7 @@ export function MysteryCard({
           </button>
         )}
         <button type="button" className="pp-btn pp-btn-ghost" aria-pressed={later} onClick={toggle}>
-          {later ? SAVED_LABEL : SAVE_LABEL}
+          <SaveLabel saved={later} />
         </button>
       </div>
       <p className="pd-status" role="status">
@@ -268,7 +269,7 @@ export function AdventureCard({
         toggleSaved();
       }}
     >
-      {later ? SAVED_LABEL : SAVE_LABEL}
+      <SaveLabel saved={later} />
     </button>
   );
 
@@ -282,7 +283,12 @@ export function AdventureCard({
       </div>
       {(done || repeats > 0) && (
         <p className="pd-types">
-          {done && <span className="pd-done">✓ Done together</span>}
+          {done && (
+            <span className="pd-done">
+              <Check size={16} aria-hidden="true" style={{ verticalAlign: "-0.15em" }} /> Done
+              together
+            </span>
+          )}
           {repeats > 0 && <span>Repeated {repeats}×</span>}
         </p>
       )}
@@ -454,7 +460,13 @@ export function AdventureCard({
           aria-pressed={fav}
           onClick={toggleHeart}
         >
-          {fav ? "♥ Favorite" : "♡ Favorite"}
+          <Heart
+            size={18}
+            aria-hidden="true"
+            fill={fav ? "currentColor" : "none"}
+            style={{ verticalAlign: "-0.2em", marginRight: "0.4rem" }}
+          />
+          {fav ? "Loved" : "Love this"}
         </button>
         <button
           type="button"

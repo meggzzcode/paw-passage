@@ -82,3 +82,115 @@ Concrete A changes: restore page copy that points to Gumroad's "Find your downlo
 ## Open verification items
 
 Read Gumroad's official API page in a browser for `resend_receipt` and the lookup form behaviour; confirm credit use, rate limits, session lifetime, magic link and GDPR terms with Netlify support or the registration-login and use-in-functions pages before any reconsideration.
+
+---
+
+## Addendum (2026-11-28): "verify purchase once, then sign in with email" assessment
+
+Assessment only, no code changed. Sources: the passport server files (session.ts, store.ts, api.ts, provider.ts, config.ts, kv.ts, netlify.ts), the client files (premium-client.ts, device-owner.ts, AccessForms.tsx), docs/SECURITY-REVIEW.md row 4b, and the Netlify pages cited below. UNVERIFIED means no official page I could read states it.
+
+### Owner position and where the earlier text was too strong
+
+The sentence "little customer benefit" is withdrawn for one case: a customer on a new device, or after the 30-day cookie lapses, who has lost the receipt. Today they need the code again. A one-time link from a purchase to an email they control removes that. The earlier cost and risk findings stand, but the design below is narrower than "Netlify Identity for sign-in" and avoids most of them.
+
+### (a) Is purchase-to-email linking feasible without migrating data? Yes.
+
+Today: `customers-<env>` holds `customer/<cus>` (record with entitlement, sealed code, save) and `purchase/<hash>` -> `{cus}`; sessions are stateless cookies naming only `cus`; `activate()` is the single place that turns a verified purchase into a customer. Nothing in a record needs to change.
+
+**New keys (additive, same store, no existing record rewritten):**
+
+- `identity/<H(email)>` -> `{v:1, cus, linkedAt, label}` where `H` is an HMAC of the lower-cased, trimmed email with its own derived key (as `purchaseRefHash` does). Created with `onlyIfNew`, so one email maps to at most one customer even under a race. `label` is a masked display string such as `j***@gmail.com`; the plain email is never stored.
+- `links/<cus>` -> `{v:1, ids:[H...]}` (cap 3), so the account page can list and remove them and `remove()` can delete them. Kept out of `CustomerRecord` on purpose.
+- `challenge/<H(email)>` -> `{codeHash, purpose, cus?, exp, attempts}`, short-lived, compare-and-set (existing `KV.update`), deleted on success.
+- Key on the email hash, not on a provider's user id. Then any proof-of-email mechanism (own code, Identity, anything later) maps to the same `identity/` records, which is the main lock-in defence.
+
+**Linking flow (one time, needs an existing code session):**
+
+1. Customer activates or restores with the purchase code as today (Gumroad verified, entitlement `active`).
+2. In Account: "Add an email for easier sign-in". `POST /api/identity/link/start {email}` (session + CSRF + same-origin; refused unless entitlement is active) emails a one-time code to that address.
+3. `POST /api/identity/link/confirm {code}` checks the code against the stored hash, then writes `identity/<H>` and `links/<cus>`. The email is chosen by the customer and proven by mailbox control; the purchase email is never consulted and never trusted.
+
+**Later sign-in:**
+
+1. `POST /api/identity/signin/start {email}` always answers the same generic 200 (no account enumeration); it sends a code only if `identity/<H>` exists.
+2. `POST /api/identity/signin/confirm {email, code}` mints the same `pp_session` cookie and the same response body as `access()` (csrf, owner tag, save). The entitlement is read from the customer record and re-verified with Gumroad on the existing 24h schedule, so an email session is never stronger than the code that created the link. Premium is still returned only by `/api/premium/adventures` after `freshEntitlement`.
+
+**Management:** `GET /api/identity` (masked list), `POST /api/identity/unlink {id}`, plus delete-account and export extended to cover `links/` and `identity/`. In total 6 new routes, all inside the existing routes table in api.ts; the `/api/identity/*` paths need the stricter access limiter (today only paths starting `/api/access/` get it).
+
+**Conflict cases:**
+
+| Case                                                       | Behaviour                                                                                                                                                                                                                        |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Email already linked to another customer                   | Refuse with a generic "already linked to another passport"; the customer restores with their code instead. Never merge two customers.                                                                                            |
+| Code already linked to an email                            | Allowed: add up to 3 emails; each email belongs to exactly one customer.                                                                                                                                                         |
+| Customer has two emails (work and home)                    | Both map to the same `cus`; either signs in.                                                                                                                                                                                     |
+| Same purchase, activated on a second device before linking | Same `cus` already (purchase hash), so linking is idempotent.                                                                                                                                                                    |
+| Refund, dispute or revocation                              | Sign-in still authenticates and the account page shows the existing revoked wording; no premium. Link is kept (progress and re-purchase continuity). Linking a new email is refused unless active. Delete-account removes links. |
+| Email typed with a typo that someone else owns             | The code goes to the wrong mailbox; the owner cannot confirm, nothing is written.                                                                                                                                                |
+| Someone holds a leaked code                                | Equivalent to today: the code already grants access, and the receipt with the code sits in the same mailbox. Mitigation: visible masked list, unlink, and a sign-out-everywhere epoch (below).                                   |
+| Shared device                                              | Sign-in mints the same customer id, so the existing owner tag and "Start fresh / Keep local only" choice apply unchanged.                                                                                                        |
+
+**26-scenario matrix impact:** the matrix covers entry by activation and by Restore. Email sign-in is a third entry path, so rerun the whole matrix unchanged and add roughly 10 checks: B signs in by email on A's device (conflict must appear, no upload of A's data), A returns by email (normal resync), unlinked email (generic answer, no session), refunded customer by email (authenticated, not entitled, no library), unlink then sign-in fails, wrong and expired code, attempt lockout, race linking one email to two customers, delete-account clears links. No existing scenario should change.
+
+### (b) Genuine blockers versus convenience
+
+**Genuine (need an owner decision or cannot be engineered away):**
+
+1. **There is no email sender anywhere in the stack.** package.json has no email dependency; docs/EMAIL-NUDGES.md chose Gumroad workflows and explicitly rejected an own backend; Gumroad sends only its receipt. So any email sign-in needs either a new sending service (even a free one adds a processor, DNS records for SPF/DKIM, and a rate cap; the Resend figures recorded in EMAIL-NUDGES.md, 100 per day on the free transactional tier, are from 2026-11-26 and not re-checked) or Netlify Identity's built-in sender. Both conflict with "no new service" until approved.
+2. **Netlify Identity cannot do the passwordless version.** The pages read document email and password signup, external OAuth providers, recovery and invite. Magic link or one-time code is not documented (UNVERIFIED, treat as unavailable). With Identity the customer would create a password held by Netlify (not by us, so the rule is technically met), and the confirm and recovery emails come from `no-reply@netlify.com` in Netlify's wording; custom sender and templates need Pro (paid, not approved).
+3. **Unverifiable platform behaviour for Identity:** credit use by Identity or its emails (not on the plans page or the credit FAQ), JWT and refresh lifetime (`nf_jwt` and `nf_refresh` are named, no lifetimes), rate limits beyond the email ones below, data location and GDPR terms, TanStack Start guidance (not stated; our API is a plain Netlify Function, so the documented `getUser()` in Functions would apply, but that is an inference), and export of the user list (not documented).
+4. **Lock-in:** an Identity user store lives only in Netlify's dashboard-configured service. Mitigated only if our mapping is keyed on the email hash, as above.
+5. **Persistent abuse limits are required for any own-code design.** The current limiter is in-memory per function instance (limits.ts says so). That is acceptable for license-code guessing but not for a six-digit email code or for mail-bombing a third party. Attempt counters and per-email send counters must live in Blobs with compare-and-set. This is feasible with the existing `KV` interface, but it is real security work, not wording.
+6. **New personal data:** hashed emails plus transient plain emails at send time. privacy.tsx, CUSTOMER-DATA.md, export and delete need updating, and the owner must accept the processor.
+
+**Convenience (effort, not risk):** new routes and limiter rule; a Link card in Account and an "Email sign-in" option on the restore page; challenge store and code format; masked list UI; test harness additions; Identity cannot run under `netlify dev` (documented), so Identity code could be tested only on deploy previews, whereas the own-code design runs under the existing MemoryKV tests; copy and policy edits.
+
+### (c) Netlify Identity facts read from official pages (2026-11-28)
+
+| Topic                       | Result                                                                                                                                                                                                                                                    |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cost                        | "Included at no additional cost on all credit-based plans and Enterprise plans"; unlimited active users.                                                                                                                                                  |
+| Credit use                  | Not stated on the plans page or in the credit-based billing FAQ (UNVERIFIED). The FAQ lists only deploys, AI inference, compute, bandwidth, requests; forms submissions are free.                                                                         |
+| Magic link or one-time code | Not documented. Email and password plus OAuth only.                                                                                                                                                                                                       |
+| Email sender                | `no-reply@netlify.com` by default; custom sender (SMTP) and custom templates need Pro or higher.                                                                                                                                                          |
+| Email limits                | Confirmation: at most 3 per address per 24h (aliases such as `+test` share the limit) and at least 15 minutes between sends. Recovery: at most 1 per 15 minutes per user, returns 429. No overall volume figure or deliverability statement (UNVERIFIED). |
+| Session or JWT lifetime     | Cookies `nf_jwt` and `nf_refresh` and `refreshSession()` are named; lifetimes not stated (UNVERIFIED).                                                                                                                                                    |
+| Local dev                   | "Identity does not run under `netlify dev`." Test on a deploy.                                                                                                                                                                                            |
+| Server use                  | `getUser()` works in Netlify Functions and Edge Functions; login, signup and logout endpoints need CSRF protection.                                                                                                                                       |
+| Data location, GDPR, export | Not stated (UNVERIFIED).                                                                                                                                                                                                                                  |
+
+**Cheapest alternative without a new vendor:** none exists that gives email sign-in. The only no-new-vendor email path is Identity's built-in sender, which brings passwords and the unverified items above. The own one-time-code design needs a sender, so it needs one approval decision. The free, vendor-free improvement is the existing Gumroad lookup, which emails the receipt (with the code) to the buyer and sends nothing from our side.
+
+### (d) Session semantics, confirmed from code
+
+- **Fixed, not sliding.** `signSession` sets `exp = now + 30 days` and it is called only in `access()` (activate and restore). `GET /api/session` returns `expiresAt` but never re-issues the cookie. Nothing renews it.
+- **Cookie:** `pp_session=<payload>.<hmac>; Path=/; Max-Age=<remaining>; HttpOnly; Secure; SameSite=Lax`. Payload `{v:1, cus, exp}` only. CSRF token = HMAC of `cus|exp`, derived from the session; state changes also need a same-origin check.
+- **24h re-check:** `freshEntitlement` re-verifies with Gumroad when the stored `lastVerifiedAt` is over 24h old and the request is `/api/session`, premium, or push. `unavailable` changes nothing. A refund, dispute or revoke flips the status and deletes push data; the session cookie itself stays valid and the customer sees the revoked message.
+- **On expiry:** the next `/api/session` returns 401 and clears the cookie; the client treats 401 as free, clears the account flag and empties the premium library from memory. Local progress is untouched. I found no dedicated "your session ended" message in premium-client.ts; the customer simply sees the free passport. Only the activation confirmation tells them it lasts "about 30 days" and to Restore with the same code.
+- **Stateless limits:** no sign-out-everywhere, no remote revocation. Sign-out clears this device's cookie only.
+
+**Is 90-day sliding proportionate?** The shared-device protections (owner tag, Start fresh, Sign out and clear) protect local data, not the cookie, so a longer cookie does lengthen how long the next person on an unattended device keeps premium access. Refunds are not extended, because entitlement is re-checked every 24h independent of the cookie.
+
+Recommendation: 30 days sliding with an absolute cap of 90 days (renew when under half remains), plus a clear "your session ended, restore" message, and an optional "this is a shared device" tick at sign-in that issues a session cookie with no Max-Age. Go to 90-day sliding only together with a per-customer `sessionEpoch` (optional field, absent means 0, carried in the cookie) so Account can offer "sign out everywhere". Convenience note: CSRF is derived from `exp`, so renewal changes the token; open tabs need `refreshCsrf()` (already present). Old `v:1` cookies must keep verifying. Sliding also smooths the "everyone who bought on launch day expires the same day" email spike that would hit any capped sender.
+
+### (e) Gumroad official customer-facing recovery
+
+The official help pages (gumroad.com/help/article/76-license-keys, /199-how-do-i-access-my-purchase, /78-my-customer-did-not-receive-a-receipt) and gumroad.com/license-key-lookup render with script and returned only titles to my fetches, and help.gumroad.com redirects to gumroad.com/help. I could not read their text. A search summary of those pages (secondary, UNVERIFIED against the page text) says: the lookup page takes the purchase email or a PayPal invoice ID and emails the receipt with the license key to that address; check spam first; the key may show on the product page when signed in to the linked Gumroad account; otherwise contact Gumroad support; sellers can click "Resend receipt" in the customer record. Our existing `LostCodeHelp` copy already matches this. Do not add undocumented endpoints; the owner should read those pages once in a browser before any copy claims more.
+
+### Recommendation
+
+1. **Do now, no vendor, small:** the session changes in (d) (30-day sliding, 90-day cap, expiry message, shared-device tick) and keep Option A copy. About 1 to 1.5 days including tests and the matrix rerun.
+2. **Build the email link only if the owner approves one email sender.** Prefer the own one-time-code design keyed on `identity/<H(email)>` over Netlify Identity: passwordless (what the owner described), no Netlify password store, no lock-in, no dashboard-only setup, runs under existing local tests. Identity remains a fallback only if the owner refuses any sender and accepts passwords plus the unverified items. Effort for the own-code design: about 5 to 6 working days (server 2, UI 1.5, tests and matrix 1.5, policy and docs 0.5, sender and DNS setup by the owner 0.5). Identity: about 7 to 9 days plus unknowns. No storage migration in either case; rollback is deleting the `identity/`, `links/`, `challenge/` key prefixes and the routes.
+3. **Rules check:** verified email alone never creates premium (a mapping exists only after a Gumroad-verified code session, and entitlement is re-verified every 24h); purchase email is never used as proof; no password storage of ours; no recurring fee on free-tier sender volumes (UNVERIFIED until the chosen sender's current limits are read).
+
+### Risks
+
+Mailbox takeover equals code theft (same exposure as today because the receipt is in that mailbox); sender deliverability and rate cap; persistent throttling must be right; one more thing for support to explain; privacy copy and processor disclosure; refund and chargeback paths need the new tests.
+
+### Decisions the owner must make
+
+1. Approve one transactional email sender (named, free tier, DNS records on the domain), or choose Identity with passwords, or decline email sign-in.
+2. Session policy: 30 or 90 days sliding, absolute cap, and whether to add sign-out-everywhere.
+3. Maximum linked emails per customer (suggest 3) and whether a refunded customer may keep signing in (suggest yes, no premium).
+4. Whether the link prompt is shown at activation or only in Account.
+5. Privacy text and processor disclosure sign-off; read the Gumroad help pages in a browser.

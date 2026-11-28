@@ -6,8 +6,8 @@ import { pageHead } from "@/lib/seo";
 export const Route = createFileRoute("/collections/mine/$id")({
   head: () =>
     pageHead({
-      title: "My collection",
-      description: "One of your own adventure collections, stored on your device.",
+      title: "My list",
+      description: "One of your own adventure lists, stored on your device.",
       path: "/collections",
       noindex: true,
     }),

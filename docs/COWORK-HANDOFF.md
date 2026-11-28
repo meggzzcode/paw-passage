@@ -57,3 +57,8 @@ Canonical host (www or apex); the two flagged 301s (`docs/GOOGLE-SETUP.md` 2.3);
 - New docs: `docs/AUTH-DECISION.md` (Netlify Identity vs purchase-code vs own email-code linking; owner decision pending), `docs/CUSTOMER-DATA.md`.
 - After a preview exists: run the matrix and API probes on the real preview (function routing, headers, CSP and Blobs are untested locally), verify the Gumroad license-key lookup page by hand, and do real iPhone/Android checks.
 - Known open items: premium text exists in pre-f4d37a2 git history on origin (owner accepted; repo stays public until the owner makes it private); stateless-cookie sign-out semantics; remaining P3s listed in the evidence FINDINGS.
+
+### Preview build record (release candidate)
+
+- Netlify state reported by Cowork before this build: Auto Publishing locked, published deploy `main@6d80efb`, branch deploys limited to `claude/lucid-davinci-l2fixa`, credits 502 (plan 2.2 plus the 500 pack), auto recharge disabled. No pushes to `main`.
+- The preview should be built from the head of this branch. Code is unchanged since e40fe4d (docs-only commits after it). After the build: confirm the deploy commit, run the checks, record credits after, and stop builds again.

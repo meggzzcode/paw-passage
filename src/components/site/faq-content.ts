@@ -125,7 +125,7 @@ const BASE_FAQS: readonly Faq[] = [
     id: "recover",
     group: "buying",
     q: "What if I lose access or switch devices?",
-    a: "Your purchase code is the license key from your receipt email, sent by our checkout provider when you paid. On a new device, use Restore access and enter that code. If you cannot find it, search your inbox for that receipt, or use the checkout provider's license key lookup, which lets you look up your key. Keep the code somewhere safe, and never send it to anyone by email.",
+    a: "Your purchase code is the license key from your receipt email, sent by our checkout provider when you paid. On a new device, use Sign in and enter that code. If you cannot find it, search your inbox for that receipt, or use the checkout provider's license key lookup, which lets you look up your key. Keep the code somewhere safe, and never send it to anyone by email.",
   },
   {
     id: "promo-code",
@@ -161,7 +161,7 @@ const BASE_FAQS: readonly Faq[] = [
     id: "refund",
     group: "buying",
     q: "What is the refund policy?",
-    a: "Our checkout provider's terms govern the transaction and are shown on the checkout page before you pay. Our refund policy page describes our process; if the two differ, the provider's terms for your purchase apply. To ask, contact us with the email you bought with and the date; the refund goes through our checkout provider, to the way you paid. Full access then switches off within about a day, the free Passport stays, and your progress stays yours. If you were charged and cannot unlock, try Restore access first, then contact us. The refund policy page has the details.",
+    a: "Our checkout provider's terms govern the transaction and are shown on the checkout page before you pay. Our refund policy page describes our process; if the two differ, the provider's terms for your purchase apply. To ask, contact us with the email you bought with and the date; the refund goes through our checkout provider, to the way you paid. Full access then switches off within about a day, the free Passport stays, and your progress stays yours. If you were charged and cannot unlock, try signing in first, then contact us. The refund policy page has the details.",
   },
   {
     id: "contact",

@@ -50,14 +50,14 @@ describe("install guide", () => {
   it("covers each platform, labels illustrations and points to Restore access", () => {
     mm(false);
     const { container } = render(<InstallGuide />);
-    for (const h of ["iPhone and iPad", "Android", "Computer (optional)", "Restore access"])
+    for (const h of ["iPhone and iPad", "Android", "Computer (optional)", "Sign in"])
       expect(screen.getByRole("heading", { name: h })).toBeTruthy();
     expect(container.textContent).toMatch(/Safari/);
     expect(container.textContent).toMatch(/iOS 16\.4/);
     const figs = container.querySelectorAll("figure");
     expect(figs.length).toBeGreaterThanOrEqual(4);
     figs.forEach((f) =>
-      expect(f.textContent).toContain("Wording and icons differ a little between devices."),
+      expect(f.textContent).toContain("Wording and icons differ between devices."),
     );
     expect(container.querySelectorAll("figure[aria-label]").length).toBe(figs.length);
     expect(container.textContent).not.toMatch(/screenshot/i);

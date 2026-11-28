@@ -27,7 +27,7 @@ export function SiteFooter() {
         <div>
           {Array(2)
             .fill(
-              "Better adventures, together ✿ Little moments, big memories ✿ Made for the two of you ✿ ",
+              "Better adventures, together ✿ Everyday moments, lasting memories ✿ Made for the two of you ✿ ",
             )
             .join("")}
         </div>

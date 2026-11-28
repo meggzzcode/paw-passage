@@ -246,7 +246,7 @@ function Panel() {
         {!thisDevice && perm !== "denied" && (
           <div className="nt-card">
             <p>
-              <strong>Would you like a little adventure inspiration?</strong>
+              <strong>Would you like adventure ideas now and then?</strong>
             </p>
             <p>
               Receive optional weekly ideas and reminders for adventures you've planned. You're

@@ -12,6 +12,7 @@ import { PushConflictError } from "./push-store";
 import type { KV } from "./kv";
 import { createRateLimiter, type RateLimiter } from "./limits";
 import type { CheckoutProvider } from "./provider";
+import { normalizeLicenseKey } from "./provider";
 import {
   clearCookie,
   COOKIE,
@@ -291,7 +292,7 @@ export function createApi(deps: ApiDeps) {
     dataKey: string,
   ) {
     const body = await readBody(req);
-    const code = typeof body["code"] === "string" ? body["code"].trim() : "";
+    const code = typeof body["code"] === "string" ? normalizeLicenseKey(body["code"]) : "";
     if (!CODE_RE.test(code)) return fail(400, "invalid_code_format");
     let local: Save | null = null;
     if (body["localSave"] !== undefined && body["localSave"] !== null) {
@@ -353,8 +354,13 @@ export function createApi(deps: ApiDeps) {
     if (!code) return rec;
     const v = await deps.provider.verify(code);
     if (v.status === "unavailable") return rec;
-    const status: EntitlementStatus =
-      v.status === "valid" ? "active" : v.status === "invalid" ? "revoked" : v.status;
+    // An unknown key on a RE-check is never grounds to revoke: Gumroad answers "does not exist" for a wrong product id too,
+    // so a configuration slip would lock every customer out within a day. Only an explicit refund, dispute or disabled key revokes.
+    if (v.status === "invalid") {
+      log("entitlement_recheck_invalid", {});
+      return rec;
+    }
+    const status: EntitlementStatus = v.status === "valid" ? "active" : v.status;
     if (status !== "active") log("entitlement_revoked", { reason: status });
     const out = await store.setEntitlement(rec.id, { status, lastVerifiedAt: now() });
     return out?.rec ?? rec;

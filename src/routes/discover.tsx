@@ -8,9 +8,9 @@ export const Route = createFileRoute("/discover")({
   // Canonical is always plain /discover; a ctx or mode variant is a starting point, not a page to index.
   head: ({ match }) =>
     pageHead({
-      title: "Find a little adventure for your dog",
+      title: "Find an adventure for your dog",
       description:
-        "What shall we do today? Tell us a little about your dog and find an adventure that fits your day. Your first adventure is free, with no account needed.",
+        "What shall we do today? Tell us about your dog and find an adventure that fits your day. Your first adventure is free, with no account needed.",
       path: "/discover",
       noindex: !!(match.search.ctx || match.search.mode),
     }),

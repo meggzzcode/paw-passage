@@ -2,7 +2,7 @@
 // (calm error with Retry, never "no previews") and a catalogue that genuinely has nothing to show.
 import type { ReactNode } from "react";
 
-export const PREVIEWS_ERROR_COPY = "Having a little trouble loading the previews. Let's try again.";
+export const PREVIEWS_ERROR_COPY = "We couldn't load the previews. Let's try again.";
 export const PREVIEWS_NONE_COPY = "No previews are published yet. Please check back soon.";
 export const PREVIEWS_NO_MATCH_COPY = "No previews match these filters yet.";
 

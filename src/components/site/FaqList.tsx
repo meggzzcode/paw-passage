@@ -5,7 +5,7 @@ import { FAQS, type Faq } from "@/components/site/faq-content";
 const LINKS: Record<string, { to: string; label: string }> = {
   refund: { to: "/refund-policy", label: "Read the refund policy" },
   contact: { to: "/contact", label: "Go to the contact page" },
-  recover: { to: "/restore-access", label: "Restore access" },
+  recover: { to: "/restore-access", label: "Sign in" },
   "try-first": { to: "/discover", label: "Find our first adventure" },
 };
 

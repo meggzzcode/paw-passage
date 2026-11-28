@@ -2,7 +2,7 @@
 // The code is held only in this component's input while typing. It is never put in a URL, a log, storage or an event.
 import { AppLink } from "@/components/shell/AppLink";
 import { InstallPrompt } from "@/components/site/InstallPrompt";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { importJson, getSave } from "@/passport/local-store";
 import {
   clearThisDevice,
@@ -13,7 +13,16 @@ import {
   startFreshForNewCustomer,
 } from "@/passport/device-owner";
 import { stopSync, useOwnerConflict } from "@/passport/useSync";
-import { clearEntitlement, entitlementGranted, refreshCsrf } from "@/passport/premium-client";
+import {
+  clearEntitlement,
+  entitlementGranted,
+  refreshCsrf,
+  retrySignOut,
+  setSignOutPending,
+  signOutPending,
+  subscribeSignOutPending,
+  SIGNOUT_FAILED_TEXT,
+} from "@/passport/premium-client";
 import { useEntitlement } from "@/passport/useEntitlement";
 import { track } from "@/passport/events";
 import {
@@ -42,9 +51,8 @@ export const FAILURE_TEXT: Record<AccessFailure, string> = {
   disputed:
     "This purchase is under a payment dispute, so access is paused for now. Contact us if you think that is a mistake.",
   revoked:
-    "Access for this purchase has been withdrawn, so this code can't unlock the full Passport. Contact us if you think that is a mistake.",
-  unavailable:
-    "We couldn't reach the checkout provider to confirm your code. Nothing is wrong with the code: please try again in a little while.",
+    "This code is no longer active, for example after a refund. Contact us if you think that is a mistake.",
+  unavailable: "Gumroad isn't answering right now. Try again in a minute; your purchase is safe.",
   rate_limited: "Too many tries just now. Please wait a minute and try again.",
   misconfigured: "Activation isn't switched on for this site yet. Please try again later.",
   network: "We couldn't reach the site. Check your connection and try again.",
@@ -200,7 +208,9 @@ export function AccessForm({
 }
 
 /** Shown to the customer when the server could not record the sign-out. The device itself is already signed out. */
-export const SIGNOUT_FAILED_TEXT = "We couldn't fully sign you out on the server. Try again.";
+export { SIGNOUT_FAILED_TEXT };
+export const DELETE_CONFIRM_TEXT =
+  "Deleting your account copy removes your saved progress from our servers. Your purchase stays valid; you can sign in again with your purchase code.";
 export const SIGNED_OUT_TEXT =
   "Signed out of this device. Your progress is still here. Sign back in anytime with your purchase code.";
 export const CLEARED_TEXT =
@@ -214,11 +224,11 @@ export function AccountPanel() {
   const [askSignOut, setAskSignOut] = useState(false);
   const [askClear, setAskClear] = useState(false);
   const [outMsg, setOutMsg] = useState("");
-  /** Set when the server could not record the sign-out: the token to retry with, and what to say once it works. */
-  const [failed, setFailed] = useState<{ csrf: string; done: string; cleared: boolean } | null>(
-    null,
-  );
+  /** Set (and kept on this device) when the server could not record the sign-out; survives a reload until Retry works. */
+  const pending = useSyncExternalStore(subscribeSignOutPending, signOutPending, () => null);
+  const [csrfHint, setCsrfHint] = useState("");
   const [retrying, setRetrying] = useState(false);
+  const failed = pending ? { cleared: pending === "clear" } : null;
   /** Asks the server to end this device's session; a stale CSRF token gets one fresh-token retry. */
   async function endServerSession(first: string) {
     let r = await signOutRequest(first);
@@ -238,16 +248,12 @@ export function AccountPanel() {
       className="pp-btn pp-btn-secondary"
       disabled={retrying}
       onClick={async () => {
-        if (!failed) return;
+        if (!pending) return;
+        const done = pending === "clear" ? CLEARED_TEXT : SIGNED_OUT_TEXT;
         setRetrying(true);
-        const r = await endServerSession(failed.csrf);
+        const ok = await retrySignOut(csrfHint || ent.csrf);
         setRetrying(false);
-        if (r.ok) {
-          // Only with the server's confirmation is this device signed out. clearEntitlement is idempotent.
-          clearEntitlement();
-          setOutMsg(failed.done);
-          setFailed(null);
-        } else setFailed({ ...failed, csrf: r.csrf });
+        if (ok) setOutMsg(done); // only with the server's confirmation is this device signed out
       }}
     >
       {retrying ? "Trying…" : "Retry"}
@@ -260,7 +266,11 @@ export function AccountPanel() {
         {failed ? (
           <SettingRow
             title={SIGNOUT_FAILED_TEXT}
-            note="This device's saved data is cleared, but your sign-in on our server is still active until this works."
+            note={
+              failed.cleared
+                ? "This device's saved data is cleared, but your sign-in on our server is still active until this works."
+                : "This device is not using that sign-in, but it is still active on our server until this works."
+            }
           >
             {retryButton}
           </SettingRow>
@@ -283,7 +293,7 @@ export function AccountPanel() {
   }
   return (
     <SettingGroup title="Full Passport account" labelId="acct-h">
-      {failed && !failed.cleared && (
+      {failed && !failed.cleared && ent.signedIn && (
         <SettingRow
           title={SIGNOUT_FAILED_TEXT}
           note="You are still signed in on this device. Nothing was changed."
@@ -345,7 +355,10 @@ export function AccountPanel() {
                   if (ok) {
                     clearEntitlement(); // flag, in-memory premium library and sync all reset; local progress untouched
                     setOutMsg(SIGNED_OUT_TEXT);
-                  } else setFailed({ csrf, done: SIGNED_OUT_TEXT, cleared: false });
+                  } else {
+                    setCsrfHint(csrf);
+                    setSignOutPending("signout"); // a reload must not quietly use the still-valid session
+                  }
                 }}
               >
                 Yes, sign out of this device
@@ -393,7 +406,10 @@ export function AccountPanel() {
                   clearEntitlement();
                   await clearThisDevice(); // local data is always wiped, whatever the server answered
                   if (ok) setOutMsg(CLEARED_TEXT);
-                  else setFailed({ csrf, done: CLEARED_TEXT, cleared: true }); // server session still valid: Retry
+                  else {
+                    setCsrfHint(csrf);
+                    setSignOutPending("clear"); // after the wipe (which removes customer keys); the session is still valid: Retry
+                  }
                 }}
               >
                 Yes, sign out and clear this device
@@ -411,36 +427,42 @@ export function AccountPanel() {
       </SettingRow>
       <SettingRow
         title="Delete account copy"
-        note="Deletes the progress we keep in your account and signs this device out. Progress on this device stays, and your purchase is not affected."
+        note="Removes your saved progress from our servers and signs this device out. Progress on this device stays."
       >
         {!askDelete ? (
           <button type="button" className="pp-btn pp-btn-ghost" onClick={() => setAskDelete(true)}>
             Delete account copy
           </button>
         ) : (
-          <div className="pa-row">
-            <button
-              type="button"
-              className="pp-btn pp-btn-secondary pv12-danger-btn"
-              onClick={async () => {
-                const ok = await withCsrf(deleteAccount);
-                setAskDelete(false);
-                if (ok) {
-                  clearEntitlement(); // premium, the sign-in flag and sync all stop; progress on this device stays
-                  setMsg("Your account copy was deleted. Progress on this device is untouched.");
-                } else setMsg("Couldn't delete it right now. Please try again.");
-              }}
-            >
-              Yes, delete the account copy
-            </button>
-            <button
-              type="button"
-              className="pp-btn pp-btn-ghost"
-              onClick={() => setAskDelete(false)}
-            >
-              Keep it
-            </button>
-          </div>
+          <>
+            <p className="ed-meta" id="delete-note">
+              {DELETE_CONFIRM_TEXT}
+            </p>
+            <div className="pa-row">
+              <button
+                type="button"
+                className="pp-btn pp-btn-secondary pv12-danger-btn"
+                aria-describedby="delete-note"
+                onClick={async () => {
+                  const ok = await withCsrf(deleteAccount);
+                  setAskDelete(false);
+                  if (ok) {
+                    clearEntitlement(); // premium, the sign-in flag and sync all stop; progress on this device stays
+                    setMsg("Your account copy was deleted. Progress on this device is untouched.");
+                  } else setMsg("Couldn't delete it right now. Please try again.");
+                }}
+              >
+                Yes, delete the account copy
+              </button>
+              <button
+                type="button"
+                className="pp-btn pp-btn-ghost"
+                onClick={() => setAskDelete(false)}
+              >
+                Keep it
+              </button>
+            </div>
+          </>
         )}
       </SettingRow>
       {msg && (

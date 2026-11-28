@@ -28,7 +28,7 @@ function Page() {
       eyebrow="Road trip adventures"
       crumb="Packing list"
       title="Pack for your next road trip adventure."
-      intro="Tell us a little about your trip. We'll help you build a packing list for your dog, without the stuff you don't need."
+      intro="Tell us about your trip. We'll help you build a packing list for your dog, without the stuff you don't need."
       note={
         <span className="pk-saves inline-flex items-center gap-2">
           <Save aria-hidden="true" focusable="false" className="size-4 text-primary" />

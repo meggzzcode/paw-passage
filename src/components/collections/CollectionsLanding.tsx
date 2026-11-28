@@ -6,7 +6,14 @@ import { useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { collections, type Collection } from "@/passport/content";
 import { AppLink } from "@/components/shell/AppLink";
-import { SHORTCUT_COLLECTIONS, WORLDS, featuredPick, worldOf, type World } from "@/passport/worlds";
+import {
+  FEATURED_SLUG,
+  SHORTCUT_COLLECTIONS,
+  WORLDS,
+  featuredPick,
+  worldOf,
+  type World,
+} from "@/passport/worlds";
 import { CollectionRow, CountLine, Thumb } from "./parts";
 import { adventureWord, totalCollections, useCollectionStats, type CollectionStats } from "./stats";
 
@@ -44,7 +51,19 @@ export function CollectionsLanding() {
   const stats = useCollectionStats();
   const dogName = stats.save.profile.data.name;
   const pick = featuredPick(new Date().getMonth());
-  const featured = bySlug(pick.slug);
+  // The feature must be a collection with something to open: an empty one (no adventures, or none that suit this dog)
+  // gives way to the next candidate, and with no candidate left the feature is not shown at all. An unknown count
+  // (still loading) is not treated as empty.
+  const usable = (c: Collection | undefined): c is Collection => {
+    if (!c) return false;
+    const n = stats.countOf(c.slug);
+    const s = stats.suitedOf(c.slug);
+    return n !== 0 && (!s || s.total > 0);
+  };
+  const candidates = [pick.slug, FEATURED_SLUG, ...WORLDS.flatMap((w) => w.slugs)];
+  const featuredSlug = candidates.find((slug) => usable(bySlug(slug)));
+  const featured = featuredSlug ? bySlug(featuredSlug) : undefined;
+  const lead = featuredSlug === pick.slug ? pick.lead : "Worth a look";
   const unplaced = collections.filter((c) => !worldOf(c.slug));
   const total = totalCollections();
   const [showAll, setShowAll] = useState(false);
@@ -56,7 +75,7 @@ export function CollectionsLanding() {
           <Thumb world={worldOf(featured.slug)} accent={featured.accent} size="lg" />
           <div className="co-featured-body">
             <p className="ed-overline" id="co-feat-h">
-              {pick.lead}
+              {lead}
             </p>
             <h2 className="co-featured-title">
               <AppLink to={`/collections/${featured.slug}`}>{featured.title}</AppLink>

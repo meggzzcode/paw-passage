@@ -2059,6 +2059,11 @@ content:
       delete: false
     fields:
       - {
+          name: checkoutUrl,
+          label: "Gumroad product link (https://yourname.gumroad.com/l/passport; leave empty until the Gumroad product is published; a wrong link stops the site from building)",
+          type: string,
+        }
+      - {
           name: contactEmail,
           label: Business email address (shown on the Contact page),
           type: string,

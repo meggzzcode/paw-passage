@@ -34,7 +34,7 @@ Your progress is yours. It stays on your device, and your synced copy is kept un
 
 ## If something went wrong
 
-If you were charged but cannot unlock the Passport, try [restore access](/restore-access) first, with the license key from your purchase email, then [contact us](/contact). A payment dispute or chargeback with your bank also switches access off, so please contact us first.`}
+If you were charged but cannot unlock the Passport, try [signing in](/restore-access) first, with the license key from your purchase email, then [contact us](/contact). A payment dispute or chargeback with your bank also switches access off, so please contact us first.`}
     />
   ),
 });

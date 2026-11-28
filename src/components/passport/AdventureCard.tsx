@@ -452,10 +452,7 @@ export function AdventureCard({
             </button>
           )}
         </div>
-        <p className="qr-love-note">
-          Save for later is a bookmark. Love means more like this: it also appears in Saved
-          adventures and helps us pick what to suggest.
-        </p>
+        <p className="qr-love-note">Save it for later. Love it to see more like it.</p>
         <MoreMenu label={`More for ${a.title}`}>{moreItems()}</MoreMenu>
       </div>
       <ScheduleAdventure a={a} />

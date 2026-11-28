@@ -21,7 +21,7 @@ const TABS: { tab: CollectionsTab; label: string; hint: string; paid?: boolean }
   {
     tab: "mine",
     label: "My lists",
-    hint: "Lists you make yourself, kept on this device with your Passport.",
+    hint: "Make your own lists of adventures you'd love to try together.",
     paid: true,
   },
 ];

@@ -90,15 +90,15 @@ export function InstallGuide() {
 
       <section aria-labelledby="ins-restore" className="pa-card">
         <h2 className="pa-h" id="ins-restore">
-          Restore access
+          Sign in
         </h2>
         <p>
           A home-screen app can start with its own empty storage, especially on iPhone and iPad. If
           your Passport access is missing after installing, use{" "}
-          <AppLink to="/restore-access">Restore access</AppLink> with the code from your purchase
-          email; your saved progress then comes back from your account. Free progress can be moved
-          only by exporting and importing a file in My Passport. Your purchase code is never put in
-          a web address.
+          <AppLink to="/restore-access">Sign in</AppLink> with the code from your purchase email;
+          your saved progress then comes back from your account. Free progress can be moved only by
+          exporting and importing a file in My Passport. Your purchase code is never put in a web
+          address.
         </p>
       </section>
     </div>

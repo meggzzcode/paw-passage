@@ -638,10 +638,10 @@ describe("keepsake privacy", () => {
     expect(c).toBeGreaterThan(0);
     expect(r).toBeGreaterThanOrEqual(c);
   });
-  it("tells people the files stay on the device and do not sync", () => {
+  it("tells people the files stay on the device and are never uploaded or synced", () => {
     const src = readFileSync(join(root, "components", "passport", "Keepsake.tsx"), "utf8");
     expect(src).toMatch(/stay on this device/);
-    expect(src.replace(/\s+/g, " ")).toMatch(/do not sync/);
+    expect(src.replace(/\s+/g, " ")).toMatch(/never uploaded or synced/);
     expect(src).not.toMatch(/Instagram|Facebook|TikTok|hashtag/i);
   });
 });

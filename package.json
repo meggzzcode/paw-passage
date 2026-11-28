@@ -12,6 +12,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
+    "launch-gate": "node scripts/launch-gate.mjs",
     "test:watch": "vitest",
     "start": "node .output/server/index.mjs"
   },

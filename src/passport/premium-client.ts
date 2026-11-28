@@ -6,6 +6,7 @@ import { CSRF_HEADER } from "@/lib/passport-api";
 import { isStandalone } from "@/lib/pwa";
 import { collections, stamps } from "./content";
 import { noteSessionOwner, resetOwnerConflict } from "./device-owner";
+import { signOutRequest } from "@/lib/passport-api";
 import { adventureSchema, type Adventure } from "./schema";
 
 export type EntitlementStatus = "free" | "checking" | "entitled" | "revoked" | "offline";
@@ -24,6 +25,13 @@ export type EntitlementState = {
 export const ACCOUNT_FLAG = "pp.acct.v1";
 /** Set when a remembered sign-in was ended by the server (it expired); cleared by a new activation, a deliberate sign-out or clearing the device. Holds no content. */
 export const LAPSED_FLAG = "pp.acct.lapsed.v1";
+/**
+ * Set when the server could not record a sign-out (plain or "and clear this device"): the session cookie may still be valid,
+ * so while this flag exists the app does not ask the server who this browser is, applies no entitlement and syncs or restores
+ * nothing; a notice offers Retry, which completes the revocation and removes the flag. Value: "signout" or "clear". Holds no content.
+ */
+export const SIGNOUT_PENDING_FLAG = "pp.acct.signout-pending.v1";
+export const SIGNOUT_FAILED_TEXT = "We couldn't fully sign you out on the server. Try again.";
 export const REVOKED_MESSAGE =
   "Your full Passport access is no longer active, so premium adventures are hidden. Your progress is still saved and nothing was deleted.";
 export const OFFLINE_MESSAGE = "Having a little trouble opening your Passport. Let's try again.";
@@ -93,6 +101,64 @@ export function hasLapsedSession(): boolean {
 export function subscribeLapsed(fn: () => void): () => void {
   lapsedListeners.add(fn);
   return () => lapsedListeners.delete(fn);
+}
+
+export type SignOutPending = "signout" | "clear";
+let pendingMemory: SignOutPending | null = null; // blocked storage: lasts for this tab only
+export function signOutPending(): SignOutPending | null {
+  try {
+    const v = window.localStorage.getItem(SIGNOUT_PENDING_FLAG);
+    return v === "clear" ? "clear" : v ? "signout" : null;
+  } catch {
+    return pendingMemory;
+  }
+}
+export function setSignOutPending(v: SignOutPending | null): void {
+  pendingMemory = v;
+  try {
+    if (v) window.localStorage.setItem(SIGNOUT_PENDING_FLAG, v);
+    else window.localStorage.removeItem(SIGNOUT_PENDING_FLAG);
+  } catch {
+    /* blocked storage */
+  }
+  lapsedListeners.forEach((l) => l());
+}
+export function subscribeSignOutPending(fn: () => void): () => void {
+  return subscribeLapsed(fn);
+}
+
+/**
+ * Completes a sign-out the server did not record. Uses `csrfHint` first; otherwise (after a reload) asks the server for a
+ * token, which is the only request made, and only because the customer pressed Retry. No session left on the server (401 or
+ * "not authenticated") counts as done. Removes the flag and resets the in-memory state only on confirmation.
+ */
+export async function retrySignOut(csrfHint = ""): Promise<boolean> {
+  const done = () => {
+    clearEntitlement();
+    setSignOutPending(null);
+    return true;
+  };
+  let csrf = csrfHint;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (!csrf) {
+      try {
+        const res = await fetch("/api/session", { credentials: "same-origin" });
+        if (res.status === 401) return done();
+        if (!res.ok) return false;
+        const b = await json(res);
+        if (b["authenticated"] !== true) return done();
+        csrf = typeof b["csrf"] === "string" ? b["csrf"] : "";
+        if (!csrf) return false;
+      } catch {
+        return false;
+      }
+    }
+    const r = await signOutRequest(csrf);
+    if (r.ok) return done();
+    if (r.reason !== "stale_csrf") return false;
+    csrf = ""; // stale token: fetch a fresh one once
+  }
+  return false;
 }
 
 /** The visitor chose "Not now" on the expired-sign-in notice, or wiped this device's data: stop showing it. */
@@ -183,6 +249,8 @@ async function loadInner(): Promise<Loaded> {
  */
 export function refreshEntitlement(opts: { force?: boolean; probe?: boolean } = {}): Promise<void> {
   if (typeof window === "undefined") return Promise.resolve();
+  // A sign-out the server did not record is pending: no entitlement, no library, no request until Retry completes it.
+  if (signOutPending()) return Promise.resolve();
   if (opts.force) setAccountFlag(true);
   // `probe`: an installed home-screen app may start with a copied session cookie but no localStorage flag (iOS copies
   // cookies, not other storage). The installed app asks the server once; a 401 simply leaves it free.
@@ -249,6 +317,7 @@ export function startEntitlement(): void {
 /** After a successful activate or restore: remember this browser has an account and load everything now. */
 export function entitlementGranted(csrf?: string): Promise<void> {
   setLapsed(false);
+  setSignOutPending(null); // a fresh sign-in replaced this browser's cookie, so the old session is no longer here
   if (csrf) state = { ...state, csrf };
   return refreshEntitlement({ force: true });
 }
@@ -283,5 +352,6 @@ export function _resetEntitlementForTests() {
   started = false;
   inflight = null;
   lastCheckAt = 0;
+  pendingMemory = null;
   listeners.clear();
 }

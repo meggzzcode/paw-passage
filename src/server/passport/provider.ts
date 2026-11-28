@@ -13,12 +13,33 @@ export interface CheckoutProvider {
 export const GUMROAD_VERIFY_URL = "https://api.gumroad.com/v2/licenses/verify";
 
 /**
- * Gumroad adapter.
- * UNVERIFIED (Cowork task handoff task E4): Gumroad's live API reference could not be read. Every Gumroad specific below is
- * from the documented shape as recalled, and MUST be confirmed before launch: the endpoint URL, the parameter names
- * product_id / license_key / increment_uses_count, the response fields success / purchase.id / purchase.sale_id /
- * purchase.refunded / purchase.chargebacked / purchase.disputed / purchase.dispute_won / purchase.license_disabled,
- * the HTTP status used for an unknown key, and whether increment_uses_count=false is honoured.
+ * Makes a pasted purchase code forgiving without changing what Gumroad would accept: strips spaces, line breaks,
+ * zero-width characters and wrapping quotes or brackets, turns typographic dashes into "-", and, ONLY for the documented
+ * Gumroad shape (four groups of eight hex digits), restores the canonical upper-case form with dashes. Anything else is
+ * passed through trimmed, so an unusual key (for example an imported customer's) is never altered. Never logs the code.
+ */
+export function normalizeLicenseKey(raw: string): string {
+  const cleaned = raw
+    .replace(/[\s\u200b-\u200f\u2060\ufeff]+/g, "")
+    .replace(/^["'`\u2018\u2019\u201c\u201d<([{]+|["'`\u2018\u2019\u201c\u201d>)\]}.,;:]+$/g, "")
+    .replace(/[\u2010-\u2015\u2212]/g, "-");
+  const m = /^([0-9a-f]{8})-?([0-9a-f]{8})-?([0-9a-f]{8})-?([0-9a-f]{8})$/i.exec(cleaned);
+  return m ? m.slice(1).join("-").toUpperCase() : cleaned;
+}
+
+/**
+ * Gumroad adapter. CONFIRMED against Gumroad's own source and help center on 2026-11-28 (details, URLs and what is
+ * still unverified: docs/GUMROAD-SETUP.md, section 1):
+ * - POST https://api.gumroad.com/v2/licenses/verify, form fields product_id, license_key, increment_uses_count ("false" is honoured).
+ *   product_id (not product_permalink) is REQUIRED for products created after 2023-01-09; without it Gumroad answers HTTP 500.
+ * - 200 {success:true, uses, purchase:{id, sale_id, refunded, chargebacked, disputed, dispute_won, ...}}.
+ * - Every failure is HTTP 404 {success:false, message}: "That license does not exist for the provided product." (unknown
+ *   key OR wrong product_id: Gumroad cannot tell them apart), "This license key has been disabled." (Gumroad disables the
+ *   key itself on a FULL refund, so a refund normally arrives as this 404, not as refunded:true), "Access to the purchase
+ *   associated with this license has expired." (access revoked by the seller).
+ * - 400 only for non-string parameters, 429 JSON when throttled, 5xx on a Gumroad fault.
+ * - There is no license_disabled field in the verify response (it exists on sales pings only); it is still honoured if present.
+ * STILL UNVERIFIED without a real account: the live rate limit for this endpoint and whether a seller test purchase creates a key.
  */
 export function createGumroadProvider(opts: {
   productId: string;
@@ -36,9 +57,9 @@ export function createGumroadProvider(opts: {
           headers: { "content-type": "application/x-www-form-urlencoded" },
           // The code travels only in the POST body, never in a URL.
           body: new URLSearchParams({
-            product_id: opts.productId, // UNVERIFIED param name
-            license_key: code, // UNVERIFIED param name
-            increment_uses_count: "false", // UNVERIFIED: must not burn a use on every check
+            product_id: opts.productId,
+            license_key: normalizeLicenseKey(code),
+            increment_uses_count: "false", // do not burn a "use" on every check
           }).toString(),
           signal: AbortSignal.timeout(opts.timeoutMs ?? 6000),
         });
@@ -53,21 +74,28 @@ export function createGumroadProvider(opts: {
         return { status: "unavailable" };
       }
       if (!body || typeof body !== "object") return { status: "unavailable" };
-      const b = body as { success?: unknown; purchase?: Record<string, unknown> };
+      const b = body as {
+        success?: unknown;
+        message?: unknown;
+        purchase?: Record<string, unknown>;
+      };
       if (b.success !== true) {
-        // UNVERIFIED: an unknown key is assumed to come back as success:false (HTTP 404 or 200).
-        return res.status === 404 || res.status === 200 || res.status === 400
-          ? { status: "invalid" }
-          : { status: "unavailable" };
+        // Gumroad answers every refusal with HTTP 404. Any other status is something we did not expect (a changed API,
+        // a bad parameter, a block): never grant, never revoke, say "unavailable".
+        if (res.status !== 404) return { status: "unavailable" };
+        const msg = typeof b.message === "string" ? b.message : "";
+        if (/disabled/i.test(msg) || /access to the purchase.*expired/i.test(msg))
+          return { status: "revoked" };
+        return { status: "invalid" };
       }
       const p = b.purchase ?? {};
-      const ref = p["id"] ?? p["sale_id"]; // UNVERIFIED field names
+      const ref = p["id"] ?? p["sale_id"];
       const out = (status: VerifyStatus): VerifyResult =>
         typeof ref === "string" && ref ? { status, purchaseRef: ref } : { status };
-      if (p["refunded"] === true) return out("refunded"); // UNVERIFIED
+      if (p["refunded"] === true) return out("refunded");
       if (p["chargebacked"] === true || (p["disputed"] === true && p["dispute_won"] !== true))
-        return out("disputed"); // UNVERIFIED
-      if (p["license_disabled"] === true) return out("revoked"); // UNVERIFIED
+        return out("disputed");
+      if (p["license_disabled"] === true) return out("revoked");
       return out("valid");
     },
   };

@@ -37,7 +37,7 @@ const MARKS: Record<string, LucideIcon> = {
   pencil: Pencil,
 };
 
-/** A shortcut tile's mark: a lucide icon for "icon:<name>", otherwise the short text itself ("10", "$0", "?"). */
+/** A shortcut tile's mark: a lucide icon for "icon:<name>", otherwise the short text itself ("15", "$0", "?"). */
 function Mark({ mark }: { mark: string }) {
   const Icon = mark.startsWith("icon:") ? MARKS[mark.slice(5)] : undefined;
   return Icon ? <Icon size={22} aria-hidden="true" /> : <>{mark}</>;
@@ -241,7 +241,7 @@ function FreeResult({ s }: { s: Shortcut }) {
         <p>
           {s.surprise
             ? "Start with a free adventure picked for your dog: a few questions, then one personalized pick."
-            : "Tell us a little about your dog and we will pick a free first adventure that suits you."}
+            : "Tell us about your dog and we will pick a free first adventure that suits you."}
         </p>
         <div className="pa-row">
           <AppLink to="/discover" className="pp-btn pp-btn-primary">

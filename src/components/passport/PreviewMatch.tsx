@@ -55,7 +55,7 @@ export function PreviewMatch({
       </div>
       <div role="status" aria-live="polite">
         {result?.kind === "unavailable" && (
-          <p>We could not check right now. Please try again in a little while.</p>
+          <p>We could not check right now. Please try again shortly.</p>
         )}
         {result && result.kind !== "unavailable" && (
           <PurchaseValue

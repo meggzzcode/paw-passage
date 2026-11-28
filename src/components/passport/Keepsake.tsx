@@ -75,7 +75,7 @@ function fileName(family: string, size: SizeId): string {
  * The whole keepsake flow, in two modes. "Make my photo keepsake" (the default) puts a small playful overlay on the
  * photo: sticker title, one explainer line, a name and date stamp and a tiny brand mark. "Keepsake card" is the
  * illustrated artwork. In both: pick or take a photo (or skip it): frame it, add a name, preview, then download or share. Photos stay in memory on this device: they are never
- * uploaded or stored, and the exported PNG is a fresh canvas encode with no original metadata.
+ * uploaded or stored, and the exported image is a fresh canvas encode with no original metadata.
  */
 export function Keepsake({
   adventure,
@@ -114,6 +114,33 @@ export function Keepsake({
   const [date] = useState(() =>
     new Date().toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }),
   );
+
+  // When a phone keyboard opens the visual viewport gets short: shrink the pinned preview so it never covers the
+  // field being typed in or fills the screen, and tell focused controls how far to scroll clear of it.
+  const stageRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const vv = window.visualViewport;
+    const el = stageRef.current;
+    if (!vv || !el) return;
+    const fit = () => {
+      const short = vv.height < 600;
+      el.dataset["short"] = short ? "true" : "false";
+      el.style.setProperty("--kp-pvh", `${Math.round(vv.height * (short ? 0.2 : 0.3))}px`);
+      el.parentElement?.style.setProperty(
+        "--kp-clear",
+        `${Math.round(el.getBoundingClientRect().height + 70)}px`,
+      );
+      // If the preview grew back and now sits over the field being edited, bring the field into the clear.
+      const f = document.activeElement;
+      if (f instanceof HTMLElement && f.matches("input, textarea") && f.closest(".kp-main")) {
+        if (f.getBoundingClientRect().top < el.getBoundingClientRect().bottom)
+          f.scrollIntoView({ block: "center" });
+      }
+    };
+    fit();
+    vv.addEventListener("resize", fit);
+    return () => vv.removeEventListener("resize", fit);
+  }, []);
 
   // Free decoded pixels when the component goes away.
   useEffect(
@@ -350,7 +377,7 @@ export function Keepsake({
         ))}
       </fieldset>
 
-      <div className="kp-stage">
+      <div className="kp-stage" ref={stageRef}>
         <canvas
           ref={previewRef}
           className="kp-preview"
@@ -534,7 +561,7 @@ export function Keepsake({
               onClick={onDownload}
             >
               <Download {...ICON} />
-              {busy ? "Making…" : "Download PNG"}
+              {busy ? "Making…" : "Download photo"}
             </button>
             <button
               type="button"
@@ -555,7 +582,7 @@ export function Keepsake({
           <p className="pa-fine">
             {busy
               ? "Making your image. The buttons wake up in a moment."
-              : "Download saves a PNG; Share opens your phone's share sheet. Your photos and the images you download stay on this device. They are not uploaded and do not sync to your other devices."}
+              : "Your photos stay on this device. They are never uploaded or synced."}
           </p>
         </section>
       </div>

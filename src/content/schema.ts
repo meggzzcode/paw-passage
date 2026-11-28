@@ -2,6 +2,7 @@
 // these rules, and stops with a plain message naming the file and field if something is wrong.
 // Pure (no "@/" imports) because the build tool loads this file too.
 import { z } from "zod";
+import { checkoutUrlProblem } from "../config/checkout";
 
 const date = z
   .string()
@@ -149,6 +150,19 @@ export const affiliatesSchema = z.object({
 });
 
 export const settingsSchema = z.object({
+  /** The public Gumroad product page. Empty = the buy button stays in its "Checkout opens soon" state. */
+  checkoutUrl: z
+    .string()
+    .trim()
+    .superRefine((v, ctx) => {
+      const problem = checkoutUrlProblem(v);
+      if (problem)
+        ctx.addIssue({
+          code: "custom",
+          message: `${problem}, or leave it empty until checkout opens`,
+        });
+    })
+    .default(""),
   contactEmail: z
     .string()
     .trim()

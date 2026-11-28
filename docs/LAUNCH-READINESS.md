@@ -33,7 +33,7 @@ Not blockers: Google Analytics delivery (C11), gift checkout (E8), PWA and notif
 
 ## Environment variables (names only)
 
-Netlify Functions scope: `SESSION_SECRET` (32+ chars), `PP_DATA_KEY` (set once, never change), `GUMROAD_PRODUCT_ID`. Preview and dev only: `PP_ALLOW_TEST_PROVIDER`. Build scope (public): `VITE_CHECKOUT_URL`. Optional notifications: `NOTIFICATIONS_ENABLED`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` (secret), `VAPID_SUBJECT`. Owner terminal only: `NETLIFY_AUTH_TOKEN`, `SITE_ID`. There is no `PP_ENV`; the store is chosen from the deploy context. The notification variables matter only if push is ever resumed; see `NOTIFICATIONS.md`. Also `SHOW_DRAFTS` (preview deploys only; never on production).
+Netlify Functions scope: `SESSION_SECRET` (32+ chars), `PP_DATA_KEY` (set once, never change), `GUMROAD_PRODUCT_ID`. Preview and dev only: `PP_ALLOW_TEST_PROVIDER`. The public checkout link is `checkoutUrl` in `content/settings.yml`, not a variable. Optional notifications: `NOTIFICATIONS_ENABLED`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` (secret), `VAPID_SUBJECT`. Owner terminal only: `NETLIFY_AUTH_TOKEN`, `SITE_ID`. There is no `PP_ENV`; the store is chosen from the deploy context. The notification variables matter only if push is ever resumed; see `NOTIFICATIONS.md`. Also `SHOW_DRAFTS` (preview deploys only; never on production).
 
 ## What a nontechnical buyer needs
 

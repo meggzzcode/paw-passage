@@ -1,5 +1,9 @@
 # Business details. Edit these in Pages CMS ("Site settings"). Leave a value empty if you do not have it yet:
 # the site then shows an honest "coming soon" message instead of a broken link.
+# The PUBLIC Gumroad product page (a plain link; the buy button opens it). Copy it from Gumroad (Share, Copy URL) once the product is published,
+# e.g. https://yourname.gumroad.com/l/passport . Empty = the buy button shows "Checkout opens soon". A wrong link stops the build with a message.
+# The Gumroad product id is NOT set here: it is a private server setting in Netlify. See docs/GUMROAD-SETUP.md.
+checkoutUrl: ""
 contactEmail: "hello@pawsandpassage.com"
 siteUrl: "https://www.pawsandpassage.com"
 ga4MeasurementId: "G-1J97C8CPC1"

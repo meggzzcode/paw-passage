@@ -1,7 +1,15 @@
 import { useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { AlertTriangle, KeyRound } from "lucide-react";
-import { dismissLapsedNotice, hasLapsedSession, subscribeLapsed } from "@/passport/premium-client";
+import {
+  dismissLapsedNotice,
+  hasLapsedSession,
+  retrySignOut,
+  signOutPending,
+  subscribeLapsed,
+  subscribeSignOutPending,
+  SIGNOUT_FAILED_TEXT,
+} from "@/passport/premium-client";
 import { useEntitlement } from "@/passport/useEntitlement";
 import { useOwnerConflict } from "@/passport/useSync";
 import { usePassport } from "@/passport/usePassport";
@@ -40,8 +48,35 @@ export function SessionNotices() {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   const lapsed = useSyncExternalStore(subscribeLapsed, hasLapsedSession, () => false);
+  const pending = useSyncExternalStore(subscribeSignOutPending, signOutPending, () => null);
+  const [retrying, setRetrying] = useState(false);
 
   if (!mounted) return null;
+  // A sign-out the server did not record: shown on every page except My Passport (its account panel carries the same Retry).
+  if (pending && pathname !== "/passport") {
+    return (
+      <div className="pp-notice no-print" role="region" aria-label="Sign-out not finished">
+        <Container>
+          <div className="pp-notice-row">
+            <AlertTriangle size={20} aria-hidden="true" />
+            <p>{SIGNOUT_FAILED_TEXT}</p>
+            <button
+              type="button"
+              className="pp-btn pp-btn-secondary"
+              disabled={retrying}
+              onClick={async () => {
+                setRetrying(true);
+                await retrySignOut();
+                setRetrying(false);
+              }}
+            >
+              {retrying ? "Trying…" : "Retry"}
+            </button>
+          </div>
+        </Container>
+      </div>
+    );
+  }
   if (ent.status === "free" && lapsed && EXPIRED_PAGES.test(pathname)) {
     return (
       <div className="pp-notice no-print" role="region" aria-label="Sign-in expired">

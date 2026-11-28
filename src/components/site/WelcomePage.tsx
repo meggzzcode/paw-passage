@@ -1,6 +1,8 @@
 // The page after a verified purchase or restore. Everything shown is either verified (the library the server just
 // delivered to this browser) or counted on this device. It asks for nothing: one obvious next step, then optional
 // extras. The purchase code is never on this page or in its address.
+import { useState } from "react";
+import { AccessForm, LostCodeHelp } from "@/components/passport/AccessForms";
 import { collections as allCollections } from "@/passport/content";
 import { AppLink } from "@/components/shell/AppLink";
 import { flags } from "@/config/commercial";
@@ -30,8 +32,21 @@ export function WelcomePage() {
   const ent = useEntitlement();
   const { ready, save, profile } = usePassport();
   const installEligible = useInstallEligible();
+  // The sign-in form keeps the same key and place in the tree in every state, so signing in here (which flips the page
+  // to its confirmed state) keeps the confirmation message and the shared-device choice on screen.
+  const [submitted, setSubmitted] = useState(false);
+  const signIn = (
+    <div
+      key="activate"
+      className="ed-stack"
+      data-testid="welcome-signin"
+      onSubmitCapture={() => setSubmitted(true)}
+    >
+      <AccessForm kind="activate" embedded />
+    </div>
+  );
 
-  if (ent.status === "checking" || (ent.status === "free" && ent.signedIn)) {
+  if (!submitted && (ent.status === "checking" || (ent.status === "free" && ent.signedIn))) {
     return (
       <div className="pa-page">
         <h1 className="pa-h1">Welcome</h1>
@@ -62,17 +77,30 @@ export function WelcomePage() {
   if (ent.status !== "entitled") {
     return (
       <div className="pa-page ed-page-col ed-scope">
-        <h1 className="ed-h1">Welcome</h1>
+        <h1 className="ed-h1">Welcome to the Adventure Passport</h1>
         <p className="ed-lede">
-          We could not find an active full Passport on this device. If you have already bought it,
-          sign in with your purchase code. Your first adventure works without any code.
+          If you have just bought it, thank you. Your purchase code is the license key on the
+          Gumroad page you just saw and in your Gumroad receipt email. Paste it below to open the
+          full Passport on this device.
+        </p>
+        <ol className="co-plain" data-testid="welcome-steps">
+          <li>Open the receipt email from Gumroad (check your spam folder if it is not there).</li>
+          <li>Copy the license key from it.</li>
+          <li>Paste it below and press Sign in.</li>
+        </ol>
+        {signIn}
+        <LostCodeHelp />
+        <p className="pa-fine">
+          You only buy once. On a new phone or computer, come back to Sign in with the same code;
+          there is nothing more to pay. Questions?{" "}
+          <AppLink to="/contact" className="pa-linkbtn">
+            Contact support
+          </AppLink>
+          .
         </p>
         <p className="pp-cta-row">
-          <AppLink to="/restore-access" className="ed-btn ed-btn-primary">
-            Sign in
-          </AppLink>
           <AppLink to="/unlock" className="ed-btn ed-btn-quiet">
-            See what is included
+            Not bought yet? See what is included
           </AppLink>
         </p>
       </div>
@@ -95,6 +123,7 @@ export function WelcomePage() {
         Your purchase is confirmed, and the Passport is yours to keep. Everything you have already
         done together is still here.
       </p>
+      {submitted && signIn}
 
       <section className="pa-card" aria-labelledby="wl-unlocked-h">
         <h2 className="pa-h" id="wl-unlocked-h">

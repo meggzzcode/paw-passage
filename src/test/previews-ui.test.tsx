@@ -123,7 +123,7 @@ describe("previews page", () => {
   it("says so plainly when the previews cannot be loaded", async () => {
     state.status = "unavailable";
     await renderUi(<PreviewsPage />);
-    expect(screen.getByText(/Having a little trouble loading the previews/)).toBeInTheDocument();
+    expect(screen.getByText(/We couldn't load the previews/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Retry" })).toBeInTheDocument();
     expect(screen.queryByText(/no previews/i)).toBeNull();
     expect(screen.queryByRole("article")).toBeNull();

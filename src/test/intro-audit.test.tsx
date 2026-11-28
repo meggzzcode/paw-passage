@@ -412,12 +412,18 @@ describe("empty results in the page", () => {
     // not a sales pitch: no purchase offered while a free alternative exists
     expect(screen.queryByRole("link", { name: /full Passport/ })).toBeNull();
     expect(getSave().starter).toBeUndefined();
-    // the choice is explicit and names the thing that is set aside
+    // the choice is explicit, in plain words, and shows what the alternative would be before it is accepted
+    expect(
+      screen.getByText(
+        /Nothing fits both an outing nearby and the children joining today\. Would an indoor adventure \(\d+(-\d+)? min, /,
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Change my choices" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Yes, try something indoors" }));
     expect(
       await screen.findByRole("article", { name: "Recommended adventure" }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/we set aside your where preference/)).toBeInTheDocument();
+    expect(screen.getByText(/As you agreed, this one is not an outing\./)).toBeInTheDocument();
     expect(getSave().owner.data.where).toBe("nearby"); // the saved answer itself is untouched
     expect(getSave().owner.data.kids).toBe(true);
     const a = lib.find((x) => x.id === getSave().starter?.id)!;

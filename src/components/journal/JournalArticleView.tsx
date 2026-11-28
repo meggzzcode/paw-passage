@@ -57,9 +57,10 @@ export function JournalArticleView({
         hideCurrentOnPhone
       />
       <article className="jn-article">
-        <header>
-          <p className="jn-meta">
+        <header className={a.image ? undefined : "jn-typeonly"}>
+          <p className="jn-meta jn-kicker">
             <AppLink to="/journal">{JOURNAL_NAME}</AppLink>
+            {!a.image && collection && <span>{collection.title}</span>}
           </p>
           <h1>{a.title}</h1>
           <p className="jn-meta">

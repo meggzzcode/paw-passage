@@ -9,6 +9,8 @@ export const site = {
     "The Adventure Passport is a collectible, self-paced set of little adventures to share with your dog. Free to try with no account: tell us about your dog and get one adventure picked for them. A one-time purchase unlocks the full library.",
   /** Public site origin, e.g. "https://pawsandpassage.com". Required for sitemap.xml (returns 503 until set). */
   siteUrl: settings.siteUrl,
+  /** Public Gumroad product link from content/settings.yml (validated at build time). "" until checkout opens. */
+  checkoutUrl: settings.checkoutUrl,
   /** Business email for contact and support. Leave "" until you have one: pages then say so honestly instead of showing a dead link. */
   contactEmail: settings.contactEmail,
   /** Google Analytics 4 measurement ID, e.g. "G-XXXXXXX". Leave "" to send nothing. */

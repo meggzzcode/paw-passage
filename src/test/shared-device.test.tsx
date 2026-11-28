@@ -328,7 +328,8 @@ describe("Sign out and clear this device", () => {
   it("asks first, then removes every customer-specific key and keeps anonymous preferences", async () => {
     seedFirstCustomer();
     for (const k of CUSTOMER_LOCAL_KEYS)
-      if (!window.localStorage.getItem(k))
+      if (k !== "pp.acct.signout-pending.v1" && !window.localStorage.getItem(k))
+        // the pending flag would (rightly) block sign-in
         window.localStorage.setItem(k, k === OWNER_KEY ? OWNER_A : "x");
     for (const k of CUSTOMER_SESSION_KEYS) window.sessionStorage.setItem(k, '["adv-aaa111"]');
     for (const k of ANONYMOUS_PREFERENCE_KEYS) window.localStorage.setItem(k, "keep");

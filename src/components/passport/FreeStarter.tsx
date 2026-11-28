@@ -16,7 +16,7 @@ import {
   type DogProfile,
   type OwnerPrefs,
 } from "@/passport/profile";
-import { presetFor, type RelaxKey } from "@/passport/quiz";
+import { presetFor, RELAX_KEYS, type RelaxKey } from "@/passport/quiz";
 import { useEffect, useRef, useState } from "react";
 import { AppLink } from "@/components/shell/AppLink";
 import { Container } from "@/components/shell/Container";
@@ -230,39 +230,88 @@ function writeOffered(s: Set<string>) {
   }
 }
 
-const RELAX_TEXT: Record<
-  RelaxKey,
-  { ask: (o: OwnerPrefs) => string; button: (o: OwnerPrefs) => string; noted: string }
-> = {
-  where: {
-    ask: (o) =>
-      o.where === "home"
-        ? "Nothing cozy at home fits just yet. Would you like to try somewhere beyond home too?"
-        : "We haven't found the right outdoor adventure yet. Would you like to try something indoors instead?",
-    button: (o) => (o.where === "home" ? "Yes, beyond home is fine" : "Yes, try something indoors"),
-    noted: "where",
-  },
-  time: {
-    ask: () => "Could you spare more time today?",
-    button: () => "Yes, a longer one is fine",
-    noted: "time",
-  },
-  spend: {
-    ask: () => "Would a small spend be okay for this one?",
-    button: () => "Yes, a small spend is okay",
-    noted: "spend",
-  },
-  kids: {
-    ask: () => "Would you like to do this one without the children joining?",
-    button: () => "Do this one without the children joining",
-    noted: "children joining",
-  },
+/** What the visitor asked for, in plain words, for the sentence that explains a gap. */
+const WANTED: Record<RelaxKey, (o: OwnerPrefs) => string | null> = {
+  where: (o) =>
+    o.where === "home" ? "staying home" : o.where === "nearby" ? "an outing nearby" : null,
+  time: (o) => (o.time === "short" ? "15 minutes" : o.time === "medium" ? "30 minutes" : null),
+  spend: (o) =>
+    o.spend === "none" ? "no spending" : o.spend === "inexpensive" ? "spending under $10" : null,
+  kids: (o) => (o.kids ? "the children joining" : null),
 };
-const listOf = (keys: readonly RelaxKey[]): string =>
-  keys
-    .map((k) => RELAX_TEXT[k].noted)
-    .join(", ")
-    .replace(/, ([^,]*)$/, " and $1");
+const joinWords = (xs: string[]): string =>
+  xs.length < 3 ? xs.join(" and ") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
+const minutesOf = (a: Adventure): string =>
+  a.minutesMin === a.minutesMax ? `${a.minutesMax} min` : `${a.minutesMin}-${a.minutesMax} min`;
+const costOf = (a: Adventure): string =>
+  a.costMax === 0 ? "free" : a.costMin === a.costMax ? `$${a.costMax}` : `up to $${a.costMax}`;
+
+/** "Nothing fits both 15 minutes and no spending today." from the answers still in play. */
+function gapSentence(o: OwnerPrefs, keys: readonly RelaxKey[]): string {
+  const wanted = keys.map((k) => WANTED[k](o)).filter((x): x is string => !!x);
+  if (!wanted.length) return "Nothing fits your choices today.";
+  return wanted.length === 1
+    ? `Nothing fits ${wanted[0]} today.`
+    : `Nothing fits ${wanted.length === 2 ? "both" : "all of"} ${joinWords(wanted)} today.`;
+}
+
+/** The question and button for setting one optional answer aside, with the real difference shown. Never a safety rule. */
+function offerFor(
+  k: RelaxKey,
+  o: OwnerPrefs,
+  alt: Adventure | undefined,
+  all: readonly RelaxKey[],
+): { ask: string; button: string } {
+  const gap = gapSentence(o, all);
+  const how = alt ? ` (${minutesOf(alt)}, ${costOf(alt)})` : "";
+  switch (k) {
+    case "time":
+      return {
+        ask: `${gap} Would a longer adventure${how} instead of ${o.time === "medium" ? "30" : "15"} minutes work?`,
+        button: "Yes, a longer one is fine",
+      };
+    case "spend":
+      return {
+        ask: `${gap} Would an adventure that costs something${how} work instead of ${o.spend === "none" ? "free" : "under $10"}?`,
+        button: "Yes, a small spend is okay",
+      };
+    case "where":
+      return {
+        ask:
+          o.where === "home"
+            ? `${gap} Would an adventure beyond home${how} work too?`
+            : `${gap} Would an indoor adventure${how} work instead of an outing?`,
+        button: o.where === "home" ? "Yes, beyond home is fine" : "Yes, try something indoors",
+      };
+    case "kids":
+      return {
+        ask: `${gap} Would an adventure that does not plan around the children${how} work for this one?`,
+        button: "Do this one without the children joining",
+      };
+  }
+}
+
+/** How a pick differs from what the visitor asked for, as plain phrases ("25-45 min, longer than 15 minutes"). */
+function differences(o: OwnerPrefs, keys: readonly RelaxKey[], a: Adventure): string[] {
+  return keys.map((k) => {
+    switch (k) {
+      case "time": {
+        const n = o.time === "medium" ? 30 : 15;
+        return a.minutesMax > n ? `${minutesOf(a)}, longer than ${n} minutes` : minutesOf(a);
+      }
+      case "spend":
+        return a.costMax === 0 ? "free" : `${costOf(a)}`;
+      case "where":
+        return o.where === "home" ? "not only at home" : "not an outing";
+      case "kids":
+        return "not planned around the children";
+    }
+  });
+}
+
+/** Plain-words reminder shown with the recommendation, naming how it differs from what the visitor asked for. */
+const changedNote = (o: OwnerPrefs, keys: readonly RelaxKey[], a: Adventure): string =>
+  `As you agreed, this one is ${joinWords(differences(o, keys, a))}.`;
 
 export function FreeStarter({ ctx }: { ctx?: CtxKey | undefined } = {}) {
   const { ready, save } = usePassport();
@@ -454,9 +503,7 @@ export function FreeStarter({ ctx }: { ctx?: CtxKey | undefined } = {}) {
       const pick = selectStarter(library, save, new Set(), { relax: relaxed });
       return pick.ok && pick.adventure.id === adventure.id ? pick.why[0] : undefined;
     })();
-    const widenedNote = relaxed.length
-      ? `As you chose, we set aside your ${listOf(relaxed)} preference${relaxed.length > 1 ? "s" : ""} for this one.`
-      : null;
+    const widenedNote = relaxed.length ? changedNote(save.owner.data, relaxed, adventure) : null;
     body = (
       <Recommendation
         a={adventure}
@@ -478,6 +525,8 @@ export function FreeStarter({ ctx }: { ctx?: CtxKey | undefined } = {}) {
       pickNext(false, keys);
     };
     const keys = none.kind === "hard" ? [] : none.keys;
+    // Everything the visitor answered that still applies (what the sentence says cannot all be met).
+    const pending = RELAX_KEYS.filter((k) => !relaxed.includes(k) && WANTED[k](o));
     body = (
       <>
         <h1 className="ed-h1" tabIndex={-1} ref={head}>
@@ -487,35 +536,45 @@ export function FreeStarter({ ctx }: { ctx?: CtxKey | undefined } = {}) {
         </h1>
         <div className="ed-stack" role="status">
           {none.kind === "single" &&
-            keys.slice(0, 2).map((k, i) => (
-              <div key={k} className="ed-ask">
-                <p>{RELAX_TEXT[k].ask(o)}</p>
-                <button
-                  type="button"
-                  className={i === 0 ? "ed-btn ed-btn-primary" : "ed-btn ed-btn-secondary"}
-                  onClick={() => again([...relaxed, k])}
-                >
-                  {RELAX_TEXT[k].button(o)}
-                </button>
-              </div>
-            ))}
-          {none.kind === "several" && (
-            <div className="ed-ask">
-              <p>
-                Your {listOf(keys)} preferences are working together to keep us from finding one.
-                Would you like to set them aside for now?
-              </p>
-              <button
-                type="button"
-                className="ed-btn ed-btn-primary"
-                onClick={() => again([...relaxed, ...keys])}
-              >
-                {keys.includes("kids")
-                  ? "Yes, even without the children joining"
-                  : "Yes, set them aside"}
-              </button>
-            </div>
-          )}
+            keys.slice(0, 2).map((k, i) => {
+              const alt = selectStarter(library, save, new Set(), { relax: [...relaxed, k] });
+              const offer = offerFor(k, o, alt.ok ? alt.adventure : undefined, pending);
+              return (
+                <div key={k} className="ed-ask">
+                  <p>{offer.ask}</p>
+                  <button
+                    type="button"
+                    className={i === 0 ? "ed-btn ed-btn-primary" : "ed-btn ed-btn-secondary"}
+                    onClick={() => again([...relaxed, k])}
+                  >
+                    {offer.button}
+                  </button>
+                </div>
+              );
+            })}
+          {none.kind === "several" &&
+            (() => {
+              const alt = selectStarter(library, save, new Set(), { relax: [...relaxed, ...keys] });
+              return (
+                <div className="ed-ask">
+                  <p>
+                    {gapSentence(o, pending)}
+                    {alt.ok
+                      ? ` The closest we have is one that is ${joinWords(differences(o, keys, alt.adventure))}. Would that work?`
+                      : " Would you be happy to be flexible on a few of them?"}
+                  </p>
+                  <button
+                    type="button"
+                    className="ed-btn ed-btn-primary"
+                    onClick={() => again([...relaxed, ...keys])}
+                  >
+                    {keys.includes("kids")
+                      ? "Yes, even without the children joining"
+                      : "Yes, show me that one"}
+                  </button>
+                </div>
+              );
+            })()}
           {none.kind === "hard" && (
             <p>
               We stay careful with the answers that keep your dog safe and comfortable, and we never
@@ -527,7 +586,7 @@ export function FreeStarter({ ctx }: { ctx?: CtxKey | undefined } = {}) {
             className={none.kind === "hard" ? "ed-btn ed-btn-primary" : "ed-btn ed-btn-quiet"}
             onClick={editPrefs}
           >
-            Edit preferences
+            Change my choices
           </button>
         </div>
         {none.kind === "hard" && (

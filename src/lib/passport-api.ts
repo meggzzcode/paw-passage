@@ -2,6 +2,9 @@
 // Privacy rules: the purchase code is sent in the request body and nowhere else. It is never put in a URL, a log line,
 // an analytics event or browser storage. State-changing calls after sign-in send the CSRF token the server issued.
 
+import { site } from "@/config/site";
+import { validCheckoutUrl } from "@/config/checkout";
+
 /** Same value as the server's CSRF_HEADER; duplicated so no server module is bundled into the browser. */
 export const CSRF_HEADER = "x-pp-csrf";
 
@@ -28,7 +31,10 @@ export type AccessResult =
   | { ok: false; reason: AccessFailure };
 
 const CODE_RE = /^[A-Za-z0-9_-]{8,100}$/;
-export const looksLikeCode = (code: string): boolean => CODE_RE.test(code.trim());
+export const looksLikeCode = (code: string): boolean =>
+  CODE_RE.test(
+    code.replace(/[\s\u200b-\u200f\u2060\ufeff]+/g, "").replace(/[\u2010-\u2015\u2212]/g, "-"),
+  );
 
 async function readJson(res: Response): Promise<Record<string, unknown>> {
   try {
@@ -57,7 +63,10 @@ export async function submitAccessCode(
   code: string,
   localSave?: unknown,
 ): Promise<AccessResult> {
-  const clean = code.trim();
+  // Forgiving paste: drop spaces and invisible characters, turn typographic dashes into hyphens. The server normalises again.
+  const clean = code
+    .replace(/[\s\u200b-\u200f\u2060\ufeff]+/g, "")
+    .replace(/[\u2010-\u2015\u2212]/g, "-");
   if (!CODE_RE.test(clean)) return { ok: false, reason: "invalid_format" };
   const send = async (withSave: boolean) =>
     fetch(`/api/access/${kind}`, {
@@ -158,8 +167,10 @@ export async function signOutRequest(csrf: string): Promise<SignOutResult> {
   }
 }
 
-/** The configured checkout link, or null until one is set. Only https links are accepted. */
+/**
+ * The public checkout link (content/settings.yml "checkoutUrl"), or null until one is set. A plain link to the Gumroad
+ * product page: no overlay script, no product id. The build rejects an invalid value, so a typo cannot ship a dead button.
+ */
 export function checkoutUrl(): string | null {
-  const v = (import.meta.env["VITE_CHECKOUT_URL"] as string | undefined)?.trim();
-  return v && /^https:\/\//.test(v) ? v : null;
+  return validCheckoutUrl(site.checkoutUrl);
 }

@@ -31,16 +31,16 @@ Expected URL: `https://<branch>--<site-name>.netlify.app`, where Netlify rewrite
 
 **Site configuration, Environment variables.** For each variable use **different value per context** and fill only **Branch deploys** (and **Deploy Previews** if used). Leave **Production** empty for the first four rows. Names only; never write values into files or chat.
 
-| Variable                                                                          | Preview (branch deploy)             | Production                              | Secret | Required |
-| --------------------------------------------------------------------------------- | ----------------------------------- | --------------------------------------- | ------ | -------- |
-| `SESSION_SECRET` (32+ chars)                                                      | a throwaway random value            | a different random value, set at launch | yes    | yes      |
-| `PP_DATA_KEY` (32+ chars)                                                         | a throwaway random value            | a different value, set once at launch   | yes    | yes      |
-| `PP_ALLOW_TEST_PROVIDER`                                                          | `1`                                 | **never set** (ignored if set anyway)   | no     | preview  |
-| `GUMROAD_PRODUCT_ID`                                                              | leave empty (test provider is used) | the real product id, at seller setup    | yes    | launch   |
-| `VITE_CHECKOUT_URL` (public, build scope)                                         | leave empty, or a test link         | the real https Gumroad link             | no     | launch   |
-| `SHOW_DRAFTS`                                                                     | optional `true` to see drafts       | **never set** (the build refuses)       | no     | no       |
-| `NOTIFICATIONS_ENABLED`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | leave unset (push is paused)        | leave unset                             | keys   | no       |
-| `CONTEXT`                                                                         | set by Netlify automatically        | set by Netlify automatically            | no     | auto     |
+| Variable                                                                           | Preview (branch deploy)             | Production                              | Secret | Required |
+| ---------------------------------------------------------------------------------- | ----------------------------------- | --------------------------------------- | ------ | -------- |
+| `SESSION_SECRET` (32+ chars)                                                       | a throwaway random value            | a different random value, set at launch | yes    | yes      |
+| `PP_DATA_KEY` (32+ chars)                                                          | a throwaway random value            | a different value, set once at launch   | yes    | yes      |
+| `PP_ALLOW_TEST_PROVIDER`                                                           | `1`                                 | **never set** (ignored if set anyway)   | no     | preview  |
+| `GUMROAD_PRODUCT_ID`                                                               | leave empty (test provider is used) | the real product id, at seller setup    | yes    | launch   |
+| (retired) `VITE_CHECKOUT_URL`; the link is `checkoutUrl` in `content/settings.yml` | not used                            | not used; see `GUMROAD-SETUP.md`        | no     | no       |
+| `SHOW_DRAFTS`                                                                      | optional `true` to see drafts       | **never set** (the build refuses)       | no     | no       |
+| `NOTIFICATIONS_ENABLED`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`  | leave unset (push is paused)        | leave unset                             | keys   | no       |
+| `CONTEXT`                                                                          | set by Netlify automatically        | set by Netlify automatically            | no     | auto     |
 
 `NETLIFY_AUTH_TOKEN` and `SITE_ID` are used only in your terminal for the premium scripts (section 5); never add them to Netlify.
 

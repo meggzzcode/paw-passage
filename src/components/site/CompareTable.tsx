@@ -56,7 +56,7 @@ const ROWS: readonly { id: string; label: string; free: Cell; full: Cell }[] = [
     id: "sync",
     label: "Your progress on other devices",
     free: { yes: false, text: "Stays on this device, with a backup file" },
-    full: { yes: true, text: "Your progress follows you once you restore access" },
+    full: { yes: true, text: "Your progress follows you once you sign in" },
   },
   {
     id: "planning",

@@ -229,8 +229,9 @@ function Unlock() {
                     Continue to checkout
                   </a>
                   <p className="ed-meta">
-                    You will leave this site for our checkout provider to pay securely, then come
-                    back with your code.
+                    You pay once, securely, on Gumroad. Your purchase code is in your Gumroad
+                    receipt email and on the page behind its "View content" button. Come back here
+                    and paste it to open the full Passport. No subscription.
                   </p>
                 </>
               ) : (

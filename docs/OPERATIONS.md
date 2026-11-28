@@ -89,7 +89,7 @@ There are no photos in these stores and the app asks for no email address (confi
 
 **Restore.** Decrypt on the owner's computer, then write each key back with `set` (the same script reversed), into the preview store first and check one sign-in with a test code, then production. Restoring needs the SAME `PP_DATA_KEY` or the `purchase/<hash>` lookups and sealed codes will not match. Premium restore: `premium-import.mjs --dir <folder>` (dry run, then `--write`).
 
-**Minimum recovery process (a future owner starting from nothing).** (1) Get the repository and the protected content package with its checksum. (2) Create the Netlify site from the repository; set the environment variable names in the table above (values from the password manager). (3) Run the premium import into the production store (dry run first). (4) Point `GUMROAD_PRODUCT_ID` and `VITE_CHECKOUT_URL` at the product and deploy manually. (5) If customer records were lost and no export exists: customers restore access by entering their license key, which creates a fresh record (their progress also lives in their own browser and in their own Passport export). (6) Run `node scripts/verify-site.mjs <site url>` and a test restore. Which pieces live outside any export (Gumroad sales list, license keys) are listed in `docs/TRANSFER-INVENTORY.md`.
+**Minimum recovery process (a future owner starting from nothing).** (1) Get the repository and the protected content package with its checksum. (2) Create the Netlify site from the repository; set the environment variable names in the table above (values from the password manager). (3) Run the premium import into the production store (dry run first). (4) Point `GUMROAD_PRODUCT_ID` (Netlify) and `checkoutUrl` (`content/settings.yml`) at the product and deploy manually. (5) If customer records were lost and no export exists: customers restore access by entering their license key, which creates a fresh record (their progress also lives in their own browser and in their own Passport export). (6) Run `node scripts/verify-site.mjs <site url>` and a test restore. Which pieces live outside any export (Gumroad sales list, license keys) are listed in `docs/TRANSFER-INVENTORY.md`.
 
 ## Netlify credits and the build-skip rule
 
@@ -110,17 +110,17 @@ Affiliate links are limited to verified Amazon products.
 
 ## Environment variables (names only; set in the Netlify UI, never in files)
 
-| Name                     | Where                         | Purpose                                                                                                  |
-| ------------------------ | ----------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `SESSION_SECRET`         | Netlify, Functions scope      | Signs sessions and CSRF tokens. At least 32 characters or the API answers 503.                           |
-| `PP_DATA_KEY`            | Netlify, Functions scope      | Keys the purchase lookup hash and seals stored codes. Set once before the first customer; never change.  |
-| `GUMROAD_PRODUCT_ID`     | Netlify, Functions scope      | Which Gumroad product a license code must belong to                                                      |
-| `PP_ALLOW_TEST_PROVIDER` | Preview and dev contexts only | `1` enables the test provider; ignored in production                                                     |
-| `CONTEXT`                | Set by Netlify (do not set)   | `production` selects the production stores; anything else uses `customers-preview` and `premium-preview` |
-| `VITE_CHECKOUT_URL`      | Netlify, build scope (public) | The https Gumroad product link shown on `/unlock`. Not a secret. Hidden until set.                       |
-| `SHOW_DRAFTS`            | Preview deploys only          | Shows draft guides. The build refuses `true` on the live site.                                           |
-| `NETLIFY_AUTH_TOKEN`     | Your terminal only            | Used by the premium scripts                                                                              |
-| `SITE_ID`                | Your terminal only            | Used by the premium scripts                                                                              |
+| Name                          | Where                         | Purpose                                                                                                     |
+| ----------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `SESSION_SECRET`              | Netlify, Functions scope      | Signs sessions and CSRF tokens. At least 32 characters or the API answers 503.                              |
+| `PP_DATA_KEY`                 | Netlify, Functions scope      | Keys the purchase lookup hash and seals stored codes. Set once before the first customer; never change.     |
+| `GUMROAD_PRODUCT_ID`          | Netlify, Functions scope      | Which Gumroad product a license code must belong to                                                         |
+| `PP_ALLOW_TEST_PROVIDER`      | Preview and dev contexts only | `1` enables the test provider; ignored in production                                                        |
+| `CONTEXT`                     | Set by Netlify (do not set)   | `production` selects the production stores; anything else uses `customers-preview` and `premium-preview`    |
+| (retired) `VITE_CHECKOUT_URL` | not used                      | The public Gumroad link is now `checkoutUrl` in `content/settings.yml` (Pages CMS). See `GUMROAD-SETUP.md`. |
+| `SHOW_DRAFTS`                 | Preview deploys only          | Shows draft guides. The build refuses `true` on the live site.                                              |
+| `NETLIFY_AUTH_TOKEN`          | Your terminal only            | Used by the premium scripts                                                                                 |
+| `SITE_ID`                     | Your terminal only            | Used by the premium scripts                                                                                 |
 
 Notification variables (`NOTIFICATIONS_ENABLED`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`) are in `NOTIFICATIONS.md`; what to rotate when ownership changes is in `TRANSFER-INVENTORY.md`. Rotating `SESSION_SECRET` signs everyone out. Rotating `PP_DATA_KEY` breaks purchase lookups and the stored-code re-check, so treat it as permanent. If either leaks, set a new `SESSION_SECRET` immediately and plan `PP_DATA_KEY` migration with a developer.
 

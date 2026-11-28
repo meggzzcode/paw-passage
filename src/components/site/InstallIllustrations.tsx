@@ -4,7 +4,7 @@
 import type { ReactNode } from "react";
 import { ChevronRight, Download, EllipsisVertical, Monitor, Share, SquarePlus } from "lucide-react";
 
-export const LOOK_FOR_NOTE = "Look for this. Wording and icons differ a little between devices.";
+export const LOOK_FOR_NOTE = "Look for this. Wording and icons differ between devices.";
 
 function Look({ label, items }: { label: string; items: { icon: ReactNode; text: string }[] }) {
   return (

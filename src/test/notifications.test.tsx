@@ -119,7 +119,7 @@ describe("notification settings", () => {
     const b = fakeBrowser("default", async () => "granted");
     render(<NotificationSettings />);
     const btn = await screen.findByRole("button", { name: "Turn on notifications" });
-    expect(screen.getByText(/Would you like a little adventure inspiration/)).toBeInTheDocument();
+    expect(screen.getByText(/Would you like adventure ideas now and then/)).toBeInTheDocument();
     expect(b.req).not.toHaveBeenCalled();
     fireEvent.click(btn);
     await waitFor(() => expect(b.req).toHaveBeenCalledTimes(1));

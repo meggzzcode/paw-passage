@@ -19,11 +19,10 @@ export const Route = createFileRoute("/contact")({
     >
       <div className="prose-article mt-8">
         <p>
-          <strong>Purchases and access:</strong> first try{" "}
-          <a href="/restore-access">Restore access</a> with the license key from your purchase
-          email. If that does not work, email us the address you bought with, the date, and which
-          device and browser you used. Never send your license key. Refunds: see our{" "}
-          <a href="/refund-policy">refund policy</a>.
+          <strong>Purchases and access:</strong> first try <a href="/restore-access">signing in</a>{" "}
+          with the license key from your purchase email. If that does not work, email us the address
+          you bought with, the date, and which device and browser you used. Never send your license
+          key. Refunds: see our <a href="/refund-policy">refund policy</a>.
         </p>
         <p>
           <strong>Your data:</strong> to download or delete your synced Passport copy, use the

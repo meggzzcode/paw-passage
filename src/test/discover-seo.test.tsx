@@ -21,7 +21,7 @@ describe("/discover server-rendered HTML", () => {
     const html = await ssr("/discover");
     expect(html).toContain(DISCOVER_INTRO_HEADING);
     expect(html).toContain('data-testid="discover-intro"');
-    expect(html).toMatch(/personalized pick/);
+    expect(html).toMatch(/we pick one adventure/);
     expect(html).toMatch(/no account, email or\s+card/i);
     for (const href of ["/previews", "/journal", "/unlock"])
       expect(html).toContain(`href="${href}"`);

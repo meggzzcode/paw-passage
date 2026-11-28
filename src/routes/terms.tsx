@@ -32,7 +32,7 @@ The full Passport is a **one-time purchase**. It is not a subscription and does 
 
 The full Passport is sold as an edition. A purchase unlocks the library of the edition you bought, as described on the [Get the Passport](/unlock) page. We do not promise to add adventures, features or updates. If we do add adventures to your edition, they are included at no charge. If we ever publish a new edition as a separate product, we will say clearly that it is a new edition and what it costs, and your purchase is not affected.
 
-Your access is for personal use by you and your household, on your own devices. Please do not share your license key or republish the premium adventures. You can restore access on a new device with your license key on the [Restore access](/restore-access) page.
+Your access is for personal use by you and your household, on your own devices. Please do not share your license key or republish the premium adventures. You can restore access on a new device with your license key on the [Sign in](/restore-access) page.
 
 ## Refunds and access
 

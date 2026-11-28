@@ -68,7 +68,7 @@ export const LANDINGS: readonly Landing[] = [
       {
         h: "When you want the thinking done for you",
         body: [
-          "Planning is the part many owners skip. The Adventure Passport does it for you: tell us a little about your dog and we pick one adventure for them, free, with the practical details first. It is a digital collection of little adventures, from five-minute games at home to doggy dates and weekend outings. Completing adventures earns stamps, and personalized keepsake creation is part of the full Passport.",
+          "Planning is the part many owners skip. The Adventure Passport does it for you: tell us about your dog and we pick one adventure for them, free, with the practical details first. It is a digital collection of adventures, from five-minute games at home to doggy dates and weekend outings. Completing adventures earns stamps, and personalized keepsake creation is part of the full Passport.",
         ],
       },
     ],

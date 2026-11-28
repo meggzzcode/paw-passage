@@ -5,8 +5,7 @@ import { site } from "@/config/site";
 import type { JournalArticle } from "./journal-schema";
 
 export const JOURNAL_NAME = "The Adventure Journal";
-export const JOURNAL_TAGLINE =
-  "Little ideas, new discoveries and more ways to enjoy life together.";
+export const JOURNAL_TAGLINE = "Ideas, new discoveries and more ways to enjoy life together.";
 
 export const allJournal: JournalArticle[] = journalArticles;
 export const getJournalArticle = (slug: string, list: JournalArticle[] = allJournal) =>

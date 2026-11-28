@@ -24,7 +24,7 @@ export type Shortcut = {
   slug: ShortcutSlug;
   label: string;
   blurb: string;
-  /** The tile mark (decorative): short text like "10", or "icon:<name>" for a lucide icon chosen in Shortcuts.tsx. */
+  /** The tile mark (decorative): short text like "15", or "icon:<name>" for a lucide icon chosen in Shortcuts.tsx. */
   mark: string;
   /** The engine preset. */
   filters: SessionFilters;
@@ -42,9 +42,9 @@ export type Shortcut = {
 export const SHORTCUTS: readonly Shortcut[] = [
   {
     slug: "ten-minutes",
-    label: "We have 10 minutes",
-    blurb: "Short and sweet, 15 minutes at most",
-    mark: "10",
+    label: "Up to 15 minutes",
+    blurb: "Quick ones, 15 minutes at most",
+    mark: "15",
     filters: { minutes: 15, quick: true },
     preview: {
       filters: {},

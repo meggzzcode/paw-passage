@@ -86,7 +86,7 @@ describe("packing planner route, metadata and indexing", () => {
     expect(html).toContain("Road trip adventures");
     expect(html).toContain("Pack for your next road trip adventure.");
     expect(html).toContain(
-      "Tell us a little about your trip. We&#x27;ll help you build a packing list for your dog, without the stuff you don&#x27;t need.",
+      "Tell us about your trip. We&#x27;ll help you build a packing list for your dog, without the stuff you don&#x27;t need.",
     );
     expect(html).toContain("Your list saves on this device. No signup required.");
     expect(html).toContain("First, tell us about your trip.");

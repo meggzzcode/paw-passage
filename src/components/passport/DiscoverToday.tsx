@@ -35,7 +35,7 @@ const PLACE_PHOTOS: Partial<Record<PlaceOption["key"], string>> = {
   getaway: dateTile,
 };
 
-export const NO_MATCH = "We couldn't find a little adventure that fits all of today's choices.";
+export const NO_MATCH = "We couldn't find an adventure that fits all of today's choices.";
 
 function NoMatch({
   reason,

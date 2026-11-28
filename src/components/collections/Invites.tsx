@@ -24,6 +24,7 @@ export function MineInvite() {
         My lists
       </h2>
       <div className="ed-stack ed-measure">
+        <p>Make your own lists of adventures you'd love to try together.</p>
         <p>
           Your own lists of adventures, including lists that fill themselves from your filters, come
           with the full Passport.

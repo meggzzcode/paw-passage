@@ -326,7 +326,22 @@ describe("welcome page", () => {
     ent.state = { status: "free", premium: [], signedIn: false, csrf: "", message: null };
     await renderUi(<WelcomePage />);
     expect(document.body.textContent).not.toContain("Your purchase is confirmed");
-    expect(screen.getByRole("link", { name: "Sign in" })).toBeTruthy();
+    expect(screen.getByTestId("welcome-signin")).toBeTruthy();
+  });
+  it("a just-purchased visitor with no code yet gets the steps, an inline sign-in form, lost-code help and support", async () => {
+    ent.state = { status: "free", premium: [], signedIn: false, csrf: "", message: null };
+    await renderUi(<WelcomePage />);
+    const t = document.body.textContent ?? "";
+    expect(t).toMatch(/receipt email/i);
+    expect(t).toMatch(/spam/i);
+    expect(t).toMatch(/nothing more to pay/i);
+    expect(screen.getByTestId("welcome-steps")).toBeTruthy();
+    expect(screen.getByLabelText("Purchase code")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Sign in" })).toBeTruthy();
+    expect(screen.getByTestId("lost-code-help").textContent).toMatch(/license key lookup/i);
+    expect(screen.getByRole("link", { name: "Contact support" })).toBeTruthy();
+    expect(window.location.search).toBe("");
+    expect(window.location.hash).toBe("");
   });
   it("is a noindex route that is not in the sitemap", () => {
     expect(readFileSync("src/routes/welcome.tsx", "utf8")).toContain("noindex: true");
@@ -347,7 +362,7 @@ describe("trust and objections", () => {
     expect(t).toContain(`One payment of ${price}, no subscription`);
     expect(t).toMatch(/cost nothing extra/);
     expect(t).toMatch(/Photos stay on your device/);
-    expect(t).toMatch(/Restore it with your purchase code/);
+    expect(t).toMatch(/Sign in with your purchase code/);
     const hrefs = screen.getAllByRole("link").map((a) => a.getAttribute("href"));
     expect(hrefs).toEqual(["/refund-policy", "/restore-access", "/contact"]);
     expect(TRUST_POINTS.length).toBeGreaterThanOrEqual(6);

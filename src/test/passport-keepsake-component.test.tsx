@@ -147,7 +147,7 @@ describe("<Keepsake />", () => {
     render(<Keepsake adventure={adventure} memory="" />);
     fireEvent.click(screen.getByRole("radio", { name: /Keepsake card/ }));
     fireEvent.click(screen.getByRole("radio", { name: /Square/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Download PNG" }));
+    fireEvent.click(screen.getByRole("button", { name: "Download photo" }));
     await waitFor(() => expect(downloaded).toEqual(["paw-and-passage-magazine-cover-square.png"]));
     expect(screen.getByRole("status")).toHaveTextContent(/Saved to your device/);
   });

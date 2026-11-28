@@ -219,7 +219,7 @@ export const TRUST_POINTS: readonly { id: string; text: string }[] = [
   { id: "no-extra", text: "Many adventures cost nothing extra to do" },
   { id: "dogs", text: "Picks adapt to your dog and to you" },
   { id: "photos", text: "Photos stay on your device, always" },
-  { id: "recovery", text: "Lost access? Restore it with your purchase code" },
+  { id: "recovery", text: "Lost access? Sign in with your purchase code" },
 ] as const;
 
 export { ANALYTICS_CONSENT_MODE, type AnalyticsConsentMode } from "./analytics";

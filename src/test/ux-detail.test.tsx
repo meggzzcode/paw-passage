@@ -68,7 +68,7 @@ describe("paid Discover", () => {
   it("leads with today's choices and clear actions; advanced browsing is collapsed", () => {
     render(<Harness />);
     expect(screen.getByRole("heading", { level: 1, name: "What shall we do today?" })).toBeTruthy();
-    expect(screen.getByText("Find a little adventure that fits your day.")).toBeTruthy();
+    expect(screen.getByText("Find something fun that fits your day.")).toBeTruthy();
     for (const n of [
       "Find our adventure",
       "Surprise us!",

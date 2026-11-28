@@ -173,11 +173,17 @@
   border-bottom: 1px solid var(--ed-rule);
 }
 .kp-preview {
-  width: min(100%, 24rem, calc(30svh * var(--r, 1)));
+  width: min(100%, 24rem, calc(var(--kp-pvh, 30svh) * var(--r, 1)));
   height: auto;
   border-radius: var(--ed-r-sm);
   background: var(--pp-paper-2);
   box-shadow: 0 1px 6px color-mix(in oklab, var(--pp-ink) 18%, transparent);
+}
+.kp-stage[data-short="true"] {
+  padding-block: 0.35rem;
+}
+.kp-stage[data-short="true"] .kp-stage-cap {
+  display: none;
 }
 .kp-stage-cap {
   margin: 0;
@@ -383,5 +389,5 @@
 
 /* Keep a focused control clear of the sticky preview. */
 .kp-main :is(input, button, canvas, textarea) {
-  scroll-margin-top: 17rem;
+  scroll-margin-top: var(--kp-clear, 17rem);
 }

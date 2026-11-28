@@ -69,7 +69,7 @@ afterEach(cleanup);
 describe("shortcut presets", () => {
   it("lists the ten requested shortcuts", () => {
     expect(SHORTCUTS.map((s) => s.label)).toEqual([
-      "We have 10 minutes",
+      "Up to 15 minutes",
       "Rainy-day adventures",
       "No additional spending",
       "Weekend adventures",

@@ -1,5 +1,5 @@
 // Server-side purchase verification, sessions, progress sync and premium delivery, against an in-memory store and a
-// fake provider. Gumroad specifics are UNVERIFIED (handoff task E4); these tests pin OUR behaviour, not Gumroad's.
+// fake provider. Gumroad shapes are documented in docs/GUMROAD-SETUP.md; these tests pin OUR behaviour.
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   add,
@@ -465,18 +465,25 @@ describe("premium delivery and revocation", () => {
     expect(customerKeys(h)).toHaveLength(1);
   });
 
-  it.each(["disputed", "revoked", "invalid"] as const)(
-    "a later %s re-check revokes premium",
-    async (st) => {
-      const h = setup();
-      const a = await activate(h);
-      h.provider.setStatus(GOOD, st);
-      h.clock.t += 25 * 3_600_000;
-      expect((await call(h, "GET", "/api/premium/adventures", { cookie: a.cookie! })).status).toBe(
-        403,
-      );
-    },
-  );
+  it("a later 'invalid' re-check never revokes (a wrong product id must not lock customers out)", async () => {
+    const h = setup();
+    const a = await activate(h);
+    h.provider.setStatus(GOOD, "invalid");
+    h.clock.t += 25 * 3_600_000;
+    expect((await call(h, "GET", "/api/premium/adventures", { cookie: a.cookie! })).status).toBe(
+      200,
+    );
+  });
+
+  it.each(["disputed", "revoked"] as const)("a later %s re-check revokes premium", async (st) => {
+    const h = setup();
+    const a = await activate(h);
+    h.provider.setStatus(GOOD, st);
+    h.clock.t += 25 * 3_600_000;
+    expect((await call(h, "GET", "/api/premium/adventures", { cookie: a.cookie! })).status).toBe(
+      403,
+    );
+  });
 
   it("re-verifies at most every 24h and ignores an unavailable provider", async () => {
     const h = setup();
@@ -594,7 +601,7 @@ describe("store and provider isolation", () => {
   });
 });
 
-describe("Gumroad adapter (response shapes UNVERIFIED, handoff task E4)", () => {
+describe("Gumroad adapter (shapes confirmed 2026-11-28, see gumroad-provider.test.ts)", () => {
   const reply = (body: unknown, status = 200) =>
     vi.fn(
       async (_u: string | URL | Request, _i?: RequestInit) =>

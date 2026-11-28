@@ -118,7 +118,7 @@ Premium adventures are never in the browser bundle or any public file the site s
 
 ## Pricing stance
 
-The price is $19.99, one time, yours to keep, no subscription and no renewals, held in `offer.price` in `src/config/site.ts` and matching the Gumroad listing. The checkout link is set through the build variable `VITE_CHECKOUT_URL`. Partner discounts are Gumroad discount codes applied on the Gumroad checkout page; the app shows no code. See `DECISIONS.md` for the validation thresholds.
+The price is $19.99, one time, yours to keep, no subscription and no renewals, held in `offer.price` in `src/config/site.ts` and matching the Gumroad listing. The checkout link is `checkoutUrl` in `content/settings.yml`, validated at build time (`GUMROAD-SETUP.md`). Partner discounts are Gumroad discount codes applied on the Gumroad checkout page; the app shows no code. See `DECISIONS.md` for the validation thresholds.
 
 ## Gamification philosophy
 

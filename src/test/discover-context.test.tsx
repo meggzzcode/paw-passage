@@ -349,7 +349,7 @@ describe("DiscoverToday UI (free test library)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Find our adventure" }));
     const box = screen.getByTestId("today-nomatch");
     expect(box.textContent).toContain(
-      "We couldn't find a little adventure that fits all of today's choices.",
+      "We couldn't find an adventure that fits all of today's choices.",
     );
     expect(box.textContent).not.toMatch(/buy|unlock|passport|\$/i);
     expect(within(box).getAllByRole("button").length).toBeLessThanOrEqual(3);

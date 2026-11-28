@@ -51,17 +51,11 @@ function DiscoverIntro() {
           {DISCOVER_INTRO_HEADING}
         </h2>
         <p>
-          Paws &amp; Passage helps you find one small adventure that fits your dog. You answer a few
-          quick questions about your dog and about you. The ones about your dog are what keep
-          suggestions suitable, and anything you skip or answer with “Not sure” is treated
-          cautiously, never as safe. Extras like names, time and budget are optional. Then you get a
-          personalized pick with the practical details first: how long it takes, what it costs,
-          where it happens and how much effort it needs.
-        </p>
-        <p>
-          If it suits you, reveal it and the full instructions are yours to keep. If not, ask for
-          another pick before you reveal. The first adventure you reveal is your free one. It needs
-          no account, email or card, and your answers stay on your device.
+          Answer a few quick questions about your dog and we pick one adventure for them, with the
+          practical details first: time, cost, place and effort. Anything you skip or answer with
+          “Not sure” is treated cautiously, never as safe. If it suits you, reveal it and the
+          instructions are yours to keep. If not, ask for another before you reveal. Your first
+          adventure is free, with no account, email or card.
         </p>
         <p className="pa-fine">
           Prefer to look around first? Browse the{" "}
@@ -161,7 +155,7 @@ function FullDiscoverBody({
             {profile.name ? `Hello, you and ${profile.name}.` : "Hello, adventurer."}
           </p>
           <h1 className="ed-h1">What shall we do today?</h1>
-          <p className="ed-lede">Find a little adventure that fits your day.</p>
+          <p className="ed-lede">Find something fun that fits your day.</p>
         </header>
 
         <DiscoverToday

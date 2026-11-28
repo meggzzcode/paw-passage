@@ -19,7 +19,7 @@ Run `node scripts/sanitize-check.mjs` as a repo-hygiene check (before a release 
 | Item       | Value                                                                                                                              |
 | ---------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | Local path | `<package folder>/<version>/` (outside the repository; location held by the owner) plus `<version>.zip` and `<version>.zip.sha256` |
-| Current    | `premium-2026-11-26-1` (99 adventures, 50 showcase previews, 25 collections in the library)                                        |
+| Current    | package number 6 (`premium-<date>-6`: 100 premium adventures, 50 showcase previews, 25 collections in the library)                 |
 | Backup     | A private copy of the zip is held by the owner; its sha256 is recorded in the owner's private records                              |
 
 What is inside: `premium-import.json` (one array), `adventures/` (one file per adventure; point `PREMIUM_DIR` here), `public-previews.json`, `collections.json`, `keepsake-configs.json` (per card family, theme, headline, subhead, explainer, plus the registered theme ids), `validation-report.txt` (the exact dry-run output), `MANIFEST.json` (version, date, git commit, sha256 of every file, counts), `IMPORT.md` and `EXPORT-RECOVERY.md`.

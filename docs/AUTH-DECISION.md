@@ -194,3 +194,18 @@ Mailbox takeover equals code theft (same exposure as today because the receipt i
 3. Maximum linked emails per customer (suggest 3) and whether a refunded customer may keep signing in (suggest yes, no premium).
 4. Whether the link prompt is shown at activation or only in Account.
 5. Privacy text and processor disclosure sign-off; read the Gumroad help pages in a browser.
+
+## Final decision (server-side sign-out)
+
+Owner decision, final: keep purchase-code authentication, 30-day fixed sessions, no Netlify Identity, Supabase or email provider, and no "sign out everywhere". The sliding/90-day, sessionEpoch and shared-device-tick ideas above are NOT adopted.
+
+One narrow change on existing infrastructure: signed-out cookies no longer replay.
+
+- Cookie payload is now `{v:2, cus, exp, sid}`; `sid` is 128 random bits per sign-in. CSRF derivation (`cus|exp`), cookie attributes, 24h provider re-check, refund/revocation handling and stable customer ids are unchanged.
+- `POST /api/session/signout` (still same-origin plus CSRF header) writes one marker `revoked/<hmac(sid)>` -> `{v:1, exp}` with an unconditional put in the existing `customers-<env>` store, then clears the cookie. It is append-only and idempotent, so concurrent sign-outs or a sign-out racing a request cannot conflict; no customer record is touched. If the marker cannot be written it answers 503 `busy_retry` (cookie still cleared here) rather than claiming success.
+- Every authenticated request does one strong Blobs `get` of that marker; a hit gives 401 and clears the cookie. If the read fails the request fails closed (500). No in-memory state is the source of truth; no negative cache was added.
+- Other devices (different `sid`, same customer) are unaffected. Signing in again mints a new `sid` and returns the same data.
+- Legacy `v:1` cookies (no `sid`) are rejected. The product had no real customers before this shipped, so no one is signed out; a stray old cookie just asks for the purchase code.
+- Cost: +1 Blobs read per authenticated API request (typically 1 extra read on top of the existing customer-record read; a strong single-key read is roughly tens of milliseconds, same order as the existing read, so about 2x the session-check latency, not a new service); +1 write per sign-out. At this scale it stays inside the existing Netlify plan; no new billable service. Markers are never listed or deleted by the app (Blobs has no TTL); they are ~60 bytes each and only useful until `exp`, so the owner may purge `revoked/` keys older than 30 days at any time with no effect.
+- Refund/revocation timing: premium stops at the first premium/push/session request more than 24h after the last provider check (up to 24h delay unless the owner forces `lastVerifiedAt`/status). Replaying an old cookie cannot undo that: the entitlement lives on the customer record, not in the cookie.
+- Tests: `premium-e2e.test.ts` ("sign-out is enforced on the server") and `security-api.test.ts`.

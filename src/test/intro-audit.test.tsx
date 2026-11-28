@@ -296,7 +296,18 @@ describe("What feels right today? (question 3) against the real free library", (
     for (const [name, a] of PROFILES)
       for (const mood of MOODS) {
         const save = saveFor({ ...a, mood });
-        const r = selectStarter(lib, save);
+        let r = selectStarter(lib, save);
+        let widened = false;
+        // Time and spend limits are exact (maximum minutes and cost): when no free adventure fits strictly, the
+        // visitor is told and may set the preference aside; it is never relaxed silently.
+        if (!r.ok && name === "short time, no spend") {
+          const cause = noMatchCause(lib, save);
+          widened = cause.kind !== "hard";
+          r = selectStarter(lib, save, new Set(), {
+            relax:
+              cause.kind === "hard" ? [] : cause.kind === "single" ? [cause.keys[0]!] : cause.keys,
+          });
+        }
         expect(r.ok, `${name} / ${mood}`).toBe(true);
         if (!r.ok) continue;
         const v = eligibility(r.adventure, {
@@ -305,6 +316,7 @@ describe("What feels right today? (question 3) against the real free library", (
           unlocked: false,
         });
         expect(v.eligible, `${name} / ${mood}`).toBe(true);
+        if (widened) continue;
         if (mood === "cozy") expect(r.adventure.places).toContain("home");
         if (mood === "outing") expect(r.adventure.setting).not.toBe("indoor");
         if (mood === "quiet") expect(r.adventure.noise).toBe("quiet");

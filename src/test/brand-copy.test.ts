@@ -34,13 +34,13 @@ describe("approved brand copy", () => {
       "A passport full of little adventures for you and your dog.",
     );
     expect(BRAND.hero.support).toBe(
-      "From cozy days at home to little outings and big adventures, discover 100+ personalized activities that fit your day and your dog.",
+      "Your digital Adventure Passport: personalized things to do with your dog, on any kind of day, plus stamps and keepsakes to remember each one.",
     );
     expect(BRAND.hero.primaryCta).toBe("Find our first adventure");
-    expect(BRAND.hero.primaryCtaFree).toBe("Find our first adventure for free.");
+    expect(BRAND.hero.primaryCtaFree).toBe("Find our first adventure for free");
     expect(BRAND.freeOption).toBe("Your first adventure is free.");
     expect(FULL_OPTION_LABEL).toBe("The full Adventure Passport — $19.99 once.");
-    expect(BRAND.testersHeading).toBe("A little love from our early testers.");
+    expect(BRAND.testersHeading).toBe("What people are saying");
     expect(BRAND.hero.ctaNote).toBe("Your first adventure is free.");
     expect(ONE_TIME_LINE).toBe("One payment of $19.99. Yours to keep.");
     expect(BRAND.discoverHeadline).toBe("What shall we do today?");
@@ -73,7 +73,6 @@ describe("approved brand copy", () => {
     expect(read("src/components/shell/SiteFooter.tsx")).toContain("BRAND.lifetime");
     expect(read("src/components/printables/PrintableSheet.tsx")).toContain("BRAND.lifetime");
     expect(read("src/routes/index.tsx")).toContain("BRAND.keepsakeHeadline");
-    expect(read("src/routes/index.tsx")).toContain("BRAND.freeOption");
     expect(read("src/components/site/CompareTable.tsx")).toContain("BRAND.freeOption");
     expect(read("src/config/commercial.ts")).toContain("BRAND.fullOptionName");
     expect(site.tagline).toContain(BRAND.lifetime.replace(".", "").toLowerCase());
@@ -124,7 +123,7 @@ describe("library-size claim", () => {
   it("is one constant, mirrored in words and in the hero copy", () => {
     expect(LIBRARY_CLAIM_MIN).toBe(100);
     expect(LIBRARY_CLAIM_WORDS).toBe("Over a hundred");
-    expect(BRAND.hero.support).toContain(`${LIBRARY_CLAIM_MIN}+`);
+    expect(BRAND.hero.support).not.toMatch(/\d/);
     expect(BRAND.unlockHeadline).toContain(LIBRARY_CLAIM_WORDS);
   });
 

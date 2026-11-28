@@ -20,6 +20,8 @@ import {
   readCookie,
   sameOrigin,
   ownerTagFor,
+  isRevoked,
+  revokeSession,
   sessionCookie,
   signSession,
   verifySession,
@@ -200,15 +202,26 @@ export function createApi(deps: ApiDeps) {
           dataKey,
         );
 
-      const session = verifySession(secret, readCookie(req.headers.get("cookie"), COOKIE), now());
-      // Sign out of THIS device: clears the cookie only. Sessions are stateless signed cookies, so no store is touched
-      // and other devices are not signed out. Idempotent: with no valid session there is nothing to protect, so it
-      // still clears whatever cookie arrived and answers ok. With a valid session the CSRF token is required.
+      let session = verifySession(secret, readCookie(req.headers.get("cookie"), COOKIE), now());
+      // A correctly signed, unexpired cookie is still dead if its session id was signed out: one strong read of the
+      // revocation marker in the customers store. If the store cannot be read this throws and the request fails closed.
+      if (session && (await isRevoked(deps.customers, secret, session))) session = null;
+      // Sign out of THIS device: writes a revocation marker for this session id (so a captured copy of this cookie stops
+      // working) and clears the cookie. Other devices have other session ids and stay signed in. Idempotent: with no
+      // valid (or an already revoked) session there is nothing to protect, so it still clears whatever cookie arrived
+      // and answers ok. With a valid session the CSRF token and same-origin check are required first.
       if (path === "/api/session/signout") {
         if (session) {
           const sent = req.headers.get(CSRF_HEADER) ?? "";
           const want = csrfFor(secret, session);
           if (!sent || sent.length !== want.length || sent !== want) return fail(403, "bad_csrf");
+          try {
+            await revokeSession(deps.customers, secret, session);
+          } catch {
+            // Could not record the revocation: say so (the cookie is still cleared on this device).
+            log("signout_revoke_failed");
+            return fail(503, "busy_retry", {}, { "retry-after": "1" }, [clearCookie()]);
+          }
         }
         return json(200, { ok: true }, {}, [clearCookie()]);
       }

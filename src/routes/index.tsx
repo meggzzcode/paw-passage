@@ -1,15 +1,12 @@
 import { collections } from "@/passport/content";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Button } from "@/components/shell/Button";
 import { AppLink } from "@/components/shell/AppLink";
 import { Container } from "@/components/shell/Container";
-import { SectionHeading } from "@/components/shell/SectionHeading";
 import { pageHead } from "@/lib/seo";
 import { site } from "@/config/site";
 import { BRAND, LIBRARY_CLAIM_MIN } from "@/config/brand";
 import { PhotoFilterExamples } from "@/components/site/PhotoFilterExamples";
 import { HOME_EXAMPLES } from "@/components/site/keepsake-examples";
-import { CompareTable } from "@/components/site/CompareTable";
 import { FaqList } from "@/components/site/FaqList";
 import { FAQS } from "@/components/site/faq-content";
 import { HeroCollage } from "@/components/site/HeroCollage";
@@ -17,13 +14,12 @@ import { AccessCheckFailed, HomeSkeleton, ReturningHome } from "@/components/sit
 import { EarlyTesters } from "@/components/site/EarlyTesters";
 import { useNavMode } from "@/components/shell/useNavMode";
 import {
-  FULL_OPTION_LABEL,
+  DEMO_STEPS,
   homePromo,
   KEEP_LINE,
   libraryLine,
   ONE_TIME_LINE,
   price,
-  pricing,
 } from "@/config/commercial";
 import { unlockLine, usePremiumSummary } from "@/lib/premium-summary";
 import { track } from "@/passport/events";
@@ -35,7 +31,7 @@ export const Route = createFileRoute("/")({
   head: () =>
     pageHead({
       title: `Dog Adventures, Free to Start | ${site.name}`,
-      description: `Cozy days at home to little outings: a free first adventure for your dog, then the full Adventure Passport for ${price}, once. No subscription.`,
+      description: `A digital adventure journal for you and your dog: things to do on any day, and ways to remember them. First adventure free; full Passport ${price}.`,
       path: "/",
     }),
   component: Home,
@@ -67,16 +63,26 @@ const HOME_FAQ_IDS = [
   "photos-not-uploaded",
 ];
 
-const MOOD_BG = ["butter", "powder", "strawberry", "sage"] as const;
+const SCREEN = (id: string) => DEMO_STEPS.find((d) => d.id === id)!;
 
+/** Discover, Experience, Collect: each with a real screen from the free adventure (sample dog, nothing premium). */
 const STEPS = [
-  { h: "Discover", p: "Tell us a little about your dog and find an adventure that fits." },
-  { h: "Adventure", p: "Reveal your adventure and go make a little memory." },
+  {
+    h: "Discover",
+    p: "Tell us about your dog and what feels right today. We suggest something that fits.",
+    shot: SCREEN("discover"),
+  },
+  {
+    h: "Experience",
+    p: "Reveal your adventure, then go and do it together. Clear steps, and stop whenever your dog likes.",
+    shot: SCREEN("experience"),
+  },
   {
     h: "Collect",
-    p: "Earn Passport stamps and create personalized keepsakes with the full Passport. Your first stamp is free.",
+    p: "Finish to earn a stamp for your Passport. The full Passport adds keepsakes made from your own photos.",
+    shot: SCREEN("collect"),
   },
-];
+] as const;
 
 function SalesHome() {
   const summary = usePremiumSummary();
@@ -84,22 +90,32 @@ function SalesHome() {
   const variety = summary
     ? unlockLine(summary)
     : libraryLine(LIBRARY_CLAIM_MIN, collections.length);
+  const buy = (where: string) => () => track("purchase_cta_clicked", { where });
   return (
     <>
-      <section className="pp-hero" aria-labelledby="home-h1">
+      <section className="pp-hero hm-hero" aria-labelledby="home-h1">
         <Container>
           <div className="pp-hero-grid">
             <div>
-              <p className="pp-eyebrow">{homePromo.eyebrow}</p>
+              <p className="ed-overline">{homePromo.eyebrow}</p>
               <h1 id="home-h1" className="pp-h1">
                 {homePromo.titleLead} <em>{homePromo.titleEm}</em> {homePromo.titleTail}
               </h1>
               <p className="pp-lede">{homePromo.lede}</p>
-              <p className="pp-cta-row">
-                <Button to="/discover">{homePromo.primaryCta}</Button>
-              </p>
-              <p className="pp-offer-line">
-                {homePromo.productLine} {ONE_TIME_LINE} <span>{KEEP_LINE}</span>
+              <div className="hm-actions">
+                <AppLink to="/discover" className="ed-btn ed-btn-primary">
+                  {homePromo.primaryCta}
+                </AppLink>
+                <AppLink
+                  to="/unlock"
+                  className="ed-btn ed-btn-secondary"
+                  onClick={buy("home-hero")}
+                >
+                  Get the full Adventure Passport — {price}
+                </AppLink>
+              </div>
+              <p className="ed-meta hm-offer">
+                {homePromo.ctaNote} {ONE_TIME_LINE} {KEEP_LINE}
               </p>
             </div>
             <div>
@@ -109,147 +125,161 @@ function SalesHome() {
         </Container>
       </section>
 
-      <section className="pp-section" aria-labelledby="steps-h">
+      <section className="pp-section hm-section" aria-labelledby="steps-h">
         <Container>
-          <SectionHeading eyebrow="How it works" title="Three little steps" id="steps-h" />
-          <ol className="pp-steps mt-6" aria-label="How it works">
-            {STEPS.map((s) => (
+          <h2 id="steps-h" className="hm-h2">
+            How it works
+          </h2>
+          <p className="hm-sub">
+            Paw &amp; Passage is a personalized digital adventure journal: enjoyable things to do
+            with your dog, and beautiful ways to remember them. It runs in your browser, so there is
+            nothing to ship or install.
+          </p>
+          <ol className="hm-steps" aria-label="How it works">
+            {STEPS.map((s, i) => (
               <li key={s.h}>
-                <h3>{s.h}</h3>
+                <figure className="hm-shot">
+                  <img
+                    src={s.shot.src}
+                    alt={s.shot.alt}
+                    width={s.shot.width}
+                    height={s.shot.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <h3>
+                  <span aria-hidden="true">{i + 1}. </span>
+                  {s.h}
+                </h3>
                 <p>{s.p}</p>
               </li>
             ))}
           </ol>
+          <p className="ed-meta">Screens from the free adventure, shown with a sample dog.</p>
         </Container>
       </section>
 
-      <section className="pp-section pp-library" aria-labelledby="variety-h">
+      <section className="pp-section hm-section" aria-labelledby="variety-h">
         <Container>
-          <SectionHeading
-            eyebrow="A taste of the possibilities"
-            title="Something for every kind of day"
-            id="variety-h"
-          >
-            Cozy days at home, little doggy dates, playful moments, outdoor discoveries and quiet
-            little adventures. {variety}
-          </SectionHeading>
-          <ul className="pp-moods pp-plainlist" aria-label="Collections">
-            {WORLDS.map((w, i) => (
+          <h2 id="variety-h" className="hm-h2">
+            Something for every kind of day
+          </h2>
+          <p className="hm-sub">
+            Rainy afternoons, ordinary walks, quick activities, days when you would rather not spend
+            anything, and quiet moments with an older dog. {variety}
+          </p>
+          <ul className="hm-tiles" aria-label="Collections">
+            {WORLDS.map((w) => (
               <li key={w.id}>
                 <Link
                   to="/collections"
                   search={{ tab: "curated", world: w.slug } as never}
-                  className={`pp-mood pp-mood-${MOOD_BG[i % MOOD_BG.length]}`}
+                  className="ed-tile ed-tile-photo"
                 >
-                  <span className="pp-mood-img" aria-hidden="true">
-                    <img
-                      src={w.image}
-                      alt=""
-                      loading="lazy"
-                      width={640}
-                      height={420}
-                      style={{ objectPosition: w.imagePosition }}
-                    />
-                  </span>
-                  <span>
-                    <h3>{w.title}</h3>
-                    <p className="font-hand-note">{w.blurb}</p>
-                  </span>
+                  <img
+                    src={w.image}
+                    alt=""
+                    loading="lazy"
+                    width={640}
+                    height={420}
+                    style={{ objectPosition: w.imagePosition }}
+                  />
+                  <span className="hm-tile-title">{w.title}</span>
+                  <span className="hm-tile-blurb">{w.blurb}</span>
                 </Link>
               </li>
             ))}
           </ul>
-          <CompareTable />
-          <p className="pa-fine">
-            <AppLink to="/unlock#activate-code" className="pp-textlink">
-              Already purchased? Activate your code
-            </AppLink>
-          </p>
-          <p className="pp-invite-links">
-            <AppLink to="/collections" className="pp-btn pp-btn-secondary">
+          <p className="hm-links">
+            <AppLink to="/collections" className="ed-btn ed-btn-quiet">
               {homePromo.collectionsCta}
             </AppLink>
-          </p>
-          <p className="pa-fine">
-            Collections group adventures by the kind of day you are having.{" "}
-            <AppLink to={PREVIEWS_PATH} className="pp-textlink">
+            <AppLink to={PREVIEWS_PATH} className="ed-btn ed-btn-quiet">
               {homePromo.secondaryCta}
-            </AppLink>{" "}
-            to peek at a few selected adventure cards, without the steps.
+            </AppLink>
+          </p>
+          <p className="ed-meta">
+            Previews show a few selected adventure cards, without the steps.
           </p>
         </Container>
       </section>
 
-      <section className="pp-section pp-band" aria-labelledby="keepsake-h">
+      <section className="pp-section hm-section hm-tint" aria-labelledby="keepsake-h">
         <Container>
-          <SectionHeading eyebrow="Keepsakes" title={BRAND.keepsakeHeadline} id="keepsake-h">
-            Every adventure earns a stamp for your passport. The full Passport adds personalized
-            keepsakes: a postcard, magazine cover or trading card from your own dog's photo, drawn
-            on your device and never uploaded.
-          </SectionHeading>
-          <div className="mt-6">
+          <h2 id="keepsake-h" className="hm-h2">
+            {BRAND.keepsakeHeadline}
+          </h2>
+          <p className="hm-sub">
+            Every adventure earns a stamp for your Passport. The full Passport adds keepsakes made
+            from your own dog's photo: a postcard, magazine cover or trading card. Your photo stays
+            on your device.
+          </p>
+          <div className="hm-keepsakes">
             <PhotoFilterExamples
               images={HOME_EXAMPLES}
-              caption="Sample keepsakes, drawn by the same tool you would use. Examples, not customer stories. Photos are CC0 (public domain) from Wikimedia Commons."
+              caption="Sample keepsakes made with the same tool you would use. Examples, not customer stories. Photos are CC0 (public domain) from Wikimedia Commons."
             />
           </div>
         </Container>
       </section>
 
-      <EarlyTesters framed />
+      <EarlyTesters framed summary />
 
-      <section className="pp-section pp-invite" aria-labelledby="invite-h">
+      <section className="pp-section hm-section" aria-labelledby="invite-h">
         <Container>
-          <SectionHeading eyebrow="Choose how to begin" title="Two ways in" id="invite-h">
-            Digital and browser-based: nothing is shipped, and there is no account to make.
-          </SectionHeading>
-          <div className="co-compare mt-6">
-            <div className="pp-card pp-pad">
-              <h3>{BRAND.freeOption}</h3>
-              <p>One complete adventure picked for your dog, with a stamp. No account or card.</p>
-              <p className="mt-4">
-                <Button to="/discover">{homePromo.primaryCta}</Button>
-              </p>
-            </div>
-            <div className="pp-card pp-pad">
-              <h3>{FULL_OPTION_LABEL}</h3>
-              <p className="pp-price-line">
-                <strong>{price}</strong> <span>{pricing}</span>
-              </p>
-              <p>The full library, personalized keepsakes and your own collections.</p>
-              <p className="mt-4">
-                <AppLink
-                  to="/unlock"
-                  className="pp-btn pp-btn-secondary"
-                  onClick={() => track("purchase_cta_clicked", { where: "home-invite" })}
-                >
-                  Get the Adventure Passport
-                </AppLink>
-              </p>
-            </div>
-          </div>
-          <p className="pp-invite-links">
-            <AppLink to="/refund-policy" className="pp-textlink">
-              Refund terms
-            </AppLink>
-            <AppLink to="/restore-access" className="pp-textlink">
-              Restore access
-            </AppLink>
-            <AppLink to="/contact" className="pp-textlink">
-              Contact support
-            </AppLink>
+          <h2 id="invite-h" className="hm-h2">
+            Start with a free adventure
+          </h2>
+          <p className="hm-sub">
+            One complete adventure picked for your dog, with a stamp. No account or card needed.
           </p>
+          <div className="hm-actions">
+            <AppLink to="/discover" className="ed-btn ed-btn-primary">
+              {homePromo.primaryCta}
+            </AppLink>
+            <AppLink to="/unlock" className="ed-btn ed-btn-secondary" onClick={buy("home-invite")}>
+              Get the full Adventure Passport — {price}
+            </AppLink>
+          </div>
+          <p className="ed-meta hm-offer">
+            The full Passport adds the whole library, personalized picks, mystery adventures,
+            keepsakes and your own lists.
+          </p>
+          <ul className="hm-reassure">
+            <li>Your photos stay private, on your device.</li>
+            <li>
+              Lost access?{" "}
+              <AppLink to="/restore-access" className="pp-textlink">
+                Restore it with your purchase code
+              </AppLink>
+              .
+            </li>
+            <li>
+              Questions?{" "}
+              <AppLink to="/contact" className="pp-textlink">
+                Contact support
+              </AppLink>{" "}
+              or read the{" "}
+              <AppLink to="/refund-policy" className="pp-textlink">
+                refund terms
+              </AppLink>
+              .
+            </li>
+          </ul>
         </Container>
       </section>
 
-      <section className="pp-section pt-0" aria-labelledby="faq-h">
+      <section className="pp-section hm-section pt-0" aria-labelledby="faq-h">
         <Container>
-          <SectionHeading eyebrow="Questions" title="Quick answers" id="faq-h" />
-          <div className="mt-4">
+          <h2 id="faq-h" className="hm-h2">
+            Quick answers
+          </h2>
+          <div className="mt-4 ed-measure">
             <FaqList items={FAQS.filter((f) => HOME_FAQ_IDS.includes(f.id))} />
           </div>
           <p className="mt-4">
-            <AppLink to="/faq" className="pp-textlink">
+            <AppLink to="/faq" className="ed-btn ed-btn-quiet">
               All questions and answers
             </AppLink>
           </p>

@@ -25,7 +25,7 @@ function CollectionPage() {
   const c = Route.useLoaderData();
   return (
     <Container>
-      <div className="pa-page">
+      <div className="pa-page co-page ed-scope">
         <CuratedDetail c={c} />
       </div>
     </Container>

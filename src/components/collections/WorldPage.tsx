@@ -35,16 +35,15 @@ export function WorldPage({ w }: { w: World }) {
           <img src={w.image} alt="" decoding="async" style={{ objectPosition: w.imagePosition }} />
         </span>
         <div className="co-hero-body">
-          <p className="pa-kicker">World</p>
-          <h1 className="pa-h1">{w.title}</h1>
-          <p className="pa-sub">{w.intro}</p>
-          <p className="pa-fine">
+          <h1 className="ed-h1">{w.title}</h1>
+          <p className="ed-lede">{w.intro}</p>
+          <p className="ed-meta">
             {list.length} {list.length === 1 ? "collection" : "collections"}
             {distinct !== null ? ` · ${adventureWord(distinct)} in all` : ""}
           </p>
         </div>
       </header>
-      <h2 className="pa-h" id="co-wl-h">
+      <h2 className="ed-h2" id="co-wl-h">
         Collections in this world
       </h2>
       <ul className="co-clist" aria-labelledby="co-wl-h">
@@ -60,9 +59,8 @@ export function WorldPage({ w }: { w: World }) {
         ))}
       </ul>
       {!stats.unlocked && (
-        <aside className="pa-panel co-invite" aria-labelledby="co-wi-h">
-          <p className="pa-kicker">Full Passport</p>
-          <h2 className="pa-h" id="co-wi-h">
+        <aside className="ed-surface co-invite ed-measure" aria-labelledby="co-wi-h">
+          <h2 className="ed-h2" id="co-wi-h">
             Selected previews, and one adventure free
           </h2>
           <p>

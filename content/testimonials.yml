@@ -1,0 +1,63 @@
+# Customer testimonials. Edit in Pages CMS ("Testimonials"). Nothing shows on the site unless an entry is approved AND has a display name and text.
+# See docs/TESTIMONIALS-CMS.md. Text is exactly as supplied. Display names are as approved by the reviewer.
+reviews:
+  - id: t01
+    displayName: "Jenna M. & Biscuit"
+    text: "I love doing these adventures with my pup. It's given us more quality time together and helped us bond even more."
+    rating: 5
+    topic: "bonding"
+    approved: true
+  - id: t02
+    displayName: "Hannah K. & Waffles"
+    text: "I wasn't sure I'd actually stick with the adventures, but they're so much fun. It's become a little weekend ritual for me and my mom!"
+    rating: 5
+    topic: "habit"
+    approved: true
+  - id: t03
+    displayName: "Rachel T. & Cooper"
+    text: "My kids love picking out adventures for our Cooper. It's such a fun excuse to get everyone outside and spend time together."
+    rating: 5
+    topic: "family"
+    approved: true
+  - id: t04
+    displayName: "Priya N. & Woofie"
+    text: "I love that I can find something based on what my day looks like. Even when I'm busy, there's always something I can fit in with Woofie."
+    rating: 5
+    topic: "discover"
+    approved: true
+  - id: t05
+    displayName: "Colleen D. & Poppy"
+    text: "The photo keepsakes are probably my favorite part. Such a cute way to remember our adventures together!"
+    rating: 5
+    topic: "keepsakes"
+    approved: true
+  - id: t06
+    displayName: "Marcy L. & Gus"
+    text: "As someone with an older dog, I really appreciate that not everything involves long walks or lots of energy. There's something for the slower days too."
+    rating: 5
+    topic: "older dog"
+    approved: true
+  - id: t07
+    displayName: "Tessa B. & Mochi"
+    text: "I never realized how many fun things we could do without even leaving the house. Absolutely love this idea."
+    rating: 5
+    topic: "at home"
+    approved: true
+  - id: t08
+    displayName: "Lauren S. & Juniper"
+    text: "The mystery adventures are so fun! I love not knowing what we're going to get."
+    rating: 5
+    topic: "mystery"
+    approved: true
+  - id: t09
+    displayName: "Danielle W. & Olive"
+    text: "So much better than endlessly searching Pinterest for ideas. Everything is together in one place, and it's really easy to use."
+    rating: 5
+    topic: "ease"
+    approved: true
+  - id: t10
+    displayName: "Kristen H. & Pepper"
+    text: "Such a lovely idea. For the price, there's so much to explore. I'm excited to see how many memories we can make together."
+    rating: 5
+    topic: "value"
+    approved: true

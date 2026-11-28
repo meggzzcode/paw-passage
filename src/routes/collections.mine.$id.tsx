@@ -18,7 +18,7 @@ function MineDetail() {
   const { id } = Route.useParams();
   return (
     <Container>
-      <div className="pa-page">
+      <div className="pa-page ed-scope">
         <CollectionEditor id={id} />
       </div>
     </Container>

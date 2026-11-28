@@ -59,41 +59,29 @@ export function CompletionPanel({
 
   return (
     <section className="ux-done qr-done" aria-labelledby={`${a.id}-done`} data-testid="completion">
-      <h3 className="pa-h" id={`${a.id}-done`} tabIndex={-1} ref={h}>
-        <CircleCheck size={24} aria-hidden="true" className="pv11-done-icon" />
-        {COMPLETION_HEADING}
-      </h3>
-      {paid ? (
-        <p>
-          Added to your passport{names.length ? `, and it counts toward ${names.join(", ")}` : ""}.
-        </p>
-      ) : (
-        <>
-          <div className="qr-stamp">
-            <StampGrid earned={["first-adventure"]} slugs={["first-adventure"]} size={112} />
-            <p>Your first stamp is in your passport.</p>
+      <div className="qr-done-head">
+        {paid ? (
+          <CircleCheck size={28} aria-hidden="true" className="pv11-done-icon" />
+        ) : (
+          <div className="qr-stamp-hero">
+            <StampGrid earned={["first-adventure"]} slugs={["first-adventure"]} size={104} />
           </div>
-        </>
-      )}
-      {memoryField}
-      <nav className="pv11-next" aria-label="What next">
-        <p className="pv11-next-h">What next</p>
-        <AppLink to="/passport" hash="memories" className="pv11-link">
-          <BookOpen size={18} aria-hidden="true" />
-          <span>See it in My Passport</span>
-        </AppLink>
-        {paid && (
-          <AppLink to="/discover" className="pv11-link">
-            <Compass size={18} aria-hidden="true" />
-            <span>Find another adventure</span>
-          </AppLink>
         )}
-      </nav>
+        <h3 className="pa-h" id={`${a.id}-done`} tabIndex={-1} ref={h}>
+          {COMPLETION_HEADING}
+        </h3>
+        <p className="qr-done-line">
+          {paid
+            ? `Added to your passport${names.length ? `, and it counts toward ${names.join(", ")}` : ""}.`
+            : "Your first stamp is in your passport."}
+        </p>
+      </div>
+      {memoryField}
       {paid ? (
-        <>
+        <div className="qr-next">
           <button
             type="button"
-            className="pp-btn pp-btn-primary"
+            className="ed-btn ed-btn-primary"
             aria-expanded={showKeepsake}
             onClick={() => {
               setMemory(a.id, memory);
@@ -109,23 +97,41 @@ export function CompletionPanel({
             />
           </button>
           {showKeepsake && <KeepsakeGate adventure={a} dogName={dogName} memory={memory} />}
-        </>
+          <nav className="ed-links" aria-label="What next">
+            <AppLink to="/passport" hash="memories">
+              <BookOpen size={16} aria-hidden="true" />
+              &nbsp;See it in My Passport
+            </AppLink>
+            <AppLink to="/discover">
+              <Compass size={16} aria-hidden="true" />
+              &nbsp;Find another adventure
+            </AppLink>
+          </nav>
+        </div>
       ) : (
         <>
-          <KeepsakeExampleFigure family={a.keepsake?.family} where="intro-complete" />
-          <p>Making a keepsake like this from your own photo is included in the full Passport.</p>
-          <div className="ux-invite" data-testid="purchase-invite">
-            <p>
-              <strong>{PASSPORT_INVITE}</strong>
-            </p>
-            <p className="pa-fine">{PASSPORT_PAYMENT}</p>
-            <AppLink
-              to="/unlock"
-              className="pp-btn pp-btn-secondary"
-              onClick={() => track("purchase_cta_clicked", { where: "intro-complete" })}
-            >
-              See the full Passport
+          <div className="qr-next">
+            <AppLink to="/passport" hash="memories" className="ed-btn ed-btn-primary">
+              <BookOpen size={18} aria-hidden="true" />
+              See it in My Passport
             </AppLink>
+          </div>
+          <div className="qr-invite" data-testid="purchase-invite">
+            <KeepsakeExampleFigure family={a.keepsake?.family} where="intro-complete" />
+            <div className="qr-invite-copy">
+              <p>
+                Making a keepsake like this from your own photo is included in the full Passport.
+              </p>
+              <p className="qr-invite-h">{PASSPORT_INVITE}</p>
+              <p className="pa-fine">{PASSPORT_PAYMENT}</p>
+              <AppLink
+                to="/unlock"
+                className="ed-btn ed-btn-secondary"
+                onClick={() => track("purchase_cta_clicked", { where: "intro-complete" })}
+              >
+                See the full Passport
+              </AppLink>
+            </div>
           </div>
           <details className="pa-fold">
             <summary>Where is my progress kept?</summary>

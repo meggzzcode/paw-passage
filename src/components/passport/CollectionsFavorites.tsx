@@ -38,15 +38,14 @@ function SavedFull() {
 
   return (
     <section aria-labelledby="fav-h" className="co-stack">
-      <h2 id="fav-h" className="pa-h">
+      <h2 id="fav-h" className="ed-h2">
         Saved adventures
       </h2>
       {favs.length === 0 ? (
-        <div className="pa-card">
+        <div className="ed-stack ed-measure">
           <p>
             Nothing saved yet. Tap "Save for later" on any adventure or preview, or the heart on one
-            you love, and it will wait for you here. You can add saved adventures to a list
-            afterwards if you like.
+            you love, and it will wait for you here.
           </p>
           <Button to="/discover">Find an adventure</Button>
         </div>
@@ -55,7 +54,7 @@ function SavedFull() {
           <div className="pa-row">
             <button
               type="button"
-              className="pp-btn pp-btn-primary"
+              className="pp-btn pp-btn-secondary"
               onClick={() => {
                 const a = pickSurprise(
                   lib.all,
@@ -74,7 +73,7 @@ function SavedFull() {
             </button>
           </div>
           {none && (
-            <p role="status" className="pa-fine">
+            <p role="status" className="ed-meta">
               None of your saved adventures suit your dog's profile right now, so nothing was
               picked.
             </p>
@@ -118,8 +117,8 @@ function SavedFull() {
             })}
           </ul>
           {favs.some((a) => doneIds.has(a.id)) && (
-            <p className="pa-fine">
-              Doing one again is a lovely memory, not a new adventure: it never raises your count.
+            <p className="ed-meta">
+              Doing one again is a memory, not a new adventure: it never raises your count.
             </p>
           )}
         </>

@@ -43,8 +43,8 @@ function Header({ c }: { c: Collection }) {
       <header className={`co-hero co-hero-small co-acc-${c.accent}`}>
         <Thumb world={w} accent={c.accent} size="lg" />
         <div className="co-hero-body">
-          <h1 className="pa-h1">{c.title}</h1>
-          <p className="pa-sub">{c.description}</p>
+          <h1 className="ed-h1">{c.title}</h1>
+          <p className="ed-lede">{c.description}</p>
         </div>
       </header>
     </>
@@ -84,7 +84,7 @@ function PublicCollection({ c }: { c: Collection }) {
       </p>
       {items.length > 0 && (
         <section aria-labelledby="cd-prev-h" className="co-block">
-          <h2 className="pa-h" id="cd-prev-h">
+          <h2 className="ed-h2" id="cd-prev-h">
             Selected previews
           </h2>
           <NarrowBar {...n} shown={shown.length} of={items.length} />
@@ -101,7 +101,7 @@ function PublicCollection({ c }: { c: Collection }) {
       )}
       {own.length > 0 && (
         <section aria-labelledby="cd-own-h" className="co-block">
-          <h2 className="pa-h" id="cd-own-h">
+          <h2 className="ed-h2" id="cd-own-h">
             Your first adventure
           </h2>
           <ul className="co-list">
@@ -116,9 +116,8 @@ function PublicCollection({ c }: { c: Collection }) {
           </ul>
         </section>
       )}
-      <aside className="pa-panel co-invite" aria-labelledby="cd-inv-h">
-        <p className="pa-kicker">Full Passport</p>
-        <h2 className="pa-h" id="cd-inv-h">
+      <aside className="ed-surface co-invite ed-measure" aria-labelledby="cd-inv-h">
+        <h2 className="ed-h2" id="cd-inv-h">
           Your first adventure is free
         </h2>
         <p>

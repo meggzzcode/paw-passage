@@ -288,7 +288,7 @@ export function Suggestions({
 
       {occasion && (
         <Panel id="sg-occasion-h" title="Occasion">
-          <p>{occasionLine(occasion, dogName)} A little adventure could mark it.</p>
+          <p>{occasionLine(occasion, dogName)} An adventure could mark it.</p>
           <PickSlot
             source="occasion"
             resetKey={`${occasion.kind}`}

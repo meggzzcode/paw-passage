@@ -35,7 +35,7 @@ describe("auto-updating lists", () => {
       "Adventures Under $10",
       "Gentle Golden Days",
       "New Weekend Adventures",
-      "Five-Minute Adventures",
+      "Quick Adventures",
       "No-Car Adventures",
     ])
       expect(screen.getByRole("heading", { name })).toBeInTheDocument();

@@ -492,3 +492,423 @@
     margin-inline: -1.1rem;
   }
 }
+
+/* ---------- V12: a polished mini lifestyle guide (calm sections, one key-facts row, one main action) ---------- */
+.pa-card.pd-card.qr-adv {
+  gap: 1.1rem;
+  padding: 0 1.15rem 1.4rem;
+}
+.qr-adv-hero {
+  border-bottom: 0;
+}
+.pa-card.pd-card.qr-adv .qr-adv-for {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--pp-muted);
+}
+.pa-card.pd-card.qr-adv .pa-title {
+  font: 600 clamp(1.4rem, 1.15rem + 1vw, 1.75rem) / 1.2 var(--font-display);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+/* The one-line promise: plain text, not a tinted callout. */
+.pa-card.qr-adv .pa-twist {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  max-width: 65ch;
+}
+.qr-adv .ux-about {
+  margin: 0;
+  color: var(--pp-muted);
+  max-width: 65ch;
+}
+/* Key facts: time, cost, supplies in one quiet row; where and effort underneath. No pills. */
+.qr-adv .pa-facts.qr-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  padding: 0.85rem 0;
+  border-block: 1px solid var(--ed-rule);
+}
+.qr-adv .pa-facts.qr-facts li {
+  border: 0;
+  border-radius: 0;
+  padding: 0 0.75rem;
+  display: grid;
+  gap: 0.1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.qr-adv .pa-facts.qr-facts li + li {
+  border-left: 1px solid var(--ed-rule);
+}
+.qr-adv .pa-facts.qr-facts li:first-child {
+  padding-left: 0;
+}
+.qr-adv .pa-facts.qr-facts .pa-facts-k {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--pp-muted);
+  margin: 0;
+}
+.qr-adv .pa-facts.qr-facts li.qr-where {
+  grid-column: 1 / -1;
+  display: block;
+  margin-top: 0.7rem;
+  padding: 0;
+  border-left: 0;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+.qr-adv .pa-facts.qr-facts li.qr-where .pa-facts-k {
+  display: inline;
+  margin-right: 0.35rem;
+  font-size: 0.95rem;
+}
+/* Fit for today: one plain sentence-style line. */
+.qr-adv .qr-fit {
+  display: grid;
+  gap: 0.3rem;
+}
+.qr-adv .pa-tags {
+  display: block;
+  color: var(--pp-ink);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.qr-adv .pa-tags li {
+  display: inline;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.95rem;
+}
+.qr-adv .pa-tags li + li::before {
+  content: " · ";
+  color: var(--pp-muted);
+}
+/* Section labels: sentence case, calm. */
+.qr-adv .pa-sec {
+  margin: 0;
+  padding-top: 0;
+  border-top: 0;
+  font: 600 1.05rem / 1.3 var(--font-display);
+  letter-spacing: -0.005em;
+  text-transform: none;
+  color: var(--pp-ink);
+}
+/* Safety is always visible and always calm: a soft surface, no heavy border. */
+.qr-adv .ux-before {
+  margin: 0;
+  padding: 1rem 1.05rem 0.7rem;
+  background: var(--ed-surface);
+  border: 0;
+  border-radius: var(--ed-r);
+  gap: 0.6rem;
+}
+.qr-adv .ux-before .pa-list-plain {
+  gap: 0.4rem;
+}
+.qr-adv .pa-list-plain li::marker {
+  color: var(--pp-muted);
+}
+.qr-adv .pa-gtk,
+.qr-adv .pa-fold {
+  border: 0;
+  background: var(--ed-surface);
+  border-radius: var(--ed-r);
+}
+.qr-adv .ux-before .pa-gtk {
+  background: transparent;
+  padding-inline: 0;
+}
+.qr-adv .pa-steps.ux-steps {
+  gap: 1rem;
+  max-width: 65ch;
+}
+.qr-adv .pa-steps.ux-steps li::before {
+  background: var(--ed-tint);
+  color: var(--pp-red-ink, var(--pp-red));
+  font-weight: 600;
+}
+/* What happens when you finish: reward, memory, keepsake in one quiet block. */
+.qr-adv .qr-reward {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem 1.05rem;
+  border-radius: var(--ed-r);
+  background: var(--ed-surface);
+}
+.qr-adv .qr-reward-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.qr-adv .qr-reward p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+/* One dominant action; Save, Love and Try another are quiet text actions. */
+.qr-adv .pa-actions.qr-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+  justify-items: stretch;
+}
+.qr-adv .pa-actions.qr-actions > .ed-btn-primary {
+  min-height: 3.25rem;
+  font-size: 1.05rem;
+}
+.qr-adv .qr-quiet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  justify-content: center;
+}
+.qr-adv .qr-quiet .pp-btn,
+.qr-adv .pa-more > .pp-btn {
+  width: auto;
+  font-weight: 500;
+  min-height: 2.75rem;
+}
+.qr-adv .pa-more {
+  justify-self: center;
+}
+.qr-adv .qr-love-note {
+  margin: 0;
+  text-align: center;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--pp-muted);
+}
+.qr-adv .pa-more-panel {
+  border: 0;
+  box-shadow: none;
+  background: var(--ed-surface);
+}
+@media (min-width: 700px) {
+  .qr-adv .pa-actions.qr-actions {
+    justify-items: center;
+  }
+  .qr-adv .pa-actions.qr-actions > .ed-btn-primary {
+    min-width: 18rem;
+  }
+}
+@media (max-width: 24rem) {
+  .qr-adv .pa-facts.qr-facts li {
+    padding: 0 0.5rem;
+    font-size: 0.95rem;
+  }
+}
+/* Paid Discover result cards share the facts row. */
+.pa-card .qr-facts:not(.qr-adv .qr-facts) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0.7rem 0;
+  border-block: 1px solid var(--ed-rule);
+}
+.pa-card .pa-facts.qr-facts:not(.qr-adv .qr-facts) li {
+  border: 0;
+  border-radius: 0;
+  padding: 0 0.75rem;
+  display: grid;
+  gap: 0.1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.pa-card .pa-facts.qr-facts:not(.qr-adv .qr-facts) li:first-child {
+  padding-left: 0;
+}
+.pa-card .pa-facts.qr-facts:not(.qr-adv .qr-facts) li + li {
+  border-left: 1px solid var(--ed-rule);
+}
+.pa-card .pa-facts.qr-facts:not(.qr-adv .qr-facts) .pa-facts-k {
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.pa-card .pa-facts.qr-facts:not(.qr-adv .qr-facts) li.qr-where {
+  grid-column: 1 / -1;
+  display: block;
+  margin-top: 0.6rem;
+  padding: 0;
+  border-left: 0;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+.pa-card .pa-facts.qr-facts:not(.qr-adv .qr-facts) li.qr-where .pa-facts-k {
+  display: inline;
+  margin-right: 0.35rem;
+  font-size: 0.95rem;
+}
+/* Paid mystery card: facts as plain text, not outlined pills. */
+.pa-mystery:not(.qr-gift) .pa-meta li {
+  border: 0;
+  padding: 0;
+}
+.pa-mystery:not(.qr-gift) .pa-meta li + li::before {
+  content: "· ";
+  margin-right: 0.25rem;
+}
+.pa-mystery:not(.qr-gift) .pa-kicker {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.9rem;
+}
+
+/* ---------- V12: completion, a warm moment with one next step ---------- */
+.ux-done.qr-done {
+  margin: 0.5rem -1.15rem -1.4rem;
+  padding: 1.75rem 1.15rem 1.75rem;
+  background: color-mix(in oklab, var(--pp-ochre) 20%, var(--pp-paper));
+  border-top: 0;
+  gap: 1.25rem;
+}
+.qr-done-head {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 0.4rem;
+}
+.qr-done .qr-stamp-hero ul {
+  rotate: -5deg;
+}
+.qr-done .pv11-done-icon {
+  color: var(--pp-garden, #5f7f52);
+}
+.qr-done > .qr-done-head > .pa-h {
+  margin: 0.25rem 0 0;
+  font: 600 clamp(1.4rem, 1.15rem + 1vw, 1.75rem) / 1.2 var(--font-display);
+  letter-spacing: -0.015em;
+}
+.qr-done-line {
+  margin: 0;
+  color: var(--pp-ink);
+  font-weight: 500;
+}
+.qr-done .pa-field {
+  max-width: 40rem;
+  width: 100%;
+  justify-self: center;
+}
+.qr-done .pa-field textarea {
+  border: 1px solid var(--ed-rule);
+  background: var(--pp-card);
+}
+.qr-next {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+}
+.qr-next .ed-btn-primary {
+  min-width: min(100%, 18rem);
+}
+.qr-invite {
+  display: grid;
+  grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: center;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ed-rule);
+  max-width: 40rem;
+  width: 100%;
+  justify-self: center;
+}
+.qr-invite .kp-unlock-fig img {
+  max-width: min(110px, 100%) !important;
+}
+.qr-invite-copy {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+}
+.qr-invite-copy p {
+  margin: 0;
+}
+.qr-invite-h {
+  font-weight: 600;
+}
+@media (max-width: 30rem) {
+  .qr-invite {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .qr-invite-copy {
+    justify-items: stretch;
+  }
+}
+.qr-done .pa-fold {
+  max-width: 40rem;
+  width: 100%;
+  justify-self: center;
+  border: 0;
+  background: var(--ed-surface);
+}
+.qr-adv .pd-types {
+  margin: 0;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  font-size: 0.9rem;
+}
+.qr-adv .pd-types li,
+.qr-adv .pd-types span {
+  background: none;
+  padding: 0;
+}
+.qr-invite .kp-unlock-fig {
+  justify-items: center;
+}
+.qr-adv .pd-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--pp-ink);
+  font-weight: 600;
+}
+.qr-adv .pd-why {
+  border-left: 0;
+  background: none;
+  padding: 0;
+  color: var(--pp-muted);
+  font-size: 0.95rem;
+}
+.qr-adv .pd-why strong {
+  color: var(--pp-ink);
+  font-weight: 600;
+}
+.qr-invite .kp-unlock-fig {
+  width: 100%;
+  min-width: 0;
+}
+.qr-invite .kp-unlock-fig figcaption {
+  font-size: 0.8rem;
+  text-align: center;
+}
+/* Discover result cards: the idea is plain text, the reason a quiet line. */
+.dt-results .pa-card:not(.qr-adv) .pa-twist {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.dt-results .pa-card:not(.qr-adv) .pd-why {
+  border-left: 0;
+  background: none;
+  padding: 0;
+  color: var(--pp-muted);
+  font-size: 0.95rem;
+}
+.dt-results .pa-card:not(.qr-adv) .pa-title {
+  font: 600 1.2rem / 1.25 var(--font-display);
+}

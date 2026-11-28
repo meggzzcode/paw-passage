@@ -21,10 +21,10 @@ export const BRAND = {
     titleLead: "A passport full of",
     titleEm: "little adventures",
     titleTail: "for you and your dog.",
-    support: `From cozy days at home to little outings and big adventures, discover ${LIBRARY_CLAIM_MIN}+ personalized activities that fit your day and your dog.`,
+    support: `Your digital Adventure Passport: personalized things to do with your dog, on any kind of day, plus stamps and keepsakes to remember each one.`,
     primaryCta: "Find our first adventure",
     /** The home page's one primary action (starts the quiz directly). Other pages keep `primaryCta`. */
-    primaryCtaFree: "Find our first adventure for free.",
+    primaryCtaFree: "Find our first adventure for free",
     ctaNote: "Your first adventure is free.",
     /** One plain line saying what the product is (home hero). */
     productLine: "Your digital Adventure Passport.",
@@ -32,7 +32,7 @@ export const BRAND = {
   /** The two options a visitor chooses between (home invitation and /unlock). The paid label adds the price in commercial.ts. */
   freeOption: "Your first adventure is free.",
   fullOptionName: "The full Adventure Passport",
-  testersHeading: "A little love from our early testers.",
+  testersHeading: "What people are saying",
   discoverHeadline: "What shall we do today?",
   unlockHeadline: `One passport. ${LIBRARY_CLAIM_WORDS} adventures. Endless little memories.`,
   keepsakeHeadline: "Adventures for your dog. Keepsakes for you.",

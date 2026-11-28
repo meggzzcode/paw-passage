@@ -17,7 +17,7 @@ const BASE_FAQS: readonly Faq[] = [
     id: "what-you-buy",
     group: "buying",
     q: "What exactly do I get when I buy?",
-    a: `${price}, paid once, unlocks the full Adventure Passport library: every adventure in every collection, the personalized discovery tools, and personalized keepsakes made from your own photos. The one free introductory adventure and your passport pages stay free either way.`,
+    a: `${price}, paid once, unlocks the full Adventure Passport library: every adventure in every collection, picks matched to your dog, and keepsakes made from your own photos. The one free introductory adventure and your passport pages stay free either way.`,
   },
   {
     id: "subscription",

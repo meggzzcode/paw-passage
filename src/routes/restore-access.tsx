@@ -20,20 +20,25 @@ function RestoreAccess() {
   const ent = useEntitlement();
   return (
     <Container>
-      <div className="pa-page">
-        <h1 className="pa-h1">Sign in or activate</h1>
-        <p className="pa-sub">
-          Bought the Passport already? Each device stays signed in for about 30 days.
+      <div className="pa-page ed-page-col ed-scope pv12-restore">
+        <h1 className="ed-h1">Sign in or activate</h1>
+        <p className="ed-lede">
+          Bought the Passport already? Enter your purchase code to get back in. Each device stays
+          signed in for about 30 days.
         </p>
-        <p className="pa-fine" data-testid="restore-scope">
-          Restoring brings back your access and the progress that was synced to your account.
+        <AccessForm kind="restore" />
+        <p className="ed-meta ed-read" data-testid="restore-scope">
+          Signing in brings back your access and the progress that was synced to your account.
           Progress that only exists on another device and never synced, and private records kept
           only on that device, do not transfer automatically. Your first adventure works without any
           code.
         </p>
-        <AccessForm kind="restore" />
+        <p className="ed-meta ed-read">
+          Have a backup file instead? That is a separate step: open My Passport, then Account and
+          privacy, then Restore data from a backup.
+        </p>
         <LostCodeHelp />
-        <p className="pa-fine">
+        <p className="ed-meta">
           Still stuck?{" "}
           <AppLink to="/contact" className="pa-linkbtn">
             Contact support
@@ -41,7 +46,7 @@ function RestoreAccess() {
           with the email you bought with (never your code).
         </p>
         {!ent.signedIn && (
-          <p className="pa-fine">
+          <p className="ed-meta">
             Haven't bought it? Your first adventure works without any code, and needs no account.{" "}
             <AppLink to="/unlock" className="pa-linkbtn">
               See the Passport

@@ -26,8 +26,10 @@ import {
   freeLibrary,
   stamps as stampDefs,
 } from "@/passport/content";
+import { hasLocalProgress } from "@/components/shell/SessionNotices";
 import { useAdventureLibrary } from "@/components/passport/collections-shared";
 import { TrustBlock } from "@/components/passport/TrustBlock";
+import { SettingGroup, SettingRow } from "@/components/passport/SettingRow";
 import { SyncStatus } from "@/components/passport/SyncStatus";
 import { isRevealed } from "@/passport/starter";
 import { achievements, listCollections, has, members } from "@/passport/progress";
@@ -132,11 +134,12 @@ function PassportPage() {
     earned.milestones.length + (earned.collectionsComplete.length > 0 ? 1 : 0);
   const nextAch = achDefs.find((x) => x.kind === "count" && x.threshold === earned.next);
   const listCount = listCollections(save).length;
+  const hasProgress = hasLocalProgress(save);
   const showPlans = entitled || livePlans.length > 0 || view === "upcoming";
 
   return (
     <Container>
-      <div className="pa-page pv8-page">
+      <div className="pa-page pv8-page pv12-page ed-scope">
         <RestoreAccessCallout />
         {/* Up front, not inside the collapsed "Account and privacy" section: a different customer must see this choice. */}
         <SharedDeviceChoice />
@@ -150,25 +153,28 @@ function PassportPage() {
           access={accessError ? "unconfirmed" : entitled ? "paid" : "free"}
         >
           {accessError ? (
-            <div className="pv8-cover-error" data-testid="access-check-failed" role="status">
-              <p>Having a little trouble opening your Passport. Let's try again.</p>
-              <div className="pv8-cover-actions">
+            <div className="pv12-notice" data-testid="access-check-failed" role="status">
+              <p>
+                We're having trouble opening your Passport right now. This is usually temporary, and
+                nothing about your purchase has changed.
+              </p>
+              <div className="pv12-actions">
                 <button type="button" className="pp-btn pp-btn-primary" onClick={retry}>
                   Retry
                 </button>
-                <AppLink to="/contact" className="pv8-cover-link">
-                  Contact support
-                </AppLink>
-                <AppLink to="/restore-access" className="pv8-cover-link">
+                <AppLink to="/restore-access" className="pv12-link">
                   Restore access
                 </AppLink>
+                <AppLink to="/contact" className="pv12-link">
+                  Contact support
+                </AppLink>
               </div>
-              <p className="pa-fine pv8-cover-safe">
-                Your adventures and progress on this device are safe.
-              </p>
+              {hasProgress && (
+                <p className="ed-meta">Your adventures and progress on this device are safe.</p>
+              )}
             </div>
           ) : (
-            <div className="pv8-cover-actions">
+            <div className="pv12-actions">
               <Button to="/discover">
                 {passportPrimaryLabel(entitled, isRevealed(save), earned.count)}
               </Button>
@@ -176,7 +182,7 @@ function PassportPage() {
                 to="/discover"
                 search={{ mode: "made" } as never}
                 hash="profile"
-                className="pv8-cover-link"
+                className="pv12-link"
               >
                 Personalize
               </AppLink>
@@ -184,7 +190,7 @@ function PassportPage() {
           )}
         </PassportCover>
         {saveState !== "saved" && (
-          <p className="pa-fine" role="status">
+          <p className="ed-meta" role="status">
             This browser couldn't save your progress, so it is only kept while this tab stays open.
             Back up your data from Account and privacy before you leave.
           </p>
@@ -195,11 +201,11 @@ function PassportPage() {
           <PassportSection
             id="memories"
             defaultOpen
-            title="Our little memories"
+            title="Memories"
             summary={
               earned.count > 0
                 ? `${earned.count} ${earned.count === 1 ? "adventure" : "adventures"} completed`
-                : "Your story starts with the first one"
+                : "Your story starts with the first adventure"
             }
           >
             <StoryTimeline />
@@ -218,7 +224,7 @@ function PassportPage() {
               entitled={entitled}
             />
             {earned.next && (
-              <p className="pa-fine">
+              <p className="ed-meta">
                 Next milestone at {earned.next} adventures{nextAch ? `: ${nextAch.title}` : ""}.
               </p>
             )}
@@ -300,7 +306,7 @@ function PassportPage() {
               id="plans"
               anchors={["upcoming"]}
               defaultOpen={view === "upcoming"}
-              title="Little plans ahead"
+              title="Plans ahead"
               summary={
                 livePlans.length > 0
                   ? `${livePlans.length} ${livePlans.length === 1 ? "adventure" : "adventures"} planned`
@@ -321,96 +327,112 @@ function PassportPage() {
           anchors={["acct-h", "privacy"]}
           quiet
           title="Account and privacy"
-          summary="Backup, sync, sign out and support"
+          summary="Backups, signing in and out, support"
         >
-          <p role="status" className="pa-fine">
+          <p role="status" className="ed-meta">
             {saveState === "saved"
               ? entitled
                 ? "Your progress is saved in this browser and kept in sync with your passport account."
                 : "Your progress is saved in this browser on this device. It isn't uploaded anywhere."
-              : "This browser couldn't save your progress, so it is only kept while this tab stays open."}
+              : "This browser couldn't save your progress, so it is only kept while this tab stays open."}{" "}
+            Photos are processed on your device and are not stored online, and photos and keepsake
+            files you download are never part of your saved progress or backups.
           </p>
-          <p>
-            Photos are processed locally on your device and are not stored online. A backup holds
-            your profile, completed adventures, saved adventures, memories and collections, never
-            photos or keepsakes.
-          </p>
-          {askDelete && (
-            <p role="alert" className="pa-fine">
-              <strong>
-                This removes your progress, memories and collections from this device.
-              </strong>{" "}
-              Back up first if you want to keep them. It cannot be undone.
-            </p>
-          )}
-          <div className="pa-row">
-            <button type="button" className="pp-btn pp-btn-secondary" onClick={doExport}>
-              <Download size={18} aria-hidden="true" />
-              Back up my data
-            </button>
+          <SettingGroup title="Backup file">
+            <SettingRow
+              title="Back up my data"
+              note="Downloads a file with your profile, completed and saved adventures, memories and lists, to keep somewhere safe or move to another device."
+            >
+              <button type="button" className="pp-btn pp-btn-secondary" onClick={doExport}>
+                <Download size={18} aria-hidden="true" />
+                Back up my data
+              </button>
+            </SettingRow>
+            <SettingRow
+              title="Restore data from a backup"
+              note={
+                <>
+                  Import a backup file you downloaded earlier. It is merged with what is already
+                  here. Only needed if you saved a file: Restore access (with your purchase code)
+                  already brings back progress that synced to your account.{" "}
+                  {!entitled && (
+                    <AppLink to="/restore-access" className="pv11-inline">
+                      <KeyRound size={14} aria-hidden="true" /> Restore access
+                    </AppLink>
+                  )}
+                </>
+              }
+            >
+              <label className="pp-btn pp-btn-secondary">
+                <ArchiveRestore size={18} aria-hidden="true" />
+                Restore data from a backup
+                <input
+                  type="file"
+                  accept="application/json"
+                  className="sr-only"
+                  onChange={async (e) => {
+                    const f = e.target.files?.[0];
+                    if (!f) return;
+                    const r = importJson(await f.text());
+                    setMsg(r.ok ? "Backup merged into this passport." : r.error);
+                  }}
+                />
+              </label>
+            </SettingRow>
             {msg && (
-              <p role="status" className="pv-msg">
+              <p role="status" className="pv-msg ed-meta">
                 {msg}
               </p>
             )}
-            <label className="pp-btn pp-btn-secondary">
-              <ArchiveRestore size={18} aria-hidden="true" />
-              Restore data from a backup
-              <input
-                type="file"
-                accept="application/json"
-                className="sr-only"
-                onChange={async (e) => {
-                  const f = e.target.files?.[0];
-                  if (!f) return;
-                  const r = importJson(await f.text());
-                  setMsg(r.ok ? "Backup merged into this passport." : r.error);
-                }}
-              />
-            </label>
-            {!askDelete ? (
-              <button
-                type="button"
-                className="pp-btn pp-btn-ghost"
-                onClick={() => setAskDelete(true)}
-              >
-                <Trash2 size={18} aria-hidden="true" />
-                Delete data on this device
-              </button>
-            ) : (
-              <>
+          </SettingGroup>
+          <AccountPanel />
+          <SettingGroup title="This device">
+            <SettingRow
+              title="Delete data on this device"
+              note="Removes your progress, memories and collections from this browser only. It does not sign you out, and a synced account copy is not deleted. Back up first if you want to keep it."
+            >
+              {!askDelete ? (
                 <button
                   type="button"
-                  className="pp-btn pp-btn-primary"
-                  onClick={() => {
-                    clearLocal();
-                    dismissLapsedNotice();
-                    setAskDelete(false);
-                    setMsg("Local progress deleted.");
-                  }}
+                  className="pp-btn pp-btn-ghost"
+                  onClick={() => setAskDelete(true)}
                 >
-                  Yes, delete everything on this device
+                  <Trash2 size={18} aria-hidden="true" />
+                  Delete data on this device
                 </button>
-                <button
-                  type="button"
-                  className="pp-btn pp-btn-secondary"
-                  onClick={() => setAskDelete(false)}
-                >
-                  Keep it
-                </button>
-              </>
-            )}
-          </div>
-          <p className="pa-fine pv11-restore-note">
-            <strong>Restore data</strong> brings your progress back from a backup file.{" "}
-            <strong>Restore access</strong> re-activates the Full Passport on this or another device
-            with your purchase code.{" "}
-            {!entitled && (
-              <AppLink to="/restore-access" className="pv11-inline">
-                <KeyRound size={14} aria-hidden="true" /> Restore access
-              </AppLink>
-            )}
-          </p>
+              ) : (
+                <>
+                  <p role="alert" className="ed-meta">
+                    <strong>
+                      This removes your progress, memories and collections from this device.
+                    </strong>{" "}
+                    It cannot be undone.
+                  </p>
+                  <div className="pa-row">
+                    <button
+                      type="button"
+                      className="pp-btn pp-btn-secondary pv12-danger-btn"
+                      onClick={() => {
+                        clearLocal();
+                        dismissLapsedNotice();
+                        setAskDelete(false);
+                        setMsg("Progress deleted from this device.");
+                      }}
+                    >
+                      Yes, delete everything on this device
+                    </button>
+                    <button
+                      type="button"
+                      className="pp-btn pp-btn-ghost"
+                      onClick={() => setAskDelete(false)}
+                    >
+                      Keep it
+                    </button>
+                  </div>
+                </>
+              )}
+            </SettingRow>
+          </SettingGroup>
           {facts.length + prefs.length > 0 && (
             <ul className="pa-meta" aria-label="What we know">
               {[...facts, ...prefs].map((t) => (
@@ -419,8 +441,7 @@ function PassportPage() {
             </ul>
           )}
           <TrustBlock heading="Where your data lives" entitled={entitled} />
-          <AccountPanel />
-          <p className="pa-fine">
+          <p className="ed-meta">
             Questions? <AppLink to="/contact">Contact support</AppLink>
           </p>
         </PassportSection>

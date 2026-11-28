@@ -201,8 +201,9 @@ function failing(
   h: Pick<History, "done" | "favorites">,
 ): (keyof SessionFilters)[] {
   const bad: (keyof SessionFilters)[] = [];
-  if (f.minutes !== undefined && a.minutesMin > f.minutes) bad.push("minutes");
-  if (f.budget !== undefined && a.costMin > f.budget) bad.push("budget");
+  // "Up to" limits compare the maximum: no result may take longer or cost more than the limit chosen.
+  if (f.minutes !== undefined && a.minutesMax > f.minutes) bad.push("minutes");
+  if (f.budget !== undefined && a.costMax > f.budget) bad.push("budget");
   if (f.setting && a.setting !== "either" && a.setting !== f.setting) bad.push("setting");
   if (f.types?.length && !a.activityTypes.some((t) => f.types?.includes(t))) bad.push("types");
   if (f.energy?.length && !f.energy.includes(a.energy)) bad.push("energy");

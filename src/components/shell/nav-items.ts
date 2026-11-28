@@ -61,14 +61,14 @@ export const accountMenu: readonly AccountItem[] = [
     to: "/restore-access",
     label: "Restore access on another device",
     icon: "restore",
-    note: "Use your purchase code on a new phone or computer. This device stays signed in.",
+    note: "Use your purchase code on a new phone or computer. This device stays signed in, and your synced progress comes with you.",
   },
   {
     to: "/passport",
     hash: "acct-h",
     label: "Sign out of this device",
     icon: "signout",
-    note: "Hides the full Passport on this device only. Your progress stays. You will be asked to confirm.",
+    note: "Ends this device's session; other devices you've signed in on stay signed in. Your progress stays. You will be asked to confirm.",
   },
   {
     to: "/passport",

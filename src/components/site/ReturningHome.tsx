@@ -24,8 +24,8 @@ export function ReturningHome() {
               What shall we do <em>today</em>?
             </h1>
             <p className="pp-lede">
-              Your Passport is open and your dog is ready. Pick something small, step out of the
-              usual, and make another little memory.
+              Your Passport is open and your dog is ready. Pick something fun and make another
+              memory.
             </p>
             <p className="pp-cta-row">
               <Button to="/discover">Find today's adventure</Button>

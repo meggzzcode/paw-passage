@@ -13,7 +13,7 @@ import {
 } from "@/passport/profile";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { AppIcon } from "@/components/ui/AppIcon";
-import { Polaroid, QUIZ_PHOTOS } from "./journey-art";
+import { QUIZ_PHOTOS } from "./journey-art";
 import { setOwner, setProfile } from "@/passport/local-store";
 import type { Save } from "@/passport/progress";
 import {
@@ -431,8 +431,18 @@ export function IntroQuiz({
   const answered = answeredIn(id, draft);
   const personalId = "fs-personal";
   return (
-    <section className="pa-panel pd-quiz qr-quiz">
-      <Polaroid src={QUIZ_PHOTOS[idx % QUIZ_PHOTOS.length]!} className="qr-quiz-photo" />
+    <section className="pa-panel pd-quiz qr-quiz iq">
+      <div className="iq-photo" aria-hidden="true">
+        <img
+          src={QUIZ_PHOTOS[idx % QUIZ_PHOTOS.length]!}
+          alt=""
+          width={640}
+          height={240}
+          loading="eager"
+          decoding="async"
+          data-step={idx}
+        />
+      </div>
       <p className="pd-quiz-count" id="fs-quiz-count">
         Question {idx + 1} of {n}
       </p>
@@ -450,7 +460,7 @@ export function IntroQuiz({
         <i aria-hidden="true" style={{ ["--steps" as string]: n }} />
       </div>
       <div className="pd-quiz-step" key={id}>
-        <h2 className="pa-h pd-quiz-q" id={qid} tabIndex={-1} ref={heading}>
+        <h2 className="pa-h pd-quiz-q ed-h1" id={qid} tabIndex={-1} ref={heading}>
           {STEP_QUESTION[id]}
         </h2>
         <div className="pd-editor">{body}</div>
@@ -566,18 +576,18 @@ export function IntroQuiz({
       )}
       <div className="pd-quiz-nav">
         {idx > 0 ? (
-          <button type="button" className="pp-btn pp-btn-ghost" onClick={back}>
+          <button type="button" className="ed-btn ed-btn-quiet" onClick={back}>
             Back
           </button>
         ) : (
           onCancel && (
-            <button type="button" className="pp-btn pp-btn-ghost" onClick={onCancel}>
+            <button type="button" className="ed-btn ed-btn-quiet" onClick={onCancel}>
               Cancel
             </button>
           )
         )}
         {last ? (
-          <button type="button" className="pp-btn pp-btn-primary" onClick={finish}>
+          <button type="button" className="ed-btn ed-btn-primary" onClick={finish}>
             {submitLabel}
           </button>
         ) : (

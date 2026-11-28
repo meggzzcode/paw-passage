@@ -67,10 +67,13 @@ export function MysteryCard({
   a,
   onReveal,
   onAnother,
+  held,
 }: {
   a: Adventure;
   onReveal: () => void;
   onAnother?: (() => void) | undefined;
+  /** A question to answer first (see HoldQuestion). While set, the reveal is not offered. */
+  held?: ReactNode;
 }) {
   const { later, message, toggle } = useSaveForLater(a.id, true);
   const notes = [
@@ -101,8 +104,8 @@ export function MysteryCard({
         </ul>
       )}
       <div className="pa-actions">
-        <RevealSurface adventureId={a.id} onReveal={onReveal} />
-        {onAnother && (
+        {held ?? <RevealSurface adventureId={a.id} onReveal={onReveal} />}
+        {onAnother && !held && (
           <button type="button" className="pp-btn pp-btn-ghost" onClick={onAnother}>
             Try another
           </button>
@@ -118,24 +121,29 @@ export function MysteryCard({
   );
 }
 
-/** Labelled facts for a revealed card: time, cost and where. Plain labels, nothing else. */
+/** The key facts, as one clean row: time, cost and supplies, with where and how much effort underneath. */
 export function FactChips({ a }: { a: Adventure }) {
+  const needs = a.supplies.length;
   const facts: [string, string][] = [
     ["Time", formatTime(a)],
     ["Cost", formatCost(a)],
-    ["Where", formatSetting(a)],
+    ["Supplies", needs === 0 ? "Nothing special" : `${needs} ${needs === 1 ? "thing" : "things"}`],
   ];
-  const effort = effortChips(glanceOf(a), a.ownerMobility);
+  const where = [
+    formatSetting(a),
+    ...effortChips(glanceOf(a), a.ownerMobility),
+    PREP_LABELS[a.prep],
+  ];
   return (
-    <ul className="pa-facts" aria-label="At a glance">
+    <ul className="pa-facts qr-facts" aria-label="At a glance">
       {facts.map(([k, v]) => (
         <li key={k}>
-          <span className="pa-facts-k">{k}</span> {v}
+          <span className="pa-facts-k">{k}</span> <span className="pa-facts-v">{v}</span>
         </li>
       ))}
-      {effort.map((c) => (
-        <li key={c}>{c}</li>
-      ))}
+      <li className="qr-where">
+        <span className="pa-facts-k">Where</span> <span>{where.join(" · ")}</span>
+      </li>
     </ul>
   );
 }
@@ -296,7 +304,7 @@ export function AdventureCard({
 
   return (
     <article
-      className={`pa-card pd-card qr-adv${entering ? " qr-unwrap" : ""}`}
+      className={`pa-card pd-card qr-adv ed-scope${entering ? " qr-unwrap" : ""}`}
       aria-label={a.title}
     >
       <div className="qr-adv-hero" data-photo={journeyPhotoKey(a)} aria-hidden="true">
@@ -327,11 +335,14 @@ export function AdventureCard({
       {a.reveal && <p className="ux-about">{a.reveal}</p>}
       <FactChips a={a} />
       {tags.length > 0 && (
-        <ul className="pa-tags" aria-label="Good fit">
-          {tags.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
+        <div className="qr-fit">
+          <h3 className="pa-sec">A good fit for today</h3>
+          <ul className="pa-tags" aria-label="Good fit">
+            {tags.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </div>
       )}
 
       {before.length > 0 && (
@@ -396,50 +407,49 @@ export function AdventureCard({
         </details>
       )}
 
-      {!done && (a.stamps.length > 0 || !paid) && (
-        <div className="qr-reward">
-          {!paid && (
-            <StampGrid
-              earned={["first-adventure"]}
-              slugs={["first-adventure"]}
-              size={52}
-              showLabels={false}
-            />
-          )}
-          <p>
-            {paid
-              ? `Finish to add it to your passport${stampNames ? `. It counts toward ${stampNames}` : ""}.`
-              : "Finish and you earn your first passport stamp."}
-          </p>
-        </div>
-      )}
       {!done && (
-        <div className="pa-actions">
-          <button type="button" className="pp-btn pp-btn-primary" onClick={complete}>
+        <section className="qr-reward" aria-labelledby={`${a.id}-finish`}>
+          <h3 className="pa-sec" id={`${a.id}-finish`}>
+            When you finish
+          </h3>
+          <div className="qr-reward-row">
+            {!paid && (
+              <StampGrid
+                earned={["first-adventure"]}
+                slugs={["first-adventure"]}
+                size={52}
+                showLabels={false}
+              />
+            )}
+            <p>
+              {paid
+                ? `It joins your Passport${stampNames ? ` and counts toward ${stampNames}` : ""}. Add a line about the day and make a keepsake from your own photo.`
+                : "You earn your first passport stamp. Add a line about the day and it is kept in My Passport."}
+            </p>
+          </div>
+        </section>
+      )}
+      <div className="pa-actions qr-actions">
+        {!done && (
+          <button type="button" className="ed-btn ed-btn-primary" onClick={complete}>
             Complete adventure
           </button>
+        )}
+        <div className="qr-quiet">
           {saveButton}
           {loveButton}
           {onAnother && (
-            <button type="button" className="pp-btn pp-btn-secondary" onClick={onAnother}>
+            <button type="button" className="pp-btn pp-btn-ghost" onClick={onAnother}>
               {anotherLabel}
             </button>
           )}
-          <MoreMenu label={`More for ${a.title}`}>{moreItems()}</MoreMenu>
         </div>
-      )}
-      {done && (
-        <div className="pa-actions">
-          {saveButton}
-          {loveButton}
-          {onAnother && (
-            <button type="button" className="pp-btn pp-btn-secondary" onClick={onAnother}>
-              {anotherLabel}
-            </button>
-          )}
-          <MoreMenu label={`More for ${a.title}`}>{moreItems()}</MoreMenu>
-        </div>
-      )}
+        <p className="qr-love-note">
+          Save for later is a bookmark. Love means more like this: it also appears in Saved
+          adventures and helps us pick what to suggest.
+        </p>
+        <MoreMenu label={`More for ${a.title}`}>{moreItems()}</MoreMenu>
+      </div>
       <ScheduleAdventure a={a} />
       <p className="pd-status" role="status">
         {note || savedNote}

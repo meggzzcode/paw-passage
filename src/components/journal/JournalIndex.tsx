@@ -7,10 +7,10 @@ import type { JournalArticle } from "@/lib/journal-schema";
 
 export function JournalIndex({ articles }: { articles: JournalArticle[] }) {
   return (
-    <div className="jn-wrap">
+    <div className="jn-wrap pg">
       <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: JOURNAL_NAME }]} />
       <header className="jn-head">
-        <p className="jn-kicker">{JOURNAL_NAME}</p>
+        <p className="jn-kicker ed-overline">{JOURNAL_NAME}</p>
         <h1>{BRAND.journalHeadline}</h1>
         <p className="jn-lead">{JOURNAL_TAGLINE}</p>
       </header>

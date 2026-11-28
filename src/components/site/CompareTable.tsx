@@ -11,24 +11,24 @@ const ROWS: readonly { id: string; label: string; free: Cell; full: Cell }[] = [
     id: "intro",
     label: "A personalized adventure for your dog",
     free: { yes: true, text: "One complete adventure, with an intro stamp" },
-    full: { yes: true, text: "Included, plus every adventure below" },
+    full: { yes: true, text: "Included, plus the whole library" },
   },
   {
     id: "setup",
-    label: "Account, email or payment",
+    label: "Cost and account",
     free: { yes: true, text: "None needed" },
     full: { yes: true, text: `One payment of ${price}, no subscription` },
   },
   {
     id: "library",
     label: "Adventure library",
-    free: { yes: false, text: "Selected public previews only" },
+    free: { yes: false, text: "A few sample adventures to browse" },
     full: { yes: true, text: `${LIBRARY_CLAIM_WORDS} adventures in curated collections` },
   },
   {
     id: "discovery",
-    label: "Personalized discovery",
-    free: { yes: false, text: "The short quiz picks your first adventure" },
+    label: "Picks for your dog",
+    free: { yes: false, text: "A short quiz picks your first adventure" },
     full: {
       yes: true,
       text: "Picks for your dog, your day and your budget, plus mystery adventures",
@@ -42,9 +42,9 @@ const ROWS: readonly { id: string; label: string; free: Cell; full: Cell }[] = [
   },
   {
     id: "stamps",
-    label: "Stamps and achievements",
+    label: "Stamps to collect",
     free: { yes: false, text: "Your intro stamp" },
-    full: { yes: true, text: "The full collectible passport" },
+    full: { yes: true, text: "The full collection of stamps and badges" },
   },
   {
     id: "keepsake",
@@ -54,9 +54,9 @@ const ROWS: readonly { id: string; label: string; free: Cell; full: Cell }[] = [
   },
   {
     id: "sync",
-    label: "Progress across devices",
+    label: "Your progress on other devices",
     free: { yes: false, text: "Stays on this device, with a backup file" },
-    full: { yes: true, text: "Supported progress sync once you restore access" },
+    full: { yes: true, text: "Your progress follows you once you restore access" },
   },
   {
     id: "planning",

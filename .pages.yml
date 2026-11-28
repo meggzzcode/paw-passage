@@ -2006,6 +2006,48 @@ content:
         label: Article text
         type: rich-text
 
+  # ------------------------------------------------------------ Testimonials
+  - name: testimonials
+    label: Testimonials
+    type: file
+    path: content/testimonials.yml
+    format: yaml
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: reviews
+        label: Testimonials
+        type: object
+        list: true
+        description: "A testimonial shows on the website only when 'Approved' is on AND it has a display name and text. With none approved, the sections stay hidden."
+        fields:
+          - { name: id, label: "Short id (for example t11)", type: string, required: true }
+          - {
+              name: displayName,
+              label: "Display name, exactly as the reviewer approved it",
+              type: string,
+              required: true,
+            }
+          - { name: text, label: "Their words, exactly as given", type: text, required: true }
+          - { name: rating, label: "Star rating (1-5), only if they gave one", type: number }
+          - {
+              name: topic,
+              label: "Topic (bonding, family, discover, keepsakes, older dog, at home, mystery, ease, value, habit)",
+              type: string,
+            }
+          - { name: approved, label: "Approved to publish (permission given)", type: boolean }
+          - {
+              name: label,
+              label: "Optional label shown on the card. Use 'Verified purchase' only if the purchase was actually verified. Leave empty for no label.",
+              type: string,
+            }
+          - {
+              name: disclosure,
+              label: "Optional relationship note (for example friend of the founder)",
+              type: string,
+            }
+
   # ------------------------------------------------------------ Business settings
   - name: settings
     label: Business settings

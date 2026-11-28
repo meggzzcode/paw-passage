@@ -1,0 +1,454 @@
+/* Editorial primitives: the one design direction for paid product screens (see docs/DESIGN-DIRECTION.md).
+   Imported LAST in styles.css so it wins over the older per-page layers. Use these classes instead of inventing page styles.
+   Tokens only (--pp-*). No animation beyond a 120ms colour change. */
+
+:root {
+  --ed-page: 68rem; /* page container */
+  --ed-form: 40rem; /* forms and simple controls never stretch past this */
+  --ed-read: 65ch; /* reading measure */
+  --ed-surface: color-mix(in oklab, var(--pp-ink) 4.5%, var(--pp-paper));
+  --ed-surface-2: color-mix(in oklab, var(--pp-ink) 8%, var(--pp-paper));
+  --ed-tint: color-mix(in oklab, var(--pp-red) 13%, var(--pp-card));
+  --ed-rule: color-mix(in oklab, var(--pp-ink) 11%, transparent);
+  --ed-r-sm: 0.6rem;
+  --ed-r: 1rem;
+  --ed-r-lg: 1.25rem;
+}
+
+/* ---- Layout ---- */
+.ed-page {
+  max-width: var(--ed-page);
+  margin-inline: auto;
+  display: grid;
+  gap: 1.75rem;
+  padding-block: 1.25rem 3rem;
+}
+.ed-measure {
+  max-width: var(--ed-form);
+}
+/* A single centred working column for task screens (Discover, quiz). */
+.ed-page-col {
+  max-width: 44rem;
+}
+.ed-read {
+  max-width: var(--ed-read);
+}
+.ed-stack {
+  display: grid;
+  gap: 1rem;
+}
+.ed-stack-lg {
+  display: grid;
+  gap: 1.75rem;
+}
+.ed-rule {
+  border: 0;
+  border-top: 1px solid var(--ed-rule);
+  margin: 0;
+}
+
+/* ---- Type scale (paid screens). Display sizes belong to marketing moments only. ---- */
+main .ed-h1 {
+  font: 600 clamp(1.4rem, 1.15rem + 1vw, 1.75rem) / 1.2 var(--font-display);
+  letter-spacing: -0.015em;
+  margin: 0;
+  text-wrap: balance;
+}
+main .ed-h1.ed-h1::after {
+  content: none;
+  display: none;
+}
+main .ed-h2 {
+  font: 600 1.125rem / 1.3 var(--font-display);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+main .ed-h3 {
+  font: 600 1rem / 1.35 var(--font-sans);
+  margin: 0;
+}
+.ed-lede {
+  margin: 0.35rem 0 0;
+  max-width: var(--ed-read);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--pp-muted);
+}
+.ed-meta {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--pp-muted);
+}
+/* A quiet sentence-case line above a heading. Not a pill, not uppercase. */
+.ed-overline {
+  margin: 0 0 0.25rem;
+  font-size: 0.9rem;
+  color: var(--pp-muted);
+  background: none;
+  padding: 0;
+  rotate: none;
+  letter-spacing: 0;
+  display: block;
+}
+.ed-head {
+  display: grid;
+  gap: 0.1rem;
+}
+
+/* ---- Surfaces: tint and spacing instead of outlines ---- */
+.ed-surface {
+  background: var(--ed-surface);
+  border-radius: var(--ed-r);
+  padding: 1rem 1.1rem;
+}
+.ed-surface-card {
+  background: var(--pp-card);
+  border: 1px solid var(--ed-rule);
+  border-radius: var(--ed-r);
+  padding: 1rem 1.1rem;
+}
+.ed-group {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.ed-group > legend {
+  padding: 0;
+  float: left;
+  width: 100%;
+  margin-bottom: 0.6rem;
+}
+.ed-group > legend + * {
+  clear: both;
+}
+
+/* ---- Buttons: one dominant, the rest quiet ---- */
+.ed-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  font: 600 1rem / 1.2 var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color 0.12s;
+}
+.ed-btn:hover {
+  transform: none;
+}
+.ed-btn:focus-visible {
+  outline: 3px solid var(--pp-focus);
+  outline-offset: 2px;
+}
+.ed-btn-primary {
+  background: var(--pp-red);
+  color: var(--pp-on-red);
+  min-height: 3rem;
+  padding-inline: 1.6rem;
+}
+.ed-btn-primary:hover {
+  background: var(--pp-red-hover);
+}
+.ed-btn-secondary {
+  background: var(--ed-surface-2);
+  color: var(--pp-ink);
+}
+.ed-btn-secondary:hover {
+  background: color-mix(in oklab, var(--pp-ink) 13%, var(--pp-paper));
+}
+.ed-btn-quiet {
+  background: transparent;
+  color: var(--pp-ink);
+  padding-inline: 0.5rem;
+  text-decoration: underline;
+  text-decoration-color: var(--ed-rule);
+  text-underline-offset: 0.25em;
+}
+.ed-btn-quiet:hover {
+  text-decoration-color: currentColor;
+}
+.ed-btn-block {
+  width: 100%;
+}
+
+/* ---- Chips: light, small, filled tint + check when selected ---- */
+.ed-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.ed-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.3rem 0.85rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ed-surface);
+  color: var(--pp-ink);
+  font: 500 0.9rem / 1.2 var(--font-sans);
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color 0.12s;
+}
+.ed-chip:hover {
+  background: var(--ed-surface-2);
+}
+.ed-chip:focus-visible {
+  outline: 3px solid var(--pp-focus);
+  outline-offset: 2px;
+}
+.ed-chip svg {
+  color: var(--pp-muted);
+  flex: none;
+}
+.ed-chip[aria-pressed="true"] {
+  background: var(--ed-tint);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--pp-red) 35%, transparent);
+}
+.ed-chip[aria-pressed="true"] svg {
+  color: var(--pp-red);
+}
+/* Selected is never colour alone: a check mark replaces nothing and sits after the label. */
+.ed-chip[aria-pressed="true"]::after,
+.ed-check::after {
+  content: "";
+  width: 0.9rem;
+  height: 0.9rem;
+  background: var(--pp-red);
+  -webkit-mask: var(--ed-check) center / contain no-repeat;
+  mask: var(--ed-check) center / contain no-repeat;
+  flex: none;
+}
+:root {
+  --ed-check-w: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  --ed-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+
+/* ---- Tiles: photo-led choices with text on a soft scrim ---- */
+.ed-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.4rem, 1fr));
+  gap: 0.6rem;
+}
+.ed-tile {
+  position: relative;
+  display: grid;
+  align-content: end;
+  min-height: 6.75rem;
+  padding: 0.7rem 0.8rem;
+  border: 0;
+  border-radius: var(--ed-r);
+  overflow: hidden;
+  isolation: isolate;
+  text-align: left;
+  background: var(--ed-surface);
+  color: var(--pp-ink);
+  font: 600 0.95rem / 1.2 var(--font-sans);
+  cursor: pointer;
+  box-shadow: none;
+}
+.ed-tile:focus-visible {
+  outline: 3px solid var(--pp-focus);
+  outline-offset: 2px;
+}
+.ed-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.ed-tile-photo {
+  color: #fff;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.35);
+}
+.ed-tile-photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgb(35 22 18 / 0.78), rgb(35 22 18 / 0.28) 55%, transparent);
+}
+/* No suitable photo yet: refined icon on a soft tint (see docs/DESIGN-DIRECTION.md, photo rules). */
+.ed-tile-icon {
+  align-content: space-between;
+  justify-items: start;
+  background: var(--ed-tint);
+}
+.ed-tile-icon svg {
+  color: var(--pp-red);
+}
+.ed-tile[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 3px var(--pp-card),
+    0 0 0 5px var(--pp-red);
+}
+.ed-tile[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background-color: var(--pp-red);
+  background-image: var(--ed-check-w);
+  background-size: 0.95rem;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+@media (min-width: 640px) {
+  .ed-tile {
+    min-height: 8.5rem;
+  }
+}
+
+/* ---- Legacy scope: put .ed-scope on an area to give its older .pa-chip / .pp-btn / fieldset controls this look ---- */
+.ed-scope .pa-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.3rem 0.85rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ed-surface);
+  color: var(--pp-ink);
+  font: 500 0.9rem / 1.2 var(--font-sans);
+  box-shadow: none;
+}
+.ed-scope .pa-chip:hover {
+  background: var(--ed-surface-2);
+}
+.ed-scope .pa-chip[aria-pressed="true"] {
+  background: var(--ed-tint);
+  color: var(--pp-ink);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--pp-red) 35%, transparent);
+}
+.ed-scope .pa-chip[aria-pressed="true"]::after {
+  content: "";
+  width: 0.9rem;
+  height: 0.9rem;
+  background: var(--pp-red);
+  -webkit-mask: var(--ed-check) center / contain no-repeat;
+  mask: var(--ed-check) center / contain no-repeat;
+}
+.ed-scope .pa-field > legend,
+.ed-scope .pa-field legend {
+  font: 600 0.95rem / 1.3 var(--font-sans);
+  margin-bottom: 0.4rem;
+}
+.ed-scope .pp-btn {
+  border: 0;
+  box-shadow: none;
+  border-radius: 999px;
+  transform: none;
+}
+.ed-scope .pp-btn:hover {
+  transform: none;
+  box-shadow: none;
+}
+.ed-scope .pp-btn-secondary {
+  background: var(--ed-surface-2);
+}
+.ed-scope .pp-btn-ghost {
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--ed-rule);
+  text-underline-offset: 0.25em;
+}
+.ed-scope .pp-btn-primary {
+  background: var(--pp-red);
+}
+
+/* ---- Disclosure: a tinted heading row that looks clickable. Put .ed-disclosure on a details element; the turning chevron comes from interactions.css (down closed, up open). ---- */
+.ed-disclosure > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--ed-r);
+  background: var(--ed-surface);
+  font-weight: 600;
+  cursor: pointer;
+}
+.ed-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+.ed-disclosure > summary:hover {
+  background: var(--ed-surface-2);
+}
+.ed-disclosure > summary:focus-visible {
+  outline: 3px solid var(--pp-focus);
+  outline-offset: 2px;
+}
+
+/* ---- Text actions row ---- */
+.ed-actions {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: stretch;
+}
+.ed-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.25rem;
+  margin: 0;
+  color: var(--pp-muted);
+}
+.ed-links a,
+.ed-links button {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 0.4rem;
+  color: var(--pp-ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--ed-rule);
+  text-underline-offset: 0.25em;
+  background: none;
+  border: 0;
+  background-image: none;
+  cursor: pointer;
+}
+.ed-links a:hover,
+.ed-links button:hover {
+  text-decoration-color: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-btn,
+  .ed-chip {
+    transition: none;
+  }
+}
+
+/* Cards inside an .ed-scope area: hairline, no offset shadow, calmer radius. */
+.ed-scope .pa-card {
+  border: 1px solid var(--ed-rule);
+  box-shadow: none;
+  border-radius: var(--ed-r);
+}
+.ed-scope .ed-btn-quiet,
+.ed-stack > .ed-btn-quiet {
+  justify-self: start;
+}

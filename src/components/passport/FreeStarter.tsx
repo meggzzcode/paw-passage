@@ -273,6 +273,7 @@ export function FreeStarter({ ctx }: { ctx?: CtxKey | undefined } = {}) {
   const wasDone = useRef<boolean | null>(null);
   const head = useRef<HTMLHeadingElement>(null);
   const lastView = useRef<string | null>(null);
+  const startedSent = useRef(false);
   // True only for the reveal that happened in this page view: a refresh never steals focus or scrolls.
   const [justRevealed, setJustRevealed] = useState(false);
 
@@ -356,7 +357,15 @@ export function FreeStarter({ ctx }: { ctx?: CtxKey | undefined } = {}) {
     setStage("welcome");
   }
 
+  // intro_started: once per page view, on the first quiz answer or start action. No answers or names are sent.
+  function markStarted() {
+    if (startedSent.current) return;
+    startedSent.current = true;
+    flow("intro_started");
+  }
+
   function submit() {
+    markStarted();
     flow("intro_personalized");
     seen().clear();
     writeOffered(seen());
@@ -420,16 +429,22 @@ export function FreeStarter({ ctx }: { ctx?: CtxKey | undefined } = {}) {
             A few quick taps and we will pick one for you. No account needed.
           </p>
         )}
-        <IntroQuiz
-          save={save}
-          mode={quizMode}
-          preset={quizMode === "first" ? presetFor(ctx, save) : undefined}
-          onDone={() => (adventure && revealed ? setStage("welcome") : submit())}
-          onCancel={editing ? () => setStage("welcome") : undefined}
-          submitLabel={
-            revealed ? "Save preferences" : adventure ? "Update my pick" : "Find our adventure"
-          }
-        />
+        <div
+          style={{ display: "contents" }}
+          onClickCapture={quizMode === "first" && !revealed ? markStarted : undefined}
+          onChangeCapture={quizMode === "first" && !revealed ? markStarted : undefined}
+        >
+          <IntroQuiz
+            save={save}
+            mode={quizMode}
+            preset={quizMode === "first" ? presetFor(ctx, save) : undefined}
+            onDone={() => (adventure && revealed ? setStage("welcome") : submit())}
+            onCancel={editing ? () => setStage("welcome") : undefined}
+            submitLabel={
+              revealed ? "Save preferences" : adventure ? "Update my pick" : "Find our adventure"
+            }
+          />
+        </div>
       </>
     );
   } else if (adventure) {

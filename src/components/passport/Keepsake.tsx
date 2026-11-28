@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Camera,
@@ -297,7 +298,7 @@ export function Keepsake({
   }
 
   return (
-    <div className="kp">
+    <div className="kp ed-scope">
       <input
         ref={cameraRef}
         type="file"
@@ -348,160 +349,16 @@ export function Keepsake({
         ))}
       </fieldset>
 
-      <section className="kp-step" aria-labelledby="kp-h-photo">
-        <h3 id="kp-h-photo" className="kp-h">
-          1. Photo
-        </h3>
-        <p className="pa-fine">
-          {isFilter
-            ? "Take a photo or choose one. No photo yet? A placeholder stands in."
-            : "Take a photo or choose one. Or skip it for the illustrated version."}
-        </p>
-        <ul className="kp-slots">
-          {names.map((n, i) => {
-            const has = Boolean(photos[i]);
-            return (
-              <li key={n} className="kp-slot">
-                <strong>{n}</strong>
-                <span className="pa-fine">{has ? "Added" : "Illustrated for now"}</span>
-                <div className="kp-row">
-                  <button
-                    type="button"
-                    className="pp-btn pp-btn-secondary"
-                    onClick={() => pick(i, "camera")}
-                  >
-                    <Camera {...ICON} />
-                    Take a photo
-                  </button>
-                  <button
-                    type="button"
-                    className="pp-btn pp-btn-secondary"
-                    onClick={() => pick(i, "gallery")}
-                  >
-                    <ImageIcon {...ICON} />
-                    Choose from photos
-                  </button>
-                  {has && (
-                    <>
-                      <button
-                        type="button"
-                        className="pp-btn pp-btn-ghost"
-                        onClick={() => setActive(i)}
-                      >
-                        <Move {...ICON} />
-                        Reposition
-                      </button>
-                      <button
-                        type="button"
-                        className="pp-btn pp-btn-ghost"
-                        onClick={() => setSlot(i, null)}
-                      >
-                        <Trash2 {...ICON} />
-                        Remove photo
-                      </button>
-                    </>
-                  )}
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-
-      {activePhoto && (
-        <section className="kp-step" aria-labelledby="kp-h-crop">
-          <h3 id="kp-h-crop" className="kp-h">
-            2. Reposition and zoom
-          </h3>
-          <PhotoEditor
-            photo={activePhoto}
-            aspect={editorAspect}
-            label={names[activeIdx] ?? "Photo"}
-            onChange={(next) => setSlot(activeIdx, next)}
-          />
-        </section>
-      )}
-
-      {activePhoto && (
-        <EffectPicker value={effect} source={activePhoto.source} onChange={setEffect} />
-      )}
-
-      <section className="kp-step" aria-labelledby="kp-h-words">
-        <h3 id="kp-h-words" className="kp-h">
-          {activePhoto ? "3" : "2"}. Names and words
-        </h3>
-        <label className="pa-field">
-          <span>Dog's name</span>
-          <input
-            type="text"
-            value={name}
-            maxLength={60}
-            autoComplete="off"
-            onChange={(e) => setName(e.target.value)}
-          />
-        </label>
-        {!isFilter && (
-          <label className="pa-field">
-            <span>A short memory (optional)</span>
-            <textarea
-              rows={3}
-              maxLength={MEMORY_MAX}
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-            />
-            <span className="pa-fine" aria-live="polite">
-              {note.length} of {MEMORY_MAX}
-            </span>
-          </label>
-        )}
-      </section>
-
-      <section className="kp-step" aria-labelledby="kp-h-out">
-        <h3 id="kp-h-out" className="kp-h">
-          {activePhoto ? "4" : "3"}. Preview and save
-        </h3>
-        <fieldset className="kp-sizes">
-          <legend>Format</legend>
-          {SIZE_IDS.map((s) => (
-            <label key={s} className={`kp-size${size === s ? " kp-size-on" : ""}`}>
-              <input
-                type="radio"
-                name="kp-size"
-                value={s}
-                checked={size === s}
-                onChange={() => setSize(s)}
-              />
-              <span className="kp-size-text">
-                <span className="kp-lab">
-                  {size === s && <Check {...ICON} />}
-                  {ART_SIZES[s].label}
-                </span>
-                <small>{FORMAT_HINT[s]}</small>
-              </span>
-            </label>
-          ))}
-        </fieldset>
-        {isFilter && (
-          <div className="kp-row">
-            <button
-              type="button"
-              className="pp-btn pp-btn-secondary"
-              onClick={() =>
-                setLookIdx((i) => looks.indexOf(nextLook(theme, looks[i % looks.length]!)))
-              }
-            >
-              <Shuffle {...ICON} />
-              Try another look
-            </button>
-            <span className="pa-fine" aria-live="polite">
-              Look {(lookIdx % looks.length) + 1} of {looks.length}: {filterStyleLabel(look)}
-            </span>
-          </div>
-        )}
+      <div className="kp-stage">
         <canvas
           ref={previewRef}
           className="kp-preview"
-          style={{ aspectRatio: `${ART_SIZES[size].width} / ${ART_SIZES[size].height}` }}
+          style={
+            {
+              aspectRatio: `${ART_SIZES[size].width} / ${ART_SIZES[size].height}`,
+              "--r": ART_SIZES[size].width / ART_SIZES[size].height,
+            } as CSSProperties
+          }
           role="img"
           aria-label={
             isFilter
@@ -509,42 +366,197 @@ export function Keepsake({
               : `Preview of the ${headline} keepsake for ${name || "your dog"}`
           }
         />
-        <div className="kp-row">
-          <button
-            type="button"
-            className="pp-btn pp-btn-primary"
-            disabled={busy}
-            onClick={onDownload}
-          >
-            <Download {...ICON} />
-            {busy ? "Making…" : "Download PNG"}
-          </button>
-          <button
-            type="button"
-            className="pp-btn pp-btn-secondary"
-            disabled={busy}
-            onClick={onShare}
-          >
-            <Share2 {...ICON} />
-            Share
-          </button>
-          <button type="button" className="pp-btn pp-btn-ghost" onClick={makeAnother}>
-            Make another with a new photo
-          </button>
-        </div>
-        <p className="pa-fine">
-          {busy
-            ? "Making your image. The buttons wake up in a moment."
-            : "Download saves a PNG. Share opens your phone's share sheet."}
-        </p>
-        <p role="status" className="pa-fine kp-status">
-          {status}
-        </p>
-        <p className="pa-fine">
-          Your photos and the images you download stay on this device. They are not uploaded and do
-          not sync to your other devices.
-        </p>
-      </section>
+        <p className="pa-fine kp-stage-cap">Preview. The download matches it.</p>
+      </div>
+
+      <div className="kp-main">
+        <section className="kp-step" aria-labelledby="kp-h-photo">
+          <h3 id="kp-h-photo" className="kp-h">
+            1. Photo
+          </h3>
+          <p className="pa-fine">
+            {isFilter
+              ? "Take a photo or choose one. No photo yet? A placeholder stands in."
+              : "Take a photo or choose one. Or skip it for the illustrated version."}
+          </p>
+          <ul className="kp-slots">
+            {names.map((n, i) => {
+              const has = Boolean(photos[i]);
+              return (
+                <li key={n} className="kp-slot">
+                  <strong>{n}</strong>
+                  <span className="pa-fine">{has ? "Added" : "Illustrated for now"}</span>
+                  <div className="kp-row">
+                    <button
+                      type="button"
+                      className="pp-btn pp-btn-secondary"
+                      onClick={() => pick(i, "camera")}
+                    >
+                      <Camera {...ICON} />
+                      Take a photo
+                    </button>
+                    <button
+                      type="button"
+                      className="pp-btn pp-btn-secondary"
+                      onClick={() => pick(i, "gallery")}
+                    >
+                      <ImageIcon {...ICON} />
+                      Choose from photos
+                    </button>
+                    {has && (
+                      <>
+                        <button
+                          type="button"
+                          className="pp-btn pp-btn-ghost"
+                          onClick={() => setActive(i)}
+                        >
+                          <Move {...ICON} />
+                          Reposition
+                        </button>
+                        <button
+                          type="button"
+                          className="pp-btn pp-btn-ghost"
+                          onClick={() => setSlot(i, null)}
+                        >
+                          <Trash2 {...ICON} />
+                          Remove photo
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        {activePhoto && (
+          <section className="kp-step" aria-labelledby="kp-h-crop">
+            <h3 id="kp-h-crop" className="kp-h">
+              2. Position and zoom
+            </h3>
+            <PhotoEditor
+              photo={activePhoto}
+              aspect={editorAspect}
+              label={names[activeIdx] ?? "Photo"}
+              onChange={(next) => setSlot(activeIdx, next)}
+            />
+          </section>
+        )}
+
+        {activePhoto && (
+          <EffectPicker value={effect} source={activePhoto.source} onChange={setEffect} />
+        )}
+
+        <section className="kp-step" aria-labelledby="kp-h-words">
+          <h3 id="kp-h-words" className="kp-h">
+            {activePhoto ? "3" : "2"}. Names and words
+          </h3>
+          <label className="pa-field">
+            <span>Dog's name</span>
+            <input
+              type="text"
+              value={name}
+              maxLength={60}
+              autoComplete="off"
+              onChange={(e) => setName(e.target.value)}
+            />
+          </label>
+          {!isFilter && (
+            <label className="pa-field">
+              <span>A short memory (optional)</span>
+              <textarea
+                rows={3}
+                maxLength={MEMORY_MAX}
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+              />
+              <span className="pa-fine" aria-live="polite">
+                {note.length} of {MEMORY_MAX}
+              </span>
+            </label>
+          )}
+        </section>
+
+        <section className="kp-step" aria-labelledby="kp-h-out">
+          <h3 id="kp-h-out" className="kp-h">
+            {activePhoto ? "4" : "3"}. Format and save
+          </h3>
+          <fieldset className="kp-sizes">
+            <legend>Format</legend>
+            {SIZE_IDS.map((s) => (
+              <label key={s} className={`kp-size${size === s ? " kp-size-on" : ""}`}>
+                <input
+                  type="radio"
+                  name="kp-size"
+                  value={s}
+                  checked={size === s}
+                  onChange={() => setSize(s)}
+                />
+                <span className="kp-size-text">
+                  <span className="kp-lab">
+                    {size === s && <Check {...ICON} />}
+                    {ART_SIZES[s].label}
+                  </span>
+                  <small>{FORMAT_HINT[s]}</small>
+                </span>
+              </label>
+            ))}
+          </fieldset>
+          {isFilter && (
+            <div className="kp-row">
+              <button
+                type="button"
+                className="pp-btn pp-btn-secondary"
+                onClick={() =>
+                  setLookIdx((i) => looks.indexOf(nextLook(theme, looks[i % looks.length]!)))
+                }
+              >
+                <Shuffle {...ICON} />
+                Try another look
+              </button>
+              <span className="pa-fine" aria-live="polite">
+                Look {(lookIdx % looks.length) + 1} of {looks.length}: {filterStyleLabel(look)}
+              </span>
+            </div>
+          )}
+          <div className="kp-row">
+            <button
+              type="button"
+              className="pp-btn pp-btn-primary"
+              disabled={busy}
+              onClick={onDownload}
+            >
+              <Download {...ICON} />
+              {busy ? "Making…" : "Download PNG"}
+            </button>
+            <button
+              type="button"
+              className="pp-btn pp-btn-secondary"
+              disabled={busy}
+              onClick={onShare}
+            >
+              <Share2 {...ICON} />
+              Share
+            </button>
+            <button type="button" className="pp-btn pp-btn-ghost" onClick={makeAnother}>
+              Make another with a new photo
+            </button>
+          </div>
+          <p className="pa-fine">
+            {busy
+              ? "Making your image. The buttons wake up in a moment."
+              : "Download saves a PNG. Share opens your phone's share sheet."}
+          </p>
+          <p role="status" className="pa-fine kp-status">
+            {status}
+          </p>
+          <p className="pa-fine">
+            Your photos and the images you download stay on this device. They are not uploaded and
+            do not sync to your other devices.
+          </p>
+        </section>
+      </div>
     </div>
   );
 }

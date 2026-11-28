@@ -15,13 +15,13 @@ const TABS: { tab: CollectionsTab; label: string; hint: string; paid?: boolean }
   {
     tab: "curated",
     label: "Explore collections",
-    hint: "Browse our collections of little adventures.",
+    hint: "Browse by the kind of day you are having.",
   },
   { tab: "favorites", label: "Saved adventures", hint: "Adventures you saved for later." },
   {
     tab: "mine",
     label: "My lists",
-    hint: "Your own lists of adventures, made your way.",
+    hint: "Lists you make yourself, kept on this device with your Passport.",
     paid: true,
   },
 ];
@@ -40,7 +40,7 @@ export const Route = createFileRoute("/collections/")({
     pageHead({
       title: "Adventure collections for dogs",
       description:
-        "Little adventures for every kind of day: cozy days at home, doggy dates, playful moments and outdoor discoveries. Self-paced, no deadlines.",
+        "Adventures for every kind of day: cozy days at home, doggy dates, playful moments and outdoor discoveries. Self-paced, no deadlines.",
       path: "/collections",
       noindex:
         match.search.tab === "mine" || match.search.tab === "favorites" || !!match.search.world,
@@ -55,10 +55,10 @@ function CollectionsPage() {
   const inWorld = tab === "curated" && !!world;
   return (
     <Container>
-      <div className="pa-page co-page">
+      <div className="pa-page co-page ed-scope">
         {!inWorld && (
           <>
-            <h1 className="pa-h1">Collections</h1>
+            <h1 className="ed-h1">Collections</h1>
             <nav aria-label="Collections sections" className="co-tabs">
               {TABS.filter((t) => !t.paid || unlocked || tab === t.tab).map((t) => (
                 <AppLink
@@ -72,7 +72,7 @@ function CollectionsPage() {
                 </AppLink>
               ))}
             </nav>
-            <p className="pa-fine co-tab-hint">{TABS.find((t) => t.tab === tab)?.hint}</p>
+            <p className="ed-meta co-tab-hint">{TABS.find((t) => t.tab === tab)?.hint}</p>
           </>
         )}
         {tab === "mine" ? (

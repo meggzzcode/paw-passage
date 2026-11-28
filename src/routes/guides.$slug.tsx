@@ -83,7 +83,7 @@ function GuidePage() {
     .slice(0, 3);
   return (
     <article>
-      <div className="container-page pt-4 sm:pt-10">
+      <div className="container-page pg pt-4 sm:pt-10">
         <Breadcrumbs
           hideCurrentOnPhone
           items={[
@@ -106,10 +106,8 @@ function GuidePage() {
           </div>
         )}
         <header className="mx-auto mt-3 max-w-3xl text-center sm:mt-10">
-          <p className="eyebrow">{g.category} guide</p>
-          <h1 className="mt-1.5 text-[1.7rem] leading-tight sm:mt-3 sm:text-4xl md:text-6xl">
-            {g.title}
-          </h1>
+          <p className="ed-overline">{g.category} guide</p>
+          <h1 className="ed-h1 mt-1.5 sm:mt-3">{g.title}</h1>
           <p className="mt-2 text-[0.95rem] leading-snug text-muted-foreground sm:mt-4 sm:text-lg sm:leading-normal">
             {g.dek}
           </p>

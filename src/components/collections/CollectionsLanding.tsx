@@ -8,7 +8,7 @@ import { collections, type Collection } from "@/passport/content";
 import { AppLink } from "@/components/shell/AppLink";
 import { SHORTCUT_COLLECTIONS, WORLDS, featuredPick, worldOf, type World } from "@/passport/worlds";
 import { CollectionRow, CountLine, Thumb } from "./parts";
-import { totalCollections, useCollectionStats, type CollectionStats } from "./stats";
+import { adventureWord, totalCollections, useCollectionStats, type CollectionStats } from "./stats";
 
 const bySlug = (slug: string): Collection | undefined => collections.find((c) => c.slug === slug);
 
@@ -32,7 +32,7 @@ function WorldTile({ w, i, stats }: { w: World; i: number; stats: CollectionStat
           <span className="co-world-blurb">{w.blurb}</span>
           <span className="co-world-meta">
             {present.length} {present.length === 1 ? "collection" : "collections"}
-            {distinct !== null ? ` · ${distinct} adventures` : ""}
+            {distinct !== null ? ` · ${adventureWord(distinct)}` : ""}
           </span>
         </span>
       </AppLink>
@@ -51,25 +51,21 @@ export function CollectionsLanding() {
 
   return (
     <div className="co-landing">
-      <p className="co-lede">
-        Little adventures for every kind of day. Every collection is self-paced, with no deadlines.
-      </p>
-
       {featured && (
         <section aria-labelledby="co-feat-h" className="co-featured">
           <Thumb world={worldOf(featured.slug)} accent={featured.accent} size="lg" />
           <div className="co-featured-body">
-            <p className="pa-kicker" id="co-feat-h">
+            <p className="ed-overline" id="co-feat-h">
               {pick.lead}
             </p>
             <h2 className="co-featured-title">
               <AppLink to={`/collections/${featured.slug}`}>{featured.title}</AppLink>
             </h2>
-            <p>{featured.tagline}</p>
-            <p className="pa-fine">
+            <p className="co-featured-tag">{featured.tagline}</p>
+            <p className="ed-meta">
               <CountLine c={featured} stats={stats} dogName={dogName} />
             </p>
-            <AppLink to={`/collections/${featured.slug}`} className="pp-btn pp-btn-primary">
+            <AppLink to={`/collections/${featured.slug}`} className="ed-btn ed-btn-primary">
               Explore {featured.title}
             </AppLink>
           </div>
@@ -77,8 +73,8 @@ export function CollectionsLanding() {
       )}
 
       <section aria-labelledby="co-worlds-h" className="co-block">
-        <h2 id="co-worlds-h" className="pa-h">
-          Six ways to wander
+        <h2 id="co-worlds-h" className="ed-h2">
+          Ways to wander
         </h2>
         <ul className="co-worlds">
           {WORLDS.map((w, i) => (
@@ -88,7 +84,7 @@ export function CollectionsLanding() {
       </section>
 
       <section aria-labelledby="co-quick-h" className="co-block">
-        <h2 id="co-quick-h" className="pa-h">
+        <h2 id="co-quick-h" className="ed-h2">
           Quick ways in
         </h2>
         <ul className="co-shortcuts">
@@ -105,7 +101,7 @@ export function CollectionsLanding() {
       <section aria-label="All collections" className="co-block co-browse">
         <button
           type="button"
-          className="pp-btn pp-btn-secondary"
+          className="ed-btn ed-btn-secondary"
           aria-expanded={showAll}
           aria-controls="all-collections"
           onClick={() => setShowAll((v) => !v)}

@@ -1,112 +1,469 @@
-/* Final polish: the shorter home page, the purchase invitation, early-tester notes. Existing tokens only. */
-.pp-offer-line {
-  margin: 0.9rem 0 0;
-  font-weight: 600;
+/* Home and purchase page: boutique editorial layer (see docs/DESIGN-DIRECTION.md). Marketing moments only: the expressive
+   type stays on the home hero and the purchase hero; everything else uses the editorial scale. Existing tokens only. */
+
+/* ---------- Home hero: expressive but calmer; no pills, no highlighter ---------- */
+html .pp-home-visitor .pp-h1 {
+  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 700;
 }
-.pp-offer-line span {
-  display: block;
-  font-weight: 400;
-  color: var(--pp-muted);
+html .pp-home-visitor .pp-h1 em {
+  background: none;
+  padding: 0;
+  color: var(--pp-red);
 }
-.pp-home-visitor .pp-section {
-  padding-block: clamp(2rem, 6vw, 3.5rem);
+.pp-home-visitor .hm-hero {
+  padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.5rem, 6vw, 4.5rem);
 }
-.pp-home-visitor .pp-moods > li {
-  flex-basis: 12.5rem;
-}
-.pp-home-visitor .pp-mood {
-  min-height: 14rem;
-  padding: 1rem;
-}
-.pp-home-visitor .pp-mood h3 {
-  font-size: 1.5rem;
-}
-.pp-home-visitor .pp-mood p {
-  font-size: 1.05rem;
-}
-.pp-home-visitor .pp-mood-img {
-  height: 6.5rem;
-}
-.pp-keep-grid {
-  display: grid;
-  gap: 1.5rem;
+.pp-home-visitor .hm-hero .pp-hero-grid {
   align-items: center;
 }
-@media (min-width: 768px) {
-  .pp-keep-grid {
-    grid-template-columns: 1fr 1fr;
+.pp-home-visitor .hm-hero .pp-lede {
+  max-width: 34rem;
+  margin-top: 1.1rem;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+.pp-home-visitor .hm-hero .pp-collage {
+  height: clamp(24rem, 36vw, 30rem);
+}
+.hm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.hm-offer {
+  margin: 0.9rem 0 0;
+  max-width: 34rem;
+}
+@media (max-width: 520px) {
+  .hm-actions .ed-btn {
+    width: 100%;
   }
 }
-.pp-invite .pp-card h3 {
+
+/* ---------- Home sections ---------- */
+.pp-home-visitor .hm-section {
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+}
+.pp-home-visitor .hm-tint {
+  background: var(--ed-surface);
+}
+.hm-h2 {
   margin: 0;
+  font: 650 clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem) / 1.15 var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
-.pp-invite .pp-price-line {
-  margin: 0.4rem 0 0;
+main .hm-h2::after {
+  content: none;
 }
-.pp-invite-links {
+.hm-sub {
+  margin: 0.6rem 0 0;
+  max-width: 44rem;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--pp-muted);
+}
+.hm-steps {
+  display: grid;
+  gap: 2rem 2.5rem;
+  margin: 2rem 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 768px) {
+  .hm-steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.hm-steps h3 {
+  margin: 1rem 0 0.3rem;
+  font: 600 1.15rem / 1.3 var(--font-display);
+}
+.hm-steps p {
+  margin: 0;
+  max-width: 24rem;
+  color: var(--pp-muted);
+}
+.hm-shot {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  height: 22rem;
+  overflow: hidden;
+  border-radius: var(--ed-r-lg);
+  background: var(--ed-surface-2);
+}
+.hm-shot img {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 0;
+}
+.hm-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 768px) {
+  .hm-tiles {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+}
+.hm-tiles .ed-tile {
+  min-height: 11rem;
+  height: 100%;
+  text-decoration: none;
+  padding: 0.9rem 1rem;
+  gap: 0.15rem;
+}
+.hm-tiles .ed-tile img {
+  border-radius: 0;
+}
+.hm-tile-title {
+  font: 600 1.1rem / 1.2 var(--font-display);
+}
+.hm-tile-blurb {
+  font: 400 0.875rem / 1.35 var(--font-sans);
+}
+.hm-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1rem;
-  margin: 0.5rem 0 0;
-}
-.pp-testers {
-  margin: 0;
-}
-.pp-testers-h {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 4vw, 2rem);
-  line-height: 1.1;
-}
-.pp-testers-list {
-  display: grid;
-  gap: 1rem;
   margin: 1rem 0 0;
+}
+.hm-keepsakes {
+  margin-top: 1.5rem;
+}
+.hm-reassure {
+  display: grid;
+  gap: 0.35rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--pp-muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- Testimonials: quiet editorial cards ---------- */
+.tm {
+  margin: 0;
+}
+.tm-h {
+  margin: 0;
+  font: 650 clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem) / 1.15 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.tm-compact .tm-h {
+  font: 600 1.125rem / 1.3 var(--font-display);
+}
+.tm-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.5rem 0 0;
+  color: var(--pp-muted);
+}
+.tm-summary strong {
+  color: var(--pp-ink);
+}
+.tm-stars {
+  display: inline-flex;
+  gap: 0.1rem;
+  color: var(--pp-red);
+}
+.tm-list {
+  display: grid;
+  gap: 1.5rem 2rem;
+  margin: 1.5rem 0 0;
   padding: 0;
   list-style: none;
 }
 @media (min-width: 720px) {
-  .pp-testers-list {
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  .tm-list {
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  }
+  .tm-compact .tm-list {
+    grid-template-columns: 1fr;
   }
 }
-.pp-testers-list figure {
+.tm-card {
   margin: 0;
-  padding: 1rem 1.1rem;
-  background: var(--pp-card);
-  border: 1.5px solid var(--pp-line);
-  border-radius: var(--pp-radius);
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
   height: 100%;
 }
-.pp-testers-list blockquote {
-  margin: 0;
-  line-height: 1.5;
+.tm-compact .tm-card {
+  padding: 0.9rem 1.1rem;
+  background: var(--ed-surface);
+  border-radius: var(--ed-r);
+  height: auto;
 }
-.pp-testers-list figcaption {
-  margin-top: 0.6rem;
+.tm-card blockquote {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.tm-card figcaption {
   font-size: 0.875rem;
   color: var(--pp-muted);
 }
-.pp-testers-stars {
-  margin: 0 0 0.4rem;
-  color: var(--pp-red);
-  letter-spacing: 0.1em;
+.tm-compact .tm-list {
+  gap: 0.75rem;
+  margin-top: 0.75rem;
 }
-.pp-testers-compact {
-  margin-top: 1.5rem;
+
+/* ---------- Purchase page ---------- */
+.bp {
+  max-width: var(--ed-page);
+  margin-inline: auto;
+  display: grid;
+  gap: 2rem;
+  padding-block: 1.5rem 3rem;
 }
-.ux-trustline {
-  margin: 0.75rem 0 0;
+.bp-hero {
+  max-width: 46rem;
 }
-/* Nested trust list must never force the page wider than a 320px screen. */
-.pp-trust-list {
-  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+main .bp-h1.bp-h1 {
+  margin: 0;
+  font: 700 clamp(1.9rem, 1.3rem + 2.4vw, 3rem) / 1.08 var(--font-display);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
-.pa-panel .pp-trust {
-  margin: 1rem 0 0;
-  padding: 0.75rem 0 0;
-  border: 0;
-  border-top: 1.5px solid var(--pp-line);
-  border-radius: 0;
+main .bp-h1.bp-h1::after {
+  content: none;
+  display: none;
+}
+.bp-lede {
+  margin: 0.9rem 0 0;
+  max-width: 38rem;
+  font-size: 1.1rem;
+  line-height: 1.55;
+  color: var(--pp-muted);
+}
+.bp-grid {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+@media (min-width: 960px) {
+  .bp-grid {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    gap: 3rem;
+  }
+  .bp-offer {
+    position: sticky;
+    top: 5rem;
+  }
+}
+.bp-offer {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.4rem 1.4rem 1.2rem;
+  border-radius: var(--ed-r-lg);
+  background: var(--ed-tint);
+}
+.bp-price {
+  margin: 0;
+  line-height: 1.4;
+}
+.bp-price strong {
+  display: block;
+  font: 650 1.35rem / 1.25 var(--font-display);
+  letter-spacing: -0.01em;
+}
+.bp-reassure {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  color: var(--pp-ink);
+}
+.bp-offer .pa-fold {
+  margin: 0;
+}
+.bp-access {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bp-main {
+  display: grid;
+  gap: 2.5rem;
+  min-width: 0;
+}
+@media (min-width: 960px) {
+  .bp-grid {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    grid-template-areas:
+      "top offer"
+      "main offer";
+    grid-template-rows: auto 1fr;
+    column-gap: 3rem;
+    row-gap: 2.5rem;
+  }
+  .bp-top {
+    grid-area: top;
+  }
+  .bp-main {
+    grid-area: main;
+  }
+  .bp-offer {
+    grid-area: offer;
+    position: sticky;
+    top: 5rem;
+  }
+}
+.bp-h2 {
+  margin: 0 0 0.75rem;
+  font: 650 1.4rem / 1.2 var(--font-display);
+  letter-spacing: -0.015em;
+}
+.bp-benefits {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+  line-height: 1.5;
+}
+.bp-benefits strong {
+  font-weight: 600;
+}
+.bp-fine {
+  max-width: var(--ed-read);
+}
+.bp-faq {
+  max-width: 46rem;
+}
+.bp-code {
+  max-width: var(--ed-form);
+}
+.bp .ps-strip {
+  margin-top: 1rem;
+}
+
+/* Keepsake gallery on the home page: four across on wide screens, no card chrome. */
+@media (min-width: 1100px) {
+  .hm-keepsakes .kx:not(.kx-compact) .kx-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+.hm-keepsakes .kx-item {
   background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding-inline: 0;
+}
+
+/* Plain underlined links instead of the yellow highlighter on these two pages. */
+.pp-home-visitor .pp-textlink,
+.bp .pp-textlink,
+.bp-link {
+  background: none;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--ed-rule);
+  text-underline-offset: 0.25em;
+}
+.pp-home-visitor .pp-textlink:hover,
+.bp .pp-textlink:hover,
+.bp-link:hover {
+  background: none;
+  text-decoration-color: currentColor;
+}
+.bp-offer[data-testid="buy-panel"] {
+  background: var(--ed-tint);
+  border: 0;
+  border-radius: var(--ed-r-lg);
+}
+.bp-offer[data-testid="buy-panel"] .ux-price strong {
+  font-size: inherit;
+}
+.bp .kx-item {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding-inline: 0;
+}
+.bp-offer .ed-h2 {
+  font-size: 1.25rem;
+}
+.bp-offer .ed-btn:disabled {
+  cursor: not-allowed;
+  color: var(--pp-muted);
+}
+/* The gallery above already shows the keepsakes; the strip here adds only the collectible stamps and badges. */
+.bp .ps-strip > .ps-row:not(.ps-art) {
+  display: none;
+}
+.bp .ps-art {
+  margin-top: 0;
+}
+.bp-offer .pa-fold {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.bp-offer .pa-fold > summary {
+  background: var(--ed-surface);
+  border-radius: var(--ed-r);
+  border: 0;
+}
+.bp-fine {
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.bp-fine .pa-linkbtn,
+.bp-fine a {
+  display: inline;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  background: none;
+  color: var(--pp-red);
+  text-decoration: underline;
+}
+.bp .bp-code.pa-card {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  padding: 0;
+  max-width: var(--ed-form);
+}
+
+/* Phones: the three steps sit in a swipeable row instead of three tall screens in a stack. */
+@media (max-width: 767px) {
+  .hm-steps {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.5rem;
+  }
+  .hm-steps > li {
+    flex: 0 0 72%;
+    scroll-snap-align: start;
+  }
+  .hm-shot {
+    height: 17rem;
+  }
 }

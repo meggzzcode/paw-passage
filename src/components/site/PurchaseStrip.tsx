@@ -6,7 +6,6 @@ import { StampArt } from "@/components/passport/art/StampArt";
 import { BadgeArt } from "@/components/passport/art/BadgeArt";
 import { PURCHASE_EXAMPLES } from "./keepsake-examples";
 import { WORLDS } from "@/passport/worlds";
-import { AFTER_LABEL } from "./PhotoFilterExamples";
 import "@/design/purchase-strip.css";
 
 const KEEPSAKES = PURCHASE_EXAMPLES.slice(0, 3);
@@ -62,7 +61,7 @@ export function PurchaseStrip() {
         </li>
       </ul>
       <p className="ps-cap">
-        {AFTER_LABEL} examples and sample stamps. Stamps with a ribbon come with the full Passport.
+        Sample stamps and badges. Those with a ribbon come with the full Passport.
       </p>
     </div>
   );

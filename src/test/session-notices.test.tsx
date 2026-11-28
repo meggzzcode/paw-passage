@@ -2,8 +2,14 @@ import { cleanup, screen } from "@testing-library/react";
 import { fireEvent } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderUi } from "./collections-fixtures";
-import { CONFLICT_NOTICE, EXPIRED_NOTICE, SessionNotices } from "@/components/shell/SessionNotices";
+import {
+  CONFLICT_NOTICE,
+  EXPIRED_NOTICE,
+  EXPIRED_NOTICE_EMPTY,
+  SessionNotices,
+} from "@/components/shell/SessionNotices";
 import { LAPSED_FLAG, clearEntitlement } from "@/passport/premium-client";
+import { completeAdventure, _resetForTests } from "@/passport/local-store";
 import { getSyncController } from "@/passport/useSync";
 
 const st = vi.hoisted(() => ({ status: "free" as string, conflict: "none" as string }));
@@ -25,12 +31,14 @@ beforeEach(() => {
   st.status = "free";
   st.conflict = "none";
   window.localStorage.clear();
+  _resetForTests();
 });
 afterEach(cleanup);
 
 describe("session notices", () => {
   it("an expired sign-in on this device says so calmly and offers Restore access", async () => {
     window.localStorage.setItem(LAPSED_FLAG, "1");
+    completeAdventure("adv-aaa111", 1000); // there is saved progress on this device
     await renderUi(<SessionNotices />);
     expect(screen.getByText(EXPIRED_NOTICE)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Restore access" })).toHaveAttribute(
@@ -39,8 +47,19 @@ describe("session notices", () => {
     );
   });
 
+  it("never says progress is safe on this device when nothing is saved here", async () => {
+    window.localStorage.setItem(LAPSED_FLAG, "1");
+    await renderUi(<SessionNotices />);
+    expect(screen.queryByText(EXPIRED_NOTICE)).toBeNull();
+    expect(screen.getByText(EXPIRED_NOTICE_EMPTY)).toBeInTheDocument();
+    expect(EXPIRED_NOTICE_EMPTY).not.toMatch(/safe on this device|buy|purchase again/i);
+    expect(screen.getByRole("link", { name: "Restore access" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Not now" })).toBeInTheDocument();
+  });
+
   it("'Not now' dismisses the expired notice and clears the flag", async () => {
     window.localStorage.setItem(LAPSED_FLAG, "1");
+    completeAdventure("adv-aaa111", 1000);
     await renderUi(<SessionNotices />);
     fireEvent.click(screen.getByRole("button", { name: "Not now" }));
     expect(screen.queryByText(EXPIRED_NOTICE)).toBeNull();

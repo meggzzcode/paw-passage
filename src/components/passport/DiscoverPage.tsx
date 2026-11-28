@@ -155,12 +155,14 @@ function FullDiscoverBody({
 
   return (
     <Container>
-      <div className="pa-page pd-page">
-        <p className="pa-kicker dt-hello">
-          {profile.name ? `Hello, you and ${profile.name}.` : "Hello, adventurer."}
-        </p>
-        <h1 className="pa-h1">What shall we do today?</h1>
-        <p className="pa-sub">Find a little adventure that fits your day.</p>
+      <div className="ed-page ed-page-col pd-page">
+        <header className="ed-head">
+          <p className="ed-overline dt-hello">
+            {profile.name ? `Hello, you and ${profile.name}.` : "Hello, adventurer."}
+          </p>
+          <h1 className="ed-h1">What shall we do today?</h1>
+          <p className="ed-lede">Find a little adventure that fits your day.</p>
+        </header>
 
         <DiscoverToday
           state={today}
@@ -169,7 +171,7 @@ function FullDiscoverBody({
           startSearched={!!ctxKey}
         />
 
-        <details className="ux-more dt-prefs" open={prefsOpen}>
+        <details className="ux-more ed-disclosure ed-scope dt-prefs" open={prefsOpen}>
           <summary
             onClick={(e) => {
               e.preventDefault();
@@ -190,7 +192,7 @@ function FullDiscoverBody({
               />
               <button
                 type="button"
-                className="pp-btn pp-btn-ghost"
+                className="ed-btn ed-btn-quiet"
                 aria-expanded={editing}
                 onClick={() => setEditing((v) => !v)}
               >
@@ -219,7 +221,7 @@ function FullDiscoverBody({
           )}
         </details>
 
-        <details className="ux-more" open={moreOpen}>
+        <details className="ux-more ed-disclosure ed-scope" open={moreOpen}>
           <summary
             onClick={(e) => {
               e.preventDefault();

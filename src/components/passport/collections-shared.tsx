@@ -194,7 +194,7 @@ export function smartTemplates(dogName: string | undefined): FilterTemplate[] {
       blurb: "Ones we have not done yet",
       filters: { novelty: "new-only" },
     },
-    { name: "Five-Minute Adventures", blurb: "Five minutes or less", filters: { minutes: 5 } },
+    { name: "Quick Adventures", blurb: "Thirty minutes or less", filters: { minutes: 30 } },
     {
       name: "No-Car Adventures",
       blurb: "Home or on foot",
@@ -232,23 +232,24 @@ export function listIdeas(dogName: string | undefined): ListIdea[] {
   ];
   const text: string[] = [
     "Cozy indoor adventures for wet days, so a gray forecast still ends in a good memory.",
-    "Little adventures that cost ten dollars or less, for days when you want fun without a big plan.",
+    "Adventures that cost ten dollars or less, for days when you want fun without a big plan.",
     "Slow, soft, low-energy adventures for gentle days and gentle dogs.",
     "Adventures you have not tried yet, ready for the next free weekend.",
-    "Quick wins for busy days: adventures that take five minutes or less.",
+    "Quick ideas for busy days: adventures that take thirty minutes or less.",
     "Adventures that start at your front door, on foot or at home, with no car needed.",
   ];
   return smartTemplates(dogName).map((t, i) => ({
     ...t,
     description: text[i] ?? t.blurb,
     image: photo[i]?.src ?? homeImg,
-    alt: photo[i]?.alt ?? "A dog enjoying a little adventure",
+    alt: photo[i]?.alt ?? "A dog enjoying an adventure",
   }));
 }
 
 // Ideas that were renamed: a list saved under the old name is still that idea (keeps its description, no duplicate offered).
 const LEGACY_IDEA_NAMES: Record<string, string> = {
   "Our Weekend Bucket List": "New Weekend Adventures",
+  "Five-Minute Adventures": "Quick Adventures",
 };
 export const sameIdeaName = (ideaName: string, listName: string): boolean =>
   ideaName === listName || LEGACY_IDEA_NAMES[listName] === ideaName;

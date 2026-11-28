@@ -362,7 +362,7 @@ describe("push endpoint SSRF allow-list", () => {
   });
 });
 
-describe("sign-out clears this device's cookie only", () => {
+describe("sign-out revokes this device's session only", () => {
   it("a signed-in customer needs same origin and the CSRF token, and the cookie is cleared with the same attributes", async () => {
     const h = setup();
     const a = await signIn(h, "TEST-VALID-SIGNOUT01");
@@ -417,9 +417,11 @@ describe("sign-out clears this device's cookie only", () => {
       (await call(h, "POST", "/api/session/signout", { origin: "https://evil.example" })).status,
     ).toBe(403);
   });
-  it("makes no store writes and does not revoke the stateless cookie on another device", async () => {
+  it("writes exactly one revocation marker (a hash of the session id), and a second device's session is unaffected", async () => {
     const h = setup();
     const a = await signIn(h, "TEST-VALID-SIGNOUT02");
+    const a2 = await signIn(h, "TEST-VALID-SIGNOUT02"); // same customer, different session id
+    expect(a2.cookie).not.toBe(a.cookie);
     const puts: string[] = [];
     for (const kv of [h.customers, h.premium]) {
       const orig = kv.put.bind(kv);
@@ -429,8 +431,10 @@ describe("sign-out clears this device's cookie only", () => {
       }) as typeof kv.put;
     }
     await call(h, "POST", "/api/session/signout", { cookie: a.cookie, csrf: a.csrf });
-    expect(puts).toEqual([]);
-    // Documented limit: the same signed cookie, kept on another device, still works until it expires.
-    expect((await call(h, "GET", "/api/session", { cookie: a.cookie })).status).toBe(200);
+    expect(puts).toHaveLength(1);
+    expect(puts[0]).toMatch(/^revoked\/[A-Za-z0-9_-]+$/);
+    expect(puts[0]).not.toContain(a.cookie.split("=")[1]!.split(".")[0]!);
+    expect((await call(h, "GET", "/api/session", { cookie: a.cookie })).status).toBe(401);
+    expect((await call(h, "GET", "/api/session", { cookie: a2.cookie })).status).toBe(200);
   });
 });

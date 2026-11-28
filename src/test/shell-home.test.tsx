@@ -54,11 +54,11 @@ describe("homepage copy", () => {
       "A passport full of little adventures for you and your dog.",
     );
     expect(homePromo.lede).toBe(
-      "From cozy days at home to little outings and big adventures, discover 100+ personalized activities that fit your day and your dog.",
+      "Your digital Adventure Passport: personalized things to do with your dog, on any kind of day, plus stamps and keepsakes to remember each one.",
     );
     expect(homePromo.ctaNote).toBe("Your first adventure is free.");
     expect(homePromo.commercial).toBe("One payment of $19.99. Yours to keep.");
-    expect(homePromo.primaryCta).toBe("Find our first adventure for free.");
+    expect(homePromo.primaryCta).toBe("Find our first adventure for free");
     expect(homePromo.collectionsCta).toBe("Browse collections");
     expect(homePromo.secondaryCta).toBe("See adventure previews");
     expect(src).toContain("KEEP_LINE");

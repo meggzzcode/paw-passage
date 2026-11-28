@@ -4,13 +4,25 @@ import { AlertTriangle, KeyRound } from "lucide-react";
 import { dismissLapsedNotice, hasLapsedSession, subscribeLapsed } from "@/passport/premium-client";
 import { useEntitlement } from "@/passport/useEntitlement";
 import { useOwnerConflict } from "@/passport/useSync";
+import { usePassport } from "@/passport/usePassport";
+import { emptySave, type Save } from "@/passport/progress";
+import { canon } from "@/passport/sync";
 import { AppLink } from "./AppLink";
 import { Container } from "./Container";
 
+/** Only shown when this device really holds saved progress (see hasLocalProgress). */
 export const EXPIRED_NOTICE =
   "Your sign-in on this device has expired. Restore access with your purchase code. Your progress is safe on this device.";
+/** Nothing is saved here (for example the device data was cleared): never claim progress is safe, point to what brings it back. */
+export const EXPIRED_NOTICE_EMPTY =
+  "Your sign-in on this device has expired. Restore access with your purchase code to bring back any progress saved to your account.";
 export const CONFLICT_NOTICE =
   "Syncing is paused: this device holds someone else's saved progress.";
+
+/** True when the local save holds anything at all (profile, completed or saved adventures, memories, lists). */
+export function hasLocalProgress(save: Save): boolean {
+  return canon(save) !== canon(emptySave());
+}
 
 /** Pages where an expired sign-in is called out (the places that would otherwise show the sales home or a locked page). */
 const EXPIRED_PAGES = /^\/($|discover|collections|passport)/;
@@ -22,6 +34,7 @@ const EXPIRED_PAGES = /^\/($|discover|collections|passport)/;
  */
 export function SessionNotices() {
   const ent = useEntitlement();
+  const { save } = usePassport();
   const conflict = useOwnerConflict();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [mounted, setMounted] = useState(false);
@@ -35,11 +48,11 @@ export function SessionNotices() {
         <Container>
           <div className="pp-notice-row">
             <KeyRound size={20} aria-hidden="true" />
-            <p>{EXPIRED_NOTICE}</p>
+            <p>{hasLocalProgress(save) ? EXPIRED_NOTICE : EXPIRED_NOTICE_EMPTY}</p>
             <AppLink to="/restore-access" className="pp-btn pp-btn-primary">
               Restore access
             </AppLink>
-            <button type="button" className="pp-btn pp-btn-secondary" onClick={dismissLapsedNotice}>
+            <button type="button" className="pp-btn pp-btn-ghost" onClick={dismissLapsedNotice}>
               Not now
             </button>
           </div>

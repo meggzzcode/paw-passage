@@ -131,7 +131,7 @@ describe("matchesFilters", () => {
     ).toBe(true);
   });
   it("filters combine with AND", () => {
-    const a = mk({ minutesMin: 10, setting: "outdoor", energy: "lively" });
+    const a = mk({ minutesMin: 10, minutesMax: 15, setting: "outdoor", energy: "lively" });
     expect(matchesFilters(a, { minutes: 15, setting: "outdoor", energy: ["lively"] }, H)).toBe(
       true,
     );

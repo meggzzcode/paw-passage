@@ -116,7 +116,7 @@ function DeleteControl({ c, onDeleted }: { c: CustomCollection; onDeleted: () =>
       </button>
     );
   return (
-    <div className="pa-card lst-confirm" role="alertdialog" aria-label="Confirm delete">
+    <div className="ed-surface lst-confirm" role="alertdialog" aria-label="Confirm delete">
       <p>
         Delete the list “{c.name}”? The adventures themselves, and anything you completed, stay
         exactly as they are.
@@ -229,7 +229,7 @@ function SmartFilterEditor({
   const energy = draft.energy ?? [];
   return (
     <form
-      className="pa-card"
+      className="ed-surface ed-measure"
       aria-label="Edit filters"
       onSubmit={(e) => {
         e.preventDefault();
@@ -237,7 +237,7 @@ function SmartFilterEditor({
         notify("Filters saved. The list below has updated.");
       }}
     >
-      <h3 className="pa-h">Filters</h3>
+      <h3 className="ed-h2">Filters</h3>
       <div className="co-fields">
         <Pick
           label="Time"
@@ -358,9 +358,9 @@ function HandpickedMembers({
   const empty = c.ids.length === 0;
   return (
     <>
-      <h2 className="pa-h">In this list</h2>
+      <h2 className="ed-h2">In this list</h2>
       {empty ? (
-        <div className="pa-card lst-empty">
+        <div className="lst-empty">
           <p>This list is empty. Choose a few adventures and they will wait for you here.</p>
         </div>
       ) : (
@@ -417,7 +417,7 @@ function HandpickedMembers({
               <li key={id} className="co-row">
                 <div className="co-row-main">
                   <p className="co-row-title">An adventure from the full Passport</p>
-                  <p className="pa-fine">Not available here right now, so it isn't counted.</p>
+                  <p className="ed-meta">Not available here right now, so it isn't counted.</p>
                 </div>
                 <div className="co-row-actions">{controls}</div>
               </li>
@@ -426,7 +426,7 @@ function HandpickedMembers({
         </ul>
       )}
 
-      <div className="pa-card lst-add">
+      <div className="lst-add">
         <button
           type="button"
           className="lst-auto-toggle"
@@ -445,7 +445,7 @@ function HandpickedMembers({
         </button>
         {adding && (
           <div id={panel} className="lst-add-body">
-            <p className="pa-fine">Only adventures that suit your dog are offered.</p>
+            <p className="ed-meta">Only adventures that suit your dog are offered.</p>
             <label className="pa-field">
               <span>Search by title</span>
               <input
@@ -456,14 +456,14 @@ function HandpickedMembers({
               />
             </label>
             {candidates.length === 0 ? (
-              <p className="pa-fine">Nothing more to add{q ? " for that search" : ""}.</p>
+              <p className="ed-meta">Nothing more to add{q ? " for that search" : ""}.</p>
             ) : (
               <ul className="co-list">
                 {candidates.map((a: Adventure) => (
                   <li key={a.id} className="co-row">
                     <div className="co-row-main">
                       <p className="co-row-title">{a.title}</p>
-                      <p className="pa-fine">
+                      <p className="ed-meta">
                         {timeText(a)} · {costText(a)}
                       </p>
                     </div>
@@ -505,13 +505,13 @@ function SmartMembers({
   return (
     <>
       <SmartFilterEditor key={JSON.stringify(c.filters)} c={c} notify={notify} />
-      <h2 className="pa-h">Matching right now</h2>
-      <p className="pa-fine">
+      <h2 className="ed-h2">Matching right now</h2>
+      <p className="ed-meta">
         This list fills itself. Change your dog's profile or these filters and the list changes with
         them.
       </p>
       {ids.length === 0 ? (
-        <p className="pa-fine">Nothing matches right now. Try loosening a filter.</p>
+        <p className="ed-meta">Nothing matches right now. Try loosening a filter.</p>
       ) : (
         <ul className="co-list">
           {ids.map((id) => {
@@ -551,8 +551,8 @@ export function CollectionEditor({ id }: { id: string }) {
   if (deleted)
     return (
       <>
-        <h1 className="pa-h1">List deleted</h1>
-        <p className="pa-sub" role="status">
+        <h1 className="ed-h1">List deleted</h1>
+        <p className="ed-lede" role="status">
           The adventures themselves are still in your passport.
         </p>
         <BackToLists />
@@ -562,8 +562,8 @@ export function CollectionEditor({ id }: { id: string }) {
     return (
       <>
         <BackToLists />
-        <h1 className="pa-h1">List not found</h1>
-        <p className="pa-sub">
+        <h1 className="ed-h1">List not found</h1>
+        <p className="ed-lede">
           Lists live on the device that made them. It may have been deleted, or created on another
           device.
         </p>
@@ -576,9 +576,9 @@ export function CollectionEditor({ id }: { id: string }) {
     <div className="lst-screen">
       <BackToLists />
       <Notice>{notice}</Notice>
-      {c.kind === "smart" && <p className="pa-kicker">Fills itself</p>}
-      <h1 className="pa-h1">{c.name}</h1>
-      <p className="pa-sub">{listDescription(c, profile.name)}</p>
+      {c.kind === "smart" && <p className="ed-overline">Fills itself</p>}
+      <h1 className="ed-h1">{c.name}</h1>
+      <p className="ed-lede">{listDescription(c, profile.name)}</p>
       {c.kind === "smart" && (
         <ul className="pa-meta" aria-label="Filters">
           {describeFilters(c.filters).map((t) => (
@@ -588,7 +588,7 @@ export function CollectionEditor({ id }: { id: string }) {
       )}
       <p className="lst-stats">{listStatusText(p.total, p.done)}</p>
       {unavailable > 0 && (
-        <p className="pa-fine">
+        <p className="ed-meta">
           {plural(unavailable, "more adventure is", "more adventures are")} in this list but not
           available for your dog right now.
         </p>
@@ -627,7 +627,7 @@ export function CollectionEditor({ id }: { id: string }) {
         )}
       </div>
       {nothing && (
-        <p role="status" className="pa-fine">
+        <p role="status" className="ed-meta">
           Nothing left to reveal: everything in this list that suits your dog is already done.
         </p>
       )}

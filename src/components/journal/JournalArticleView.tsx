@@ -47,7 +47,7 @@ export function JournalArticleView({
       void track(name, { source: a.slug, ...extra });
 
   return (
-    <div className="jn-wrap">
+    <div className="jn-wrap pg">
       <Breadcrumbs
         items={[
           { label: "Home", to: "/" },
@@ -111,7 +111,7 @@ export function JournalArticleView({
             No account, no card.
           </p>
           <a
-            className="pp-btn pp-btn-primary"
+            className="ed-btn ed-btn-primary"
             href={discoverHref(a.ctaContext)}
             onClick={ev("journal_cta_click", { where: a.ctaContext })}
           >

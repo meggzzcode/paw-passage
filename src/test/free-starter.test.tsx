@@ -27,6 +27,8 @@ vi.mock("@/passport/useEntitlement", () => ({
     message: null,
   }),
 }));
+const flowSpy = vi.hoisted(() => vi.fn());
+vi.mock("@/components/passport/flow-events", () => ({ flow: flowSpy }));
 vi.mock("@/components/passport/Keepsake", () => ({ Keepsake: () => <div /> }));
 
 // A tiny synthetic free pool (the real content is written elsewhere and must not make these tests depend on it).
@@ -64,6 +66,7 @@ const withProfile = (data: Record<string, unknown>) => {
 };
 
 beforeEach(() => {
+  flowSpy.mockClear();
   ent.status = "free";
   window.sessionStorage.clear();
   window.history.replaceState(null, "");
@@ -210,6 +213,17 @@ describe("free Discover: the introductory flow", () => {
     ).toBeInTheDocument();
     expect(getSave().profile.data.lifeStage).toBe("puppy");
     expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it("emits intro_started once, with no personal data, on the first quiz answer", async () => {
+    await show();
+    expect(flowSpy.mock.calls.filter((c) => c[0] === "intro_started")).toHaveLength(0);
+    const stage = screen.getByRole("group", { name: "Who is your little sidekick?" });
+    fireEvent.click(within(stage).getByRole("button", { name: "Puppy" }));
+    expect(flowSpy.mock.calls.filter((c) => c[0] === "intro_started")).toEqual([["intro_started"]]);
+    finishQuiz();
+    await screen.findByRole("article", { name: "Recommended adventure" });
+    expect(flowSpy.mock.calls.filter((c) => c[0] === "intro_started")).toHaveLength(1);
   });
 
   it("shows practical info only before the reveal: no title, steps or twist", async () => {

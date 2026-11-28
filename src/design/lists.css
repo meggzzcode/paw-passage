@@ -3,7 +3,7 @@
   margin: 0;
 }
 .lst-page {
-  gap: 1.5rem;
+  gap: 1.75rem;
 }
 .lst-head,
 .lst-block {
@@ -11,19 +11,40 @@
   gap: 0.6rem;
   align-content: start;
 }
-.lst-head .pa-h,
-.lst-block .pa-h {
+.lst-head .ed-h2,
+.lst-block .ed-h2 {
   margin: 0;
 }
 .lst-none {
   margin: 0;
 }
-.lst-main .pa-h {
-  margin: 0 0 0.6rem;
+.lst-main {
+  padding: 1.1rem;
 }
 .lst-create {
   display: grid;
   gap: 0.75rem;
+}
+.co-tab-hint {
+  margin-top: -1rem;
+}
+.lst-main .pa-field input,
+.lst-rename .pa-field input,
+.lst-main input,
+.lst-rename input,
+.lst-screen input[type="text"],
+.lst-screen input[type="search"] {
+  border: 0;
+  background: var(--pp-card);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--pp-ink) 28%, transparent);
+  border-radius: var(--ed-r-sm);
+  min-height: 3rem;
+}
+.lst-main input:focus-visible,
+.lst-rename input:focus-visible,
+.lst-screen input:focus-visible {
+  outline: 3px solid var(--pp-focus);
+  outline-offset: 2px;
 }
 .lst-error {
   margin: 0;
@@ -31,117 +52,143 @@
   font-weight: 600;
 }
 
-/* Cards that open something: a clear action row with a right chevron, and the whole card is the tap target. */
-.lst-cards,
+/* Your lists: a plain list, each row opens with a chevron and the whole row is the tap target. */
+.lst-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  max-width: var(--ed-form);
+}
+.lst-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--ed-rule);
+}
+.lst-item:last-child {
+  border-bottom: 0;
+}
+.lst-item-main {
+  min-width: 0;
+  flex: 1;
+}
+.lst-item-main p,
+.lst-item-main ul {
+  margin: 0;
+}
+.lst-item-title {
+  margin: 0;
+  font: 600 1rem / 1.35 var(--font-sans);
+  overflow-wrap: anywhere;
+}
+.lst-item .lst-open {
+  flex: none;
+  margin: 0;
+  padding: 0;
+  min-width: 44px;
+  justify-content: flex-end;
+  color: var(--pp-muted);
+}
+.lst-item .lst-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.lst-item:hover .lst-open {
+  color: var(--pp-ink);
+}
+.lst-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--pp-ink);
+  text-decoration: none;
+}
+.lst-open:focus-visible {
+  outline: 3px solid var(--pp-focus);
+  outline-offset: 2px;
+}
+
+/* Ready-made ideas: photo tiles, name on a soft scrim, one quiet button each. */
 .lst-ideas {
   list-style: none;
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 1rem;
+  gap: 1.5rem 0.75rem;
+  grid-template-columns: repeat(2, 1fr);
 }
-.lst-card,
 .lst-idea {
-  position: relative;
   display: grid;
-  gap: 0.5rem;
-  background: var(--pp-card);
-  border: 2px solid var(--pp-line);
-  border-radius: var(--pp-radius);
-  padding: 1rem;
+  gap: 0.35rem;
+  align-content: start;
+  justify-items: start;
+}
+.lst-idea > p {
+  margin: 0;
+}
+.lst-idea-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
+  border-radius: var(--ed-r);
+  background: var(--ed-surface);
+  isolation: isolate;
+  display: grid;
+  align-content: end;
 }
-.lst-card-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
+.lst-idea-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  z-index: -2;
 }
-.lst-card-desc,
-.lst-card-count {
-  margin: 0;
-}
-.lst-card-count {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  align-items: center;
-}
-.lst-tag {
-  display: inline-block;
-  padding: 0.1rem 0.6rem;
-  border-radius: 999px;
-  background: var(--pp-powder);
-  color: var(--pp-ink);
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-.lst-open {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.4rem;
-  min-height: 44px;
-  margin-top: 0.25rem;
-  padding: 0 0.25rem 0 0;
-  font-weight: 700;
-  color: var(--pp-red-hover);
-  text-decoration: none;
-}
-.lst-open:hover {
-  text-decoration: underline;
-}
-.lst-card .lst-open {
-  justify-content: space-between;
-  border-top: 1px solid var(--pp-hairline);
-  padding-top: 0.5rem;
-  margin-top: 0.5rem;
-}
-.lst-card .lst-open::after {
+.lst-idea-photo::before {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgb(35 22 18 / 0.78), rgb(35 22 18 / 0.2) 60%, transparent);
 }
-.lst-card:hover,
-.lst-card:focus-within {
-  box-shadow: var(--pp-shadow);
+.lst-idea-name {
+  margin: 0;
+  padding: 0.7rem 0.8rem;
+  color: #fff;
+  font: 600 0.95rem / 1.2 var(--font-sans);
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.35);
 }
-.lst-idea {
-  padding: 0;
-  grid-template-columns: 1fr;
+.lst-idea-count {
+  font-weight: 600;
+  color: var(--pp-ink);
 }
-.lst-idea-img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  object-position: center 35%;
-  display: block;
-}
-.lst-idea-body {
-  display: grid;
-  gap: 0.5rem;
-  padding: 0 1rem 1rem;
-  justify-items: start;
+.lst-idea .ed-btn {
+  margin-top: 0.25rem;
 }
 @media (min-width: 640px) {
-  .lst-cards,
-  .lst-ideas {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-@media (min-width: 1000px) {
   .lst-ideas {
     grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem 1.25rem;
+  }
+  .lst-idea-name {
+    font-size: 1.05rem;
   }
 }
 
 /* Auto-updating lists and other optional panels: a visible row that opens. */
 .lst-auto,
 .lst-add {
-  border: 2px solid var(--pp-hairline);
-  border-radius: var(--pp-radius);
-  background: var(--pp-card);
+  border-radius: var(--ed-r);
+  background: var(--ed-surface);
+  max-width: var(--ed-form);
 }
 .lst-add {
   padding: 0;
@@ -156,9 +203,9 @@
   padding: 0.5rem 1rem;
   background: transparent;
   border: 0;
-  border-radius: var(--pp-radius);
+  border-radius: var(--ed-r);
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--pp-ink);
   text-align: left;
   cursor: pointer;
@@ -186,6 +233,8 @@
 .lst-screen {
   display: grid;
   gap: 1rem;
+  max-width: 44rem;
+  margin-inline: auto;
 }
 .lst-screen > * {
   margin-block: 0;
@@ -195,13 +244,13 @@
   align-items: center;
   gap: 0.25rem;
   min-height: 44px;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--pp-ink);
   justify-self: start;
 }
 .lst-stats {
   margin: 0;
-  font-weight: 700;
+  font-weight: 600;
 }
 .lst-tools,
 .lst-foot {
@@ -214,7 +263,7 @@
   justify-content: space-between;
   margin-top: 1rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--pp-hairline);
+  border-top: 1px solid var(--ed-rule);
 }
 .lst-rename {
   display: grid;
@@ -246,7 +295,7 @@
 .lst-confirm {
   display: grid;
   gap: 0.75rem;
-  border-color: var(--pp-red-hover);
+  box-shadow: inset 4px 0 0 var(--pp-red-hover);
 }
 .lst-confirm p {
   margin: 0;
@@ -268,7 +317,6 @@
   background: var(--pp-sage);
   color: var(--pp-ink);
   font-weight: 600;
-  box-shadow: var(--pp-shadow);
 }
 .lst-notice svg {
   flex: none;
@@ -289,4 +337,18 @@
 }
 .lst-addto-note:empty {
   display: none;
+}
+
+.ed-scope .lst-idea .ed-btn-quiet,
+.lst-rename .pp-btn-ghost {
+  padding-inline: 0;
+}
+.lst-screen .co-row-actions .pp-btn,
+.co-page .co-row-actions .pp-btn {
+  padding-inline: 0.6rem;
+  font-size: 0.95rem;
+}
+.lst-screen .co-row-actions,
+.co-page .co-row-actions {
+  margin-left: -0.6rem;
 }

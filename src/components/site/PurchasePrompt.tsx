@@ -54,7 +54,7 @@ function copyFor(where: string, count?: number): { lead: string; line: string } 
       };
     default:
       return {
-        lead: "Ready for more little adventures?",
+        lead: "Ready for more adventures?",
         line: "The full Passport is one payment, yours to keep, with no subscription.",
       };
   }

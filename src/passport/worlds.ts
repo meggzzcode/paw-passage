@@ -59,10 +59,10 @@ export const WORLDS: readonly World[] = [
   {
     id: "dates",
     slug: "little-doggy-dates",
-    title: "Little doggy dates",
+    title: "Doggy dates",
     blurb: "An unhurried outing for two, with a theme and a treat.",
     intro:
-      "A blanket, a morning and a little theme. Dates for you and your dog, from a snack-led stroll to a small splurge worth saving up for.",
+      "A blanket, a morning and a theme. Dates for you and your dog, from a snack-led stroll to a small splurge worth saving up for.",
     image: dateImg,
     imageDescription:
       "A couple smiling at a cafe table while their French bulldog licks a small cup of whipped cream.",
@@ -125,7 +125,7 @@ export const WORLDS: readonly World[] = [
   {
     id: "getaway",
     slug: "a-little-getaway",
-    title: "A little getaway",
+    title: "Getaways",
     blurb: "Road trips, campsites and days by the water.",
     intro: "Small escapes that travel well: a car, a cooler and a dog who is ready to go.",
     image: carImg,

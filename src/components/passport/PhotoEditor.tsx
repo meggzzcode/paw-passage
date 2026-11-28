@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { useCallback, useEffect, useRef } from "react";
 import { MoveHorizontal, MoveVertical, RotateCcw, RotateCw, ZoomIn } from "lucide-react";
 import {
@@ -118,7 +119,13 @@ export function PhotoEditor({
         width={vw}
         height={vh}
         className="kp-viewport"
-        style={{ aspectRatio: `${vw} / ${vh}`, touchAction: "none" }}
+        style={
+          {
+            aspectRatio: `${vw} / ${vh}`,
+            touchAction: "none",
+            "--r": vw / vh,
+          } as CSSProperties
+        }
         tabIndex={0}
         role="img"
         aria-label={`${label}: crop area. Drag to move the photo. Arrow keys move it, plus and minus zoom.`}

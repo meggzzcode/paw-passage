@@ -1,10 +1,16 @@
-// Signed session cookie and CSRF token. The cookie carries only the opaque customer id and an expiry.
+// Signed session cookie and CSRF token. The cookie carries only the opaque customer id, a random session id and an expiry.
+// The session id (`sid`) exists so sign-out can be enforced on the server: sign-out writes a revocation marker keyed by a
+// hash of the sid (see revocation helpers below), so a captured copy of THAT cookie stops working while every other
+// device's session (a different sid) is untouched.
+import { randomBytes } from "node:crypto";
 import { CUSTOMER_ID_RE, deriveKey, hmac, safeEqual } from "./crypto";
+import type { KV } from "./kv";
 import { SESSION_DAYS } from "./config";
 
 export const COOKIE = "pp_session";
 export const CSRF_HEADER = "x-pp-csrf";
-export type Session = { cus: string; exp: number };
+export type Session = { cus: string; exp: number; sid: string };
+const SID_RE = /^[A-Za-z0-9_-]{22}$/;
 
 const b64 = (s: string) => Buffer.from(s, "utf8").toString("base64url");
 const unb64 = (s: string) => Buffer.from(s, "base64url").toString("utf8");
@@ -15,7 +21,8 @@ export function signSession(
   now: number,
 ): { token: string; exp: number } {
   const exp = now + SESSION_DAYS * 86_400_000;
-  const payload = b64(JSON.stringify({ v: 1, cus, exp }));
+  const sid = randomBytes(16).toString("base64url"); // 128 random bits, never reused
+  const payload = b64(JSON.stringify({ v: 2, cus, exp, sid }));
   return { token: `${payload}.${hmac(deriveKey(secret, "session"), payload)}`, exp };
 }
 
@@ -30,17 +37,42 @@ export function verifySession(
   const payload = token.slice(0, dot);
   if (!safeEqual(hmac(deriveKey(secret, "session"), payload), token.slice(dot + 1))) return null;
   try {
-    const p = JSON.parse(unb64(payload)) as { v?: unknown; cus?: unknown; exp?: unknown };
-    if (p.v !== 1 || typeof p.cus !== "string" || !CUSTOMER_ID_RE.test(p.cus)) return null;
+    const p = JSON.parse(unb64(payload)) as {
+      v?: unknown;
+      cus?: unknown;
+      exp?: unknown;
+      sid?: unknown;
+    };
+    // v:1 cookies (no sid) cannot be revoked, so they are rejected. Decision: the product had no real customers when
+    // this shipped, so nobody is signed out by it; a stray old cookie simply asks for the purchase code again.
+    if (p.v !== 2 || typeof p.cus !== "string" || !CUSTOMER_ID_RE.test(p.cus)) return null;
+    if (typeof p.sid !== "string" || !SID_RE.test(p.sid)) return null;
     if (typeof p.exp !== "number" || p.exp <= now) return null;
-    return { cus: p.cus, exp: p.exp };
+    return { cus: p.cus, exp: p.exp, sid: p.sid };
   } catch {
     return null;
   }
 }
 
+const revokedKey = (secret: string, sid: string) =>
+  `revoked/${hmac(deriveKey(secret, "sid"), sid)}`;
+
+/**
+ * Server-side sign-out: records that this one session id is dead until its own expiry. Append-only and idempotent (a
+ * plain put of the same fact), so concurrent sign-outs or a sign-out racing a request cannot conflict, and no existing
+ * record is read-modified. Only a hash of the sid is stored.
+ */
+export async function revokeSession(kv: KV, secret: string, s: Session): Promise<void> {
+  await kv.put(revokedKey(secret, s.sid), { v: 1, exp: s.exp });
+}
+
+/** One strong read (the only added cost per authenticated request). Errors propagate: fail closed, never assume valid. */
+export async function isRevoked(kv: KV, secret: string, s: Session): Promise<boolean> {
+  return (await kv.get(revokedKey(secret, s.sid))) !== null;
+}
+
 /** Double-submit token derived from the session: the page reads it from a JSON response and echoes it in a header. */
-export const csrfFor = (secret: string, s: Session): string =>
+export const csrfFor = (secret: string, s: Pick<Session, "cus" | "exp">): string =>
   hmac(deriveKey(secret, "csrf"), `${s.cus}|${s.exp}`);
 
 /**

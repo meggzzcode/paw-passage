@@ -72,11 +72,11 @@ function NameForm({
           placeholder="For example: Our weekend plans"
         />
       </label>
-      {hint && <p className="pa-fine">{hint}</p>}
+      {hint && <p className="ed-meta">{hint}</p>}
       <div className="pa-row">
         <button
           type="submit"
-          className={primary ? "pp-btn pp-btn-primary" : "pp-btn pp-btn-secondary"}
+          className={primary ? "ed-btn ed-btn-primary" : "ed-btn ed-btn-secondary"}
         >
           {primary && <Plus size={18} aria-hidden="true" />}
           {button}
@@ -110,16 +110,12 @@ function MyCollectionsFull() {
   return (
     <section aria-labelledby="mine-h" className="co-stack lst-page">
       <div className="lst-head">
-        <h2 id="mine-h" className="pa-h">
+        <h2 id="mine-h" className="ed-h2">
           My lists
         </h2>
-        <p className="pa-fine">
-          Your own lists of adventures, kept on this device with the rest of your passport.
-        </p>
       </div>
 
-      <div className="pa-card lst-main">
-        <h3 className="pa-h">Create a list</h3>
+      <div className="ed-surface ed-measure lst-main">
         <NameForm
           label="List name"
           button="Create a list"
@@ -134,33 +130,34 @@ function MyCollectionsFull() {
       </div>
 
       {cols.length === 0 ? (
-        <p className="pa-fine lst-none">
+        <p className="ed-meta lst-none">
           You have no lists yet. Create one above, or start with an idea below.
         </p>
       ) : (
         <div className="lst-block">
-          <h3 className="pa-h">Your lists</h3>
-          <ul className="lst-cards">
+          <h3 className="ed-h2">Your lists</h3>
+          <ul className="lst-items">
             {cols.map((c) => {
               const ids = memberIdsOf(c, lib, save);
               const p = collectionProgress(save, c, ids);
               return (
-                <li key={c.id} className="lst-card">
-                  <h4 className="lst-card-title">{c.name}</h4>
-                  <p className="lst-card-desc">{listDescription(c, profile.name)}</p>
-                  <p className="pa-fine lst-card-count">
-                    {c.kind === "smart" && <span className="lst-tag">Fills itself</span>}
-                    {listStatusText(p.total, p.done)}
-                  </p>
-                  {c.kind === "smart" && (
-                    <ul className="pa-meta" aria-label="Filters">
-                      {describeFilters(c.filters).map((t) => (
-                        <li key={t}>{t}</li>
-                      ))}
-                    </ul>
-                  )}
+                <li key={c.id} className="lst-item">
+                  <div className="lst-item-main">
+                    <h4 className="lst-item-title">{c.name}</h4>
+                    <p className="ed-meta">
+                      {c.kind === "smart" && "Fills itself \u00b7 "}
+                      {listStatusText(p.total, p.done)}
+                    </p>
+                    {c.kind === "smart" && (
+                      <ul className="pa-meta ed-meta" aria-label="Filters">
+                        {describeFilters(c.filters).map((t) => (
+                          <li key={t}>{t}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                   <AppLink to={`/collections/mine/${c.id}`} className="lst-open">
-                    Open list<span className="sr-only"> {c.name}</span>
+                    <span className="sr-only">Open list {c.name}</span>
                     <ChevronRight size={20} aria-hidden="true" />
                   </AppLink>
                 </li>
@@ -171,10 +168,9 @@ function MyCollectionsFull() {
       )}
 
       <div className="lst-block">
-        <h3 className="pa-h">Start with an idea</h3>
-        <p className="pa-fine">
-          A ready-made list, filled with adventures that suit your dog today. You can change it
-          afterwards.
+        <h3 className="ed-h2">Start with an idea</h3>
+        <p className="ed-meta">
+          A ready-made list of adventures that suit your dog today. You can change it afterwards.
         </p>
         <ul className="lst-ideas">
           {ideas.map((idea) => {
@@ -182,50 +178,50 @@ function MyCollectionsFull() {
             const count = ideaMemberIds(idea, lib, save).length;
             return (
               <li key={idea.name} className="lst-idea">
-                <img
-                  src={idea.image}
-                  alt={idea.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="lst-idea-img"
-                />
-                <div className="lst-idea-body">
-                  <h4 className="lst-card-title">{idea.name}</h4>
-                  <p className="lst-card-desc">{idea.description}</p>
-                  <p className="pa-fine">
-                    {count > 0
-                      ? plural(count, "adventure", "adventures")
-                      : "No matching adventures yet"}
-                  </p>
-                  {existing ? (
-                    <AppLink to={`/collections/mine/${existing.id}`} className="lst-open">
-                      Open list<span className="sr-only"> {idea.name}</span>
-                      <ChevronRight size={20} aria-hidden="true" />
-                    </AppLink>
-                  ) : (
-                    <button
-                      type="button"
-                      className="pp-btn pp-btn-secondary"
-                      disabled={count === 0}
-                      onClick={() => {
-                        const ok = createAndOpen(
-                          {
-                            id: "",
-                            kind: "handpicked",
-                            name: idea.name,
-                            ids: ideaMemberIds(idea, lib, save),
-                          },
-                          (nm) =>
-                            `Added “${nm}” to My lists, with ${plural(Math.min(count, MAX_ITEMS), "adventure", "adventures")} ready for you.`,
-                        );
-                        if (!ok) setMsg(CANT_CREATE);
-                      }}
-                    >
-                      <Plus size={18} aria-hidden="true" />
-                      Add &amp; open<span className="sr-only"> {idea.name}</span>
-                    </button>
-                  )}
+                <div className="lst-idea-photo">
+                  <img
+                    src={idea.image}
+                    alt={idea.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="lst-idea-img"
+                  />
+                  <h4 className="lst-idea-name">{idea.name}</h4>
                 </div>
+                <p className="ed-meta lst-idea-desc">{idea.description}</p>
+                <p className="ed-meta lst-idea-count">
+                  {count > 0
+                    ? plural(count, "adventure", "adventures")
+                    : "No matching adventures yet"}
+                </p>
+                {existing ? (
+                  <AppLink to={`/collections/mine/${existing.id}`} className="ed-btn ed-btn-quiet">
+                    Open list<span className="sr-only"> {idea.name}</span>
+                    <ChevronRight size={18} aria-hidden="true" />
+                  </AppLink>
+                ) : (
+                  <button
+                    type="button"
+                    className="ed-btn ed-btn-secondary lst-idea-add"
+                    disabled={count === 0}
+                    onClick={() => {
+                      const ok = createAndOpen(
+                        {
+                          id: "",
+                          kind: "handpicked",
+                          name: idea.name,
+                          ids: ideaMemberIds(idea, lib, save),
+                        },
+                        (nm) =>
+                          `Added “${nm}” to My lists, with ${plural(Math.min(count, MAX_ITEMS), "adventure", "adventures")} ready for you.`,
+                      );
+                      if (!ok) setMsg(CANT_CREATE);
+                    }}
+                  >
+                    <Plus size={18} aria-hidden="true" />
+                    Add &amp; open<span className="sr-only"> {idea.name}</span>
+                  </button>
+                )}
               </li>
             );
           })}
@@ -237,7 +233,7 @@ function MyCollectionsFull() {
         )}
       </div>
 
-      <div className="lst-auto">
+      <div className="lst-auto ed-disclosure-row">
         <button
           type="button"
           className="lst-auto-toggle"
@@ -254,10 +250,10 @@ function MyCollectionsFull() {
         </button>
         {auto && (
           <div id={autoPanel} className="lst-auto-body">
-            <p>
+            <p className="ed-meta">
               An auto-updating list collects every adventure that fits the filters you choose, such
-              as time, budget or energy, and keeps up when you change them or update your dog's
-              profile. You do not add adventures one by one.
+              as time, budget or energy. It keeps up when you change them or update your dog's
+              profile.
             </p>
             <NameForm
               label="Auto-updating list name"

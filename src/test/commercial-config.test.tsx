@@ -314,8 +314,8 @@ describe("welcome page", () => {
     await renderUi(<WelcomePage />);
     const t = document.body.textContent ?? "";
     expect(t).toContain("Welcome to the full Passport");
-    expect(t).toContain(`3 premium adventures across ${allCollections.length} collections`);
-    expect(t).toContain("Your saved previews are now ready: 2 saved");
+    expect(t).toContain(`3 more adventures across ${allCollections.length} collections`);
+    expect(t).toContain("You saved 2 previews");
     expect(screen.getByRole("link", { name: "Open my Passport" })).toBeTruthy();
     expect(screen.getByTestId("install-card")).toBeTruthy();
     expect(t).not.toMatch(/Reminders are optional/); // push reminders are paused

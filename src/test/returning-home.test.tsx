@@ -39,7 +39,7 @@ describe("home page by access state", () => {
     ).toBeGreaterThan(0);
     expect(document.body.textContent).toMatch(/\$19\.99/);
     expect(
-      screen.getAllByRole("link", { name: /Get the (Adventure )?Passport/ }).length,
+      screen.getAllByRole("link", { name: /Get the (full )?(Adventure )?Passport/ }).length,
     ).toBeGreaterThan(0);
   });
 
@@ -94,9 +94,9 @@ describe("home page by access state", () => {
 
   it("states the product in one line and the steps say the first stamp is free, keepsakes are in the full Passport", async () => {
     await renderUi(<Home />);
-    expect(document.body.textContent).toMatch(/Your digital Adventure Passport\./);
-    expect(document.body.textContent).toMatch(/first stamp is free/);
-    expect(document.body.textContent).toMatch(/personalized keepsakes with the full Passport/);
+    expect(document.body.textContent).toMatch(/Your digital Adventure Passport:/);
+    expect(document.body.textContent).toMatch(/first adventure is free/);
+    expect(document.body.textContent).toMatch(/keepsakes made from your own photos/);
   });
 
   it("hides the visitor page from the first frame for a returning browser (data-acct) and leaves it alone otherwise", async () => {

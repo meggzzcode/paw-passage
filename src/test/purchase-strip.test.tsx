@@ -25,7 +25,7 @@ describe("purchase strip and offer button", () => {
   it("the inactive checkout button is aria-disabled and not styled as the primary button", () => {
     const src = readFileSync("src/routes/unlock.tsx", "utf8");
     expect(src).toMatch(
-      /className="pp-btn pp-btn-soon"[\s\S]{0,80}disabled[\s\S]{0,40}aria-disabled="true"/,
+      /className="ed-btn ed-btn-secondary ed-btn-block"[\s\S]{0,80}disabled[\s\S]{0,40}aria-disabled="true"/,
     );
     expect(src).toMatch(/Checkout opens soon/);
   });

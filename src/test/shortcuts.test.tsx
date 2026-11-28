@@ -83,7 +83,7 @@ describe("shortcut presets", () => {
   });
 
   it("are presets of the existing filters", () => {
-    expect(shortcutBySlug("ten-minutes")?.filters).toEqual({ minutes: 10, quick: true });
+    expect(shortcutBySlug("ten-minutes")?.filters).toEqual({ minutes: 15, quick: true });
     expect(shortcutBySlug("rainy-day")?.filters).toEqual({ setting: "indoor", weather: "rain" });
     expect(shortcutBySlug("no-spend")?.filters).toEqual({ budget: 0 });
     expect(shortcutBySlug("doggy-dates")?.filters).toEqual({ collection: "doggy-date-club" });
@@ -101,7 +101,7 @@ describe("shortcut presets", () => {
       for (const x of refineAdventures(s, r.ranked)) {
         if (s.slug === "no-spend") expect(x.adventure.costMax).toBe(0);
         if (s.slug === "weekend") expect(x.adventure.minutesMax).toBeGreaterThanOrEqual(60);
-        if (s.slug === "ten-minutes") expect(x.adventure.minutesMin).toBeLessThanOrEqual(10);
+        if (s.slug === "ten-minutes") expect(x.adventure.minutesMax).toBeLessThanOrEqual(15);
         if (s.slug === "rainy-day") expect(x.adventure.avoidWeather).not.toContain("rain");
         if (s.slug === "gentle") expect(x.adventure.energy).toBe("gentle");
       }

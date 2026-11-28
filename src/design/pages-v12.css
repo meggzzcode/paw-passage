@@ -1,0 +1,246 @@
+/* FAQ, policies, guides and journal: calm, readable, conventional (see docs/DESIGN-DIRECTION.md).
+   Scoped under .pg so shared components elsewhere keep their own look. Tokens only. */
+
+/* Breadcrumbs: a quiet text trail, not a pill */
+.pg nav[aria-label="Breadcrumb"] ol {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  gap: 0 0.1rem;
+}
+.pg nav[aria-label="Breadcrumb"] li > a {
+  text-decoration: underline;
+  text-decoration-color: var(--ed-rule);
+  text-underline-offset: 0.25em;
+  justify-content: flex-start;
+  min-width: 0;
+  padding-inline: 0 0.15rem;
+}
+.pg nav[aria-label="Breadcrumb"] li > [aria-current="page"] {
+  font-weight: 500;
+  max-width: 16rem;
+}
+.pg .ed-h1 {
+  margin-top: 0.75rem;
+}
+
+/* Policy / info pages: reading column on the page itself, no card, no drop shadow */
+.pg-doc.ws-paper {
+  max-width: var(--ed-read);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0 0 2rem;
+}
+.pg-doc > .ed-h1 {
+  margin-top: 0;
+}
+.pg-doc .ws-lead {
+  font-size: 1.0625rem;
+}
+.pg-doc .prose-article {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.pg-doc .prose-article h2 {
+  font: 600 1.25rem / 1.3 var(--font-display);
+  letter-spacing: -0.01em;
+  margin: 2.25rem 0 0.6rem;
+}
+.pg-doc .prose-article h3 {
+  font: 600 1.0625rem / 1.35 var(--font-sans);
+  margin: 1.5rem 0 0.4rem;
+}
+.pg-doc .prose-article h2::after,
+.pg-doc .prose-article h3::after {
+  content: none;
+  display: none;
+}
+.pg-doc .prose-article p,
+.pg-doc .prose-article li {
+  max-width: var(--ed-read);
+}
+.pg-doc .prose-article ul,
+.pg-doc .prose-article ol {
+  margin-block: 0.5rem 1rem;
+}
+.pg-doc .prose-article li {
+  margin-block: 0.35rem;
+}
+.pg-doc .prose-article a:not(.pp-btn) {
+  text-decoration-color: var(--ed-rule);
+  text-underline-offset: 0.25em;
+  background-image: none;
+}
+.pg-doc .prose-article a:not(.pp-btn):hover {
+  text-decoration-color: currentColor;
+}
+
+/* FAQ: tinted full-width rows, readable answers */
+.pg .pp-landing,
+.pp-landing.pg {
+  max-width: 48rem;
+}
+.pg-faq {
+  gap: 0.75rem;
+}
+.pg-faq details.ed-disclosure {
+  background: none;
+  border-radius: 0;
+  padding: 0;
+}
+.pg-faq details.ed-disclosure > summary {
+  padding: 0.55rem 1rem;
+  min-height: 3rem;
+  font: 600 1rem / 1.35 var(--font-sans);
+}
+.pg-faq details.ed-disclosure > p {
+  margin: 0.75rem 1rem 0;
+  max-width: var(--ed-read);
+  color: var(--pp-ink);
+  line-height: 1.65;
+}
+.pg-faq details.ed-disclosure > p:last-child {
+  margin-bottom: 0.5rem;
+}
+.pg-faq .pp-textlink {
+  text-decoration: underline;
+  text-decoration-color: var(--ed-rule);
+  text-underline-offset: 0.25em;
+  background-image: none;
+}
+
+/* Journal: editorial publication. Calmer headings, hairline cards, no sticker shadow. */
+.pg .jn-kicker {
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  margin: 0 0 0.3rem;
+  font-size: 0.9rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--pp-muted);
+}
+.pg .jn-head h1 {
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.4rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.pg .jn-lead {
+  font-size: 1.0625rem;
+}
+.pg .jn-card {
+  border: 0;
+  box-shadow: none;
+  background: var(--ed-surface);
+  border-radius: var(--ed-r-lg);
+}
+.pg .jn-card img {
+  border-bottom: 0;
+  border-radius: 0;
+}
+.pg .jn-card h2 {
+  font: 600 1.125rem / 1.3 var(--font-display);
+}
+.pg .jn-article h1 {
+  font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.4rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.pg .jn-article h1::after {
+  content: none;
+  display: none;
+}
+.pg .jn-hero img {
+  border: 0;
+  box-shadow: none;
+  border-radius: var(--ed-r-lg);
+}
+.pg .jn-prose {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+.pg .jn-prose h2 {
+  font: 600 1.375rem / 1.25 var(--font-display);
+  letter-spacing: -0.01em;
+  margin-top: 2.25rem;
+}
+.pg .jn-prose h3 {
+  font: 600 1.125rem / 1.3 var(--font-display);
+}
+.pg .jn-prose h2::after,
+.pg .jn-prose h3::after {
+  content: none;
+  display: none;
+}
+.pg .jn-prose a {
+  text-decoration-color: var(--ed-rule);
+  text-underline-offset: 0.25em;
+}
+.pg .jn-prose a:hover {
+  text-decoration-color: currentColor;
+}
+.pg .jn-section h2 {
+  font: 600 1.25rem / 1.3 var(--font-display);
+  letter-spacing: -0.01em;
+}
+.pg .jn-cta {
+  border: 0;
+  box-shadow: none;
+  background: var(--ed-surface);
+  border-radius: var(--ed-r-lg);
+}
+.pg .jn-links a {
+  text-decoration-color: var(--ed-rule);
+  text-underline-offset: 0.25em;
+}
+.pg .jn-preview {
+  border: 0;
+  background: var(--ed-surface);
+  border-radius: var(--ed-r);
+}
+
+/* Guides: calm titles and quiet chips */
+.pg .ed-chip[aria-pressed="false"] {
+  font-weight: 500;
+}
+.pg header .ed-overline {
+  text-align: inherit;
+}
+
+/* Text links inside these pages: quiet underline instead of the yellow marker */
+.pg .pp-textlink {
+  background-image: none;
+  text-decoration: underline;
+  text-decoration-color: var(--ed-rule);
+  text-underline-offset: 0.25em;
+}
+.pg .pp-textlink:hover {
+  text-decoration-color: currentColor;
+}
+.pg .pp-trust {
+  background: var(--ed-surface);
+  border: 0;
+  box-shadow: none;
+  border-radius: var(--ed-r-lg);
+}
+.pg .pp-trust-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+}
+.pg main article p a,
+.pg article p a,
+.pg .pp-prose a,
+.pg .pp-textlink {
+  background: none;
+}
+.pg h1::after,
+.pg .jn-head h1::after {
+  content: none;
+  display: none;
+}

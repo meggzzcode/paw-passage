@@ -89,13 +89,16 @@ export function PreviewsPage() {
 
   return (
     <Container>
-      <div className="pa-page pd-page">
-        <p className="pa-kicker">Selected previews</p>
-        <h1 className="pa-h1">A peek at the full Passport</h1>
-        <p className="pa-sub">
-          {intro} These are previews only: each shows what to expect, and the full instructions are
-          part of the full Passport. You can browse and save previews for later without an account.
-        </p>
+      <div className="pa-page pd-page ed-scope">
+        <div className="ed-head">
+          <p className="ed-overline">Selected previews</p>
+          <h1 className="pa-h1 ed-h1">A peek at the full Passport</h1>
+          <p className="pa-sub ed-lede">
+            {intro} These are previews only: each shows what to expect, and the full instructions
+            are part of the full Passport. You can browse and save previews for later without an
+            account.
+          </p>
+        </div>
         {entitlement === "entitled" && (
           <p className="pa-fine" role="status">
             You have the full Passport.{" "}
@@ -153,7 +156,7 @@ export function PreviewsPage() {
               </button>
             </div>
 
-            <section className="pa-panel pv-filters" aria-label="Filter previews">
+            <section className="pa-panel pv-filters ed-surface" aria-label="Filter previews">
               <Select
                 label="Time"
                 value={f.time ? String(f.time) : ""}
@@ -261,8 +264,8 @@ export function PreviewsPage() {
             <PreviewMatch items={items} hasIntro={!!save.starter} />
 
             {entitlement !== "entitled" && (
-              <aside className="pa-panel" aria-labelledby="pv-buy-h">
-                <h2 className="pa-h" id="pv-buy-h">
+              <aside className="pa-panel ed-surface" aria-labelledby="pv-buy-h">
+                <h2 className="pa-h ed-h2" id="pv-buy-h">
                   {saved.length > 0
                     ? `You have saved ${saved.length} ${saved.length === 1 ? "preview" : "previews"}`
                     : "Like what you see?"}
@@ -276,12 +279,12 @@ export function PreviewsPage() {
                 <div className="pa-row">
                   <AppLink
                     to="/unlock"
-                    className="pp-btn pp-btn-primary"
+                    className="ed-btn ed-btn-primary"
                     onClick={() => flow("purchase_cta_clicked", { where: "previews" })}
                   >
                     See the full Passport
                   </AppLink>
-                  <AppLink to="/discover" className="pp-btn pp-btn-ghost">
+                  <AppLink to="/discover" className="ed-btn ed-btn-quiet">
                     Find our free first adventure
                   </AppLink>
                 </div>

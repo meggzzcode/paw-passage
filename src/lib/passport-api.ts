@@ -139,8 +139,10 @@ export async function deleteAccount(csrf: string): Promise<boolean> {
 }
 
 /**
- * Asks the server to clear this device's session cookie. Stateless cookies mean this does not sign other devices out.
- * Returns true when the server confirmed; callers sign out locally either way.
+ * Asks the server to end THIS device's session: it records a revocation marker for this session only (so a copied
+ * cookie stops working) and clears the cookie. Other devices that have signed in keep their own sessions.
+ * Returns true only when the server confirmed (a 503 or a network failure is false). Callers sign out locally either
+ * way and tell the customer when this is false, with a Retry.
  */
 export async function signOutRequest(csrf: string): Promise<boolean> {
   try {

@@ -15,13 +15,12 @@
   display: grid;
   gap: 0.7rem;
   padding: 1rem;
-  background: var(--pp-card);
-  border: 2px solid var(--pp-line);
-  border-radius: var(--pp-radius);
+  background: var(--ed-surface);
+  border-radius: var(--ed-r);
 }
 .kp-h {
   margin: 0;
-  font-size: 1.1rem;
+  font: 600 1.125rem / 1.3 var(--font-sans);
   color: var(--pp-ink);
 }
 .kp-row {
@@ -45,7 +44,7 @@
   display: grid;
   gap: 0.4rem;
   padding-bottom: 0.8rem;
-  border-bottom: 1px dashed var(--pp-hairline);
+  border-bottom: 1px solid var(--ed-rule);
 }
 .kp-slot:last-child {
   border-bottom: 0;
@@ -57,11 +56,10 @@
   justify-items: center;
 }
 .kp-viewport {
-  width: 100%;
-  max-width: 26rem;
+  /* On a short phone the crop area never takes more than ~40% of the screen height. */
+  width: min(100%, 26rem, calc(40svh * var(--r, 1)));
   height: auto;
-  border: 3px solid var(--pp-line);
-  border-radius: var(--pp-radius);
+  border-radius: var(--ed-r-sm);
   background: var(--pp-ink);
   cursor: grab;
   touch-action: none;
@@ -109,9 +107,9 @@
   align-items: center;
   min-height: 44px;
   padding: 0.4rem 0.9rem;
-  border: 2px solid var(--pp-line);
-  border-radius: var(--pp-radius);
-  background: var(--pp-paper);
+  border: 0;
+  border-radius: var(--ed-r-sm);
+  background: var(--pp-card);
   color: var(--pp-ink);
   cursor: pointer;
 }
@@ -128,26 +126,49 @@
   color: var(--pp-muted);
 }
 .kp-size-on {
-  background: var(--pp-ink);
-  color: var(--pp-paper);
-  box-shadow: var(--pp-shadow);
+  background: var(--ed-tint);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--pp-red) 40%, transparent);
 }
-.kp-size-on small {
-  color: var(--pp-paper);
+.kp-size-on .kp-lab svg {
+  color: var(--pp-red);
 }
 .kp-size:focus-within {
   outline: 3px solid var(--pp-focus);
   outline-offset: 2px;
 }
+.kp-stage {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  padding: 0.6rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  background: var(--pp-paper);
+  /* Stays in view on a phone so every adjustment shows its result at once. */
+  align-self: start;
+  position: sticky;
+  top: 3.8rem; /* just under the sticky site header */
+  z-index: 5;
+  border-bottom: 1px solid var(--ed-rule);
+}
 .kp-preview {
-  width: 100%;
-  max-width: 24rem;
+  width: min(100%, 24rem, calc(30svh * var(--r, 1)));
   height: auto;
-  justify-self: center;
-  border: 2px solid var(--pp-line);
-  border-radius: var(--pp-radius);
+  border-radius: var(--ed-r-sm);
   background: var(--pp-paper-2);
-  box-shadow: var(--pp-shadow);
+  box-shadow: 0 1px 6px color-mix(in oklab, var(--pp-ink) 18%, transparent);
+}
+.kp-stage-cap {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--pp-muted);
+}
+.kp-main {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+.kp .pp-btn-primary {
+  min-height: 48px;
 }
 .kp-status {
   min-height: 1.4em;
@@ -170,10 +191,9 @@
   margin: 0;
 }
 .kp-modes legend {
-  font-weight: 700;
-  font-size: 1rem;
+  font: 600 1.125rem / 1.3 var(--font-sans);
   padding: 0;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.4rem;
   color: var(--pp-ink);
 }
 .kp-mode {
@@ -182,12 +202,12 @@
   align-items: center;
   min-height: 44px;
   padding: 0.6rem 1rem;
-  border: 2px solid var(--pp-line);
-  border-radius: var(--pp-radius);
-  background: var(--pp-paper);
+  border: 0;
+  border-radius: var(--ed-r-sm);
+  background: var(--ed-surface);
   color: var(--pp-ink);
   cursor: pointer;
-  font-weight: 700;
+  font-weight: 600;
 }
 .kp-mode input {
   position: absolute;
@@ -203,12 +223,11 @@
   color: var(--pp-muted);
 }
 .kp-mode-on {
-  background: var(--pp-ink);
-  color: var(--pp-paper);
-  box-shadow: var(--pp-shadow);
+  background: var(--ed-tint);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--pp-red) 40%, transparent);
 }
-.kp-mode-on small {
-  color: var(--pp-paper);
+.kp-mode-on .kp-lab svg {
+  color: var(--pp-red);
 }
 .kp-mode:focus-within {
   outline: 3px solid var(--pp-focus);
@@ -262,7 +281,7 @@
   border: 2px solid transparent;
 }
 .kp-fx-on .kp-fx-thumb {
-  border-color: currentColor;
+  border-color: var(--pp-red);
 }
 .kp-fx-on span {
   font-weight: 600;
@@ -302,8 +321,8 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: var(--pp-ink);
-  color: var(--pp-paper);
+  background: var(--pp-red);
+  color: #fff;
   display: grid;
   place-items: center;
 }
@@ -314,11 +333,32 @@
 .kp-fx-on .kp-fx-thumb {
   border-width: 3px;
 }
-.kp-mode-on,
-.kp-size-on {
-  border-color: var(--pp-ink);
-}
 .kp-size:not(.kp-size-on):hover,
 .kp-mode:not(.kp-mode-on):hover {
-  background: color-mix(in oklab, var(--pp-ochre) 14%, var(--pp-paper));
+  background: var(--ed-surface-2);
+}
+
+/* overflow:hidden on a parent card would stop the preview sticking; clip does not. */
+.pa-card.pd-card:has(.kp),
+.pa-card:has(.kp) {
+  overflow: clip !important;
+}
+
+/* Text fields: quiet hairline instead of a heavy outline. */
+.kp .pa-field input:not([type="checkbox"]):not([type="file"]),
+.kp .pa-field textarea {
+  border: 1px solid color-mix(in oklab, var(--pp-ink) 22%, transparent);
+  border-radius: var(--ed-r-sm);
+  background: var(--pp-card);
+  min-height: 44px;
+}
+.kp .pa-field input:focus-visible,
+.kp .pa-field textarea:focus-visible {
+  outline: 3px solid var(--pp-focus);
+  outline-offset: 2px;
+}
+
+/* Keep a focused control clear of the sticky preview. */
+.kp-main :is(input, button, canvas, textarea) {
+  scroll-margin-top: 17rem;
 }

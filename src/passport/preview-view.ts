@@ -29,7 +29,7 @@ export const premiumPreviews = (items: readonly PreviewItem[]): PreviewItem[] =>
 export function filterPreviews(items: readonly PreviewItem[], f: PreviewFilters): PreviewItem[] {
   return items.filter(
     (i) =>
-      (f.time === undefined || i.minutesMin <= f.time) &&
+      (f.time === undefined || i.minutesMax <= f.time) &&
       (f.budget === undefined || (f.budget === "free" ? i.costMax === 0 : i.costMax <= f.budget)) &&
       (f.setting === undefined || i.setting === f.setting || i.setting === "either") &&
       (f.lifeStage === undefined || i.lifeStages.includes(f.lifeStage)) &&

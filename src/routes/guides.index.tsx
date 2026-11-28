@@ -38,10 +38,10 @@ function GuidesPage() {
     .map((s) => ({ ...s, guide: guides.find((x) => x.slug === s.slug) }))
     .filter((s) => s.guide);
   return (
-    <div className="container-page pt-10">
+    <div className="container-page pg pt-10">
       <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Guides" }]} />
       <header className="mt-6 max-w-3xl">
-        <h1 className="text-4xl md:text-5xl">Guides</h1>
+        <h1 className="ed-h1">Guides</h1>
         <p className="mt-3 text-muted-foreground">
           Written to answer the questions most dog-travel articles skip. Each one is researched
           against what's already out there and checked against official sources, which we list at
@@ -70,7 +70,7 @@ function GuidesPage() {
             type="button"
             aria-pressed={filter === c}
             onClick={() => setFilter(c)}
-            className={`min-h-11 rounded-full border px-4 py-1.5 text-sm ${filter === c ? "border-primary bg-primary text-primary-foreground" : "border-input hover:bg-muted"}`}
+            className="ed-chip"
           >
             {c}
           </button>

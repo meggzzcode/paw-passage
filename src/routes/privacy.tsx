@@ -14,7 +14,7 @@ export const Route = createFileRoute("/privacy")({
   component: () => (
     <InfoPage
       title="Privacy policy"
-      updated="2026-11-26"
+      updated="2026-11-28"
       body={`This policy explains what happens to information when you use Paws & Passage and the Adventure Passport. It describes what the site does today. It is not legal advice.
 
 ## The short version
@@ -46,9 +46,9 @@ In the full Passport, keepsakes are made from a photo you choose, entirely in yo
 - **Payment.** Checkout is handled by our checkout provider, Gumroad. They take your payment and send you a license key by email. We never see your card details, and our server does not request or store your email address. Gumroad's own privacy policy applies to what you give them.
 - **Unlocking.** When you enter your license key (on the unlock page or on Restore access), our server sends it to Gumroad to confirm that it is valid. The key travels in the body of a request, never in a web address. We keep it only in sealed (encrypted) form, so we can check later whether the purchase was refunded. We re-check at most about once a day, and only when you use the Passport.
 - **What we keep.** A record in storage hosted by Netlify (Netlify Blobs), tied to a random identifier rather than your name or email: your synced progress (the same content that is in your browser's save), your purchase status, and a one-way fingerprint of the purchase reference so the same purchase can be recognized. Your free progress on the device is merged into it. We do not store photos or keepsake images. The full adventure library is delivered to your browser when you are signed in and is held in memory only, not written to your device's storage.
-- **A cookie.** Unlocking sets one signed, secure, HTTP-only cookie named pp_session. It identifies your record on that device and expires after 30 days, or sooner if you choose "Sign out of this device" on your Passport page. It is needed for the full Passport to work and is not used for advertising.
+- **A cookie.** Unlocking sets one signed, secure, HTTP-only cookie named pp_session. It identifies your record on that device and expires after 30 days, or sooner if you choose "Sign out of this device" on your Passport page. When you sign out, our server also notes that this one session has ended (stored as a one-way fingerprint of a random session number, with no personal details, and kept only until the cookie would have expired anyway), so a copy of that cookie stops working. It is needed for the full Passport to work and is not used for advertising.
 - **How long we keep it.** Your record stays until you delete it. We do not delete it automatically. If a purchase is refunded, access is switched off but the progress record stays until you delete it.
-- **Your choices.** When you are signed in, your Passport page shows "Download account data", "Sign out of this device" and "Delete account copy". Signing out clears that cookie on the device you are using and hides the full library there; your progress stays on the device, and you can sign back in with your license key via Restore access. It does not sign out your other devices. Downloading gives you a file with your synced progress and your access status. Deleting removes the whole server record: your synced progress, the sealed license key and the purchase fingerprint. It does not undo the purchase and does not touch the copy in your browser. You can restore access later with your license key, which starts a new record. If you cannot sign in on any device and want a record deleted, email us (see Contact); tell us the date of purchase, and do not send the license key itself.
+- **Your choices.** When you are signed in, your Passport page shows "Download account data", "Sign out of this device" and "Delete account copy". Signing out ends that session on our server, clears the cookie on the device you are using and hides the full library there; your progress stays on the device, and you can sign back in with your license key via Restore access. It does not sign out your other devices. Downloading gives you a file with your synced progress and your access status. Deleting removes the whole server record: your synced progress, the sealed license key and the purchase fingerprint. It does not undo the purchase and does not touch the copy in your browser. You can restore access later with your license key, which starts a new record. If you cannot sign in on any device and want a record deleted, email us (see Contact); tell us the date of purchase, and do not send the license key itself.
 
 ## Analytics (optional, off until you allow it)
 
@@ -68,7 +68,7 @@ Payment and the purchase code are handled by Gumroad on gumroad.com, under Gumro
 
 ## Cookies, in full
 
-- **pp_session (essential):** a signed, secure, HTTP-only cookie set only after you unlock or restore the full Passport. It lasts up to 30 days, or until you sign out of this device. It is per device: signing out on one device does not sign out another, and we cannot remotely cancel it before it expires.
+- **pp_session (essential):** a signed, secure, HTTP-only cookie set only after you unlock or restore the full Passport. It lasts up to 30 days, or until you sign out of this device. It is per device: signing out on one device ends only that device's session and does not sign out another. We cannot end a session you have not signed out of, such as on a device you no longer have, before it expires.
 - **Google Analytics cookies (optional):** "_ga" and "_ga_" cookies, set only after you choose "Allow analytics", and deleted when you withdraw.
 - **Partner cookies:** only if you click an affiliate link and leave for another site (see below).
 

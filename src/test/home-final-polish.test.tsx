@@ -34,24 +34,35 @@ afterEach(cleanup);
 const Home = Route.options.component as () => ReactNode;
 
 describe("anonymous home page, final structure", () => {
-  it("has the seven approved sections in order, one h1, and the free-first CTA", () => {
+  it("has the approved sections in order, one h1, free-first primary CTA and the paid option as secondary", () => {
     const { container } = render(<Home />);
     const ids = [...container.querySelectorAll("section[aria-labelledby]")].map((s) =>
       s.getAttribute("aria-labelledby"),
     );
-    expect(ids).toEqual(["home-h1", "steps-h", "variety-h", "keepsake-h", "invite-h", "faq-h"]);
+    expect(ids).toEqual([
+      "home-h1",
+      "steps-h",
+      "variety-h",
+      "keepsake-h",
+      "testers-h",
+      "invite-h",
+      "faq-h",
+    ]);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     const primary = screen.getAllByRole("link", { name: BRAND.hero.primaryCtaFree });
     expect(primary[0]!.getAttribute("href")).toBe("/discover");
     expect(container.textContent).toContain("One payment of $19.99. Yours to keep.");
     expect(container.textContent).toContain("No subscription. No renewals.");
-    expect(container.textContent).toContain(BRAND.freeOption);
-    expect(container.textContent).toContain("The full Adventure Passport — $19.99 once.");
+    const paid = screen.getAllByRole("link", { name: "Get the full Adventure Passport — $19.99" });
+    expect(paid[0]!.getAttribute("href")).toBe("/unlock");
+    expect(paid[0]!.className).toContain("ed-btn-secondary");
+    expect(primary[0]!.className).toContain("ed-btn-primary");
   });
-  it("renders no tester section while there are no approved notes", () => {
+  it("shows the approved testimonials with a neutral rating summary, nothing labelled verified", () => {
     render(<Home />);
-    expect(screen.queryByTestId("early-testers")).toBeNull();
-    expect(document.body.textContent).not.toMatch(/early testers/i);
+    expect(screen.getByTestId("early-testers")).toBeTruthy();
+    expect(screen.getByTestId("rating-summary").textContent).toContain("5.0 from 10 reviews");
+    expect(document.body.textContent).not.toMatch(/early testers|verified|names changed/i);
   });
   it("uses none of the retired plan language", () => {
     render(<Home />);
@@ -63,18 +74,15 @@ describe("anonymous home page, final structure", () => {
 
 describe("final copy pass (V9)", () => {
   const home = readFileSync("src/routes/index.tsx", "utf8");
-  it("uses the approved step texts and the everyday-life range", () => {
-    expect(home).toContain("Tell us a little about your dog and find an adventure that fits.");
-    expect(home).toContain("Reveal your adventure and go make a little memory.");
-    expect(home).toContain(
-      "Earn Passport stamps and create personalized keepsakes with the full Passport.",
-    );
-    expect(home).toMatch(
-      /Cozy days at home, little doggy dates, playful moments, outdoor discoveries/,
-    );
+  it("states what the Passport is, uses the three steps and the everyday situations", () => {
+    expect(home).toContain("Discover");
+    expect(home).toContain("Experience");
+    expect(home).toContain("Collect");
+    expect(home).toContain("personalized digital adventure journal");
+    expect(home).toMatch(/Rainy afternoons, ordinary walks, quick activities/);
+    expect(home).toMatch(/older dog/);
   });
-  it("the product line sits beside the offer, and the button label is functional", () => {
-    expect(home).toMatch(/pp-offer-line[\s\S]{0,80}homePromo\.productLine/);
-    expect(home).toContain("Get the Adventure Passport");
+  it("the paid option is clearly available as a secondary action", () => {
+    expect(home).toContain("Get the full Adventure Passport");
   });
 });

@@ -23,14 +23,14 @@ function Entry({ a, at, dogName }: { a: Adventure; at: number; dogName: string |
   const [keepsake, setKeepsake] = useState(false);
   const canMake = useKeepsakeEntitled();
   return (
-    <li className="pa-card co-entry pv11-memory">
-      <p className="pv11-memory-date">
+    <li className="pv12-memory">
+      <p className="ed-meta pv12-memory-date">
         {new Date(at).toLocaleDateString(undefined, { dateStyle: "medium" })}
       </p>
-      <h3 className="pa-title">{a.title}</h3>
+      <h3 className="ed-h3">{a.title}</h3>
       {editing ? (
         <form
-          className="co-stack"
+          className="pv12-memory-form"
           onSubmit={(e) => {
             e.preventDefault();
             setMemory(a.id, text);
@@ -63,21 +63,21 @@ function Entry({ a, at, dogName }: { a: Adventure; at: number; dogName: string |
           </div>
         </form>
       ) : memory ? (
-        <blockquote className="co-memory">{memory}</blockquote>
+        <blockquote className="pv12-note">{memory}</blockquote>
       ) : (
-        <p className="pa-fine">No memory written. That is perfectly fine.</p>
+        <p className="ed-meta">No memory written. That is perfectly fine.</p>
       )}
       <GoodToKnow lines={a.safety} />
       {repeats > 0 && (
-        <p className="pa-fine">
+        <p className="ed-meta">
           Done again {repeats} {repeats === 1 ? "time" : "times"}.
         </p>
       )}
       {!editing && (
-        <div className="pa-row">
+        <div className="pv12-memory-actions">
           <button
             type="button"
-            className="pp-btn pp-btn-secondary"
+            className="pv12-textbtn"
             onClick={() => {
               setText(memory);
               setEditing(true);
@@ -94,7 +94,7 @@ function Entry({ a, at, dogName }: { a: Adventure; at: number; dogName: string |
           {memory && (
             <button
               type="button"
-              className="pp-btn pp-btn-ghost"
+              className="pv12-textbtn"
               onClick={() => {
                 setMemory(a.id, "");
                 setText("");
@@ -106,7 +106,7 @@ function Entry({ a, at, dogName }: { a: Adventure; at: number; dogName: string |
           )}
           <button
             type="button"
-            className="pp-btn pp-btn-secondary"
+            className="pv12-textbtn"
             aria-expanded={keepsake}
             onClick={() => setKeepsake((v) => !v)}
           >
@@ -146,23 +146,25 @@ export function StoryTimeline() {
     .sort((x, y) => y.at - x.at);
   return (
     <>
-      <p className="pa-sub" role="status">
-        {ids.length === 0
-          ? "No adventures completed yet. Your story starts with the first one."
-          : `${ids.length} ${ids.length === 1 ? "adventure" : "adventures"} completed. Each counts once, however many collections it sits in.`}
-      </p>
+      {ids.length > 0 && (
+        <p className="ed-meta" role="status">
+          {`${ids.length} ${ids.length === 1 ? "adventure" : "adventures"} completed. Each counts once, however many collections it sits in.`}
+        </p>
+      )}
       {ids.length === 0 && (
         <div className="pv11-empty" data-testid="memories-empty">
           <p className="pv11-empty-title">Your first memory is one adventure away</p>
-          <p className="pa-fine">
-            Pick a little adventure, do it together, then tap "We did it". It lands here with the
-            date and a line about how it went.
+          <p className="ed-meta">
+            Pick an adventure, do it together, then tap "We did it". It lands here with the date and
+            a line about how it went.
           </p>
-          <Button to="/discover">Find an adventure</Button>
+          <Button to="/discover" variant="secondary">
+            Find an adventure
+          </Button>
         </div>
       )}
       {known.length > 0 && (
-        <ol className="co-timeline">
+        <ol className="pv12-memories">
           {known.map(({ a, at }) => (
             <Entry key={a.id} a={a} at={at} dogName={profile.name} />
           ))}
@@ -170,23 +172,23 @@ export function StoryTimeline() {
       )}
       {unknown.length > 0 && (
         <>
-          <p className="pa-fine">
+          <p className="ed-meta">
             {unknown.length === 1 ? "One adventure is" : `${unknown.length} adventures are`} counted
             in your total but not available to show on this device right now.
           </p>
-          <ol className="co-timeline" aria-label="Adventures not shown">
+          <ol className="pv12-memories" aria-label="Adventures not shown">
             {unknown.map(({ id, at }) => (
-              <li key={id} className="pa-card co-entry" data-placeholder>
-                <p className="pa-kicker">
+              <li key={id} className="pv12-memory" data-placeholder>
+                <p className="ed-meta pv12-memory-date">
                   {new Date(at).toLocaleDateString(undefined, { dateStyle: "medium" })}
                 </p>
-                <h3 className="pa-title">Premium adventure (unlock to view)</h3>
+                <h3 className="ed-h3">Premium adventure (unlock to view)</h3>
               </li>
             ))}
           </ol>
         </>
       )}
-      <p className="pa-fine">
+      <p className="ed-meta">
         Memories are part of your passport progress (text only). No photos are saved anywhere. With
         the full Passport, a keepsake is made on your device from a photo you choose, and you can
         make it again at any time.

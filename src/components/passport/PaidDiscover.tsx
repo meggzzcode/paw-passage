@@ -8,6 +8,8 @@ import { useDiscoverData } from "./discover-data";
 import { SMALL_SET, findToday, surpriseToday, type TodayState } from "@/passport/context";
 import type { PlaceOption, PrefOption } from "@/passport/context";
 import { track } from "@/passport/events";
+import { holdQuestion } from "@/passport/hold";
+import { HoldQuestion } from "./HoldQuestion";
 
 /** A short list of matches. Each can be opened straight away; there is no mystery step to get through. */
 export function TodayMatches({
@@ -28,6 +30,8 @@ export function TodayMatches({
   const { dog, library, ctx, history } = useDiscoverData();
   // An adventure being done stays put (even once completed, when the engine would stop suggesting it).
   const [open, setOpen] = useState<string[]>([]);
+  // Adventures the customer answered "not sure" or "no" about: asked for another, so they stay out of this list.
+  const [passed, setPassed] = useState<string[]>([]);
   const order = useRef<{ key: string; pos: Map<string, number> }>({ key: "", pos: new Map() });
   const r = findToday(library, ctx, history, state, {
     seed: `find-${seed}`,
@@ -36,11 +40,12 @@ export function TodayMatches({
   });
   if (!r.ok) return <>{onNoMatch(r.reason)}</>;
   const keep = new Set(open);
-  const shown = r.ranked.slice(0, SMALL_SET);
+  const ranked = r.ranked.filter((x) => !passed.includes(x.adventure.id));
+  const shown = ranked.slice(0, SMALL_SET);
   const pinned = open
     .filter((id) => !shown.some((x) => x.adventure.id === id))
     .flatMap((id) => {
-      const x = r.ranked.find((y) => y.adventure.id === id);
+      const x = ranked.find((y) => y.adventure.id === id);
       const a = library.find((y) => y.id === id);
       return x ? [x] : a ? [{ adventure: a, score: 0, why: [] as string[] }] : [];
     });
@@ -54,8 +59,12 @@ export function TodayMatches({
     (x, y) => pos.get(x.adventure.id)! - pos.get(y.adventure.id)!,
   );
   return (
-    <section className="dt-results" aria-labelledby="dt-results-h" data-testid="today-matches">
-      <h2 className="pa-h" id="dt-results-h">
+    <section
+      className="dt-results ed-scope ed-stack"
+      aria-labelledby="dt-results-h"
+      data-testid="today-matches"
+    >
+      <h2 className="ed-h2" id="dt-results-h">
         {r.repeats ? "Ones you have loved before" : "Here are a few ideas"}
       </h2>
       {r.repeats && (
@@ -76,27 +85,35 @@ export function TodayMatches({
                   <p className="pa-twist">{a.twist}</p>
                   <FactChips a={a} />
                   {x.why.length > 0 && <p className="pd-why">{x.why.join(". ")}.</p>}
-                  <div className="pa-actions">
-                    <button
-                      type="button"
-                      className="pp-btn pp-btn-primary"
-                      onClick={() => {
-                        setOpen((o) => [...o, a.id]);
-                        track("adventure_revealed", { adventure: a.id });
-                      }}
-                    >
-                      Let's do this one
-                    </button>
-                  </div>
+                  {holdQuestion(a, dog) ? (
+                    <HoldQuestion
+                      a={a}
+                      dog={dog}
+                      onAnother={() => setPassed((p) => [...p, a.id])}
+                    />
+                  ) : (
+                    <div className="pa-actions">
+                      <button
+                        type="button"
+                        className="ed-btn ed-btn-primary"
+                        onClick={() => {
+                          setOpen((o) => [...o, a.id]);
+                          track("adventure_revealed", { adventure: a.id });
+                        }}
+                      >
+                        Let's do this one
+                      </button>
+                    </div>
+                  )}
                 </article>
               )}
             </li>
           );
         })}
       </ul>
-      {r.total > shown.length && (
-        <button type="button" className="pp-btn pp-btn-secondary" onClick={onSeeMore}>
-          See more matches ({r.total - shown.length} more)
+      {r.total - passed.length > shown.length && (
+        <button type="button" className="ed-btn ed-btn-secondary" onClick={onSeeMore}>
+          See more matches ({r.total - passed.length - shown.length} more)
         </button>
       )}
     </section>
@@ -130,12 +147,12 @@ export function QuickSurprise({
         <h2 className="pa-title">
           {st.skipped.size > 0
             ? "That is everything for now."
-            : "We couldn't find a little surprise that fits all of today's choices."}
+            : "We couldn't find a surprise that fits all of today's choices."}
         </h2>
         {st.skipped.size > 0 && (
           <button
             type="button"
-            className="pp-btn pp-btn-secondary"
+            className="ed-btn ed-btn-secondary"
             onClick={() => setSt({ ...st, skipped: new Set(), revealed: false })}
           >
             Start over
@@ -157,6 +174,11 @@ export function QuickSurprise({
     <MysteryCard
       a={current}
       onAnother={another}
+      held={
+        holdQuestion(current, dog) ? (
+          <HoldQuestion a={current} dog={dog} onAnother={another} />
+        ) : undefined
+      }
       onReveal={() => {
         setSt((s) => ({ ...s, revealed: true }));
         track("adventure_revealed", { adventure: current.id });

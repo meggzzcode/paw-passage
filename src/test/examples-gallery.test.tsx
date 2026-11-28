@@ -5,13 +5,13 @@ import { PhotoFilterExamples } from "@/components/site/PhotoFilterExamples";
 import { HOME_EXAMPLES, PURCHASE_EXAMPLES } from "@/components/site/keepsake-examples";
 
 describe("keepsake gallery", () => {
-  it("labels each pair 'Your photo' and 'Your little keepsake' with lazy fixed-ratio images", () => {
+  it("labels each pair 'Your photo' and 'Your keepsake' with lazy fixed-ratio images", () => {
     const { container } = render(<PhotoFilterExamples images={HOME_EXAMPLES} />);
     const items = container.querySelectorAll(".kx-item");
     expect(items).toHaveLength(HOME_EXAMPLES.length);
     for (const it of items) {
       expect(it.textContent).toContain("Your photo");
-      expect(it.textContent).toContain("Your little keepsake");
+      expect(it.textContent).toContain("Your keepsake");
     }
     // the first two pairs load eagerly (above the fold), the rest lazily
     items.forEach((it, i) => {

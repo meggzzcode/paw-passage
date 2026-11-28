@@ -2,6 +2,10 @@
 // Today's choices live in one temporary state owned by the page. They never write to the saved dog or household profile.
 import { useState } from "react";
 import "@/design/discover-v9.css";
+import cozyTile from "@/assets/concept/tile-cozy.jpg";
+import picnicTile from "@/assets/concept/tile-picnic.jpg";
+import trailTile from "@/assets/concept/tile-trail.jpg";
+import dateTile from "@/assets/concept/tile-date.jpg";
 import { AppLink } from "@/components/shell/AppLink";
 import { AppIcon } from "@/components/ui/AppIcon";
 import { QuickSurprise, TodayMatches } from "./PaidDiscover";
@@ -23,6 +27,14 @@ import {
 } from "@/passport/context";
 import { track } from "@/passport/events";
 
+/** Approved photography (existing concept shots, cropped small) for the place tiles. A place without one gets a refined icon tile. */
+const PLACE_PHOTOS: Partial<Record<PlaceOption["key"], string>> = {
+  home: cozyTile,
+  park: picnicTile,
+  walk: trailTile,
+  getaway: dateTile,
+};
+
 export const NO_MATCH = "We couldn't find a little adventure that fits all of today's choices.";
 
 function NoMatch({
@@ -42,7 +54,7 @@ function NoMatch({
   const alts =
     reason === "too-narrow" ? alternatives(library, ctx, history, state, { places, prefs }) : [];
   return (
-    <section className="pa-card dt-nomatch" role="status" data-testid="today-nomatch">
+    <section className="pa-card dt-nomatch ed-scope" role="status" data-testid="today-nomatch">
       <h2 className="pa-title">{NO_MATCH}</h2>
       {alts.length > 0 && <p>Here is what we could try instead.</p>}
       <div className="pa-actions">
@@ -50,13 +62,13 @@ function NoMatch({
           <button
             key={a.choice.id}
             type="button"
-            className="pp-btn pp-btn-secondary"
+            className="ed-btn ed-btn-secondary"
             onClick={() => onChange(dropChoice(state, a.choice.id))}
           >
             Without “{a.choice.label}” ({a.count})
           </button>
         ))}
-        <button type="button" className="pp-btn pp-btn-ghost" onClick={() => onChange(EMPTY_TODAY)}>
+        <button type="button" className="ed-btn ed-btn-quiet" onClick={() => onChange(EMPTY_TODAY)}>
           Reset today's choices
         </button>
       </div>
@@ -95,47 +107,60 @@ export function DiscoverToday({
   };
 
   return (
-    <div className="dt">
-      <fieldset className="dt-group" aria-labelledby="dt-where-h">
-        <legend className="pa-h dt-h" id="dt-where-h">
+    <div className="dt ed-stack-lg ed-scope">
+      <fieldset className="ed-group" aria-labelledby="dt-where-h">
+        <legend className="ed-h2" id="dt-where-h">
           Where are we today?
         </legend>
-        <div className="pa-chips dt-tiles">
-          {places.map((p) => (
-            <button
-              key={p.key}
-              type="button"
-              className="pa-chip dt-tile"
-              aria-pressed={state.place === p.key}
-              onClick={() => onChange({ ...state, place: p.key })}
-            >
-              <span className="pa-chip-emoji" aria-hidden="true">
-                <AppIcon name={p.icon} size={26} />
-              </span>
-              {p.label}
-            </button>
-          ))}
+        <div className="ed-tiles" data-testid="place-tiles">
+          {places.map((p) => {
+            const photo = PLACE_PHOTOS[p.key];
+            return (
+              <button
+                key={p.key}
+                type="button"
+                className={`ed-tile ${photo ? "ed-tile-photo" : "ed-tile-icon"}`}
+                aria-pressed={state.place === p.key}
+                onClick={() => onChange({ ...state, place: p.key })}
+              >
+                {photo ? (
+                  <img
+                    src={photo}
+                    alt=""
+                    width={600}
+                    height={450}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <AppIcon name={p.icon} size={24} />
+                )}
+                <span>{p.label}</span>
+              </button>
+            );
+          })}
         </div>
       </fieldset>
 
       {prefs.length > 0 && (
-        <fieldset className="dt-group" aria-labelledby="dt-fits-h">
-          <legend className="pa-h dt-h" id="dt-fits-h">
+        <fieldset className="ed-group" aria-labelledby="dt-fits-h">
+          <legend className="ed-h2" id="dt-fits-h">
             Something that fits our day.
           </legend>
-          <p className="pa-fine dt-opt">Optional. Choose any that help.</p>
-          <div className="pa-chips dt-chips">
+          <p className="ed-meta dt-opt">Optional. Choose any that help.</p>
+          <div className="ed-chips dt-chips">
             {prefs.map((p) => {
               const on = state.prefs.includes(p.key);
               return (
                 <button
                   key={p.key}
                   type="button"
-                  className="pa-chip dt-chip"
+                  className="ed-chip dt-chip"
                   aria-pressed={on}
                   onClick={() => onChange(togglePref(state, p.key))}
                 >
-                  <AppIcon name={p.icon} size={18} className="dt-chip-icon" /> {p.label}
+                  <AppIcon name={p.icon} size={16} className="dt-chip-icon" />
+                  {p.label}
                 </button>
               );
             })}
@@ -143,10 +168,10 @@ export function DiscoverToday({
         </fieldset>
       )}
 
-      <div className="dt-actions">
+      <div className="ed-actions dt-actions">
         <button
           type="button"
-          className="pp-btn pp-btn-primary dt-find"
+          className="ed-btn ed-btn-primary ed-btn-block dt-find"
           onClick={() => {
             setSearched(true);
             setSeed((n) => n + 1);
@@ -157,7 +182,7 @@ export function DiscoverToday({
         </button>
         <button
           type="button"
-          className="pp-btn pp-btn-secondary dt-surprise"
+          className="ed-btn ed-btn-secondary ed-btn-block dt-surprise"
           aria-expanded={surprise}
           onClick={() => {
             if (!surprise) aggregate("surprise");
@@ -167,19 +192,18 @@ export function DiscoverToday({
           {surpriseLabel(state, placeTable, prefTable)}
         </button>
       </div>
-      <p className="dt-links">
+      <p className="ed-links dt-links">
+        <button type="button" className="pa-linkbtn" onClick={onSeeMore}>
+          Browse all adventures
+        </button>
         <AppLink to="/collections">Collections</AppLink>
-        <span aria-hidden="true"> · </span>
         <AppLink to="/collections" search={{ tab: "favorites" } as never}>
           Saved
         </AppLink>
         {dirty && (
-          <>
-            <span aria-hidden="true"> · </span>
-            <button type="button" className="pa-linkbtn" onClick={() => onChange(EMPTY_TODAY)}>
-              Reset today's choices
-            </button>
-          </>
+          <button type="button" className="pa-linkbtn" onClick={() => onChange(EMPTY_TODAY)}>
+            Reset today's choices
+          </button>
         )}
       </p>
 

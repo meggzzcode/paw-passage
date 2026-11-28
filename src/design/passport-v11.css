@@ -175,3 +175,284 @@
     transition: none;
   }
 }
+
+/* ===== My Passport, art-direction pass: a personal journal on quiet paper. Primitives come from editorial.css. ===== */
+.pv12-page {
+  max-width: 44rem;
+  margin-inline: auto;
+  gap: 1.75rem;
+}
+.pv12-head {
+  display: grid;
+  gap: 0.35rem;
+  justify-items: start;
+}
+.pv12-head .ed-lede {
+  margin-top: 0;
+}
+.pv12-stamps {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+.pv12-stamps li {
+  margin: 0;
+  line-height: 0;
+}
+.pv12-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  margin-top: 0.75rem;
+}
+.pv12-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--pp-ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--ed-rule);
+  text-underline-offset: 0.25em;
+}
+.pv12-link:hover {
+  text-decoration-color: currentColor;
+}
+.pv12-link:focus-visible,
+.pv12-textbtn:focus-visible {
+  outline: 3px solid var(--pp-focus);
+  outline-offset: 2px;
+}
+.pv12-notice {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.75rem;
+  padding: 1rem 1.1rem;
+  border-radius: var(--ed-r);
+  background: var(--ed-surface);
+}
+.pv12-notice p {
+  margin: 0;
+}
+.pv12-notice .pv12-actions {
+  margin-top: 0.5rem;
+}
+
+/* Chapters: tinted rows, no outlines. */
+.pv12-page .pv8-chapters {
+  gap: 0.75rem;
+}
+.pv12-page .pv8-sec {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  padding: 0;
+}
+.pv12-page .pv8-sum {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  background: var(--ed-surface);
+  border-radius: var(--ed-r);
+}
+.pv12-page .pv8-sum:hover {
+  background: var(--ed-surface-2);
+}
+.pv12-page .pv8-h {
+  font: 600 1.125rem/1.3 var(--font-display);
+  letter-spacing: -0.01em;
+}
+.pv12-page .pv8-body {
+  padding: 1rem 0.25rem 0.5rem;
+  gap: 1rem;
+}
+.pv12-page .pv8-sec-quiet .pv8-sum {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--ed-rule);
+}
+.pv12-page .pv8-sec-quiet .pv8-sum:hover {
+  background: var(--ed-surface);
+}
+
+/* Memories: journal entries. Date, title, your note. No cards, no tilt. */
+.pv12-memories {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+.pv12-memory {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--ed-rule);
+}
+.pv12-memory:first-child {
+  border-top: 0;
+  padding-top: 0.25rem;
+}
+.pv12-memory-date {
+  margin: 0;
+}
+.pv12-note {
+  margin: 0.15rem 0;
+  padding: 0 0 0 0.9rem;
+  border-left: 3px solid color-mix(in oklab, var(--pp-ochre) 70%, transparent);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  max-width: var(--ed-read);
+}
+.pv12-memory-form {
+  display: grid;
+  gap: 0.75rem;
+  max-width: var(--ed-form);
+}
+.pv12-memory-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+}
+.pv12-textbtn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 0.5rem 0 0;
+  background: none;
+  border: 0;
+  color: var(--pp-ink);
+  font: 500 0.9375rem/1 var(--font-sans);
+  text-decoration: underline;
+  text-decoration-color: var(--ed-rule);
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+.pv12-textbtn:hover {
+  text-decoration-color: currentColor;
+}
+.pv12-memory .pa-gtk {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+/* Stamps and milestones: earned stands out in colour with a tint and a check; locked ones are plain and say what to do. */
+.pv12-page .pv8-tile {
+  border: 0;
+  border-radius: var(--ed-r);
+  padding: 0.75rem 0.4rem;
+}
+.pv12-page .pv8-tile[data-state="earned"] {
+  border: 0;
+  background: color-mix(in oklab, var(--pp-sage) 20%, var(--pp-card));
+}
+.pv12-page .pv8-tile:not([data-state="earned"]) {
+  border: 0;
+  background: var(--ed-surface);
+}
+.pv12-page .pv8-tile:not([data-state="earned"]) .pv8-art {
+  opacity: 0.6;
+  filter: saturate(0.6);
+}
+.pv12-page .pv8-tile[data-state="next"] .pv8-art {
+  opacity: 1;
+  filter: none;
+}
+.pv12-page .pv8-art {
+  filter: none;
+}
+.pv12-page .pv8-tile-state {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--pp-muted);
+}
+.pv12-page .pv8-tile[data-state="earned"] .pv8-tile-state {
+  color: var(--pp-sage-text, var(--pp-pine));
+}
+.pv12-page .pv8-tile-note {
+  font-size: 0.8125rem;
+}
+.pv12-page .pv8-h3 {
+  font: 600 1rem/1.35 var(--font-sans);
+}
+.pv12-page .pv11-link {
+  border: 0;
+  background: var(--ed-surface);
+}
+.pv12-page .pv11-empty {
+  border: 0;
+  background: var(--ed-surface);
+}
+
+/* Account area: familiar settings rows, understated. */
+.pv12-group {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+.pv12-rows {
+  display: grid;
+}
+.pv12-setting {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--ed-rule);
+}
+.pv12-setting-title {
+  margin: 0;
+  font-weight: 600;
+}
+.pv12-setting-text p + p {
+  margin: 0.15rem 0 0;
+}
+.pv12-setting-action {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+}
+.pv12-setting-action > .ed-meta {
+  margin: 0;
+}
+.pv12-danger-btn {
+  color: var(--pp-red);
+}
+@media (min-width: 720px) {
+  .pv12-setting {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    column-gap: 1.5rem;
+  }
+  .pv12-setting-action {
+    max-width: 20rem;
+  }
+}
+
+/* Restore access: one calm column, a tinted form, no outlined card. */
+.pv12-restore {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 44rem;
+  margin-inline: auto;
+}
+.pv12-restore form.pa-card {
+  max-width: var(--ed-form);
+  border: 0;
+  box-shadow: none;
+  background: var(--ed-surface);
+  border-radius: var(--ed-r);
+}
+.pv12-restore form.pa-card input[type="text"] {
+  border-width: 1px;
+  border-radius: var(--ed-r-sm);
+}
+.pv12-restore p {
+  margin: 0;
+}

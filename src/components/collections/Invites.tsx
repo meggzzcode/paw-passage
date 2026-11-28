@@ -20,15 +20,15 @@ export function MineInvite() {
     );
   return (
     <section aria-labelledby="mine-inv-h" className="co-stack">
-      <h2 id="mine-inv-h" className="pa-h">
+      <h2 id="mine-inv-h" className="ed-h2">
         My lists
       </h2>
-      <div className="pa-card co-invite">
+      <div className="ed-stack ed-measure">
         <p>
           Your own lists of adventures, including lists that fill themselves from your filters, come
           with the full Passport.
         </p>
-        <p className="pa-fine">
+        <p className="ed-meta">
           Until then you can save any preview with "Save for later" and find it under Saved
           adventures.
         </p>
@@ -58,7 +58,7 @@ export function SavedPublic() {
   const empty = own.length === 0 && previews.length === 0;
   return (
     <section aria-labelledby="sv-h" className="co-stack">
-      <h2 id="sv-h" className="pa-h">
+      <h2 id="sv-h" className="ed-h2">
         Saved adventures
       </h2>
       {own.length > 0 && (
@@ -93,7 +93,7 @@ export function SavedPublic() {
         </p>
       )}
       {empty && savedTotal === 0 && (
-        <div className="pa-card">
+        <div className="ed-stack ed-measure">
           <p>
             Nothing saved yet. Tap "Save for later" on any preview and it will wait for you here.
           </p>

@@ -15,6 +15,9 @@
 @import "./design/passport-v11.css";
 @import "./design/ws-polish.css";
 @import "./design/interactions.css";
+@import "./design/editorial.css";
+@import "./design/quiz-v12.css";
+@import "./design/pages-v12.css";
 
 @custom-variant dark (&:is(.dark *));
 

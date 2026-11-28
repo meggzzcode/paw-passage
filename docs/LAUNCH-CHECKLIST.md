@@ -59,6 +59,11 @@ Choose one:
 | C11 | `/unlock` shows the price line, the refund terms next to the buy button and one fully visible demonstration adventure                                              | Pass                  | `unlock-v6.test.tsx`; the refund period itself is set on Gumroad (OD3, E2)                |
 | C12 | Redirects: ten forced 301s and the 410 rules are in `netlify.toml`; Netlify's real behavior is unverified                                                          | Not done on Netlify   | `netlify-config.test.ts` pins ten; verify in B4                                           |
 
+## Owner decisions recorded before launch
+
+- **Repository history exposure.** The premium adventure text was tracked in this repository until commit `ca6decd` ("Remove premium text from tracked tree"). That text therefore still exists in the git history before that commit (that is, in commits before `f4d37a2` and earlier), even though no current commit tracks it. Making the repository private reduces ongoing public access, but it does not erase copies, clones or forks that may already exist, and this repository cannot prove who holds one. Rewriting history would not remove those copies either. Decide with the owner whether any further step is wanted (for example a history rewrite on the private repository, or treating the pre-removal text as already exposed); until then do not describe the paid library as secret from anyone who held the repository before it went private.
+- **Authentication for launch.** Authentication is deliberately kept as the purchase code (license key) plus the signed session for launch. It may be reconsidered after launch. A verified email never grants premium access on its own, and no new authentication service is added before launch (`AUTH-DECISION.md` has the reasoning).
+
 ## Cutover (only after the verdict is READY)
 
 1. Owner authorizes the production deploy and, separately, any DNS or billing change (F1).

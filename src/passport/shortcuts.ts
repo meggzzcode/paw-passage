@@ -45,10 +45,10 @@ export const SHORTCUTS: readonly Shortcut[] = [
     label: "We have 10 minutes",
     blurb: "Short and sweet, 15 minutes at most",
     mark: "10",
-    filters: { minutes: 10, quick: true },
+    filters: { minutes: 15, quick: true },
     preview: {
       filters: {},
-      refine: (i) => i.minutesMin <= 10 && i.minutesMax <= 15,
+      refine: (i) => i.minutesMax <= 15,
     },
   },
   {

@@ -69,16 +69,16 @@ describe("plain-language list status", () => {
 describe("My lists journey", () => {
   it("Add & open opens the populated list with a confirmation inside that screen", async () => {
     const router = await open();
-    fireEvent.click(screen.getByRole("button", { name: /Add & open Five-Minute Adventures/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Add & open Quick Adventures/ }));
     await act(async () => {});
     const [c] = listCollections(getSave());
-    expect(c).toMatchObject({ kind: "handpicked", name: "Five-Minute Adventures" });
+    expect(c).toMatchObject({ kind: "handpicked", name: "Quick Adventures" });
     expect(c!.kind === "handpicked" && c!.ids.length).toBeGreaterThan(0);
     expect(router.state.location.pathname).toBe(`/collections/mine/${c!.id}`);
     expect(
-      await screen.findByRole("heading", { level: 1, name: "Five-Minute Adventures" }),
+      await screen.findByRole("heading", { level: 1, name: "Quick Adventures" }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/Added “Five-Minute Adventures” to My lists/)).toBeInTheDocument();
+    expect(screen.getByText(/Added “Quick Adventures” to My lists/)).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: /Back to My lists/ }).length).toBeGreaterThan(0);
     expect(screen.getByText(/adventures · none done yet/)).toBeInTheDocument();
   });

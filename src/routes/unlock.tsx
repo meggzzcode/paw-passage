@@ -10,7 +10,7 @@ import { PASSPORT_PAYMENT } from "@/components/passport/purchase-copy";
 import { checkoutUrl } from "@/lib/passport-api";
 import { collections } from "@/passport/content";
 import { unlockLine, usePremiumSummary } from "@/lib/premium-summary";
-import { EarlyTesters } from "@/components/site/EarlyTesters";
+import { EarlyTesters, RatingSummary } from "@/components/site/EarlyTesters";
 import { BRAND, LIBRARY_CLAIM_MIN } from "@/config/brand";
 import {
   flags,
@@ -50,18 +50,16 @@ const noopSubscribe = () => () => {};
 
 const BENEFITS: readonly (readonly [string, string])[] = [
   [
-    "Something enjoyable on ordinary days",
-    "Little adventures for cozy days at home, short outings and bigger days out.",
+    "Something to do on any kind of day",
+    "Picks that fit your dog, your time and your budget: rainy afternoons, quick activities, no-spending days and quiet days with an older dog.",
   ],
-  ["Discovery by dog and plans", "Picks that fit your dog, your day, your time and your budget."],
-  ["Little surprises", "Mystery adventures, revealed when you are ready."],
-  ["No endless searching", "Curated collections instead of a blank search box."],
-  ["Memories to collect", "Passport stamps and a saved history of your adventures."],
+  ["Mystery adventures", "A surprise, revealed when you are ready."],
+  ["Collections, not endless searching", "Adventures grouped by the kind of day you are having."],
   [
-    "Personalized keepsakes",
-    "Make a postcard, magazine cover or trading card from your dog's photo, on your device.",
+    "Memories to keep",
+    "A stamp for every adventure, and keepsakes from your own photos: a postcard, magazine cover or trading card.",
   ],
-  ["Save and plan", "Save adventures, build your own lists and plan an outing."],
+  ["Ideas to save", "Save adventures, build your own lists and add an outing to your calendar."],
 ];
 
 function Unlock() {
@@ -108,7 +106,7 @@ function Unlock() {
   const code = showCode ? (
     <details
       key="code"
-      className="ux-code pa-card"
+      className="ux-code pa-card ed-disclosure bp-code"
       open={codeOpen}
       onSubmitCapture={() => setSubmitted(true)}
       id={ACTIVATE_ID}
@@ -135,7 +133,7 @@ function Unlock() {
   if (pending && !submitted)
     top = (
       <>
-        <h1 className="pa-h1">The Adventure Passport</h1>
+        <h1 className="ed-h1">The Adventure Passport</h1>
         <p role="status" aria-busy="true">
           Checking your Passport...
         </p>
@@ -144,17 +142,17 @@ function Unlock() {
   else if (entitled)
     top = (
       <>
-        <p className="pa-kicker">Thank you</p>
-        <h1 className="pa-h1">You have the Passport</h1>
-        <p className="pa-sub">
+        <p className="ed-overline">Thank you</p>
+        <h1 className="ed-h1">You have the Passport</h1>
+        <p className="ed-lede">
           The full library is open on this device, and it is yours to keep. Pick up wherever you
           like.
         </p>
         <p>
-          <AppLink to="/discover" className="pp-btn pp-btn-primary">
+          <AppLink to="/discover" className="ed-btn ed-btn-primary">
             Find today's adventure
-          </AppLink>
-          <AppLink to="/passport" className="pp-btn pp-btn-secondary">
+          </AppLink>{" "}
+          <AppLink to="/passport" className="ed-btn ed-btn-secondary">
             My Passport
           </AppLink>
         </p>
@@ -173,34 +171,38 @@ function Unlock() {
     );
   else
     top = (
-      <>
-        <p className="pa-kicker">The Adventure Passport</p>
-        <h1 className="pa-h1">{BRAND.unlockHeadline}</h1>
-        <p className="pa-sub">
-          Your digital Adventure Passport for you and your dog: personalized adventures for every
-          kind of day, stamps to collect and keepsakes to make, all in your browser.
+      <header className="bp-hero">
+        <h1 className="bp-h1">{BRAND.unlockHeadline}</h1>
+        <p className="bp-lede">
+          The Adventure Passport is a personalized digital adventure journal for you and your dog:
+          something fun to do on any kind of day, and lasting ways to remember it. It works in your
+          browser, so nothing is shipped.
         </p>
-      </>
+      </header>
     );
 
   const sales = !entitled && !pending;
   return (
     <Container>
       <div
-        className={entitled ? "pa-page ux-owned" : "pa-page"}
+        className={entitled ? "pa-page ux-owned" : "pa-page bp"}
         data-testid={entitled ? "unlock-entitled" : undefined}
       >
-        <div key="top">{top}</div>
+        {!sales && <div key="top">{top}</div>}
         {sales && (
-          <>
-            <section className="pa-panel" aria-labelledby="buy-h" data-testid="buy-panel">
-              <h2 id="buy-h" className="pa-h">
+          <div className="bp-grid">
+            <div key="top" className="bp-top">
+              {top}
+            </div>
+            <aside className="bp-offer" aria-labelledby="buy-h" data-testid="buy-panel">
+              <h2 id="buy-h" className="ed-h2">
                 Get the Adventure Passport
               </h2>
-              <p className="ux-price">
+              <RatingSummary />
+              <p className="bp-price">
                 <strong>{PASSPORT_PAYMENT}</strong> {KEEP_LINE}
               </p>
-              <details className="pa-fold" data-testid="refund-terms">
+              <details className="pa-fold ed-disclosure" data-testid="refund-terms">
                 <summary>Refund terms, before you pay</summary>
                 <div className="pa-fold-body">
                   <ul className="co-plain">
@@ -216,7 +218,7 @@ function Unlock() {
               {link ? (
                 <>
                   <a
-                    className="pp-btn pp-btn-primary"
+                    className="ed-btn ed-btn-primary ed-btn-block"
                     href={link}
                     rel="noopener noreferrer"
                     onClick={() => {
@@ -226,7 +228,7 @@ function Unlock() {
                   >
                     Continue to checkout
                   </a>
-                  <p className="pa-fine">
+                  <p className="ed-meta">
                     You will leave this site for our checkout provider to pay securely, then come
                     back with your code.
                   </p>
@@ -235,7 +237,7 @@ function Unlock() {
                 <>
                   <button
                     type="button"
-                    className="pp-btn pp-btn-soon"
+                    className="ed-btn ed-btn-secondary ed-btn-block"
                     disabled
                     aria-disabled="true"
                     data-testid="checkout-soon"
@@ -243,13 +245,23 @@ function Unlock() {
                   >
                     Checkout opens soon
                   </button>
-                  <p id="checkout-note" className="pa-fine">
+                  <p id="checkout-note" className="ed-meta">
                     Nothing can be bought yet, and nothing is charged.
                   </p>
                 </>
               )}
-              <PurchaseStrip />
-              <ul className="ux-access-links" aria-label="Already purchased?">
+              <ul className="bp-reassure">
+                <li>Your photos stay private, on your device.</li>
+                <li>Lost access? You can restore it with your purchase code.</li>
+                <li>
+                  Questions?{" "}
+                  <AppLink to="/contact" className="bp-link">
+                    Contact support
+                  </AppLink>
+                  .
+                </li>
+              </ul>
+              <ul className="ux-access-links bp-access" aria-label="Already purchased?">
                 <li>
                   <a
                     href={ACTIVATE_HASH}
@@ -267,9 +279,9 @@ function Unlock() {
                 </li>
               </ul>
               {flags.gifting && link && (
-                <p className="pa-fine">
+                <p className="ed-meta">
                   <a
-                    className="pp-btn pp-btn-secondary"
+                    className="ed-btn ed-btn-secondary"
                     href={link}
                     rel="noopener noreferrer"
                     data-testid="gift-cta"
@@ -284,99 +296,102 @@ function Unlock() {
                   option.
                 </p>
               )}
-            </section>
+            </aside>
 
-            <section className="pa-panel" aria-labelledby="benefit-h" data-testid="benefits">
-              <h2 id="benefit-h" className="pa-h">
-                What the Passport gives you
-              </h2>
-              <ul className="co-plain">
-                {BENEFITS.map(([h, t]) => (
-                  <li key={h}>
-                    <strong>{h}.</strong> {t}
-                  </li>
-                ))}
-              </ul>
-              <p className="pa-fine">{verified}</p>
-            </section>
+            <div className="bp-main">
+              <section aria-labelledby="benefit-h" data-testid="benefits">
+                <h2 id="benefit-h" className="bp-h2">
+                  What the Passport gives you
+                </h2>
+                <ul className="bp-benefits">
+                  {BENEFITS.map(([h, t]) => (
+                    <li key={h}>
+                      <strong>{h}.</strong> {t}
+                    </li>
+                  ))}
+                </ul>
+                <p className="ed-meta">{verified}</p>
+              </section>
 
-            <section className="pa-panel" aria-labelledby="compare-h" data-testid="compare">
-              <h2 id="compare-h" className="pa-h">
-                Free and full, side by side
-              </h2>
-              <CompareTable />
-              <p>
-                <AppLink to="/discover" className="pa-linkbtn inline-flex items-center">
-                  Find our first adventure, free
-                </AppLink>
-              </p>
-            </section>
+              <section aria-labelledby="examples-h" style={{ minWidth: 0 }}>
+                <h2 id="examples-h" className="bp-h2">
+                  Keepsakes and stamps
+                </h2>
+                <p className="ed-meta">
+                  Making keepsakes is part of the full Passport. These are examples, not customer
+                  stories: licensed dog photographs, made on your device with the same tool you
+                  would use, with sample names.
+                </p>
+                <PhotoFilterExamples
+                  images={PURCHASE_EXAMPLES}
+                  compact
+                  caption="Your photo on the left, your keepsake on the right. Photos are CC0 (public domain) from Wikimedia Commons."
+                />
+                <PurchaseStrip />
+              </section>
 
-            <section className="pa-panel" aria-labelledby="delivery-h" data-testid="delivery">
-              <h2 className="pa-h" id="delivery-h">
-                How you get it, and get it back
-              </h2>
-              <p className="pa-fine">
-                Digital and browser-based, so nothing is shipped. One purchase covers your household
-                on your own devices, with one shared profile for one dog or several (for example,
-                Luna and Milo). After you pay, our checkout provider emails you a receipt with your
-                purchase code (the license key). Enter it in the box below and the full Passport
-                opens on this device. On a new device, use Restore access with the same code. If you
-                have a promo code, that is a discount you enter at the checkout, not here. Lost your
-                code? Check your receipt email, or use the{" "}
-                <a
-                  href="https://gumroad.com/license-key-lookup"
-                  className="pa-linkbtn"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  checkout provider's license key lookup
-                </a>
-                . Questions?{" "}
-                <AppLink to="/contact" className="pa-linkbtn">
-                  Contact support
-                </AppLink>
-                .
-              </p>
-            </section>
-          </>
+              <section aria-labelledby="compare-h" data-testid="compare">
+                <h2 id="compare-h" className="bp-h2">
+                  Free and full, side by side
+                </h2>
+                <CompareTable />
+                <p>
+                  <AppLink to="/discover" className="ed-btn ed-btn-quiet">
+                    Find our first adventure, free
+                  </AppLink>
+                </p>
+              </section>
+
+              <EarlyTesters compact headingLevel={2} />
+
+              <section aria-labelledby="delivery-h" data-testid="delivery">
+                <h2 className="bp-h2" id="delivery-h">
+                  How you get it, and get it back
+                </h2>
+                <p className="ed-meta bp-fine">
+                  Digital and browser-based, so nothing is shipped. One purchase covers your
+                  household on your own devices, with one shared profile for one dog or several (for
+                  example, Luna and Milo). After you pay, our checkout provider emails you a receipt
+                  with your purchase code (the license key). Enter it in the box below and the full
+                  Passport opens on this device. On a new device, use Restore access with the same
+                  code. If you have a promo code, that is a discount you enter at the checkout, not
+                  here. Lost your code? Check your receipt email, or use the{" "}
+                  <a
+                    href="https://gumroad.com/license-key-lookup"
+                    className="pa-linkbtn"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    checkout provider's license key lookup
+                  </a>
+                  . Questions?{" "}
+                  <AppLink to="/contact" className="pa-linkbtn">
+                    Contact support
+                  </AppLink>
+                  .
+                </p>
+              </section>
+            </div>
+          </div>
         )}
         {code}
         {sales && (
           <>
-            <EarlyTesters compact headingLevel={2} />
-
-            <section className="pa-panel" aria-labelledby="examples-h" style={{ minWidth: 0 }}>
-              <h2 id="examples-h" className="pa-h">
-                Keepsakes you can make with the full Passport
-              </h2>
-              <p className="pa-fine">
-                Personalized keepsake creation is part of the full Passport. These are examples, not
-                customer stories: licensed dog photographs, made on-device with the same tool you
-                would use, with sample names.
-              </p>
-              <PhotoFilterExamples
-                images={PURCHASE_EXAMPLES}
-                compact
-                caption="Your photo on the left, your little keepsake on the right. Photos are CC0 (public domain) from Wikimedia Commons."
-              />
-            </section>
-
-            <section className="pa-panel" aria-labelledby="faq-h">
-              <h2 id="faq-h" className="pa-h">
+            <section aria-labelledby="faq-h" className="bp-faq">
+              <h2 id="faq-h" className="bp-h2">
                 Quick answers
               </h2>
               <FaqList
                 items={FAQS.filter((f) => (UNLOCK_FAQ_IDS as readonly string[]).includes(f.id))}
               />
-              <p className="pa-fine">
-                <AppLink to="/faq" className="pa-linkbtn">
+              <p>
+                <AppLink to="/faq" className="ed-btn ed-btn-quiet">
                   All questions and answers
                 </AppLink>
               </p>
             </section>
 
-            <p className="pa-fine">
+            <p className="ed-meta">
               Every adventure is a gentle suggestion. Your dog can stop at any time.
             </p>
           </>

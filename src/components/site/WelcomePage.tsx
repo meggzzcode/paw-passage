@@ -48,7 +48,7 @@ export function WelcomePage() {
         <h1 className="pa-h1">Welcome</h1>
         <p className="pa-sub" role="status">
           We could not reach the site to check your purchase just now. Nothing is wrong with your
-          purchase or your progress. Please try again in a little while.
+          purchase or your progress. Please try again in a while.
         </p>
         <p className="pp-cta-row">
           <AppLink to="/passport" className="pp-btn pp-btn-primary">
@@ -98,12 +98,12 @@ export function WelcomePage() {
 
       <section className="pa-card" aria-labelledby="wl-unlocked-h">
         <h2 className="pa-h" id="wl-unlocked-h">
-          What is unlocked
+          What you now have
         </h2>
         <ul className="co-plain">
           {t.adventures > 0 ? (
             <li>
-              {n(t.adventures, "premium adventure", "premium adventures")}
+              {n(t.adventures, "more adventure", "more adventures")}
               {t.collections > 0 ? ` across ${n(t.collections, "collection", "collections")}` : ""},
               on top of your first adventure
             </li>
@@ -130,9 +130,7 @@ export function WelcomePage() {
           </li>
           {done > 0 && <li>{n(done, "adventure", "adventures")} completed, with your stamps.</li>}
           {saved > 0 && (
-            <li>
-              Your saved previews are now ready: {saved} saved, and their full adventures are open.
-            </li>
+            <li>You saved {saved} previews, and their full adventures are now open.</li>
           )}
         </ul>
       </section>

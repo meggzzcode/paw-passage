@@ -116,7 +116,7 @@ export const PLACE_OPTIONS: PlaceOption[] = [
   {
     key: "walk",
     label: "On a walk",
-    icon: "hike",
+    icon: "walk",
     enabled: true,
     rule: {
       ...all(
@@ -141,7 +141,7 @@ export const PLACE_OPTIONS: PlaceOption[] = [
   {
     key: "anywhere",
     label: "Anywhere",
-    icon: "map",
+    icon: "explore",
     enabled: true,
     rule: { all: [] },
     surprise: "Surprise us!",
@@ -165,7 +165,7 @@ export const PREF_OPTIONS: PrefOption[] = [
   {
     key: "no-spend",
     label: "No spending",
-    icon: "free",
+    icon: "coin",
     enabled: true,
     group: "own",
     rule: all({ f: "costMax", op: "eq", v: 0 }),
@@ -173,7 +173,7 @@ export const PREF_OPTIONS: PrefOption[] = [
   {
     key: "no-treats",
     label: "No treats needed",
-    icon: "treat",
+    icon: "cookie",
     enabled: true,
     group: "own",
     rule: {

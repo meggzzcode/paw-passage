@@ -361,8 +361,9 @@ describe("Sign out and clear this device", () => {
     fireEvent.click(screen.getByRole("button", { name: "Sign out and clear this device" }));
     fireEvent.click(screen.getByRole("button", { name: "Yes, sign out and clear this device" }));
     expect(
-      await screen.findByText(/couldn't reach the site to clear the sign-in cookie/),
+      await screen.findByText("We couldn't fully sign you out on the server. Try again."),
     ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Retry" })).toBeInTheDocument();
     expect(window.localStorage.getItem("pp.save.v1")).toBeNull();
     void s;
   });

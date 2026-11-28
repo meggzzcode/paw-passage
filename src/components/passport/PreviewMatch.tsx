@@ -40,8 +40,8 @@ export function PreviewMatch({
   }
 
   return (
-    <section className="pa-panel" aria-labelledby="pm-h">
-      <h2 className="pa-h" id="pm-h">
+    <section className="pa-panel ed-surface" aria-labelledby="pm-h">
+      <h2 className="pa-h ed-h2" id="pm-h">
         What fits your answers?
       </h2>
       <p className="pa-fine">
@@ -49,7 +49,7 @@ export function PreviewMatch({
         answers to our server to be counted. Your dog's name and notes are not sent.
       </p>
       <div className="pa-row">
-        <button type="button" className="pp-btn pp-btn-secondary" disabled={busy} onClick={check}>
+        <button type="button" className="ed-btn ed-btn-secondary" disabled={busy} onClick={check}>
           {busy ? "Checking..." : "Count what matches"}
         </button>
       </div>

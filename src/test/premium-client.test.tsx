@@ -474,7 +474,7 @@ describe("account panel", () => {
     expect(window.location.href).not.toMatch(/code|key|token/i);
   });
 
-  it("sign out still works locally when the site cannot be reached, and says so", async () => {
+  it("sign out still works locally when the server cannot record it: says so, offers Retry, and Retry can succeed", async () => {
     flag();
     install(server());
     await renderUi(<AccountPanel />);
@@ -482,10 +482,31 @@ describe("account panel", () => {
     srv.s.offline = true;
     fireEvent.click(screen.getByRole("button", { name: "Yes, sign out of this device" }));
     expect(
-      await screen.findByText(/couldn't reach the site to clear the sign-in cookie/),
+      await screen.findByText("We couldn't fully sign you out on the server. Try again."),
     ).toBeInTheDocument();
+    expect(screen.getByText(/You are signed out on this device/)).toBeInTheDocument();
     expect(getEntitlement().status).toBe("free");
     expect(window.localStorage.getItem(ACCOUNT_FLAG)).toBeNull();
+    // Retry still failing keeps the message; once the server answers it confirms.
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    expect(
+      await screen.findByText("We couldn't fully sign you out on the server. Try again."),
+    ).toBeInTheDocument();
+    srv.s.offline = false;
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    expect(
+      await screen.findByText(/Signed out of this device\. Your progress is still here/),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Retry" })).toBeNull();
+  });
+
+  it("explains accurately what signing out does: this device only, other devices stay signed in", async () => {
+    flag();
+    install(server());
+    await renderUi(<AccountPanel />);
+    const t = (await screen.findByText(/Signing out ends this device's session/)).textContent;
+    expect(t).toContain("other devices you've signed in on stay signed in");
+    expect(document.body.textContent).not.toMatch(/stateless/i);
   });
 
   it("a failed delete says so and keeps the account", async () => {

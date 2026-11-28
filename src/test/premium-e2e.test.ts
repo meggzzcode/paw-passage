@@ -6,6 +6,7 @@
 import { act, cleanup, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { freeLibrary } from "../passport/content";
+import { deriveKey, hmac } from "../server/passport/crypto";
 import { eligibility } from "../passport/engine";
 import {
   add,
@@ -44,6 +45,7 @@ import {
   KEY,
   KEY_B,
   ORIGIN,
+  SECRET,
   PREMIUM,
   PREMIUM_IDS,
   PREMIUM_ONLY_STAMP,
@@ -670,5 +672,161 @@ describe("premium e2e: offline and error handling", () => {
     await refreshEntitlement({ force: true });
     expect(has(getSave().done, FREE_ID)).toBe(true);
     expect(ORIGIN).toMatch(/^https:/);
+  });
+});
+
+describe("premium e2e: sign-out is enforced on the server", () => {
+  const cookieOf = (d: Device) => d.cookie;
+  const replay = async (w: World, cookie: string, path = "/api/session") => {
+    const d = new Device(w);
+    d.cookie = cookie;
+    return d.call("GET", path);
+  };
+
+  it("a valid session works; after sign-out a captured copy of the cookie is refused (401, no data)", async () => {
+    const w = world();
+    const a = new Device(w);
+    await a.activate();
+    const captured = cookieOf(a);
+    expect((await replay(w, captured)).status).toBe(200);
+    expect((await replay(w, captured, "/api/premium/adventures")).status).toBe(200);
+    expect((await a.call("POST", "/api/session/signout", {})).status).toBe(200);
+    expect(a.cookie).toBe("");
+    for (const p of ["/api/session", "/api/progress", "/api/premium/adventures"]) {
+      const r = await replay(w, captured, p);
+      expect(r.status).toBe(401);
+      expect(r.json["ok"]).toBe(false);
+    }
+    // The replayed cookie cannot even sign out again with a guessed token, and the 401 clears it in the browser.
+    expect((await replay(w, captured)).res.headers.get("set-cookie")).toContain("Max-Age=0");
+  });
+
+  it("tampered and expired cookies are refused", async () => {
+    const w = world();
+    const a = new Device(w);
+    await a.activate();
+    const [name, val] = a.cookie.split("=") as [string, string];
+    const flipped = `${name}=${val.slice(0, -2)}${val.endsWith("AA") ? "BB" : "AA"}`;
+    expect((await replay(w, flipped)).status).toBe(401);
+    // Swap the payload sid for another while keeping the signature: refused.
+    const [pl, sig] = val.split(".") as [string, string];
+    const obj = JSON.parse(Buffer.from(pl, "base64url").toString());
+    obj.sid = "A".repeat(22);
+    const forged = `${name}=${Buffer.from(JSON.stringify(obj)).toString("base64url")}.${sig}`;
+    expect((await replay(w, forged)).status).toBe(401);
+    // A legacy v1 cookie (no sid) is rejected even when correctly signed with the real secret.
+    const cus = customerId(w);
+    const v1 = Buffer.from(JSON.stringify({ v: 1, cus, exp: w.clock.t + 86_400_000 })).toString(
+      "base64url",
+    );
+    expect(
+      (await replay(w, `${name}=${v1}.${hmac(deriveKey(SECRET, "session"), v1)}`)).status,
+    ).toBe(401);
+    expect((await replay(w, a.cookie)).status).toBe(200);
+    w.clock.t += 31 * 24 * HOUR;
+    expect((await replay(w, a.cookie)).status).toBe(401);
+  });
+
+  it("a second device (same customer, different session id) stays signed in after the first signs out", async () => {
+    const w = world();
+    const a = new Device(w);
+    const b = new Device(w);
+    await a.activate(KEY, doneSave(FREE_ID));
+    await b.restore();
+    expect(a.cookie).not.toBe(b.cookie);
+    await a.call("POST", "/api/session/signout", {});
+    expect((await b.session()).status).toBe(200);
+    expect((await b.premium()).status).toBe(200);
+    expect(members((await b.progress()).json["save"].done)).toEqual([FREE_ID]);
+  });
+
+  it("signing back in restores the data with a new session; the old cookie stays dead", async () => {
+    const w = world();
+    const a = new Device(w);
+    await a.activate(KEY, doneSave(FREE_ID));
+    const old = a.cookie;
+    await a.call("POST", "/api/session/signout", {});
+    const r = await a.restore();
+    expect(r.status).toBe(200);
+    expect(members(r.json["save"].done)).toEqual([FREE_ID]);
+    expect(a.cookie).not.toBe(old);
+    expect((await a.premium()).status).toBe(200);
+    expect((await replay(w, old)).status).toBe(401);
+  });
+
+  it("a refunded customer loses premium at the next 24h re-check, and a replayed old cookie cannot restore it", async () => {
+    const w = world();
+    const a = new Device(w);
+    await a.activate();
+    const old = a.cookie;
+    // Within 24h of the last provider check the stored status is trusted: the delay is up to 24h.
+    w.provider.setStatus(KEY, "refunded");
+    w.clock.t += 23 * HOUR;
+    expect((await a.premium()).status).toBe(200);
+    w.clock.t += 2 * HOUR; // now over 24h since verification
+    expect((await a.premium()).status).toBe(403);
+    await a.call("POST", "/api/session/signout", {});
+    expect((await replay(w, old, "/api/premium/adventures")).status).toBe(401);
+    expect((await a.restore()).status).toBe(403);
+  });
+
+  it("sign-out racing requests is safe: concurrent sign-outs are idempotent, requests resolve to 200 or 401, never an error", async () => {
+    const w = world();
+    const a = new Device(w);
+    await a.activate(KEY, doneSave(FREE_ID));
+    const captured = a.cookie;
+    const csrf = a.csrf;
+    const out = () => {
+      const d = new Device(w);
+      d.cookie = captured;
+      d.csrf = csrf;
+      return d.call("POST", "/api/session/signout", {});
+    };
+    const results = await Promise.all([
+      out(),
+      out(),
+      replay(w, captured),
+      replay(w, captured, "/api/progress"),
+      out(),
+    ]);
+    for (const r of results) expect([200, 401]).toContain(r.status);
+    expect((await replay(w, captured)).status).toBe(401);
+    expect(w.customers.keys().filter((k) => k.startsWith("revoked/"))).toHaveLength(1);
+    // Customer data is untouched by the race.
+    const b = new Device(w);
+    await b.restore();
+    expect(members((await b.progress()).json["save"].done)).toEqual([FREE_ID]);
+  });
+
+  it("sign-out needs the CSRF header and a same-origin request", async () => {
+    const w = world();
+    const a = new Device(w);
+    await a.activate();
+    const captured = a.cookie;
+    const csrf = a.csrf;
+    a.csrf = "";
+    expect((await a.call("POST", "/api/session/signout", {})).status).toBe(403);
+    a.csrf = "x".repeat(csrf.length);
+    expect((await a.call("POST", "/api/session/signout", {})).status).toBe(403);
+    const noOrigin = await w.api.handle(
+      new Request(`${ORIGIN}/api/session/signout`, {
+        method: "POST",
+        headers: { cookie: captured, "x-pp-csrf": csrf },
+      }),
+    );
+    expect(noOrigin.status).toBe(403);
+    expect((await replay(w, captured)).status).toBe(200); // nothing was revoked by the refused attempts
+  });
+
+  it("fails closed when the revocation store cannot be read", async () => {
+    const w = world();
+    const a = new Device(w);
+    await a.activate();
+    const orig = w.customers.get.bind(w.customers);
+    w.customers.get = (async (k: string) => {
+      if (k.startsWith("revoked/")) throw new Error("blobs down");
+      return orig(k);
+    }) as typeof w.customers.get;
+    expect((await a.session()).status).toBe(500);
   });
 });

@@ -25,6 +25,7 @@ import {
   type AccessKind,
 } from "@/lib/passport-api";
 import { downloadBlob } from "@/passport/keepsake/download";
+import { SettingGroup, SettingRow } from "./SettingRow";
 
 /** Gumroad's own page for finding a download or license key again. Our site never emails, stores or resends a code. */
 export const LICENSE_LOOKUP_URL = "https://gumroad.com/license-key-lookup";
@@ -56,7 +57,7 @@ const NEEDS_CODE_HELP: readonly AccessFailure[] = ["invalid_format", "invalid_co
 /** Where to find a lost code. Points to the checkout provider's own lookup and the receipt email; promises no resend from us. */
 export function LostCodeHelp() {
   return (
-    <div className="pa-fine" data-testid="lost-code-help">
+    <div className="ed-meta" data-testid="lost-code-help">
       <p>
         <strong>Can't find your code?</strong> It is the license key in the receipt email from our
         checkout provider (Gumroad), so search your inbox and spam folder for that receipt. You can
@@ -141,7 +142,7 @@ export function AccessForm({
           )}
           <p className="pa-fine">
             {restoring
-              ? "Restore access: enter the code from your purchase email to use the full Passport on this device. No second purchase needed."
+              ? "Enter the code from your purchase email to get back into your Passport on this device. No second purchase needed, and the progress saved to your account comes back with it."
               : "Enter the code from your purchase email to unlock the full Passport on this device."}
           </p>
           <label className="pa-field">
@@ -198,13 +199,21 @@ export function AccessForm({
       )}
       {restoring && !done && (
         <p className="pa-fine">
-          Restore access signs this device in with your code. Restore data, bringing back the saved
-          progress that was synced to your account, happens as part of it.
+          That is all you need: signing in also brings back the progress saved to your account.
+          Restore data is a different thing. It imports a backup file you downloaded earlier, and is
+          only needed if you saved one.
         </p>
       )}
     </form>
   );
 }
+
+/** Shown to the customer when the server could not record the sign-out. The device itself is already signed out. */
+export const SIGNOUT_FAILED_TEXT = "We couldn't fully sign you out on the server. Try again.";
+export const SIGNED_OUT_TEXT =
+  "Signed out of this device. Your progress is still here. Sign back in anytime with your purchase code via Restore access.";
+export const CLEARED_TEXT =
+  "Signed out and cleared this device. Nothing from this account is left in this browser.";
 
 /** Shown on My Passport only when a signed-in session exists. Quietly absent for the free passport. */
 export function AccountPanel() {
@@ -214,20 +223,40 @@ export function AccountPanel() {
   const [askSignOut, setAskSignOut] = useState(false);
   const [askClear, setAskClear] = useState(false);
   const [outMsg, setOutMsg] = useState("");
-  if (!ent.signedIn && !outMsg) return null;
+  /** Set when the server could not record the sign-out: the token to retry with, and what to say once it works. */
+  const [failed, setFailed] = useState<{ csrf: string; done: string } | null>(null);
+  const [retrying, setRetrying] = useState(false);
+  if (!ent.signedIn && !outMsg && !failed) return null;
   if (!ent.signedIn)
     return (
-      <section className="pa-panel" aria-labelledby="acct-h">
-        <h2 id="acct-h" className="pa-h">
-          Full Passport account
-        </h2>
-        <p role="status">{outMsg}</p>
-        <p className="pa-row">
-          <AppLink to="/restore-access" className="pp-btn pp-btn-secondary">
-            Restore access
-          </AppLink>
-        </p>
-      </section>
+      <SettingGroup title="Full Passport account" labelId="acct-h">
+        {failed ? (
+          <SettingRow title={SIGNOUT_FAILED_TEXT} note="You are signed out on this device.">
+            <button
+              type="button"
+              className="pp-btn pp-btn-secondary"
+              disabled={retrying}
+              onClick={async () => {
+                setRetrying(true);
+                const ok = await signOutRequest(failed.csrf);
+                setRetrying(false);
+                if (ok) {
+                  setOutMsg(failed.done);
+                  setFailed(null);
+                }
+              }}
+            >
+              {retrying ? "Trying…" : "Retry"}
+            </button>
+          </SettingRow>
+        ) : (
+          <SettingRow title={outMsg}>
+            <AppLink to="/restore-access" className="pp-btn pp-btn-secondary">
+              Restore access
+            </AppLink>
+          </SettingRow>
+        )}
+      </SettingGroup>
     );
   /** Calls the API; if the token went stale, fetches a fresh one and tries once more. */
   async function withCsrf<T>(run: (csrf: string) => Promise<T | null | false>): Promise<T | null> {
@@ -237,18 +266,26 @@ export function AccountPanel() {
     if (!csrf || csrf === ent.csrf) return null;
     return (await run(csrf)) || null;
   }
+  /** Asks the server to end this device's session; a stale CSRF token gets one fresh-token retry. */
+  async function endServerSession() {
+    const first = ent.csrf;
+    let ok = await signOutRequest(first);
+    if (!ok) {
+      const csrf = await refreshCsrf();
+      if (csrf) ok = await signOutRequest(csrf);
+    }
+    return { ok, csrf: first };
+  }
   return (
-    <section className="pa-panel" aria-labelledby="acct-h">
-      <h2 id="acct-h" className="pa-h">
-        Full Passport account
-      </h2>
-      <p className="pa-fine">
-        Access status: {ent.status === "entitled" ? "active" : "not active"}. This copy is separate
-        from the one stored in this browser. This device stays signed in for {SESSION_LENGTH_TEXT},
-        or until you sign out of it. To use the Passport on another device, open Restore access
-        there with your purchase code.
-      </p>
-      <div className="pa-row">
+    <SettingGroup title="Full Passport account" labelId="acct-h">
+      <SettingRow
+        title={`Access: ${ent.status === "entitled" ? "active" : "not active"}`}
+        note={`This device stays signed in for ${SESSION_LENGTH_TEXT}, or until you sign out of it. To use the Passport on another device, open Restore access there with your purchase code.`}
+      />
+      <SettingRow
+        title="Download account data"
+        note="A file with the progress kept in your account. It is separate from the copy saved in this browser."
+      >
         <button
           type="button"
           className="pp-btn pp-btn-secondary"
@@ -267,15 +304,110 @@ export function AccountPanel() {
         >
           Download account data
         </button>
+      </SettingRow>
+      <SettingRow
+        title="Sign out of this device"
+        note="Signing out ends this device's session; other devices you've signed in on stay signed in."
+      >
+        {!askSignOut ? (
+          <button type="button" className="pp-btn pp-btn-ghost" onClick={() => setAskSignOut(true)}>
+            Sign out of this device
+          </button>
+        ) : (
+          <>
+            <p className="ed-meta" id="signout-note">
+              Your progress stays on this device. This hides the premium adventures here until you
+              sign in again. Sign back in anytime with your purchase code via Restore access.
+            </p>
+            <div className="pa-row">
+              <button
+                type="button"
+                className="pp-btn pp-btn-secondary"
+                aria-describedby="signout-note"
+                onClick={async () => {
+                  // The device signs out locally whatever the server answers; if it could not record the
+                  // sign-out we say so and offer Retry.
+                  const { ok, csrf } = await endServerSession();
+                  setAskSignOut(false);
+                  clearEntitlement(); // flag, in-memory premium library and sync all reset; local progress untouched
+                  if (ok) setOutMsg(SIGNED_OUT_TEXT);
+                  else setFailed({ csrf, done: SIGNED_OUT_TEXT });
+                }}
+              >
+                Yes, sign out of this device
+              </button>
+              <button
+                type="button"
+                className="pp-btn pp-btn-ghost"
+                onClick={() => setAskSignOut(false)}
+              >
+                Stay signed in
+              </button>
+            </div>
+          </>
+        )}
+      </SettingRow>
+      <SettingRow
+        title="Sign out and clear this device"
+        note="For shared or borrowed devices. Signs out and removes your saved progress from this browser."
+      >
+        {!askClear ? (
+          <button type="button" className="pp-btn pp-btn-ghost" onClick={() => setAskClear(true)}>
+            Sign out and clear this device
+          </button>
+        ) : (
+          <>
+            <p className="ed-meta" id="clear-note">
+              This signs this device out and removes from this browser your dog's names and profile,
+              saved adventures, lists and completed adventures, memories, planned adventures,
+              packing lists, the progress stamps and the notification subscription. It cannot be
+              undone on this device. Your account copy is not deleted (use "Delete account copy" for
+              that), and other devices stay signed in. Restore access with your purchase code and
+              your synced progress comes back. Photos and keepsake files you downloaded are not part
+              of this, and are not stored by us.
+            </p>
+            <div className="pa-row">
+              <button
+                type="button"
+                className="pp-btn pp-btn-secondary pv12-danger-btn"
+                aria-describedby="clear-note"
+                onClick={async () => {
+                  await removePushOnThisDevice(); // needs the session, so it goes first
+                  const { ok, csrf } = await endServerSession();
+                  setAskClear(false);
+                  stopSync();
+                  clearEntitlement();
+                  await clearThisDevice();
+                  if (ok) setOutMsg(CLEARED_TEXT);
+                  else setFailed({ csrf, done: CLEARED_TEXT });
+                }}
+              >
+                Yes, sign out and clear this device
+              </button>
+              <button
+                type="button"
+                className="pp-btn pp-btn-ghost"
+                onClick={() => setAskClear(false)}
+              >
+                Cancel
+              </button>
+            </div>
+          </>
+        )}
+      </SettingRow>
+      <SettingRow
+        title="Delete account copy"
+        note="Deletes the progress we keep in your account and signs this device out. Progress on this device stays, and your purchase is not affected."
+      >
         {!askDelete ? (
           <button type="button" className="pp-btn pp-btn-ghost" onClick={() => setAskDelete(true)}>
             Delete account copy
           </button>
         ) : (
-          <>
+          <div className="pa-row">
             <button
               type="button"
-              className="pp-btn pp-btn-primary"
+              className="pp-btn pp-btn-secondary pv12-danger-btn"
               onClick={async () => {
                 const ok = await withCsrf(deleteAccount);
                 setAskDelete(false);
@@ -289,111 +421,20 @@ export function AccountPanel() {
             </button>
             <button
               type="button"
-              className="pp-btn pp-btn-secondary"
+              className="pp-btn pp-btn-ghost"
               onClick={() => setAskDelete(false)}
             >
               Keep it
             </button>
-          </>
+          </div>
         )}
-      </div>
-      <div className="pa-row">
-        {!askSignOut ? (
-          <button type="button" className="pp-btn pp-btn-ghost" onClick={() => setAskSignOut(true)}>
-            Sign out of this device
-          </button>
-        ) : (
-          <>
-            <p className="pa-fine" id="signout-note">
-              Your progress stays on this device. This only signs this device out of the full
-              Passport and hides the premium adventures here; it does not sign out other devices.
-              Sign back in anytime with your purchase code via Restore access.
-            </p>
-            <button
-              type="button"
-              className="pp-btn pp-btn-primary"
-              aria-describedby="signout-note"
-              onClick={async () => {
-                // Best effort: the server clears the cookie; the device signs out locally whatever the answer.
-                // A stale CSRF token gets one fresh-token retry.
-                let ok = await signOutRequest(ent.csrf);
-                if (!ok) {
-                  const csrf = await refreshCsrf();
-                  if (csrf) ok = await signOutRequest(csrf);
-                }
-                setAskSignOut(false);
-                clearEntitlement(); // flag, in-memory premium library and sync all reset; local progress untouched
-                setOutMsg(
-                  ok
-                    ? "Signed out of this device. Your progress is still here. Sign back in anytime with your purchase code via Restore access."
-                    : "Signed out on this device. We couldn't reach the site to clear the sign-in cookie, so it may still be valid until it expires. Your progress is still here.",
-                );
-              }}
-            >
-              Yes, sign out of this device
-            </button>
-            <button
-              type="button"
-              className="pp-btn pp-btn-secondary"
-              onClick={() => setAskSignOut(false)}
-            >
-              Stay signed in
-            </button>
-          </>
-        )}
-      </div>
-      <div className="pa-row">
-        {!askClear ? (
-          <button type="button" className="pp-btn pp-btn-ghost" onClick={() => setAskClear(true)}>
-            Sign out and clear this device
-          </button>
-        ) : (
-          <>
-            <p className="pa-fine" id="clear-note">
-              Use this on a shared or borrowed device. It signs this device out and removes from
-              this browser your dog's names and profile, saved adventures, lists and completed
-              adventures, memories, planned adventures, packing lists, the progress stamps and the
-              notification subscription. It cannot be undone on this device. Your account copy on
-              our server is not deleted (use "Delete account copy" for that), and other devices are
-              not signed out. You can restore access with your purchase code and your synced
-              progress comes back.
-            </p>
-            <button
-              type="button"
-              className="pp-btn pp-btn-primary"
-              aria-describedby="clear-note"
-              onClick={async () => {
-                await removePushOnThisDevice(); // needs the session, so it goes first
-                let ok = await signOutRequest(ent.csrf);
-                if (!ok) {
-                  const csrf = await refreshCsrf();
-                  if (csrf) ok = await signOutRequest(csrf);
-                }
-                setAskClear(false);
-                stopSync();
-                clearEntitlement();
-                await clearThisDevice();
-                setOutMsg(
-                  ok
-                    ? "Signed out and cleared this device. Nothing from this account is left in this browser."
-                    : "Cleared this device. We couldn't reach the site to clear the sign-in cookie, so it may still be valid until it expires. Nothing from this account is left in this browser's storage.",
-                );
-              }}
-            >
-              Yes, sign out and clear this device
-            </button>
-            <button
-              type="button"
-              className="pp-btn pp-btn-secondary"
-              onClick={() => setAskClear(false)}
-            >
-              Cancel
-            </button>
-          </>
-        )}
-      </div>
-      {msg && <p role="status">{msg}</p>}
-    </section>
+      </SettingRow>
+      {msg && (
+        <p role="status" className="ed-meta">
+          {msg}
+        </p>
+      )}
+    </SettingGroup>
   );
 }
 

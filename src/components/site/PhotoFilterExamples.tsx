@@ -1,5 +1,5 @@
 // Finished keepsake examples, drawn by the real keepsake renderer from real CC0 dog photographs (credits in
-// docs/IMAGE-CREDITS.md). Each item shows "Your photo" next to "Your little keepsake" in fixed-ratio boxes, so nothing
+// docs/IMAGE-CREDITS.md). Each item shows "Your photo" next to "Your keepsake" in fixed-ratio boxes, so nothing
 // jumps while images load. Examples, not customer stories. Renders nothing while the list is empty.
 import "@/design/examples.css";
 
@@ -18,7 +18,7 @@ export type ExampleImage = {
 };
 
 export const BEFORE_LABEL = "Your photo";
-export const AFTER_LABEL = "Your little keepsake";
+export const AFTER_LABEL = "Your keepsake";
 
 export function PhotoFilterExamples({
   images,

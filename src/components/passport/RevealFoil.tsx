@@ -34,12 +34,12 @@ export function RevealFoil({
     cv.height = h * dpr;
     c.scale(dpr, dpr);
     const g = c.createLinearGradient(0, 0, w, h);
-    g.addColorStop(0, "#f7e38a");
-    g.addColorStop(0.55, "#f5b8c0");
-    g.addColorStop(1, "#bfdcf2");
+    g.addColorStop(0, "#efd88a");
+    g.addColorStop(0.55, "#ebb3b9");
+    g.addColorStop(1, "#e8c9b8");
     c.fillStyle = g;
     c.fillRect(0, 0, w, h);
-    c.fillStyle = "rgba(255,255,255,0.75)";
+    c.fillStyle = "rgba(255,255,255,0.45)";
     for (let i = 0; i < 26; i++) {
       c.beginPath();
       c.arc(((i * 53) % 97) * (w / 97), ((i * 37) % 89) * (h / 89), 2, 0, 6.3);

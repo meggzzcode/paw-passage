@@ -130,7 +130,7 @@ export function FilterPanel({
 
       <button
         type="button"
-        className="pp-btn pp-btn-secondary"
+        className="ed-btn ed-btn-quiet"
         aria-expanded={more}
         aria-controls={moreId}
         onClick={() => setMore((v) => !v)}
@@ -224,7 +224,7 @@ export function FilterPanel({
       <div className="pa-row">
         <button
           type="button"
-          className="pp-btn pp-btn-ghost"
+          className="ed-btn ed-btn-quiet"
           disabled={active.length === 0}
           onClick={() => {
             onChange({});
@@ -234,7 +234,7 @@ export function FilterPanel({
           Reset filters
         </button>
         {onSaveSmart && active.length > 0 && !naming && (
-          <button type="button" className="pp-btn pp-btn-secondary" onClick={() => setNaming(true)}>
+          <button type="button" className="ed-btn ed-btn-secondary" onClick={() => setNaming(true)}>
             Save these filters as a smart collection
           </button>
         )}
@@ -262,10 +262,10 @@ export function FilterPanel({
               onChange={(e) => setName(e.target.value)}
             />
           </label>
-          <button type="submit" className="pp-btn pp-btn-primary" disabled={!name.trim()}>
+          <button type="submit" className="ed-btn ed-btn-primary" disabled={!name.trim()}>
             Save collection
           </button>
-          <button type="button" className="pp-btn pp-btn-ghost" onClick={() => setNaming(false)}>
+          <button type="button" className="ed-btn ed-btn-quiet" onClick={() => setNaming(false)}>
             Cancel
           </button>
         </form>

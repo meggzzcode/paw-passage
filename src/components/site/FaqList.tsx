@@ -18,9 +18,9 @@ const EXTERNAL: Record<string, { href: string; label: string }> = {
 
 export function FaqList({ items = FAQS }: { items?: readonly Faq[] }) {
   return (
-    <div className="pp-faq">
+    <div className="pp-faq pg-faq">
       {items.map((f) => (
-        <details key={f.id} id={f.id}>
+        <details key={f.id} id={f.id} className="ed-disclosure">
           <summary>{f.q}</summary>
           <p>{f.a}</p>
           {LINKS[f.id] && (

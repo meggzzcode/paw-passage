@@ -7,12 +7,13 @@ import { describeFilters, pickSurprise } from "@/passport/engine";
 import {
   addToCustomCollection,
   deleteCustomCollection,
+  getSave,
   removeFromCustomCollection,
   renameCustomCollection,
   reorderCustomCollection,
   updateSmartFilters,
 } from "@/passport/local-store";
-import { collectionProgress, listCollections, members } from "@/passport/progress";
+import { MAX_NAME_CHARS, collectionProgress, listCollections, members } from "@/passport/progress";
 import type { CustomCollection, SessionFilters } from "@/passport/profile";
 import { usePassport } from "@/passport/usePassport";
 import { AppLink } from "@/components/shell/AppLink";
@@ -33,8 +34,6 @@ import {
   timeText,
   useLibrary,
 } from "./collections-shared";
-
-const MAX_NAME = 60;
 
 function Rename({ c, notify }: { c: CustomCollection; notify: (m: string) => void }) {
   const [open, setOpen] = useState(false);
@@ -64,12 +63,17 @@ function Rename({ c, notify }: { c: CustomCollection; notify: (m: string) => voi
           className="co-inline"
           onSubmit={(e) => {
             e.preventDefault();
-            const n = name.trim().slice(0, MAX_NAME);
+            const n = name.trim().slice(0, MAX_NAME_CHARS);
             if (!n) {
               setErr("A list needs a name.");
               return;
             }
             renameCustomCollection(c.id, n);
+            const stored = listCollections(getSave()).find((x) => x.id === c.id);
+            if (stored?.name !== n) {
+              setErr("We couldn't save that name on this device. Try again.");
+              return;
+            }
             setName(n);
             setErr("");
             setOpen(false);
@@ -80,7 +84,7 @@ function Rename({ c, notify }: { c: CustomCollection; notify: (m: string) => voi
             <span>List name</span>
             <input
               value={name}
-              maxLength={MAX_NAME}
+              maxLength={MAX_NAME_CHARS}
               onChange={(e) => {
                 setName(e.target.value);
                 setErr("");

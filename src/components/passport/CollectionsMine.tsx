@@ -3,7 +3,12 @@
 import { useId, useState } from "react";
 import { ChevronDown, ChevronRight, ChevronUp, Plus } from "lucide-react";
 import { describeFilters } from "@/passport/engine";
-import { listCollections, collectionProgress } from "@/passport/progress";
+import {
+  MAX_ITEMS,
+  MAX_NAME_CHARS,
+  listCollections,
+  collectionProgress,
+} from "@/passport/progress";
 import { usePassport } from "@/passport/usePassport";
 import { AppLink } from "@/components/shell/AppLink";
 import { MineInvite } from "@/components/collections/Invites";
@@ -14,12 +19,12 @@ import {
   listStatusText,
   memberIdsOf,
   plural,
+  sameIdeaName,
   useAccessLibrary,
   useCreateAndOpen,
   useLibrary,
 } from "./collections-shared";
 
-const MAX_NAME = 60;
 const CANT_CREATE =
   "We couldn't save that list on this device. Try again, or delete a list you no longer use.";
 
@@ -44,7 +49,7 @@ function NameForm({
       className="lst-create"
       onSubmit={(e) => {
         e.preventDefault();
-        const n = name.trim().slice(0, MAX_NAME);
+        const n = name.trim().slice(0, MAX_NAME_CHARS);
         if (!n) {
           setMsg("Give your list a name first.");
           return;
@@ -58,7 +63,7 @@ function NameForm({
         <input
           id={id}
           value={name}
-          maxLength={MAX_NAME}
+          maxLength={MAX_NAME_CHARS}
           onChange={(e) => {
             setName(e.target.value);
             setMsg("");
@@ -173,7 +178,7 @@ function MyCollectionsFull() {
         </p>
         <ul className="lst-ideas">
           {ideas.map((idea) => {
-            const existing = cols.find((c) => c.name === idea.name);
+            const existing = cols.find((c) => sameIdeaName(idea.name, c.name));
             const count = ideaMemberIds(idea, lib, save).length;
             return (
               <li key={idea.name} className="lst-idea">
@@ -211,7 +216,7 @@ function MyCollectionsFull() {
                             ids: ideaMemberIds(idea, lib, save),
                           },
                           (nm) =>
-                            `Added “${nm}” to My lists, with ${plural(count, "adventure", "adventures")} ready for you.`,
+                            `Added “${nm}” to My lists, with ${plural(Math.min(count, MAX_ITEMS), "adventure", "adventures")} ready for you.`,
                         );
                         if (!ok) setMsg(CANT_CREATE);
                       }}

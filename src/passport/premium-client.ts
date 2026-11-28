@@ -95,6 +95,11 @@ export function subscribeLapsed(fn: () => void): () => void {
   return () => lapsedListeners.delete(fn);
 }
 
+/** The visitor chose "Not now" on the expired-sign-in notice, or wiped this device's data: stop showing it. */
+export function dismissLapsedNotice(): void {
+  setLapsed(false);
+}
+
 // ------------------------------------------------------------ validation
 
 /** Keeps only adventures that pass the schema and name known collections and stamps. Never throws. */
@@ -189,7 +194,8 @@ export function refreshEntitlement(opts: { force?: boolean; probe?: boolean } = 
     .then((r) => {
       lastCheckAt = Date.now();
       if (r.kind === "free") {
-        if (hasAccountFlag()) setLapsed(true); // this device was signed in before: say so, calmly, instead of showing the sales home
+        // Not right after a fresh activation (force): that is a blocked cookie, not an expiry.
+        if (hasAccountFlag() && !opts.force) setLapsed(true); // this device was signed in before: say so, calmly, instead of showing the sales home
         setAccountFlag(false);
         set(FREE);
       } else if (r.kind === "revoked") {

@@ -89,7 +89,6 @@ function AccountMenu() {
         type="button"
         className="pp-navlink pp-more-btn"
         aria-expanded={open}
-        aria-haspopup="true"
         aria-controls="account-nav"
         onClick={() => setOpen((v) => !v)}
       >

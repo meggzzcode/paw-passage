@@ -59,7 +59,7 @@ export function SavedPublic() {
   return (
     <section aria-labelledby="sv-h" className="co-stack">
       <h2 id="sv-h" className="pa-h">
-        Saved
+        Saved adventures
       </h2>
       {own.length > 0 && (
         <ul className="co-list" aria-label="Your first adventure">

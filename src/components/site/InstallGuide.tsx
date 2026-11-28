@@ -30,7 +30,7 @@ export function InstallGuide() {
       <p className="pa-fine" id="ins-free-note">
         Your first adventure and your progress are saved on this device only, with no account. A
         home-screen app keeps its own separate storage, so progress made in the browser will not
-        appear in it, and clearing site data removes it. Exporting a backup from My Passport is
+        appear in it, and clearing site data removes it. Backing up your data from My Passport is
         optional. Paid Passport owners can restore access with their purchase code.
       </p>
 

@@ -44,6 +44,7 @@ describe("access forms", () => {
     expect(String(url)).not.toContain(CODE);
     expect(JSON.parse(init.body).code).toBe(CODE);
     expect(screen.queryByLabelText("Purchase code")).toBeNull(); // the form is gone after success
+    expect(document.body.innerHTML).not.toContain(CODE); // and the code is nowhere on the page
     expect(JSON.stringify(window.localStorage)).not.toContain(CODE);
   });
 

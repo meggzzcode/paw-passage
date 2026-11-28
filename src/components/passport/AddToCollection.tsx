@@ -1,7 +1,12 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Check, ChevronDown, ChevronRight, ChevronUp, Plus } from "lucide-react";
-import { addToCustomCollection, getSave, newCollection } from "@/passport/local-store";
-import { listCollections, newCollectionId } from "@/passport/progress";
+import {
+  addToCustomCollection,
+  getSave,
+  getSaveState,
+  newCollection,
+} from "@/passport/local-store";
+import { MAX_NAME_CHARS, listCollections, newCollectionId } from "@/passport/progress";
 import { usePassport } from "@/passport/usePassport";
 import { AppLink } from "@/components/shell/AppLink";
 import "@/design/lists.css";
@@ -16,15 +21,20 @@ export function AddToCollection({ adventureId, title }: { adventureId: string; t
   const [name, setName] = useState("");
   const [note, setNote] = useState<{ text: string; id: string } | null>(null);
   const panel = useId();
+  const noteLink = useRef<HTMLAnchorElement>(null);
+  // The button that was just pressed disappears; keep keyboard focus on the confirmation's "Open list" link.
+  useEffect(() => {
+    if (note?.id) noteLink.current?.focus();
+  }, [note]);
   const mine = listCollections(save);
   const lists = mine.filter((c) => c.kind === "handpicked");
 
   function create() {
-    const clean = name.trim().slice(0, 60);
+    const clean = name.trim().slice(0, MAX_NAME_CHARS);
     if (!clean) return;
     const id = newCollectionId();
     newCollection({ id, kind: "handpicked", name: clean, ids: [adventureId] });
-    const made = listCollections(getSave()).some((c) => c.id === id);
+    const made = getSaveState() === "saved" && listCollections(getSave()).some((c) => c.id === id);
     setNote(
       made
         ? { text: `Added to your new list “${clean}”.`, id }
@@ -106,7 +116,7 @@ export function AddToCollection({ adventureId, title }: { adventureId: string; t
               <span>Or start a new list</span>
               <input
                 value={name}
-                maxLength={60}
+                maxLength={MAX_NAME_CHARS}
                 autoComplete="off"
                 placeholder="List name"
                 onChange={(e) => setName(e.target.value)}
@@ -121,7 +131,7 @@ export function AddToCollection({ adventureId, title }: { adventureId: string; t
             {note?.id && (
               <>
                 {" "}
-                <AppLink to={`/collections/mine/${note.id}`} className="pa-linkbtn">
+                <AppLink ref={noteLink} to={`/collections/mine/${note.id}`} className="pa-linkbtn">
                   Open list
                   <ChevronRight size={16} aria-hidden="true" />
                 </AppLink>

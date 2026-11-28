@@ -68,10 +68,15 @@ const ROWS: readonly { id: string; label: string; free: Cell; full: Cell }[] = [
 
 function Mark({ cell }: { cell: Cell }) {
   const Icon = cell.yes ? Check : Minus;
+  // The icon is decorative, so say in words whether it is part of this plan (skipped when the text already says so).
+  const said = /^(not )?included/i.test(cell.text);
   return (
     <span className="ct-cell">
       <Icon className="ct-ico" size={18} aria-hidden="true" />
-      <span>{cell.text}</span>
+      <span>
+        {!said && <span className="sr-only">{cell.yes ? "Included: " : "Not included: "}</span>}
+        {cell.text}
+      </span>
     </span>
   );
 }

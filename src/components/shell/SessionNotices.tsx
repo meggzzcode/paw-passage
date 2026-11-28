@@ -1,7 +1,7 @@
 import { useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { AlertTriangle, KeyRound } from "lucide-react";
-import { hasLapsedSession, subscribeLapsed } from "@/passport/premium-client";
+import { dismissLapsedNotice, hasLapsedSession, subscribeLapsed } from "@/passport/premium-client";
 import { useEntitlement } from "@/passport/useEntitlement";
 import { useOwnerConflict } from "@/passport/useSync";
 import { AppLink } from "./AppLink";
@@ -39,6 +39,9 @@ export function SessionNotices() {
             <AppLink to="/restore-access" className="pp-btn pp-btn-primary">
               Restore access
             </AppLink>
+            <button type="button" className="pp-btn pp-btn-secondary" onClick={dismissLapsedNotice}>
+              Not now
+            </button>
           </div>
         </Container>
       </div>

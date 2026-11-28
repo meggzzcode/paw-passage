@@ -14,7 +14,7 @@ import { isRevealed, savedStarter } from "@/passport/starter";
 import { usePassport } from "@/passport/usePassport";
 import { useEntitlement } from "@/passport/useEntitlement";
 import { eligibility, smartMembers, type Ctx, type History } from "@/passport/engine";
-import { getSave, newCollection } from "@/passport/local-store";
+import { getSave, getSaveState, newCollection } from "@/passport/local-store";
 import { listCollections, members, newCollectionId, type Save } from "@/passport/progress";
 import type { CustomCollection, SessionFilters } from "@/passport/profile";
 import type { Adventure } from "@/passport/schema";
@@ -246,6 +246,13 @@ export function listIdeas(dogName: string | undefined): ListIdea[] {
   }));
 }
 
+// Ideas that were renamed: a list saved under the old name is still that idea (keeps its description, no duplicate offered).
+const LEGACY_IDEA_NAMES: Record<string, string> = {
+  "Our Weekend Bucket List": "New Weekend Adventures",
+};
+export const sameIdeaName = (ideaName: string, listName: string): boolean =>
+  ideaName === listName || LEGACY_IDEA_NAMES[listName] === ideaName;
+
 /** The matching adventures for an idea, for this dog, right now (hard eligibility is applied by smartMembers). */
 export function ideaMemberIds(idea: ListIdea, lib: Lib, save: Save): string[] {
   return smartMembers(
@@ -273,7 +280,8 @@ export function useCreateAndOpen() {
   return (c: Parameters<typeof newCollection>[0], message: (name: string) => string): boolean => {
     const id = newCollectionId();
     newCollection({ ...c, id } as Parameters<typeof newCollection>[0]);
-    const made = listCollections(getSave()).some((x) => x.id === id);
+    // Only call it saved when the browser really kept it (not just held in memory for this tab).
+    const made = getSaveState() === "saved" && listCollections(getSave()).some((x) => x.id === id);
     if (!made) return false;
     setListFlash(id, message(c.name));
     void navigate({ to: "/collections/mine/$id", params: { id } } as never);
@@ -298,6 +306,6 @@ export function Notice({ children }: { children: ReactNode }) {
 /** One plain sentence about what a list is: its ready-made description, or how it fills. */
 export function listDescription(c: CustomCollection, dogName: string | undefined): string {
   if (c.kind === "smart") return "Fills itself with every adventure that fits your filters.";
-  const idea = listIdeas(dogName).find((i) => i.name === c.name);
+  const idea = listIdeas(dogName).find((i) => sameIdeaName(i.name, c.name));
   return idea ? idea.description : "Adventures you chose yourself.";
 }

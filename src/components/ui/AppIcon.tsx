@@ -33,7 +33,7 @@ import {
   CircleQuestionMark,
   Ban,
   Sprout,
-  Gem,
+  Gamepad2,
   Luggage,
   ScanSearch,
   CircleSlash,
@@ -43,7 +43,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-const APP_ICONS: Record<string, LucideIcon> = {
+export const APP_ICONS: Record<string, LucideIcon> = {
   home: House,
   outdoors: TreePine,
   hike: Mountain,
@@ -54,7 +54,7 @@ const APP_ICONS: Record<string, LucideIcon> = {
   treat: Bone,
   puzzle: Puzzle,
   quiet: VolumeOff,
-  play: Gem,
+  play: Gamepad2,
   puppy: Dog,
   adult: Dog,
   senior: HeartHandshake,

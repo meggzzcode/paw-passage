@@ -64,8 +64,8 @@ export function LostCodeHelp() {
         <a href={LICENSE_LOOKUP_URL} target="_blank" rel="noopener noreferrer">
           Gumroad's license key lookup
         </a>{" "}
-        (opens in a new tab), using the email you bought with. We can't see or resend your code
-        ourselves. Keep it somewhere safe, and never send it to anyone by email.
+        (opens in a new tab). We can't see or resend your code ourselves. Keep it somewhere safe,
+        and never send it to anyone by email.
       </p>
     </div>
   );

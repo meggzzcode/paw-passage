@@ -32,6 +32,7 @@ import { SyncStatus } from "@/components/passport/SyncStatus";
 import { isRevealed } from "@/passport/starter";
 import { achievements, listCollections, has, members } from "@/passport/progress";
 import { isSavedMystery } from "@/components/passport/RevealSurface";
+import { dismissLapsedNotice } from "@/passport/premium-client";
 import { clearLocal, exportJson, importJson } from "@/passport/local-store";
 import { downloadBlob } from "@/passport/keepsake/download";
 import { loadMilestoneRenderer } from "@/components/passport/keepsake-loader";
@@ -271,7 +272,7 @@ function PassportPage() {
               </ul>
             ) : (
               <p className="pa-fine">
-                Nothing saved yet. Tap the heart on an adventure to keep it here.
+                Nothing saved yet. Tap Love this on an adventure to keep it here.
               </p>
             )}
             <div className="pv11-links">
@@ -378,6 +379,7 @@ function PassportPage() {
                   className="pp-btn pp-btn-primary"
                   onClick={() => {
                     clearLocal();
+                    dismissLapsedNotice();
                     setAskDelete(false);
                     setMsg("Local progress deleted.");
                   }}

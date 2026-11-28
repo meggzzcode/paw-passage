@@ -43,7 +43,7 @@ import {
 type Opt<T> = { value: T; label: string };
 
 /** Icon keys (see AppIcon) for the answer tiles. aria-hidden: the label alone names the button. */
-const TILE_ICON: Record<string, string> = {
+export const TILE_ICON: Record<string, string> = {
   Puppy: "puppy",
   Adult: "adult",
   Senior: "senior",

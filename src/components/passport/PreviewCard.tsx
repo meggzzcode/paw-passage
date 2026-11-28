@@ -82,7 +82,7 @@ export function PreviewCard({ item }: { item: PreviewItem }) {
         </div>
         {saved && said && (
           <p className="pd-status" role="status">
-            Saved for later. Find it in Collections under Saved.
+            Saved for later. Find it in Collections under Saved adventures.
           </p>
         )}
       </article>

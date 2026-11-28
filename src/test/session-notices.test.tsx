@@ -1,8 +1,10 @@
 import { cleanup, screen } from "@testing-library/react";
+import { fireEvent } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderUi } from "./collections-fixtures";
 import { CONFLICT_NOTICE, EXPIRED_NOTICE, SessionNotices } from "@/components/shell/SessionNotices";
-import { LAPSED_FLAG } from "@/passport/premium-client";
+import { LAPSED_FLAG, clearEntitlement } from "@/passport/premium-client";
+import { getSyncController } from "@/passport/useSync";
 
 const st = vi.hoisted(() => ({ status: "free" as string, conflict: "none" as string }));
 vi.mock("@/passport/useEntitlement", () => ({
@@ -14,7 +16,10 @@ vi.mock("@/passport/useEntitlement", () => ({
     message: null,
   }),
 }));
-vi.mock("@/passport/useSync", () => ({ useOwnerConflict: () => st.conflict }));
+vi.mock("@/passport/useSync", async (orig) => ({
+  ...(await orig<typeof import("@/passport/useSync")>()),
+  useOwnerConflict: () => st.conflict,
+}));
 
 beforeEach(() => {
   st.status = "free";
@@ -32,6 +37,34 @@ describe("session notices", () => {
       "href",
       "/restore-access",
     );
+  });
+
+  it("'Not now' dismisses the expired notice and clears the flag", async () => {
+    window.localStorage.setItem(LAPSED_FLAG, "1");
+    await renderUi(<SessionNotices />);
+    fireEvent.click(screen.getByRole("button", { name: "Not now" }));
+    expect(screen.queryByText(EXPIRED_NOTICE)).toBeNull();
+    expect(window.localStorage.getItem(LAPSED_FLAG)).toBeNull();
+  });
+
+  it("a deliberate sign-out never sets the expired flag; an expiry does", () => {
+    window.localStorage.setItem("pp.acct.v1", "1");
+    clearEntitlement();
+    expect(window.localStorage.getItem(LAPSED_FLAG)).toBeNull();
+    window.localStorage.setItem("pp.acct.v1", "1");
+    clearEntitlement({ expired: true });
+    expect(window.localStorage.getItem(LAPSED_FLAG)).toBe("1");
+  });
+
+  it("a 401 from sync (through the real controller) marks the sign-in as expired", async () => {
+    window.localStorage.setItem("pp.acct.v1", "1");
+    const fetchMock = vi.fn(async () => new Response("{}", { status: 401 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const c = getSyncController();
+    await c.start();
+    await c.flush();
+    vi.unstubAllGlobals();
+    expect(window.localStorage.getItem(LAPSED_FLAG)).toBe("1");
   });
 
   it("a device that never signed in sees no notice", async () => {

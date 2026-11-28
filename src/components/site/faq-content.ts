@@ -125,7 +125,7 @@ const BASE_FAQS: readonly Faq[] = [
     id: "recover",
     group: "buying",
     q: "What if I lose access or switch devices?",
-    a: "Your purchase code is the license key from your receipt email, sent by our checkout provider when you paid. On a new device, use Restore access and enter that code. If you cannot find it, search your inbox for that receipt, or use the checkout provider's license key lookup, which finds your key from the email you bought with. Keep the code somewhere safe, and never send it to anyone by email.",
+    a: "Your purchase code is the license key from your receipt email, sent by our checkout provider when you paid. On a new device, use Restore access and enter that code. If you cannot find it, search your inbox for that receipt, or use the checkout provider's license key lookup, which lets you look up your key. Keep the code somewhere safe, and never send it to anyone by email.",
   },
   {
     id: "promo-code",
@@ -137,7 +137,7 @@ const BASE_FAQS: readonly Faq[] = [
     id: "sync",
     group: "buying",
     q: "Does my progress sync between devices?",
-    a: "With the full Passport, your progress can follow you to your other devices once you restore access there. Free progress is stored on your own device, and you can export a backup file any time.",
+    a: "With the full Passport, your progress can follow you to your other devices once you restore access there. Free progress is stored on your own device, and you can back up your data to a file any time.",
   },
   {
     id: "keepsake-paid",

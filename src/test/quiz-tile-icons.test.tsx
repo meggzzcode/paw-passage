@@ -3,6 +3,9 @@ import { cleanup, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { renderUi } from "./collections-fixtures";
 import { FreeStarter } from "@/components/passport/FreeStarter";
+import { APP_ICONS } from "@/components/ui/AppIcon";
+import { TILE_ICON } from "@/components/passport/IntroQuiz";
+import { PLACE_OPTIONS, PREF_OPTIONS } from "@/passport/context";
 import { _resetForTests } from "@/passport/local-store";
 
 describe("quiz tile icons", () => {
@@ -12,6 +15,16 @@ describe("quiz tile icons", () => {
     _resetForTests();
   });
   afterEach(cleanup);
+
+  it("every icon key used by a tile or chip is a real icon (no silent paw fallback)", () => {
+    const keys = [
+      ...Object.values(TILE_ICON),
+      ...PLACE_OPTIONS.map((o) => o.icon),
+      ...PREF_OPTIONS.map((o) => o.icon),
+    ];
+    expect(keys.length).toBeGreaterThan(20);
+    for (const k of keys) expect(Object.keys(APP_ICONS), k).toContain(k);
+  });
 
   it("every tile with an icon slot holds an svg and no raw icon key text", async () => {
     await renderUi(<FreeStarter />);

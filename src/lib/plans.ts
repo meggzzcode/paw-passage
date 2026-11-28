@@ -44,7 +44,9 @@ export function subscribePlans(fn: () => void): () => void {
   listeners.add(fn);
   return () => listeners.delete(fn);
 }
-export const usePlans = (): Plan[] => useSyncExternalStore(subscribePlans, getPlans, () => []);
+const NO_PLANS: Plan[] = []; // the server snapshot must be a stable reference
+export const usePlans = (): Plan[] =>
+  useSyncExternalStore(subscribePlans, getPlans, () => NO_PLANS);
 export const _resetPlansForTests = () => {
   cache = null;
   try {

@@ -22,6 +22,8 @@ export type EntitlementState = {
 };
 
 export const ACCOUNT_FLAG = "pp.acct.v1";
+/** Set when a remembered sign-in was ended by the server (it expired); cleared by a new activation, a deliberate sign-out or clearing the device. Holds no content. */
+export const LAPSED_FLAG = "pp.acct.lapsed.v1";
 export const REVOKED_MESSAGE =
   "Your full Passport access is no longer active, so premium adventures are hidden. Your progress is still saved and nothing was deleted.";
 export const OFFLINE_MESSAGE = "Having a little trouble opening your Passport. Let's try again.";
@@ -68,6 +70,29 @@ function setAccountFlag(on: boolean) {
   } catch {
     /* blocked storage: the flag lives only for this tab's session */
   }
+}
+
+function setLapsed(on: boolean) {
+  try {
+    if (on) window.localStorage.setItem(LAPSED_FLAG, "1");
+    else window.localStorage.removeItem(LAPSED_FLAG);
+  } catch {
+    /* blocked storage: no notice, nothing else changes */
+  }
+  lapsedListeners.forEach((l) => l());
+}
+const lapsedListeners = new Set<() => void>();
+/** True when this device remembers a purchase sign-in that the server no longer honours (it expired). */
+export function hasLapsedSession(): boolean {
+  try {
+    return window.localStorage.getItem(LAPSED_FLAG) === "1";
+  } catch {
+    return false;
+  }
+}
+export function subscribeLapsed(fn: () => void): () => void {
+  lapsedListeners.add(fn);
+  return () => lapsedListeners.delete(fn);
 }
 
 // ------------------------------------------------------------ validation
@@ -164,6 +189,7 @@ export function refreshEntitlement(opts: { force?: boolean; probe?: boolean } = 
     .then((r) => {
       lastCheckAt = Date.now();
       if (r.kind === "free") {
+        if (hasAccountFlag()) setLapsed(true); // this device was signed in before: say so, calmly, instead of showing the sales home
         setAccountFlag(false);
         set(FREE);
       } else if (r.kind === "revoked") {
@@ -176,6 +202,7 @@ export function refreshEntitlement(opts: { force?: boolean; probe?: boolean } = 
           message: REVOKED_MESSAGE,
         });
       } else if (r.kind === "entitled") {
+        setLapsed(false);
         noteSessionOwner(r.owner); // a different customer than the one this device's local records belong to pauses sync
         set({
           status: "entitled",
@@ -215,12 +242,14 @@ export function startEntitlement(): void {
 
 /** After a successful activate or restore: remember this browser has an account and load everything now. */
 export function entitlementGranted(csrf?: string): Promise<void> {
+  setLapsed(false);
   if (csrf) state = { ...state, csrf };
   return refreshEntitlement({ force: true });
 }
 
 /** The session ended (401) or the account copy was deleted: forget premium and the flag. Local progress is untouched. */
-export function clearEntitlement(): void {
+export function clearEntitlement(opts: { expired?: boolean } = {}): void {
+  setLapsed(!!opts.expired && hasAccountFlag()); // a deliberate sign-out is not an expiry
   setAccountFlag(false);
   resetOwnerConflict();
   set(FREE);

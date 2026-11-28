@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AppLink } from "@/components/shell/AppLink";
 import { Container } from "@/components/shell/Container";
 import { AccessForm, LostCodeHelp } from "@/components/passport/AccessForms";
+import { useEntitlement } from "@/passport/useEntitlement";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/restore-access")({
@@ -12,7 +13,12 @@ export const Route = createFileRoute("/restore-access")({
       path: "/restore-access",
       noindex: true,
     }),
-  component: () => (
+  component: RestoreAccess,
+});
+
+function RestoreAccess() {
+  const ent = useEntitlement();
+  return (
     <Container>
       <div className="pa-page">
         <h1 className="pa-h1">Sign in or activate</h1>
@@ -36,14 +42,16 @@ export const Route = createFileRoute("/restore-access")({
           </AppLink>{" "}
           with the email you bought with (never your code).
         </p>
-        <p className="pa-fine">
-          Haven't bought it? Your first adventure works without any code, and needs no account.{" "}
-          <AppLink to="/unlock" className="pa-linkbtn">
-            See the Passport
-          </AppLink>
-          .
-        </p>
+        {!ent.signedIn && (
+          <p className="pa-fine">
+            Haven't bought it? Your first adventure works without any code, and needs no account.{" "}
+            <AppLink to="/unlock" className="pa-linkbtn">
+              See the Passport
+            </AppLink>
+            .
+          </p>
+        )}
       </div>
     </Container>
-  ),
-});
+  );
+}

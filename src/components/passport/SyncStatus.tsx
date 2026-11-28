@@ -4,7 +4,9 @@ import { useSyncState } from "@/passport/useSync";
 
 export function SyncStatus() {
   const { status, message } = useEntitlement();
-  const { label } = useSyncState();
+  const { label: raw } = useSyncState();
+  // Plain words, not a bare "Saved" that reads like a link or button.
+  const label = raw === "Saved" ? "Saved on this device" : raw;
   const note = status === "revoked" || status === "offline" ? message : null;
   if (!label && !note) return null;
   return (

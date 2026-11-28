@@ -267,7 +267,7 @@ export function ProfileEditor({ part = "all" }: { part?: "quick" | "more" | "all
             onChange={(v) => patch({ personality: v.length ? v : undefined })}
           />
           <MultiChoice
-            legend="Favorite kinds of adventure"
+            legend="Kinds of adventure you love"
             options={ACTIVITY_TYPES.map((v) => ({ value: v, label: ACTIVITY_LABELS[v] }))}
             values={p.favoriteTypes}
             onChange={(v) => patch({ favoriteTypes: v.length ? v : undefined })}

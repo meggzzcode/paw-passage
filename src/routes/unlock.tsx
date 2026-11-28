@@ -249,21 +249,23 @@ function Unlock() {
                 </>
               )}
               <PurchaseStrip />
-              <p className="pa-fine">
-                <a
-                  href={ACTIVATE_HASH}
-                  className="pa-linkbtn inline-flex items-center"
-                  data-testid="have-code-link"
-                  onClick={openCode}
-                >
-                  Already purchased? Activate your code
-                </a>{" "}
-                in the box below, or{" "}
-                <AppLink to="/restore-access" className="pa-linkbtn">
-                  restore access
-                </AppLink>{" "}
-                on a new device.
-              </p>
+              <ul className="ux-access-links" aria-label="Already purchased?">
+                <li>
+                  <a
+                    href={ACTIVATE_HASH}
+                    className="pa-linkbtn"
+                    data-testid="have-code-link"
+                    onClick={openCode}
+                  >
+                    Already purchased? Activate your code
+                  </a>
+                </li>
+                <li>
+                  <AppLink to="/restore-access" className="pa-linkbtn">
+                    Or restore access on a new device
+                  </AppLink>
+                </li>
+              </ul>
               {flags.gifting && link && (
                 <p className="pa-fine">
                   <a

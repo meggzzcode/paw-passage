@@ -1,7 +1,7 @@
 // One of the visitor's lists: rename, add/remove/reorder adventures (a list you build), edit filters (an auto-updating list),
 // reveal a random one, delete. Confirmations appear in one banner at the top of the screen.
 import { useEffect, useId, useRef, useState } from "react";
-import { ChevronDown, ChevronLeft, ChevronUp, Pencil, Plus, Search, Trash2 } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronUp, Pencil, Plus, Trash2 } from "lucide-react";
 import type { Adventure } from "@/passport/schema";
 import { describeFilters, pickSurprise } from "@/passport/engine";
 import {
@@ -358,12 +358,6 @@ function HandpickedMembers({
       {empty ? (
         <div className="pa-card lst-empty">
           <p>This list is empty. Choose a few adventures and they will wait for you here.</p>
-          {!adding && (
-            <button type="button" className="pp-btn pp-btn-primary" onClick={() => setAdding(true)}>
-              <Search size={18} aria-hidden="true" />
-              Find adventures to add
-            </button>
-          )}
         </div>
       ) : (
         <ul className="co-list">

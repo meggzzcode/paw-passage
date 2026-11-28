@@ -19,7 +19,13 @@ function WorldTile({ w, i, stats }: { w: World; i: number; stats: CollectionStat
     <li className={`co-world co-world-${i + 1} co-acc-${w.accent}`}>
       <AppLink to="/collections" search={{ world: w.slug } as never} className="co-world-link">
         <span className="co-world-img" aria-hidden="true">
-          <img src={w.image} alt="" loading="lazy" decoding="async" />
+          <img
+            src={w.image}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            style={{ objectPosition: w.imagePosition }}
+          />
         </span>
         <span className="co-world-body">
           <span className="co-world-title">{w.title}</span>

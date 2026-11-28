@@ -52,25 +52,30 @@ export type AccountItem = {
   label: string;
   note: string;
   danger?: boolean;
+  /** Which icon the menu row shows (see AccountIcon in SiteHeader). */
+  icon: "restore" | "signout" | "clear";
 };
 /** Paying customers: the account menu. The sign-out actions ask for confirmation on the account panel of My Passport. */
 export const accountMenu: readonly AccountItem[] = [
   {
     to: "/restore-access",
     label: "Restore access on another device",
-    note: "Use your purchase code on a new phone or computer. Nothing changes here.",
+    icon: "restore",
+    note: "Use your purchase code on a new phone or computer. This device stays signed in.",
   },
   {
     to: "/passport",
     hash: "acct-h",
     label: "Sign out of this device",
-    note: "Hides the full Passport on this device only. Your progress stays here.",
+    icon: "signout",
+    note: "Hides the full Passport on this device only. Your progress stays. You will be asked to confirm.",
   },
   {
     to: "/passport",
     hash: "acct-h",
     label: "Sign out and clear this device",
+    icon: "clear",
     danger: true,
-    note: "For shared devices. Also removes your saved progress from this browser.",
+    note: "For shared devices. Also removes your saved progress from this browser. You will be asked to confirm.",
   },
 ];

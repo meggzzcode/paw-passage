@@ -32,7 +32,7 @@ export function WorldPage({ w }: { w: World }) {
       <BackToDirectory />
       <header className={`co-hero co-acc-${w.accent}`}>
         <span className="co-hero-img" aria-hidden="true">
-          <img src={w.image} alt="" decoding="async" />
+          <img src={w.image} alt="" decoding="async" style={{ objectPosition: w.imagePosition }} />
         </span>
         <div className="co-hero-body">
           <p className="pa-kicker">World</p>
@@ -44,17 +44,27 @@ export function WorldPage({ w }: { w: World }) {
           </p>
         </div>
       </header>
-      <ul className="co-clist">
+      <h2 className="pa-h" id="co-wl-h">
+        Collections in this world
+      </h2>
+      <ul className="co-clist" aria-labelledby="co-wl-h">
         {list.map((c) => (
-          <CollectionRow key={c.slug} c={c} stats={stats} dogName={dogName} thumb={false} />
+          <CollectionRow
+            key={c.slug}
+            c={c}
+            stats={stats}
+            dogName={dogName}
+            thumb={false}
+            level={3}
+          />
         ))}
       </ul>
       {!stats.unlocked && (
         <aside className="pa-panel co-invite" aria-labelledby="co-wi-h">
           <p className="pa-kicker">Full Passport</p>
-          <h3 className="pa-h" id="co-wi-h">
+          <h2 className="pa-h" id="co-wi-h">
             Selected previews, and one adventure free
-          </h3>
+          </h2>
           <p>
             Each collection shows a few selected previews. The full instructions are part of the
             Passport. Your first adventure is free: answer a few questions and we will pick one for

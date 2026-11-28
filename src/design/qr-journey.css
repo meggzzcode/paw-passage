@@ -433,6 +433,12 @@
   min-height: 2.75rem;
   width: 100%;
 }
+/* Narrow phones: one column so "Saved for later" never wraps to three lines. */
+@media (max-width: 24rem) {
+  .qr-adv .pa-actions {
+    grid-template-columns: 1fr;
+  }
+}
 
 /* ---------- Completion ---------- */
 .ux-done.qr-done {

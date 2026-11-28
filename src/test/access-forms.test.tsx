@@ -43,7 +43,7 @@ describe("access forms", () => {
     expect(init.method).toBe("POST");
     expect(String(url)).not.toContain(CODE);
     expect(JSON.parse(init.body).code).toBe(CODE);
-    expect((screen.getByLabelText("Purchase code") as HTMLInputElement).value).toBe("");
+    expect(screen.queryByLabelText("Purchase code")).toBeNull(); // the form is gone after success
     expect(JSON.stringify(window.localStorage)).not.toContain(CODE);
   });
 

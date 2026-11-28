@@ -1,0 +1,63 @@
+import { useRouterState } from "@tanstack/react-router";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { AlertTriangle, KeyRound } from "lucide-react";
+import { hasLapsedSession, subscribeLapsed } from "@/passport/premium-client";
+import { useEntitlement } from "@/passport/useEntitlement";
+import { useOwnerConflict } from "@/passport/useSync";
+import { AppLink } from "./AppLink";
+import { Container } from "./Container";
+
+export const EXPIRED_NOTICE =
+  "Your sign-in on this device has expired. Restore access with your purchase code. Your progress is safe on this device.";
+export const CONFLICT_NOTICE =
+  "Syncing is paused: this device holds someone else's saved progress.";
+
+/** Pages where an expired sign-in is called out (the places that would otherwise show the sales home or a locked page). */
+const EXPIRED_PAGES = /^\/($|discover|collections|passport)/;
+
+/**
+ * Two calm, persistent notices under the header:
+ * - this device remembers a purchase sign-in that has expired (instead of silently showing the sales home);
+ * - sync is paused because the device holds a different customer's progress (every paid page links to the choice).
+ */
+export function SessionNotices() {
+  const ent = useEntitlement();
+  const conflict = useOwnerConflict();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const lapsed = useSyncExternalStore(subscribeLapsed, hasLapsedSession, () => false);
+
+  if (!mounted) return null;
+  if (ent.status === "free" && lapsed && EXPIRED_PAGES.test(pathname)) {
+    return (
+      <div className="pp-notice no-print" role="region" aria-label="Sign-in expired">
+        <Container>
+          <div className="pp-notice-row">
+            <KeyRound size={20} aria-hidden="true" />
+            <p>{EXPIRED_NOTICE}</p>
+            <AppLink to="/restore-access" className="pp-btn pp-btn-primary">
+              Restore access
+            </AppLink>
+          </div>
+        </Container>
+      </div>
+    );
+  }
+  if (ent.status === "entitled" && conflict !== "none" && pathname !== "/passport") {
+    return (
+      <div className="pp-notice no-print" role="region" aria-label="Syncing paused">
+        <Container>
+          <div className="pp-notice-row">
+            <AlertTriangle size={20} aria-hidden="true" />
+            <p>{CONFLICT_NOTICE}</p>
+            <AppLink to="/passport" hash="shared-h" className="pp-notice-link">
+              Choose what to do
+            </AppLink>
+          </div>
+        </Container>
+      </div>
+    );
+  }
+  return null;
+}

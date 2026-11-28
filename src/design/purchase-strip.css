@@ -50,7 +50,8 @@
 }
 .ps-world img {
   width: 5.5rem;
-  height: 5.5rem;
+  height: auto;
+  aspect-ratio: 1 / 1;
   max-width: 100%;
   object-fit: cover;
   border-radius: 50%;
@@ -80,7 +81,7 @@
   }
   .ps-world img {
     width: 7rem;
-    height: 7rem;
+    height: auto;
   }
 }
 /* Checkout not open yet: friendly, clearly not an active button (muted butter, dashed border, no lift). */

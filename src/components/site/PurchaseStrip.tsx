@@ -35,7 +35,15 @@ export function PurchaseStrip() {
         ))}
         {WORLD && (
           <li className="ps-world">
-            <img src={WORLD.image} alt="" width={96} height={96} loading="eager" decoding="async" />
+            <img
+              src={WORLD.image}
+              alt=""
+              width={96}
+              height={96}
+              loading="eager"
+              decoding="async"
+              style={{ objectPosition: WORLD.imagePosition }}
+            />
           </li>
         )}
       </ul>

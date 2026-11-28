@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { Check, Heart } from "lucide-react";
+import { Check, ChevronDown, ChevronUp, Heart } from "lucide-react";
 import { RevealSurface, wasRevealed } from "./RevealSurface";
 import { SaveLabel, useSaveForLater } from "./SaveForLater";
 import { ScheduleAdventure } from "./ScheduleAdventure";
@@ -166,7 +166,12 @@ function MoreMenu({ label, children }: { label: string; children: ReactNode }) {
         aria-controls={panel}
         onClick={() => setOpen((v) => !v)}
       >
-        More
+        More options
+        {open ? (
+          <ChevronUp size={18} aria-hidden="true" style={{ marginLeft: "0.4rem" }} />
+        ) : (
+          <ChevronDown size={18} aria-hidden="true" style={{ marginLeft: "0.4rem" }} />
+        )}
       </button>
       {open && (
         <div id={panel} className="pa-more-panel" role="group" aria-label={label}>
@@ -249,16 +254,32 @@ export function AdventureCard({
     track("adventure_completed", { adventure: a.id });
     setJustDone(true);
   }
-  function toggleHeart() {
+  function toggleLove() {
+    setNote("");
     if (fav) {
       unfavorite(a.id);
       if (feedback === "liked") setFeedback(a.id, null);
+      setNote(
+        "Removed from Loved. It's no longer in Saved adventures unless you saved it for later.",
+      );
     } else {
       favorite(a.id);
       setFeedback(a.id, "liked");
       track("favorite_added", { adventure: a.id });
+      setNote("Loved. It's in Saved adventures.");
     }
   }
+  const loveButton = (
+    <button type="button" className="pp-btn pp-btn-ghost" aria-pressed={fav} onClick={toggleLove}>
+      <Heart
+        size={18}
+        aria-hidden="true"
+        fill={fav ? "currentColor" : "none"}
+        style={{ verticalAlign: "-0.2em", marginRight: "0.4rem" }}
+      />
+      {fav ? "Loved" : "Love this"}
+    </button>
+  );
   const saveButton = (
     <button
       type="button"
@@ -398,6 +419,7 @@ export function AdventureCard({
             Complete adventure
           </button>
           {saveButton}
+          {loveButton}
           {onAnother && (
             <button type="button" className="pp-btn pp-btn-secondary" onClick={onAnother}>
               {anotherLabel}
@@ -409,6 +431,7 @@ export function AdventureCard({
       {done && (
         <div className="pa-actions">
           {saveButton}
+          {loveButton}
           {onAnother && (
             <button type="button" className="pp-btn pp-btn-secondary" onClick={onAnother}>
               {anotherLabel}
@@ -454,20 +477,6 @@ export function AdventureCard({
             </button>
           </>
         )}
-        <button
-          type="button"
-          className="pp-btn pp-btn-ghost"
-          aria-pressed={fav}
-          onClick={toggleHeart}
-        >
-          <Heart
-            size={18}
-            aria-hidden="true"
-            fill={fav ? "currentColor" : "none"}
-            style={{ verticalAlign: "-0.2em", marginRight: "0.4rem" }}
-          />
-          {fav ? "Loved" : "Love this"}
-        </button>
         <button
           type="button"
           className="pp-btn pp-btn-ghost"

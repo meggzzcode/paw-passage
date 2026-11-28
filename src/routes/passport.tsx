@@ -103,6 +103,7 @@ function PassportPage() {
       new Blob([exportJson()], { type: "application/json" }),
       "paw-and-passage-progress.json",
     );
+    setMsg("Backup downloaded. Keep the file somewhere safe.");
   }
 
   if (!ready)
@@ -333,6 +334,14 @@ function PassportPage() {
             your profile, completed adventures, saved adventures, memories and collections, never
             photos or keepsakes.
           </p>
+          {askDelete && (
+            <p role="alert" className="pa-fine">
+              <strong>
+                This removes your progress, memories and collections from this device.
+              </strong>{" "}
+              Back up first if you want to keep them. It cannot be undone.
+            </p>
+          )}
           <div className="pa-row">
             <button type="button" className="pp-btn pp-btn-secondary" onClick={doExport}>
               <Download size={18} aria-hidden="true" />

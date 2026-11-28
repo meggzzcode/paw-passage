@@ -117,9 +117,11 @@ function SavedFull() {
               );
             })}
           </ul>
-          <p className="pa-fine">
-            Doing one again is a lovely memory, not a new adventure: it never raises your count.
-          </p>
+          {favs.some((a) => doneIds.has(a.id)) && (
+            <p className="pa-fine">
+              Doing one again is a lovely memory, not a new adventure: it never raises your count.
+            </p>
+          )}
         </>
       )}
     </section>

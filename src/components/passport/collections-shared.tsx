@@ -228,10 +228,10 @@ export function listIdeas(dogName: string | undefined): ListIdea[] {
     { src: gentleImg, alt: "A golden dog resting calmly on a bench in the sun" },
     { src: weekendImg, alt: "A family and their dog walking together through an autumn wood" },
     { src: quickImg, alt: "A happy dog wearing a daisy crown in a wildflower meadow" },
-    { src: homeImg, alt: "A small dog curled up on a cosy sofa beside a cup of coffee" },
+    { src: homeImg, alt: "A small dog curled up on a cozy sofa beside a cup of coffee" },
   ];
   const text: string[] = [
-    "Cosy indoor adventures for wet days, so a grey forecast still ends in a good memory.",
+    "Cozy indoor adventures for wet days, so a gray forecast still ends in a good memory.",
     "Little adventures that cost ten dollars or less, for days when you want fun without a big plan.",
     "Slow, soft, low-energy adventures for gentle days and gentle dogs.",
     "Adventures you have not tried yet, ready for the next free weekend.",

@@ -253,7 +253,7 @@ describe("discover: surprise me", () => {
 
 describe("discover: completion and cards", () => {
   const openMore = (card: HTMLElement) => {
-    const more = within(card).getByRole("button", { name: "More" });
+    const more = within(card).getByRole("button", { name: /^More options/ });
     if (more.getAttribute("aria-expanded") !== "true") fireEvent.click(more);
   };
 
@@ -306,9 +306,9 @@ describe("discover: completion and cards", () => {
     expect(card.querySelector("ol.pa-steps")).not.toBeNull();
     expect(within(card).getByRole("button", { name: "Complete adventure" })).toBeInTheDocument();
     expect(within(card).getByRole("button", { name: /Save for later/ })).toBeInTheDocument();
-    // Overlapping buttons are gone: no separate Liked, no loose Favorite or Save until More is opened.
+    // Love sits in the main action row (not hidden in More options); no separate Liked button.
     expect(within(card).queryByRole("button", { name: "Liked" })).toBeNull();
-    expect(within(card).queryByRole("button", { name: /Love this|Loved/ })).toBeNull();
+    expect(within(card).getByRole("button", { name: /Love this|Loved/ })).toBeInTheDocument();
   });
 
   it("records not-for-us, merges liked into the heart, and offers collections", () => {
@@ -317,10 +317,13 @@ describe("discover: completion and cards", () => {
     const id = library.find(
       (x) => x.title === within(card).getAllByRole("heading")[0]!.textContent,
     )!.id;
-    openMore(card);
     fireEvent.click(within(card).getByRole("button", { name: /Love this|Loved/ }));
     expect(getSave().feedback[id]?.value).toBe("liked");
     expect(has(getSave().favorites, id)).toBe(true);
+    expect(within(card).getByRole("status").textContent).toMatch(
+      /Loved\. It's in Saved adventures/,
+    );
+    openMore(card);
     fireEvent.click(within(card).getByRole("button", { name: "Not for us" }));
     expect(getSave().feedback[id]?.value).toBe("not-for-us");
     fireEvent.click(within(card).getByRole("button", { name: /^Add to list/ }));

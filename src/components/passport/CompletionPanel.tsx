@@ -28,6 +28,7 @@ export function CompletionPanel({
   const paid = useKeepsakeEntitled();
   const [memory, setMem] = useState(save.memories[a.id]?.text ?? "");
   const [showKeepsake, setShowKeepsake] = useState(false);
+  const [memorySaved, setMemorySaved] = useState(false);
   const h = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     if (focus) h.current?.focus();
@@ -41,9 +42,18 @@ export function CompletionPanel({
         rows={2}
         maxLength={140}
         value={memory}
-        onChange={(e) => setMem(e.target.value)}
-        onBlur={() => setMemory(a.id, memory)}
+        onChange={(e) => {
+          setMem(e.target.value);
+          setMemorySaved(false);
+        }}
+        onBlur={() => {
+          setMemory(a.id, memory);
+          setMemorySaved(memory.trim() !== "");
+        }}
       />
+      <span className="pa-fine" role="status">
+        {memorySaved ? "Saved on this device" : ""}
+      </span>
     </label>
   );
 

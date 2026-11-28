@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { AppLink } from "./AppLink";
+import { AccountIcon } from "./AccountIcon";
 import { Button } from "./Button";
 import { accountMenu, signInLink, unlockCta, paidMore } from "./nav-items";
 import { linkProps, primaryLinks, useNavMode } from "./useNavMode";
@@ -51,6 +52,7 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
                 data-danger={n.danger ? "true" : undefined}
                 onClick={onClose}
               >
+                <AccountIcon kind={n.icon} />
                 {n.label}
               </AppLink>
             ))}

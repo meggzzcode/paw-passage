@@ -134,38 +134,42 @@ export function AccessForm({
       onSubmit={submit}
       aria-label={restoring ? "Restore access" : "Activate your code"}
     >
-      {!embedded && (
-        <h2 className="pa-h">{restoring ? "Restore access" : "Already have a code?"}</h2>
+      {!done && (
+        <>
+          {!embedded && (
+            <h2 className="pa-h">{restoring ? "Restore access" : "Already have a code?"}</h2>
+          )}
+          <p className="pa-fine">
+            {restoring
+              ? "Restore access: enter the code from your purchase email to use the full Passport on this device. No second purchase needed."
+              : "Enter the code from your purchase email to unlock the full Passport on this device."}
+          </p>
+          <label className="pa-field">
+            <span>Purchase code</span>
+            <input
+              type="text"
+              name="purchase-code"
+              value={code}
+              onChange={(e) => {
+                setCode(e.target.value);
+                setError(null);
+              }}
+              autoComplete="off"
+              autoCapitalize="off"
+              autoCorrect="off"
+              spellCheck={false}
+              required
+              aria-invalid={error === "invalid_code" || error === "invalid_format"}
+              aria-describedby="access-status"
+            />
+          </label>
+          <div className="pa-row">
+            <button type="submit" className="pp-btn pp-btn-primary" disabled={busy}>
+              {busy ? "Checking…" : restoring ? "Restore access" : "Activate"}
+            </button>
+          </div>
+        </>
       )}
-      <p className="pa-fine">
-        {restoring
-          ? "Restore access: enter the code from your purchase email to use the full Passport on this device. No second purchase needed."
-          : "Enter the code from your purchase email to unlock the full Passport on this device."}
-      </p>
-      <label className="pa-field">
-        <span>Purchase code</span>
-        <input
-          type="text"
-          name="purchase-code"
-          value={code}
-          onChange={(e) => {
-            setCode(e.target.value);
-            setError(null);
-          }}
-          autoComplete="off"
-          autoCapitalize="off"
-          autoCorrect="off"
-          spellCheck={false}
-          required
-          aria-invalid={error === "invalid_code" || error === "invalid_format"}
-          aria-describedby="access-status"
-        />
-      </label>
-      <div className="pa-row">
-        <button type="submit" className="pp-btn pp-btn-primary" disabled={busy}>
-          {busy ? "Checking…" : restoring ? "Restore access" : "Activate"}
-        </button>
-      </div>
       <div id="access-status" role="status" aria-live="polite" tabIndex={-1} ref={status}>
         {error && <p className="co-error">{FAILURE_TEXT[error]}</p>}
         {done && <p>{done}</p>}
@@ -186,11 +190,13 @@ export function AccessForm({
       )}
       {done && <SharedDeviceChoice />}
       {done && <InstallPrompt where="purchase" />}
-      <p className="pa-fine">
-        Your code is only sent to confirm your purchase. It is never added to a web address or saved
-        in this browser.
-      </p>
-      {restoring && (
+      {!done && (
+        <p className="pa-fine">
+          Your code is only sent to confirm your purchase. It is never added to a web address or
+          saved in this browser.
+        </p>
+      )}
+      {restoring && !done && (
         <p className="pa-fine">
           Restore access signs this device in with your code. Restore data, bringing back the saved
           progress that was synced to your account, happens as part of it.

@@ -2,6 +2,12 @@
 // Every collection slug appears in exactly one world (a test checks this against content/collections.yml). A collection
 // that is not listed here (a future addition) still shows up, under "More collections", so nothing is ever hidden.
 import type { CtxKey } from "./journal-context";
+import cozyImg from "@/assets/concept/cozy.jpg";
+import dateImg from "@/assets/concept/date.jpg";
+import trailImg from "@/assets/concept/trail.jpg";
+import picnicImg from "@/assets/concept/picnic.jpg";
+import puppyImg from "@/assets/concept/puppy.jpg";
+import carImg from "@/assets/guide-two-large-dogs-car-card.jpg";
 
 export type WorldId = "cozy" | "dates" | "outdoors" | "play" | "chapters" | "getaway";
 
@@ -14,8 +20,12 @@ export type World = {
   blurb: string;
   /** A longer editorial intro for the world page. */
   intro: string;
-  /** Existing site photo, shown decoratively (the title carries the meaning). */
+  /** Existing site photo (resolved URL), shown decoratively (the title carries the meaning). */
   image: string;
+  /** What the photo shows, for reference. The image itself stays decorative (alt=""). */
+  imageDescription: string;
+  /** CSS object-position that keeps the dog's face in frame when the tile is cropped. */
+  imagePosition: string;
   /** Existing accent token name (see collections.yml `accent`). */
   accent: "ink" | "poppy" | "ochre" | "sage" | "sky" | "plum";
   /** The free intro quiz starting point that fits this world best. */
@@ -31,7 +41,10 @@ export const WORLDS: readonly World[] = [
     blurb: "Rainy afternoons, small spaces and slow evenings at home.",
     intro:
       "Nothing to book and nowhere to be. These collections turn a living room, a hallway or a wet Sunday into something you will both remember.",
-    image: "/journal/rainy-day-dog-activities.webp",
+    image: cozyImg,
+    imageDescription:
+      "A dog curled up on a knitted blanket beside someone in warm socks holding a cup of coffee.",
+    imagePosition: "75% 50%",
     accent: "sky",
     ctx: "rainy-day",
     slugs: [
@@ -50,7 +63,10 @@ export const WORLDS: readonly World[] = [
     blurb: "An unhurried outing for two, with a theme and a treat.",
     intro:
       "A blanket, a morning and a little theme. Dates for you and your dog, from a snack-led stroll to a small splurge worth saving up for.",
-    image: "/journal/doggy-date-ideas.webp",
+    image: dateImg,
+    imageDescription:
+      "A couple smiling at a cafe table while their French bulldog licks a small cup of whipped cream.",
+    imagePosition: "65% 56%",
     accent: "ochre",
     ctx: "doggy-date",
     slugs: ["doggy-date-club", "taste-and-treat", "little-splurges"],
@@ -62,7 +78,10 @@ export const WORLDS: readonly World[] = [
     blurb: "Fresh air, familiar streets and every season.",
     intro:
       "Trails, city blocks and the park you pass every day, seen again through your dog's nose. Let curiosity set the pace.",
-    image: "/journal/things-to-do-with-your-dog-this-weekend.webp",
+    image: trailImg,
+    imageDescription:
+      "A family crouching on an autumn woodland path to greet their older chocolate Labrador.",
+    imagePosition: "35% 66%",
     accent: "sage",
     ctx: "weekend",
     slugs: ["the-great-outdoors", "city-explorers", "the-curious-explorer", "seasons-together"],
@@ -73,7 +92,10 @@ export const WORLDS: readonly World[] = [
     title: "Let's play",
     blurb: "Games, energy and short bursts of fun.",
     intro: "Quick games and happy chaos for the dog who always wants one more round.",
-    image: "/journal/activities-for-high-energy-dogs.webp",
+    image: picnicImg,
+    imageDescription:
+      "A woman laughing beside her happy golden retriever on a picnic blanket in a sunny park.",
+    imagePosition: "70% 42%",
     accent: "poppy",
     ctx: "high-energy",
     slugs: ["the-playful-pup", "five-minute-wonders"],
@@ -85,7 +107,9 @@ export const WORLDS: readonly World[] = [
     blurb: "Puppyhood, the golden years, birthdays and the days in between.",
     intro:
       "Adventures shaped around where your dog is in life, plus the milestones and celebrations worth marking and a place to keep your story.",
-    image: "/journal/puppy-bucket-list.webp",
+    image: puppyImg,
+    imageDescription: "A corgi puppy in a yellow raincoat splashing along a wet city pavement.",
+    imagePosition: "55% 28%",
     accent: "plum",
     ctx: "puppy",
     slugs: [
@@ -104,7 +128,10 @@ export const WORLDS: readonly World[] = [
     title: "A little getaway",
     blurb: "Road trips, campsites and days by the water.",
     intro: "Small escapes that travel well: a car, a cooler and a dog who is ready to go.",
-    image: "/journal/free-things-to-do-with-your-dog.webp",
+    image: carImg,
+    imageDescription:
+      "Two fluffy collies sitting in the open boot of a car, ready for a road trip.",
+    imagePosition: "50% 35%",
     accent: "ink",
     ctx: "weekend",
     slugs: ["road-trip-adventures", "camping-companions", "beach-days-and-waterside"],

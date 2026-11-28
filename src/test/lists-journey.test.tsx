@@ -96,7 +96,7 @@ describe("My lists journey", () => {
       await screen.findByRole("heading", { level: 1, name: "Our Sundays" }),
     ).toBeInTheDocument();
     expect(screen.getByText(/Your list “Our Sundays” is ready/)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Find adventures to add" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Add adventures/ })).toBeInTheDocument();
   });
 
   it("the confirmation does not come back when the list is revisited", async () => {

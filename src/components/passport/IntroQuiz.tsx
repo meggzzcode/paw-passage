@@ -93,7 +93,7 @@ const TILE_ICON: Record<string, string> = {
 const TileIcon = ({ label }: { label: string }) =>
   TILE_ICON[label] ? (
     <span className="pa-chip-emoji" aria-hidden="true">
-      {TILE_ICON[label]}
+      <AppIcon name={TILE_ICON[label]} size={26} />
     </span>
   ) : null;
 

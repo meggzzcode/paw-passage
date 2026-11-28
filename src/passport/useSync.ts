@@ -24,7 +24,7 @@ export function getSyncController(): SyncController {
       mergeRemote,
       getCsrf: () => getEntitlement().csrf,
       refreshCsrf,
-      onSignedOut: () => clearEntitlement(),
+      onSignedOut: () => clearEntitlement({ expired: true }),
       csrfHeader: CSRF_HEADER,
     });
   return controller;

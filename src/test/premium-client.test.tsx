@@ -331,7 +331,7 @@ describe("activation and live sync", () => {
     fireEvent.change(screen.getByLabelText("Purchase code"), { target: { value: CODE } });
     fireEvent.click(screen.getByRole("button", { name: "Activate" }));
     await waitFor(() => expect(screen.getByTestId("unlocked").textContent).toBe("true"));
-    await waitFor(() => expect(screen.getByText("Saved")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("Saved on this device")).toBeInTheDocument());
     expect(has(getSave().done, "adv-aaa222")).toBe(true); // came from the server
     expect(has(srv.s.save.done, "adv-aaa111")).toBe(true); // went to the server
     // the code appears only in the activation request body: never a URL, a log, storage or the page
@@ -340,7 +340,7 @@ describe("activation and live sync", () => {
     expect(all).not.toContain(CODE);
     expect(JSON.stringify({ ...window.localStorage })).not.toContain(CODE);
     expect(window.localStorage.getItem(ACCOUNT_FLAG)).toBe("1");
-    expect((screen.getByLabelText("Purchase code") as HTMLInputElement).value).toBe("");
+    expect(screen.queryByLabelText("Purchase code")).toBeNull(); // the form is gone after success
   });
 
   it("an edit while entitled is written after the debounce with the CSRF header, and shows Saving... then Saved", async () => {
@@ -352,7 +352,7 @@ describe("activation and live sync", () => {
         <SyncStatus />
       </>,
     );
-    await waitFor(() => expect(screen.getByText("Saved")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("Saved on this device")).toBeInTheDocument());
     act(() => completeAdventure("adv-aaa111", 9000));
     expect(screen.getByText("Saving...")).toBeInTheDocument();
     expect(srv.s.puts).toBe(0); // debounced
@@ -370,7 +370,7 @@ describe("activation and live sync", () => {
         (b) => b.path === "/api/progress" && b.body && "baseRev" in (b.body as object),
       )[0]!.csrf,
     ).toBe("csrf-1");
-    await waitFor(() => expect(screen.getByText("Saved")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("Saved on this device")).toBeInTheDocument());
   });
 });
 

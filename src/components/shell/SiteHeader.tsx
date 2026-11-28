@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, ChevronUp, Menu, X } from "lucide-react";
 import { site } from "@/config/site";
+import { AccountIcon } from "./AccountIcon";
 import { AppLink } from "./AppLink";
 import { Button } from "./Button";
 import { LogoMark } from "./Logo";
@@ -109,7 +110,10 @@ function AccountMenu() {
                 data-danger={n.danger ? "true" : undefined}
                 onClick={() => setOpen(false)}
               >
-                <span>{n.label}</span>
+                <span className="pp-account-label">
+                  <AccountIcon kind={n.icon} />
+                  {n.label}
+                </span>
                 <small>{n.note}</small>
               </AppLink>
             </li>

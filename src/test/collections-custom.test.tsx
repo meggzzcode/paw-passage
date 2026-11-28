@@ -53,8 +53,9 @@ describe("manual list lifecycle through the UI", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Weekend List" })).toBeInTheDocument();
     expect(screen.getByText("No adventures yet")).toBeInTheDocument();
 
-    // an empty list offers one obvious next step
-    fireEvent.click(screen.getByRole("button", { name: "Find adventures to add" }));
+    // an empty list offers one obvious next step (a single row, not a second button for the same job)
+    expect(screen.queryByRole("button", { name: "Find adventures to add" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /^Add adventures/ }));
 
     // add two
     fireEvent.click(screen.getByRole("button", { name: /^Add Backyard Safari/ }));

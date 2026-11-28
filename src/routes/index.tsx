@@ -142,7 +142,14 @@ function SalesHome() {
                   className={`pp-mood pp-mood-${MOOD_BG[i % MOOD_BG.length]}`}
                 >
                   <span className="pp-mood-img" aria-hidden="true">
-                    <img src={w.image} alt="" loading="lazy" width={640} height={420} />
+                    <img
+                      src={w.image}
+                      alt=""
+                      loading="lazy"
+                      width={640}
+                      height={420}
+                      style={{ objectPosition: w.imagePosition }}
+                    />
                   </span>
                   <span>
                     <h3>{w.title}</h3>

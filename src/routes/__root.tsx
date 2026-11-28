@@ -17,6 +17,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { site } from "../config/site";
 import { SiteHeader } from "../components/shell/SiteHeader";
 import { SiteFooter } from "../components/shell/SiteFooter";
+import { SessionNotices } from "../components/shell/SessionNotices";
 import { InstallRuntime } from "../components/site/InstallRuntime";
 import { PassportRuntime } from "../passport/useSync";
 import { HomePendingGate } from "../components/shell/HomePendingGate";
@@ -211,6 +212,7 @@ function RootComponent() {
       <InstallRuntime />
       <HomePendingGate />
       <SiteHeader />
+      <SessionNotices />
       <main id="main" tabIndex={-1}>
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />

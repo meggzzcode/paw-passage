@@ -64,7 +64,8 @@ export function PrintablesCard() {
         Printables
       </h2>
       <p>
-        A bucket list, two bingo cards, a weekend planner, a certificate and a family checklist.
+        A list of adventures, two bingo cards, a weekend planner, a certificate and a family
+        checklist.
       </p>
       <div className="pa-row">
         <AppLink to="/printables" className="pp-btn pp-btn-secondary">

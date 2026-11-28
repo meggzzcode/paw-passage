@@ -309,8 +309,25 @@
   padding: 0.35rem 0;
   border-bottom: 1px dashed var(--pp-hairline);
 }
+.co-crow {
+  position: relative;
+}
 .co-crow-main {
   min-width: 0;
+  flex: 1 1 auto;
+}
+.co-crow-go {
+  flex: none;
+  color: var(--pp-muted);
+}
+/* The whole row is the link target, not just the title. */
+.co-crow-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.co-crow:hover .co-crow-go {
+  color: var(--pp-ink);
 }
 .co-crow-title {
   margin: 0;

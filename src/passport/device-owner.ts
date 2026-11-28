@@ -29,6 +29,7 @@ export const CUSTOMER_LOCAL_KEYS = [
   "pp.packing.v2.corrupt", // a backup copy of a damaged packing list
   "pp.push.device", // id of this browser's push subscription record
   "pp.acct.v1", // "this browser has an account" flag
+  "pp.acct.lapsed.v1", // "the earlier sign-in expired" flag (shows the restore notice)
   OWNER_KEY,
 ] as const;
 export const CUSTOMER_SESSION_KEYS = [

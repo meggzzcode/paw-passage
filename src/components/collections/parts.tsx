@@ -1,4 +1,5 @@
 // Small shared pieces for the Collections screens.
+import { ChevronRight } from "lucide-react";
 import { AppLink } from "@/components/shell/AppLink";
 import type { Collection } from "@/passport/content";
 import type { World } from "@/passport/worlds";
@@ -17,7 +18,15 @@ export function Thumb({
 }) {
   return (
     <span className={`co-thumb co-thumb-${size} co-acc-${accent}`} aria-hidden="true">
-      {world?.image ? <img src={world.image} alt="" loading="lazy" decoding="async" /> : null}
+      {world?.image ? (
+        <img
+          src={world.image}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          style={{ objectPosition: world.imagePosition }}
+        />
+      ) : null}
     </span>
   );
 }
@@ -49,24 +58,29 @@ export function CollectionRow({
   stats,
   dogName,
   thumb = true,
+  level = 4,
 }: {
   c: Collection;
   stats: CollectionStats;
   dogName: string | undefined;
   /** False where every row would repeat the same picture (a world page already shows it in its header). */
   thumb?: boolean;
+  /** Heading level of the row title, so it nests under whatever heading introduces the list. */
+  level?: 3 | 4;
 }) {
+  const Title = `h${level}` as "h3" | "h4";
   return (
     <li className="co-crow">
       {thumb ? <Thumb world={worldOf(c.slug)} accent={c.accent} /> : null}
       <div className="co-crow-main">
-        <p className="co-crow-title">
+        <Title className="co-crow-title">
           <AppLink to={`/collections/${c.slug}`}>{c.title}</AppLink>
-        </p>
+        </Title>
         <p className="pa-fine">
           {c.tagline} <CountLine c={c} stats={stats} dogName={dogName} />
         </p>
       </div>
+      <ChevronRight size={20} className="co-crow-go" aria-hidden="true" />
     </li>
   );
 }

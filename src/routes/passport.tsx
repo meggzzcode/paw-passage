@@ -34,7 +34,7 @@ import { SyncStatus } from "@/components/passport/SyncStatus";
 import { isRevealed } from "@/passport/starter";
 import { achievements, listCollections, has, members } from "@/passport/progress";
 import { isSavedMystery } from "@/components/passport/RevealSurface";
-import { dismissLapsedNotice } from "@/passport/premium-client";
+import { dismissLapsedNotice, signOutPending } from "@/passport/premium-client";
 import { clearLocal, exportJson, importJson } from "@/passport/local-store";
 import { downloadBlob } from "@/passport/keepsake/download";
 import { loadMilestoneRenderer } from "@/components/passport/keepsake-loader";
@@ -326,6 +326,7 @@ function PassportPage() {
           id="account"
           anchors={["acct-h", "privacy"]}
           quiet
+          defaultOpen={signOutPending() !== null}
           title="Account and privacy"
           summary="Backups, signing in and out, support"
         >

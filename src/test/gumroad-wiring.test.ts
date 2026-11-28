@@ -148,7 +148,7 @@ describe("launch gate", () => {
       {
         ...good,
         GUMROAD_PRODUCT_ID: "",
-        SESSION_SECRET: "tinySecretValue9",
+        SESSION_SECRET: "tinySecret9",
         PP_ALLOW_TEST_PROVIDER: "1",
         VITE_CHECKOUT_URL: "https://x",
       },
@@ -157,7 +157,7 @@ describe("launch gate", () => {
     expect(p).toMatch(/SESSION_SECRET is missing or shorter/);
     expect(p).toMatch(/PP_ALLOW_TEST_PROVIDER=1/);
     expect(p).toMatch(/VITE_CHECKOUT_URL/);
-    expect(p).not.toContain("tinySecretValue9");
+    expect(p).not.toContain("tinySecret9");
   });
   it("the shipped repository fails the gate only on the owner-pending items", () => {
     const real = gate({

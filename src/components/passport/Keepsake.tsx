@@ -125,7 +125,7 @@ export function Keepsake({
     const fit = () => {
       const short = vv.height < 600;
       el.dataset["short"] = short ? "true" : "false";
-      el.style.setProperty("--kp-pvh", `${Math.round(vv.height * (short ? 0.2 : 0.38))}px`);
+      el.style.setProperty("--kp-pvh", `${Math.round(vv.height * (short ? 0.2 : 0.46))}px`);
       el.parentElement?.style.setProperty(
         "--kp-clear",
         `${Math.round(el.getBoundingClientRect().height + 70)}px`,
@@ -307,7 +307,7 @@ export function Keepsake({
     const r = await shareBlob(b, outName, "");
     if (r === "shared") {
       track("share_completed", { kind: "keepsake" });
-      setStatus("Sent to your device's share sheet.");
+      setStatus("Opened your share options.");
     } else if (r === "cancelled") setStatus("Sharing cancelled. Nothing was sent.");
     else {
       downloadBlob(b, outName);
@@ -351,8 +351,8 @@ export function Keepsake({
         <legend>What would you like to make?</legend>
         {(
           [
-            ["filter", "Make my photo keepsake", "Your photo with a small sticker"],
-            ["card", "Keepsake card", "Illustrated artwork"],
+            ["filter", "Photo keepsake", "Your photo with a small caption"],
+            ["card", "Illustrated keepsake", "Artwork with your photo"],
           ] as const
         ).map(([id, title, hint]) => (
           <label key={id} className={`kp-mode${mode === id ? " kp-mode-on" : ""}`}>
@@ -404,16 +404,20 @@ export function Keepsake({
           </h3>
           <p className="pa-fine">
             {isFilter
-              ? "Take a photo or choose one. No photo yet? A placeholder stands in."
-              : "Take a photo or choose one. Or skip it for the illustrated version."}
+              ? "Take a photo or choose one."
+              : "Take a photo or choose one, or skip it for the illustrated version."}
           </p>
           <ul className="kp-slots">
             {names.map((n, i) => {
               const has = Boolean(photos[i]);
               return (
                 <li key={n} className="kp-slot">
-                  <strong>{n}</strong>
-                  <span className="pa-fine">{has ? "Added" : "Illustrated for now"}</span>
+                  {names.length > 1 && (
+                    <>
+                      <strong>{n}</strong>
+                      <span className="pa-fine">{has ? "Added" : "Not added yet"}</span>
+                    </>
+                  )}
                   <div className="kp-row">
                     <button
                       type="button"
@@ -540,7 +544,7 @@ export function Keepsake({
             <div className="kp-row">
               <button
                 type="button"
-                className="pp-btn pp-btn-secondary"
+                className="pp-btn pp-btn-ghost"
                 onClick={() =>
                   setLookIdx((i) => looks.indexOf(nextLook(theme, looks[i % looks.length]!)))
                 }
@@ -553,10 +557,10 @@ export function Keepsake({
               </span>
             </div>
           )}
-          <div className="kp-row">
+          <div className="kp-row kp-actions">
             <button
               type="button"
-              className="pp-btn pp-btn-primary"
+              className="pp-btn pp-btn-primary kp-download"
               disabled={busy}
               onClick={onDownload}
             >
@@ -573,7 +577,7 @@ export function Keepsake({
               Share
             </button>
             <button type="button" className="pp-btn pp-btn-ghost" onClick={makeAnother}>
-              Make another with a new photo
+              Make another
             </button>
           </div>
           <p role="status" className="pa-fine kp-status">
@@ -581,7 +585,7 @@ export function Keepsake({
           </p>
           <p className="pa-fine">
             {busy
-              ? "Making your image. The buttons wake up in a moment."
+              ? "Making your image. The buttons are ready in a moment."
               : "Your photos stay on this device. They are never uploaded or synced."}
           </p>
         </section>

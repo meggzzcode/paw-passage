@@ -50,11 +50,3 @@ Check with your veterinarian at the annual wellness visit about activities that 
 ## Your dog, your pace
 
 Some seniors still love an adventure; others like a warm patch of sun. Both are good days. Watch for signals like lagging, panting or stopping, and shorten the plan. With more than one dog, choose activities that suit the oldest, and give each dog their own space for food games.
-
-## Where the Passport fits
-
-The Adventure Passport includes gentle adventures in The Golden Years collection. Tell us a little about your dog, and we choose one adventure for free, with effort and time shown first. No account, email or card. The full Passport is $19.99, pay once and keep it, and opens a large library of adventures. Your dog's good days do not depend on it.
-
-## Keep exploring
-
-For closeness, try [activities to bond with your dog](/journal/activities-to-bond-with-your-dog), and for cozy days see [rainy day dog activities](/journal/rainy-day-dog-activities). Browse [The Golden Years collection](/collections/the-golden-years) for more.

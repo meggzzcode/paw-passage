@@ -75,9 +75,9 @@ describe("shortcut presets", () => {
       "Weekend adventures",
       "Doggy dates",
       "Family adventures",
-      "Gentle experiences",
-      "Playful experiences",
-      "Creative activities",
+      "Gentle adventures",
+      "Playful adventures",
+      "Creative adventures",
       "Surprise us",
     ]);
   });
@@ -147,7 +147,7 @@ describe("shortcut tiles", () => {
     render(<Shortcuts />);
     for (const name of [/Surprise us/, /Family adventures/]) {
       fireEvent.click(screen.getByRole("button", { name }));
-      const link = screen.getByRole("link", { name: "Find our first adventure" });
+      const link = screen.getByRole("link", { name: "Find your first adventure" });
       expect(link.getAttribute("href")).toBe("/discover");
       expect(screen.queryByRole("article")).toBeNull();
       fireEvent.click(screen.getByRole("button", { name }));

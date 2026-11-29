@@ -1,97 +1,30 @@
-/* Discovery shortcuts and itineraries. Uses the tokens from passport.css. */
-.sc-wrap,
+/* Quick ways in and suggested weekends (inside the Discover secondary area). Look comes from the editorial primitives. */
+.sc-count {
+  margin: 0;
+  font-weight: var(--w-semibold);
+}
 .it-wrap {
   display: grid;
-  gap: 0.8rem;
+  gap: var(--sp-stack);
 }
-.sc-tiles,
+.it-wrap > h2 {
+  margin: 0;
+}
 .it-list {
   list-style: none;
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 0.6rem;
-}
-.sc-tiles {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-stack);
 }
 @media (min-width: 640px) {
-  .sc-tiles {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
   .it-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-.sc-tile {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-areas: "mark label" "mark blurb";
-  column-gap: 0.55rem;
-  align-items: center;
-  width: 100%;
-  height: 100%;
-  min-height: 64px;
-  padding: 0.55rem 0.65rem;
-  font: inherit;
-  text-align: left;
-  color: var(--pp-ink);
-  background: var(--pp-card);
-  border: 2px solid var(--pp-line);
-  border-radius: var(--pp-radius);
-  box-shadow: var(--pp-shadow);
-  cursor: pointer;
-}
-@media (min-width: 640px) {
-  .sc-tile {
-    grid-template-columns: 1fr;
-    grid-template-areas: "mark" "label" "blurb";
-    row-gap: 0.15rem;
-    align-content: start;
-  }
-}
-.sc-tile:hover {
-  background: var(--pp-paper-2);
-}
-.sc-tile[aria-pressed="true"] {
-  background: var(--pp-ink);
-  color: var(--pp-paper);
-}
-.sc-mark {
-  grid-area: mark;
-  display: grid;
-  place-items: center;
-  width: 2.1rem;
-  height: 2.1rem;
-  border-radius: 50%;
-  background: var(--pp-ochre);
-  color: #2e2420;
-  font-weight: 600;
-  font-size: 0.95rem;
-}
-.sc-label {
-  grid-area: label;
-  font-weight: 700;
-  line-height: 1.2;
-  font-size: 0.95rem;
-}
-.sc-blurb {
-  grid-area: blurb;
-  font-size: 0.8rem;
-  line-height: 1.25;
-  opacity: 0.85;
-}
-.sc-result {
-  display: grid;
-  gap: 0.8rem;
-}
-.sc-count {
-  margin: 0;
-  font-weight: 600;
-}
 .it-card {
   display: grid;
-  gap: 0.5rem;
+  gap: var(--sp-chip);
   align-content: start;
 }
 .it-card p {
@@ -102,55 +35,25 @@
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 0.7rem;
+  gap: var(--sp-stack);
 }
 .it-item {
   display: grid;
-  gap: 0.3rem;
-  padding-top: 0.6rem;
-  border-top: 1.5px dashed var(--pp-hairline);
+  gap: var(--sp-chip);
+  padding-top: var(--sp-stack);
+  border-top: 1px solid var(--ed-rule);
 }
 .it-warn {
-  padding: 0.4rem 0.6rem;
-  background: var(--pp-paper-2);
-  border-left: 4px solid var(--pp-ochre);
-  border-radius: 3px;
-}
-
-/* Editorial hairline tiles (this file loads after editorial.css, so the final look lives here). */
-.sc-tile {
-  border: 1px solid var(--ed-rule);
-  border-radius: var(--ed-r);
+  padding: var(--sp-chip) var(--sp-stack);
   background: var(--ed-surface);
-  box-shadow: none;
+  border-radius: var(--ed-r-sm);
 }
-.sc-tile:hover {
-  background: var(--ed-surface-2);
-}
-.sc-tile:focus-visible {
-  outline: 3px solid var(--pp-focus);
-  outline-offset: 2px;
-}
-.sc-tile[aria-pressed="true"] {
-  background: var(--ed-tint);
-  color: var(--pp-ink);
-  border-color: color-mix(in oklab, var(--pp-red) 55%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--pp-red) 55%, transparent);
-}
-.sc-tile {
-  position: relative;
-}
-.sc-tile[aria-pressed="true"]::after {
-  content: "";
-  position: absolute;
-  top: 0.4rem;
-  right: 0.4rem;
-  width: 1.2rem;
-  height: 1.2rem;
-  border-radius: 50%;
-  background-color: var(--pp-red);
-  background-image: var(--ed-check-w);
-  background-size: 0.75rem;
-  background-position: center;
-  background-repeat: no-repeat;
+/* A link or button with a trailing chevron never wraps the chevron onto its own line. */
+.it-card p a.pa-linkbtn {
+  display: inline-flex;
+  align-items: center;
+  line-height: var(--lh-support);
+  margin-block: 0;
+  padding-block: 0;
+  white-space: nowrap;
 }

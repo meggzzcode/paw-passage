@@ -33,42 +33,11 @@
   outline-offset: 2px;
 }
 
-/* ---------------------------------------------------------------- intro */
-.pk-intro {
-  max-width: 40rem;
-}
-.pk-intro h1 {
-  margin-top: 0.5rem;
-  font-size: clamp(2rem, 6vw, 3.1rem);
-  line-height: 1.08;
-}
-.pk-intro p {
-  margin: 0.75rem 0 0;
-  color: var(--muted-foreground);
-  font-size: 1.05rem;
-  line-height: 1.55;
-}
-.pk-intro .pk-saves {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 0.9rem;
-  font-size: 0.92rem;
-  color: var(--foreground);
-}
-.pk-intro .pk-saves svg {
-  flex: none;
-  width: 1.1rem;
-  height: 1.1rem;
-  color: var(--primary);
-}
-
 /* ---------------------------------------------------------------- panels */
 .pk-panel {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
+  border: 1px solid var(--ed-rule);
+  border-radius: var(--ed-r);
   background: var(--card);
-  box-shadow: var(--shadow-card);
   padding: 1.1rem;
 }
 @media (min-width: 640px) {

@@ -1,7 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
-// Stamps and milestones, with the collectible artwork. A free visitor sees the intro stamp and badge, plus a small
-// selection of Full Passport artwork with a ribbon. A paying customer sees earned items, the one that is next up,
-// and the rest in full colour. Nothing unearned is ever drawn as earned.
+// Stamps and achievements, with the collectible artwork. A free visitor sees the intro stamp and badge, plus a small
+// selection of full Passport artwork with a ribbon. A paying customer sees earned items, the one that is next up,
+// and the rest quieter. Nothing unearned is ever drawn as earned.
 import { Check, Lock, Sparkles, CircleDashed } from "lucide-react";
 import { AppLink } from "@/components/shell/AppLink";
 import { achievements as achDefs, stamps as stampDefs } from "@/passport/content";
@@ -131,36 +131,44 @@ export function StampsAndMilestones(props: RewardsProps) {
     return (
       <div className="pv8-stack">
         <div>
-          <h3 className="pv8-h3">Your first stamp</h3>
-          <p className="pa-fine">Free with your first adventure.</p>
+          <h3 className="pv8-h3">{stampsEarned.length > 1 ? "Your stamps" : "Your first stamp"}</h3>
+          <p className="pa-fine">
+            {stampsEarned.length > 1
+              ? `${stampsEarned.length} collected.`
+              : "Free with your first adventure."}
+          </p>
           <Shelf items={intro.map((i) => ({ ...i, note: "" }))} kind="stamp" label="Your stamps" />
           <Shelf
             items={introBadge.map((i) => ({ ...i, note: "" }))}
             kind="badge"
-            label="Your milestones"
+            label="Your achievements"
           />
         </div>
         <div>
-          <h3 className="pv8-h3">Included with the Full Passport</h3>
+          <h3 className="pv8-h3">Included with the full Passport</h3>
           <Shelf
             items={stampItems
-              .filter((s) => (TASTE_STAMPS as readonly string[]).includes(s.id))
+              .filter(
+                (s) => (TASTE_STAMPS as readonly string[]).includes(s.id) && s.state !== "earned",
+              )
               .map((i) => ({ ...i, note: "" }))}
             kind="stamp"
             label="Full Passport stamps"
           />
           <Shelf
             items={badgeItems
-              .filter((b) => (TASTE_BADGES as readonly string[]).includes(b.id))
+              .filter(
+                (b) => (TASTE_BADGES as readonly string[]).includes(b.id) && b.state !== "earned",
+              )
               .map((i) => ({ ...i, note: "" }))}
             kind="badge"
-            label="Full Passport milestones"
+            label="Full Passport achievements"
           />
           <p className="pa-fine">
-            A selection. The Full Passport has {stampItems.length} stamps and {badgeItems.length}{" "}
-            milestones to collect.{" "}
+            A selection. The full Passport has {stampItems.length} stamps and {badgeItems.length}{" "}
+            achievements to collect.{" "}
             <AppLink to="/unlock" className="pa-linkbtn">
-              See the Full Passport
+              See the full Passport
             </AppLink>
           </p>
         </div>
@@ -175,18 +183,22 @@ export function StampsAndMilestones(props: RewardsProps) {
       <div>
         <h3 className="pv8-h3">Stamps</h3>
         <p className="pa-fine">
-          {stampsEarned} of {stampItems.length} collected, at your own pace.
+          {stampsEarned} of {stampItems.length} collected.
         </p>
         <Shelf items={stampItems.filter((s) => !open(s))} kind="stamp" label="Earned stamps" />
-        <Shelf items={stampItems.filter(open)} kind="stamp" label="Stamps to earn" />
+        <Shelf items={stampItems.filter(open)} kind="stamp" label="Stamps still to collect" />
       </div>
       <div>
-        <h3 className="pv8-h3">Milestones</h3>
+        <h3 className="pv8-h3">Achievements</h3>
         <p className="pa-fine">
           {badgesEarned} of {badgeItems.length} reached.
         </p>
-        <Shelf items={badgeItems.filter((b) => !open(b))} kind="badge" label="Earned milestones" />
-        <Shelf items={badgeItems.filter(open)} kind="badge" label="Milestones to reach" />
+        <Shelf
+          items={badgeItems.filter((b) => !open(b))}
+          kind="badge"
+          label="Earned achievements"
+        />
+        <Shelf items={badgeItems.filter(open)} kind="badge" label="Achievements to reach" />
       </div>
     </div>
   );

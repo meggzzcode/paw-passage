@@ -2,13 +2,7 @@
    type stays on the home hero and the purchase hero; everything else uses the editorial scale. Existing tokens only. */
 
 /* ---------- Home hero: expressive but calmer; no pills, no highlighter ---------- */
-html .pp-home-visitor .pp-h1 {
-  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  font-weight: 700;
-}
-html .pp-home-visitor .pp-h1 em {
+.pp-home-visitor .pp-h1 em {
   background: none;
   padding: 0;
   color: var(--pp-red);
@@ -21,9 +15,9 @@ html .pp-home-visitor .pp-h1 em {
 }
 .pp-home-visitor .hm-hero .pp-lede {
   max-width: 34rem;
-  margin-top: 1.1rem;
-  font-size: 1.15rem;
-  line-height: 1.5;
+  margin-top: var(--sp-stack);
+  font-size: var(--t-body);
+  line-height: var(--lh-support);
 }
 .pp-home-visitor .hm-hero .pp-collage {
   height: clamp(24rem, 36vw, 30rem);
@@ -32,11 +26,11 @@ html .pp-home-visitor .pp-h1 em {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
+  gap: var(--sp-chip);
+  margin-top: var(--sp-group);
 }
 .hm-offer {
-  margin: 0.9rem 0 0;
+  margin: var(--sp-stack) 0 0;
   max-width: 34rem;
 }
 @media (max-width: 520px) {
@@ -54,24 +48,24 @@ html .pp-home-visitor .pp-h1 em {
 }
 .hm-h2 {
   margin: 0;
-  font: 600 clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem) / 1.15 var(--font-display);
-  letter-spacing: -0.02em;
+  font: var(--w-semibold) var(--t-mkt-h2) / var(--lh-h2) var(--font-display);
+  letter-spacing: var(--ls-h2);
   text-wrap: balance;
 }
 main .hm-h2::after {
   content: none;
 }
 .hm-sub {
-  margin: 0.6rem 0 0;
-  max-width: 44rem;
-  font-size: 1.05rem;
-  line-height: 1.55;
+  margin: var(--sp-head) 0 0;
+  max-width: var(--ed-col);
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
   color: var(--pp-muted);
 }
 .hm-steps {
   display: grid;
-  gap: 2rem 2.5rem;
-  margin: 2rem 0 1rem;
+  gap: var(--sp-group);
+  margin: var(--sp-group) 0 var(--sp-stack);
   padding: 0;
   list-style: none;
 }
@@ -81,17 +75,14 @@ main .hm-h2::after {
   }
 }
 .hm-steps h3 {
-  margin: 1rem 0 0.3rem;
-  font: 600 1.15rem / 1.3 var(--font-display);
+  margin: var(--sp-stack) 0 var(--sp-head);
 }
 .hm-steps p {
   margin: 0;
-  max-width: 24rem;
   color: var(--pp-muted);
 }
 .hm-shot {
   margin: 0;
-  max-width: 20rem;
   aspect-ratio: 560 / 585;
   display: grid;
   align-items: center;
@@ -99,13 +90,15 @@ main .hm-h2::after {
   border-radius: var(--ed-r-lg);
   background: var(--ed-surface-2);
 }
+/* The stamp screen is shorter than the others; its band matches the image so it reads as one card. */
 .hm-steps li:last-child .hm-shot {
   background: #faf4d2;
 }
 .hm-shot img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
   border-radius: 0;
 }
 .hm-tiles {
@@ -133,10 +126,10 @@ main .hm-h2::after {
   border-radius: 0;
 }
 .hm-tile-title {
-  font: 600 1.1rem / 1.2 var(--font-display);
+  font: var(--w-semibold) 1.0625rem / var(--lh-h3) var(--font-sans);
 }
 .hm-tile-blurb {
-  font: 400 0.875rem / 1.35 var(--font-sans);
+  font: var(--w-regular) var(--t-fine) / var(--lh-support) var(--font-sans);
 }
 .hm-links {
   display: flex;
@@ -148,13 +141,11 @@ main .hm-h2::after {
   margin-top: 1.5rem;
 }
 .hm-reassure {
-  display: grid;
-  gap: 0.35rem;
-  margin: 1.25rem 0 0;
-  padding: 0;
-  list-style: none;
-  color: var(--pp-muted);
-  font-size: 0.95rem;
+  max-width: var(--ed-col);
+  margin: var(--sp-group) 0 0;
+}
+.hm-faq {
+  margin-top: var(--sp-stack);
 }
 
 /* ---------- Testimonials: quiet editorial cards ---------- */
@@ -163,11 +154,12 @@ main .hm-h2::after {
 }
 .tm-h {
   margin: 0;
-  font: 600 clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem) / 1.15 var(--font-display);
-  letter-spacing: -0.02em;
+  font: var(--w-semibold) var(--t-mkt-h2) / var(--lh-h2) var(--font-display);
+  letter-spacing: var(--ls-h2);
 }
 .tm-compact .tm-h {
-  font: 600 1.125rem / 1.3 var(--font-display);
+  font: var(--w-semibold) var(--t-h3) / var(--lh-h3) var(--font-sans);
+  letter-spacing: 0;
 }
 .tm-summary {
   display: flex;
@@ -239,8 +231,8 @@ main .hm-h2::after {
 }
 main .bp-h1.bp-h1 {
   margin: 0;
-  font: 700 clamp(1.9rem, 1.3rem + 2.4vw, 3rem) / 1.08 var(--font-display);
-  letter-spacing: -0.025em;
+  font: var(--w-semibold) var(--t-hero) / var(--lh-hero) var(--font-display);
+  letter-spacing: var(--ls-hero);
   text-wrap: balance;
 }
 main .bp-h1.bp-h1::after {
@@ -248,10 +240,10 @@ main .bp-h1.bp-h1::after {
   display: none;
 }
 .bp-lede {
-  margin: 0.9rem 0 0;
+  margin: var(--sp-stack) 0 0;
   max-width: 38rem;
-  font-size: 1.1rem;
-  line-height: 1.55;
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
   color: var(--pp-muted);
 }
 .bp-grid {
@@ -271,8 +263,8 @@ main .bp-h1.bp-h1::after {
 }
 .bp-offer {
   display: grid;
-  gap: 0.9rem;
-  padding: 1.4rem 1.4rem 1.2rem;
+  gap: var(--sp-stack);
+  padding: var(--sp-group);
   border-radius: var(--ed-r-lg);
   background: var(--ed-tint);
 }
@@ -282,16 +274,13 @@ main .bp-h1.bp-h1::after {
 }
 .bp-price strong {
   display: block;
-  font: 600 1.35rem / 1.25 var(--font-display);
-  letter-spacing: -0.01em;
+  font: var(--w-semibold) var(--t-h2) / var(--lh-h2) var(--font-display);
+  letter-spacing: var(--ls-h2);
 }
 .bp-reassure {
-  display: grid;
-  gap: 0.3rem;
   margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.9rem;
+  font-size: var(--t-support);
+  line-height: var(--lh-support);
   color: var(--pp-ink);
 }
 .bp-offer .pa-fold {
@@ -332,9 +321,9 @@ main .bp-h1.bp-h1::after {
   }
 }
 .bp-h2 {
-  margin: 0 0 0.75rem;
-  font: 600 1.4rem / 1.2 var(--font-display);
-  letter-spacing: -0.015em;
+  margin: 0 0 var(--sp-stack);
+  font: var(--w-semibold) var(--t-mkt-h2) / var(--lh-h2) var(--font-display);
+  letter-spacing: var(--ls-h2);
 }
 .bp-benefits {
   display: grid;
@@ -402,9 +391,6 @@ main .bp-h1.bp-h1::after {
   box-shadow: none;
   padding-inline: 0;
 }
-.bp-offer .ed-h2 {
-  font-size: 1.25rem;
-}
 .bp-offer .ed-btn:disabled {
   cursor: not-allowed;
   color: var(--pp-muted);
@@ -420,15 +406,23 @@ main .bp-h1.bp-h1::after {
   border: 0;
   background: transparent;
   box-shadow: none;
+  padding: 0;
 }
 .bp-offer .pa-fold > summary {
-  background: var(--ed-surface);
-  border-radius: var(--ed-r);
+  background: none;
   border: 0;
+  padding-inline: 0;
+  justify-content: flex-start;
+  gap: var(--sp-chip);
+  width: fit-content;
+  font-weight: var(--w-semibold);
+  text-decoration: underline;
+  text-decoration-color: var(--ed-rule);
+  text-underline-offset: 0.25em;
 }
 .bp-fine {
-  font-size: 0.95rem;
-  line-height: 1.55;
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
 }
 .bp-fine .pa-linkbtn,
 .bp-fine a {
@@ -447,11 +441,4 @@ main .bp-h1.bp-h1::after {
   background: transparent;
   padding: 0;
   max-width: var(--ed-form);
-}
-
-/* Phones: the three screens stack, each shown whole at a modest width. */
-@media (max-width: 767px) {
-  .hm-shot {
-    max-width: 17rem;
-  }
 }

@@ -30,7 +30,7 @@ export function MineInvite() {
           with the full Passport.
         </p>
         <p className="ed-meta">
-          Until then you can save any preview with "Save for later" and find it under Saved
+          Until then you can save any preview with “Save for later” and find it under Saved
           adventures.
         </p>
         <div className="pa-row">
@@ -84,7 +84,7 @@ export function SavedPublic() {
       )}
       {previews.length === 0 && savedTotal > 0 && status !== "loading" && (
         <p className="pa-fine" role="status">
-          {savedTotal} saved {savedTotal === 1 ? "preview is" : "previews are"} on this device.
+          You have {savedTotal} saved {savedTotal === 1 ? "preview" : "previews"}.
           {status === "unavailable" ? " We can't load the previews right now. " : " "}
           {status === "unavailable" && (
             <button type="button" className="pa-linkbtn" onClick={() => retry?.()}>

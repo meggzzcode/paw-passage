@@ -77,20 +77,6 @@
 .kx figcaption {
   font-size: 0.8125rem;
 }
-.kx-credits {
-  margin-top: 0.5rem;
-  font-size: 0.75rem;
-}
-.kx-credits summary {
-  cursor: pointer;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-}
-.kx-credits ul {
-  margin: 0;
-  padding-left: 1.1rem;
-}
 /* Purchase page: compact sideways row, smaller keepsakes. */
 .kx-compact .kx-tag {
   font-size: 0.75rem;

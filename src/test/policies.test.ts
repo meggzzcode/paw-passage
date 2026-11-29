@@ -32,10 +32,10 @@ describe("privacy policy matches the code", () => {
   });
   it("points to buttons that exist for export and deletion", () => {
     const forms = readFileSync("src/components/passport/AccessForms.tsx", "utf8");
-    expect(forms).toContain("Download account copy");
-    expect(forms).toContain("Delete account copy");
-    expect(privacy).toContain("Download account copy");
-    expect(privacy).toContain("Delete account copy");
+    expect(forms).toContain("Download synced progress");
+    expect(forms).toContain("Delete synced progress");
+    expect(privacy).toMatch(/Download synced progress/);
+    expect(privacy).toMatch(/Delete synced progress/);
   });
   it("describes push and the service worker as off only while they are off", () => {
     expect(PWA_ENABLED).toBe(false);
@@ -64,8 +64,8 @@ describe("terms, refunds and contact stay honest", () => {
     expect(settings).toMatch(/^contactEmail:\s*"[^"@\s]+@[^"@\s]+\.[a-z]+"/m);
   });
   it("refunds, restore and photo handling tell people what not to send", () => {
-    expect(refund).toMatch(/Do not send your license key/);
-    expect(contact).toMatch(/Never send your license\s+key/);
+    expect(refund).toMatch(/Do not send your purchase code/);
+    expect(contact).toMatch(/Never send your purchase\s+code/);
   });
 });
 

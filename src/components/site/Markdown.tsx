@@ -14,6 +14,7 @@ import { linkProductMentions, type ProductLinkToken } from "@/lib/product-text-l
 import { packingConfig } from "@/content/packing";
 import { plannerModuleHtml } from "@/lib/packing/guide-module";
 import "@/components/packing/guide-module.css";
+import "@/design/guide-article.css";
 
 const escapeHtml = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -124,11 +125,11 @@ marked.use({
           link.kind === "affiliate"
             ? ` data-aff="${escapeHtml(product.affiliateId ?? product.id)}" data-partner="${escapeHtml(link.network ?? "")}"`
             : "";
-        return `<aside class="no-print not-prose my-8 rounded-xl border border-border bg-secondary/50 p-5" data-pick="${escapeHtml(product.id)}">
-<p class="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--terracotta-text)]">${escapeHtml(t.label && t.label.toLowerCase() !== "our pick" ? t.label : defaultPickLabel(product))}</p>
-<div class="mt-3">${productSpecCardHtml(product)}</div>
-<p class="mt-2 text-sm text-muted-foreground">${escapeHtml(product.summary)}</p>${t.note ? `\n<p class="mt-2 text-sm"><span class="font-medium">Why we picked it:</span> ${escapeHtml(t.note)}${t.sourceUrl ? ` <a href="${escapeHtml(t.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="underline">Source</a>` : ""}</p>` : ""}
-<p class="mt-4 flex flex-wrap items-center gap-4"><a${attrs} href="${escapeHtml(link.url)}" target="_blank" rel="${escapeHtml(link.rel)}" class="inline-flex h-11 items-center rounded-full bg-terracotta-button px-6 text-base font-semibold text-terracotta-foreground hover:brightness-95" style="text-decoration:none;color:#fff">${escapeHtml(link.label)}</a>${cat ? `<a href="/gear/${escapeHtml(cat)}#${escapeHtml(product.id)}" class="text-sm underline">Details and specs</a>` : ""}</p>
+        return `<aside class="no-print not-prose pick-card" data-pick="${escapeHtml(product.id)}">
+<p class="pick-card-label">${escapeHtml(t.label && t.label.toLowerCase() !== "our pick" ? t.label : defaultPickLabel(product))}</p>
+<div class="pick-card-spec">${productSpecCardHtml(product)}</div>
+<p class="pick-card-note">${escapeHtml(product.summary)}</p>${t.note ? `\n<p class="pick-card-note pick-card-why"><span>Why we picked it:</span> ${escapeHtml(t.note)}${t.sourceUrl ? ` <a href="${escapeHtml(t.sourceUrl)}" target="_blank" rel="noopener noreferrer">Source</a>` : ""}</p>` : ""}
+<p class="pick-card-actions"><a${attrs} href="${escapeHtml(link.url)}" target="_blank" rel="${escapeHtml(link.rel)}" class="ed-btn ed-btn-primary">${escapeHtml(link.label)}</a>${cat ? `<a href="/gear/${escapeHtml(cat)}#${escapeHtml(product.id)}" class="ed-btn ed-btn-quiet">Details and specs</a>` : ""}</p>
 </aside>
 `;
       },
@@ -234,6 +235,20 @@ export function Markdown({
   let tableNo = 0;
   const html = marked
     .parser(tokens)
+    // Each body cell carries its column heading, so on phones a row can stack as a labelled card (see guide-article.css).
+    .replace(/<table>[\s\S]*?<\/table>/g, (table: string) => {
+      const heads = [...table.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((m) =>
+        (m[1] ?? "").replace(/<[^>]+>/g, "").trim(),
+      );
+      if (heads.length === 0) return table;
+      return table.replace(/<tr>[\s\S]*?<\/tr>/g, (row: string) => {
+        let i = 0;
+        return row.replace(/<td([^>]*)>/g, (_m: string, attrs: string) => {
+          const label = heads[i++];
+          return label ? `<td${attrs} data-label="${escapeHtml(label)}">` : `<td${attrs}>`;
+        });
+      });
+    })
     // Wide tables scroll sideways inside their own box instead of widening the page on phones.
     .replace(
       /<table>/g,
@@ -259,7 +274,7 @@ export function Markdown({
       /(data-pick="[^"]*"[\s\S]*?<\/p>\n)(<\/aside>)/,
       (_m: string, card: string, close: string) =>
         /data-aff="/.test(card)
-          ? `${card}<p class="mt-3 text-sm text-muted-foreground">Affiliate link: we may earn a commission at no extra cost to you.${/data-partner="Amazon/i.test(card) ? ` ${AMAZON_DISCLOSURE}` : ""} <a href="/affiliate-disclosure" class="underline">How we earn</a></p>\n${close}`
+          ? `${card}<p class="pick-card-note pick-card-disclosure">Affiliate link: we may earn a commission at no extra cost to you.${/data-partner="Amazon/i.test(card) ? ` ${AMAZON_DISCLOSURE}` : ""} <a href="/affiliate-disclosure">How we earn</a></p>\n${close}`
           : `${card}${close}`,
     )
     // A publisher link in parentheses, ([Airbnb](url)), is wrapped so it can be styled quietly.

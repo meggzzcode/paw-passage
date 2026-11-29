@@ -82,7 +82,7 @@ const states = (c: HTMLElement, kind: string) =>
     n.getAttribute("data-state"),
   ]);
 
-describe("stamps and milestones", () => {
+describe("stamps and achievements", () => {
   it("free visitor: intro stamp is free, the rest are Full Passport, nothing unearned is earned", async () => {
     const { container } = await renderUi(
       <StampsAndMilestones {...base} earnedStamps={[]} entitled={false} />,
@@ -92,8 +92,8 @@ describe("stamps and milestones", () => {
     expect(st.filter(([, s]) => s === "full-passport").length).toBeGreaterThan(0);
     expect(st.filter(([, s]) => s === "earned")).toHaveLength(0);
     expect(st.length).toBeLessThan(12);
-    expect(screen.getByText("Included with the Full Passport")).toBeTruthy();
-    expect(screen.getByRole("link", { name: "See the Full Passport" })).toBeTruthy();
+    expect(screen.getByText("Included with the full Passport")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "See the full Passport" })).toBeTruthy();
     expect(container.textContent).not.toMatch(/free plan|premium|membership/i);
   });
 
@@ -160,7 +160,7 @@ describe("passport chapters", () => {
           access={access}
         />,
       ).container.textContent ?? "";
-    expect(cover("paid")).toMatch(/Your Passport is ready\. Nothing collected yet\./);
+    expect(cover("paid")).toMatch(/Your Passport is ready\. Let's find your first adventure\./);
     expect(cover("paid")).not.toMatch(/first adventure is waiting/);
     expect(cover("free")).toMatch(/Your first adventure is waiting\./);
     expect(cover("unconfirmed")).not.toMatch(/waiting|free|ready/i);
@@ -169,10 +169,10 @@ describe("passport chapters", () => {
   });
 
   it("the cover's primary action follows the state", () => {
-    expect(passportPrimaryLabel(false, false)).toBe("Find our first adventure");
-    expect(passportPrimaryLabel(false, true)).toBe("Revisit our adventure");
-    expect(passportPrimaryLabel(true, false)).toBe("Find an adventure");
-    expect(passportPrimaryLabel(true, true, 0)).toBe("Find an adventure");
+    expect(passportPrimaryLabel(false, false)).toBe("Find your first adventure");
+    expect(passportPrimaryLabel(false, true)).toBe("Revisit your adventure");
+    expect(passportPrimaryLabel(true, false)).toBe("Find your first adventure");
+    expect(passportPrimaryLabel(true, true, 0)).toBe("Find your first adventure");
     expect(passportPrimaryLabel(true, false, 1)).toBe("Find another adventure");
     expect(passportPrimaryLabel(true, true, 3)).toBe("Find another adventure");
   });

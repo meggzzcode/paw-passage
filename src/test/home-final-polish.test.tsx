@@ -55,7 +55,7 @@ describe("anonymous home page, final structure", () => {
     expect(container.textContent).toContain("No subscription. No renewals.");
     const paid = screen.getAllByRole("link", { name: "Get the full Adventure Passport — $19.99" });
     expect(paid[0]!.getAttribute("href")).toBe("/unlock");
-    expect(paid[0]!.className).toContain("ed-btn-secondary");
+    expect(paid[0]!.className).toContain("ed-btn-quiet");
     expect(primary[0]!.className).toContain("ed-btn-primary");
   });
   it("shows the approved testimonials with a neutral rating summary, nothing labelled verified", () => {
@@ -78,7 +78,7 @@ describe("final copy pass (V9)", () => {
     expect(home).toContain("Discover");
     expect(home).toContain("Experience");
     expect(home).toContain("Collect");
-    expect(home).toContain("personalized digital adventure journal");
+    expect(home).toContain("digital adventure journal for you and your dog");
     expect(home).toMatch(/Rainy afternoons, ordinary walks, quick activities/);
     expect(home).toMatch(/older dog/);
   });

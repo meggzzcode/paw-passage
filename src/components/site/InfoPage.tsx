@@ -13,20 +13,22 @@ export function InfoPage({
   intro?: string;
   body?: string;
   updated?: string;
-  /** Optional decorative strip shown under the intro (the story pages use it for a pair of polaroids). */
+  /** Optional block shown under the intro. */
   lead?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   return (
-    <div className="container-page pg pt-10">
-      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: title }]} />
-      <div className="ws-paper pg-doc mx-auto mt-6">
-        <h1 className="ed-h1">{title}</h1>
-        {intro && <p className="ws-lead ed-lede mt-4">{intro}</p>}
-        {updated && <p className="mt-3 text-sm text-muted-foreground">Last updated {updated}</p>}
-        {lead}
-        {body && <Markdown source={body} className="mt-8" />}
-        {children}
+    <div className="container-page pg">
+      <div className="ed-page">
+        <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: title }]} />
+        <div className="pg-doc">
+          <h1 className="ed-h1">{title}</h1>
+          {intro && <p className="ed-lede">{intro}</p>}
+          {updated && <p className="ed-meta pg-updated">Last updated {updated}</p>}
+          {lead}
+          {body && <Markdown source={body} className="pg-doc-body" />}
+          {children}
+        </div>
       </div>
     </div>
   );

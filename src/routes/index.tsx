@@ -10,10 +10,23 @@ import { HOME_EXAMPLES } from "@/components/site/keepsake-examples";
 import { FaqList } from "@/components/site/FaqList";
 import { FAQS } from "@/components/site/faq-content";
 import { HeroCollage } from "@/components/site/HeroCollage";
-import { AccessCheckFailed, HomeSkeleton, ReturningHome } from "@/components/site/ReturningHome";
+import {
+  AccessCheckFailed,
+  HomeSkeleton,
+  LapsedHome,
+  ReturningHome,
+  useLapsed,
+} from "@/components/site/ReturningHome";
 import { EarlyTesters } from "@/components/site/EarlyTesters";
 import { useNavMode } from "@/components/shell/useNavMode";
-import { homePromo, KEEP_LINE, libraryLine, ONE_TIME_LINE, price } from "@/config/commercial";
+import {
+  homePromo,
+  KEEP_LINE,
+  libraryLine,
+  ONE_TIME_LINE,
+  price,
+  REFUND_GUARANTEE,
+} from "@/config/commercial";
 import { unlockLine, usePremiumSummary } from "@/lib/premium-summary";
 import { track } from "@/passport/events";
 import { PREVIEWS_PATH } from "@/passport/starter";
@@ -24,7 +37,7 @@ export const Route = createFileRoute("/")({
   head: () =>
     pageHead({
       title: `Dog Adventures, Free to Start | ${site.name}`,
-      description: `A digital adventure journal for you and your dog: things to do on any day, and ways to remember them. First adventure free; full Passport ${price}.`,
+      description: `Find something fun to do together, whatever your day looks like. Your first adventure is free; the full Passport is ${price}, one time.`,
       path: "/",
     }),
   component: Home,
@@ -37,9 +50,12 @@ export const Route = createFileRoute("/")({
  */
 function Home() {
   const { mode } = useNavMode();
+  const lapsed = useLapsed();
   if (mode === "paid") return <ReturningHome />;
   if (mode === "error") return <AccessCheckFailed />;
   if (mode === "loading") return <HomeSkeleton />;
+  // This device remembers a purchase whose sign-in expired: a way back in, not the free funnel.
+  if (mode === "free" && lapsed) return <LapsedHome />;
   return (
     <div className="pp-home-visitor">
       <SalesHome />
@@ -70,7 +86,7 @@ const STEPS = [
   },
   {
     h: "Experience",
-    p: "Reveal your adventure, then go and do it together. Clear steps, and stop whenever your dog likes.",
+    p: "Reveal your adventure, then go and do it together. Clear steps, and you can stop any time.",
     shot: {
       src: "/demo/home-2-experience.webp",
       width: 560,
@@ -80,7 +96,7 @@ const STEPS = [
   },
   {
     h: "Collect",
-    p: "Finish to earn a stamp for your Passport. Pick up where you left off, any day.",
+    p: "Finish and a stamp lands in your Passport. Your progress is waiting whenever you come back.",
     shot: {
       src: "/demo/home-3-stamp.webp",
       width: 560,
@@ -112,11 +128,7 @@ function SalesHome() {
                 <AppLink to="/discover" className="ed-btn ed-btn-primary">
                   {homePromo.primaryCta}
                 </AppLink>
-                <AppLink
-                  to="/unlock"
-                  className="ed-btn ed-btn-secondary"
-                  onClick={buy("home-hero")}
-                >
+                <AppLink to="/unlock" className="ed-btn ed-btn-quiet" onClick={buy("home-hero")}>
                   Get the full Adventure Passport — {price}
                 </AppLink>
               </div>
@@ -137,9 +149,9 @@ function SalesHome() {
             How it works
           </h2>
           <p className="hm-sub">
-            Paw &amp; Passage is a personalized digital adventure journal: enjoyable things to do
-            with your dog, and beautiful ways to remember them. It runs in your browser, so there is
-            nothing to ship or install.
+            Paws &amp; Passage is a digital adventure journal for you and your dog: things to do
+            together, and keepsakes to remember them by. It opens in your browser, so there is
+            nothing to install.
           </p>
           <ol className="hm-steps" aria-label="How it works">
             {STEPS.map((s, i) => (
@@ -224,7 +236,7 @@ function SalesHome() {
           <div className="hm-keepsakes">
             <PhotoFilterExamples
               images={HOME_EXAMPLES}
-              caption="Sample keepsakes made with the same tool you would use. Examples, not customer stories. Photos are CC0 (public domain) from Wikimedia Commons."
+              caption="Sample keepsakes made with the same tool you would use. Examples, not customer stories."
             />
           </div>
         </Container>
@@ -244,7 +256,7 @@ function SalesHome() {
             <AppLink to="/discover" className="ed-btn ed-btn-primary">
               {homePromo.primaryCta}
             </AppLink>
-            <AppLink to="/unlock" className="ed-btn ed-btn-secondary" onClick={buy("home-invite")}>
+            <AppLink to="/unlock" className="ed-btn ed-btn-quiet" onClick={buy("home-invite")}>
               Get the full Adventure Passport — {price}
             </AppLink>
           </div>
@@ -252,30 +264,20 @@ function SalesHome() {
             The full Passport adds the whole library, personalized picks, mystery adventures,
             keepsakes and your own lists.
           </p>
-          <ul className="hm-reassure">
-            <li>Your photos stay private, on your device.</li>
-            <li>
-              Lost access?{" "}
-              <AppLink to="/restore-access" className="pp-textlink">
-                Restore it with your purchase code
-              </AppLink>
-              .
-            </li>
-            <li>
-              14-day money-back guarantee:{" "}
-              <AppLink to="/refund-policy" className="pp-textlink">
-                read the refund terms
-              </AppLink>
-              .
-            </li>
-            <li>
-              Questions?{" "}
-              <AppLink to="/contact" className="pp-textlink">
-                Contact support
-              </AppLink>
-              .
-            </li>
-          </ul>
+          <p className="ed-meta hm-reassure">
+            Your photos stay on your device. {REFUND_GUARANTEE}.
+          </p>
+          <p className="hm-links">
+            <AppLink to="/refund-policy" className="ed-btn ed-btn-quiet">
+              Refund terms
+            </AppLink>
+            <AppLink to="/restore-access" className="ed-btn ed-btn-quiet">
+              Restore access with your purchase code
+            </AppLink>
+            <AppLink to="/contact" className="ed-btn ed-btn-quiet">
+              Contact support
+            </AppLink>
+          </p>
         </Container>
       </section>
 
@@ -284,10 +286,10 @@ function SalesHome() {
           <h2 id="faq-h" className="hm-h2">
             Quick answers
           </h2>
-          <div className="mt-4 ed-measure">
+          <div className="ed-measure hm-faq">
             <FaqList items={FAQS.filter((f) => HOME_FAQ_IDS.includes(f.id))} />
           </div>
-          <p className="mt-4">
+          <p className="hm-links">
             <AppLink to="/faq" className="ed-btn ed-btn-quiet">
               All questions and answers
             </AppLink>

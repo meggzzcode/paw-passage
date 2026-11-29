@@ -68,12 +68,13 @@ describe("paid Discover", () => {
   it("leads with today's choices and clear actions; advanced browsing is collapsed", () => {
     render(<Harness />);
     expect(screen.getByRole("heading", { level: 1, name: "What shall we do today?" })).toBeTruthy();
-    expect(screen.getByText("Find something fun that fits your day.")).toBeTruthy();
+    expect(
+      screen.getByText("Find something fun to do together, whatever your day looks like."),
+    ).toBeTruthy();
     for (const n of [
       "Find our adventure",
       "Surprise us!",
-      "Collections",
-      "Saved",
+      "Browse all adventures",
       "More preferences",
     ])
       expect(screen.getByText(n)).toBeTruthy();
@@ -90,7 +91,7 @@ describe("paid Discover", () => {
   });
   it("opens the advanced browser when the address asks for a mode", () => {
     render(<Harness start="browse" />);
-    expect(screen.getByRole("tab", { name: "Browse All" })).toHaveAttribute(
+    expect(screen.getByRole("tab", { name: "Browse all" })).toHaveAttribute(
       "aria-selected",
       "true",
     );
@@ -164,7 +165,7 @@ describe("completion", () => {
     expect(within(panel).getByText(/included in the full Passport/i)).toBeTruthy();
     expect(screen.getAllByTestId("purchase-invite")).toHaveLength(1);
     expect(panel.textContent).toContain(
-      "One passport. Over a hundred adventures. Endless little memories.",
+      "The full Adventure Passport: over a hundred adventures to do together.",
     );
     expect(panel.textContent).toContain("One payment of $19.99. Yours to keep.");
     expect(container.querySelector("input[type=file]")).toBeNull();
@@ -226,17 +227,17 @@ describe("/unlock purchase clarity and entitled state", () => {
     expect(document.activeElement).toBe(screen.getByLabelText("Purchase code"));
     // one form, one code input
     expect(screen.getAllByLabelText("Purchase code")).toHaveLength(1);
-    expect(screen.getAllByRole("form", { name: "Activate your code" })).toHaveLength(1);
+    expect(screen.getAllByRole("form", { name: "Enter your purchase code" })).toHaveLength(1);
   });
   it("right after activating here: the label appears once, with the confirmation, the single form and the welcome link", () => {
     const { rerender } = render(<Unlock />);
     fireEvent.click(screen.getByText("Enter your purchase code", { selector: "summary" }));
-    fireEvent.submit(screen.getByRole("form", { name: "Activate your code" })); // marks "activated here"
+    fireEvent.submit(screen.getByRole("form", { name: "Enter your purchase code" })); // marks "activated here"
     ent.state = { ...ent.state, status: "entitled", signedIn: true };
     rerender(<Unlock />);
     const main = document.body.textContent ?? "";
     expect(main.match(/Enter your purchase code/g)).toHaveLength(1);
-    expect(main).not.toMatch(/Already purchased\? Activate your code/); // the sales-state link is gone once entitled
+    expect(main).not.toMatch(/Already purchased\? Enter your purchase code/); // the sales-state link is gone once entitled
     expect(screen.getAllByLabelText("Purchase code")).toHaveLength(1);
     expect(screen.queryByRole("heading", { name: "Already purchased? Sign in" })).toBeNull();
   });

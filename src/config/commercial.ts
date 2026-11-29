@@ -11,8 +11,6 @@ import { BRAND, LIBRARY_CLAIM_MIN } from "./brand";
 /** The price. Defined once, in `offer` in src/config/site.ts (it must equal the checkout listing). */
 export const price = offer.price;
 export const pricing = offer.pricing;
-/** The one-line promise repeated near purchase prompts. */
-export const ONE_PAYMENT_LINE = "One-time purchase, no subscription, no account.";
 /** The pay-once promise, in one sentence. Pages use this instead of retyping it. */
 export const ONE_TIME_LINE = `One payment of ${price}. Yours to keep.`;
 /**
@@ -66,12 +64,16 @@ export const REFUND_SUMMARY: readonly string[] = [
   `${REFUND_GUARANTEE}. ${REFUND_REQUEST_LINE}`,
   REFUND_CONTACT_LINE,
   CONSUMER_RIGHTS_LINE,
-  "When a purchase is refunded, full access is switched off, within about a day. The free Passport stays, and your progress stays yours.",
+  "After a refund, full access ends within about a day. Your free Passport and your progress stay with you.",
 ];
 
 /** Where the purchase code is, and what to do with it. Used on /welcome, /unlock and mirrored in docs/GUMROAD-SETUP.md. */
 export const PURCHASE_CODE_NOTE =
   "Your purchase code is on your Gumroad receipt and on the Gumroad content page. Copy it and keep it somewhere safe (a note or password manager); you will use it to sign in on any device.";
+
+/** The one delivery sentence next to the buy button (Gumroad is named here once). */
+export const PURCHASE_DELIVERY_LINE =
+  "You pay once on Gumroad and get a purchase code on your receipt. Paste it here to open the full Passport on any device.";
 
 /**
  * How many selected previews the homepage shows, and how they are chosen: the API serves only adventures flagged
@@ -103,9 +105,8 @@ export const homePromo = {
   secondaryCta: "See adventure previews",
   demo: {
     eyebrow: "See it in action",
-    title: "From first look to a keepsake style, in five steps",
-    intro:
-      "These are real screens from the free introductory adventure, on a sample dog. Nothing here is a premium adventure.",
+    title: "How it works, in five steps",
+    intro: "Real screens from the free adventure, shown with a sample dog.",
   },
 } as const;
 
@@ -177,7 +178,7 @@ export const DEMO_STEPS: readonly DemoStep[] = [
     id: "discover",
     label: "Discover",
     title: "Discover an adventure picked for your dog",
-    body: "Answer a few taps and see one pick with its time, cost, setting and effort. Not the steps yet. Not quite right? Ask for another before you reveal. The first adventure you reveal is your free one.",
+    body: "Answer a few questions and see one pick: its time, cost, setting and effort, but not the steps yet. Not quite right? Ask for another before you reveal. The first one you reveal is your free adventure.",
     src: "/demo/1-discover.webp",
     alt: "A free adventure picked for a sample dog: a mystery title with its time, cost, setting and effort, what it needs, and a short reason it was chosen.",
     width: 390,
@@ -187,7 +188,7 @@ export const DEMO_STEPS: readonly DemoStep[] = [
     id: "reveal",
     label: "Reveal",
     title: "Scratch or tap to reveal",
-    body: "When you say yes, the card is revealed with a scratch or a tap. Whichever you prefer.",
+    body: "Say yes, then scratch or tap to reveal it. Whichever you prefer.",
     src: "/demo/2-reveal.webp",
     alt: "The same card with a golden panel that says Scratch or tap to reveal, and a button to see another adventure instead.",
     width: 390,
@@ -197,7 +198,7 @@ export const DEMO_STEPS: readonly DemoStep[] = [
     id: "experience",
     label: "Experience",
     title: "Go and do it together",
-    body: "Clear, gentle instructions, with signs to watch for. Put the phone away and stop whenever your dog wants to.",
+    body: "Clear steps, with signs to watch for. Put the phone away, and stop any time.",
     src: "/demo/3-experience.webp",
     alt: "The revealed free adventure with its twist, what you will need, practical details and numbered instructions.",
     width: 390,
@@ -227,12 +228,12 @@ export const DEMO_STEPS: readonly DemoStep[] = [
 
 /** The trust points repeated on the homepage, /unlock and /faq. Plain statements of what the product does today. */
 export const TRUST_POINTS: readonly { id: string; text: string }[] = [
-  { id: "digital", text: "Digital: nothing ships, and you use it in your browser" },
+  { id: "digital", text: "Digital: nothing to ship, nothing to install" },
   { id: "one-time", text: `One payment of ${price}, no subscription. Yours to keep.` },
   { id: "guarantee", text: "14-day money-back guarantee" },
-  { id: "no-extra", text: "Many adventures cost nothing extra to do" },
-  { id: "dogs", text: "Picks adapt to your dog and to you" },
-  { id: "photos", text: "Photos stay on your device, always" },
+  { id: "no-extra", text: "Many adventures cost nothing extra" },
+  { id: "dogs", text: "Picks that fit your dog, your day and your budget" },
+  { id: "photos", text: "Your photos never leave your device" },
   { id: "recovery", text: "Lost access? Sign in with your purchase code" },
 ] as const;
 

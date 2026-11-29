@@ -5,7 +5,6 @@ import {
   Bookmark,
   Download,
   FolderHeart,
-  KeyRound,
   ArchiveRestore,
   Trash2,
   ChevronRight,
@@ -29,7 +28,7 @@ import {
 import { hasLocalProgress } from "@/components/shell/SessionNotices";
 import { useAdventureLibrary } from "@/components/passport/collections-shared";
 import { TrustBlock } from "@/components/passport/TrustBlock";
-import { SettingGroup, SettingRow } from "@/components/passport/SettingRow";
+import { SettingRow } from "@/components/passport/SettingRow";
 import { SyncStatus } from "@/components/passport/SyncStatus";
 import { isRevealed } from "@/passport/starter";
 import { achievements, listCollections, has, members } from "@/passport/progress";
@@ -55,7 +54,7 @@ export const Route = createFileRoute("/passport")({
     pageHead({
       title: "My Passport",
       description:
-        "Your dog's adventure passport: stamps, milestones and memories, stored on your device.",
+        "Your Passport: the adventures you've done together, your stamps, achievements and memories.",
       path: "/passport",
       noindex: true,
     }),
@@ -122,15 +121,9 @@ function PassportPage() {
     profile.energy && `${cap(profile.energy)} energy`,
     profile.home && cap(profile.home.replace(/-/g, " ")),
   ].filter((x): x is string => Boolean(x));
-  const prefs = [
-    save.owner.data.mobility && `Walking: ${save.owner.data.mobility.replace(/-/g, " ")}`,
-    save.owner.data.hasCar === "no" && "No car",
-    save.owner.data.typicalBudget !== undefined && `Budget about $${save.owner.data.typicalBudget}`,
-    save.owner.data.prep && `Prep: ${save.owner.data.prep}`,
-  ].filter((x): x is string => Boolean(x));
   const rewardTotal = stampDefs.length;
-  // Collection Complete is one milestone, however many collections have been finished.
-  const milestonesReached =
+  // Collection Complete is one achievement, however many collections have been finished.
+  const achievementsReached =
     earned.milestones.length + (earned.collectionsComplete.length > 0 ? 1 : 0);
   const nextAch = achDefs.find((x) => x.kind === "count" && x.threshold === earned.next);
   const listCount = listCollections(save).length;
@@ -214,8 +207,8 @@ function PassportPage() {
           <PassportSection
             id="stamps-h"
             anchors={["stamps", "milestones"]}
-            title="Stamps and milestones"
-            summary={`${earned.stamps.length} of ${rewardTotal} stamps · ${milestonesReached} ${milestonesReached === 1 ? "milestone" : "milestones"}`}
+            title="Stamps and achievements"
+            summary={`${earned.stamps.length} of ${rewardTotal} stamps · ${achievementsReached} ${achievementsReached === 1 ? "achievement" : "achievements"}`}
           >
             <StampsAndMilestones
               earnedStamps={earned.stamps}
@@ -225,7 +218,7 @@ function PassportPage() {
             />
             {earned.next && (
               <p className="ed-meta">
-                Next milestone at {earned.next} adventures{nextAch ? `: ${nextAch.title}` : ""}.
+                Next achievement at {earned.next} adventures{nextAch ? `: ${nextAch.title}` : ""}.
               </p>
             )}
             {earned.milestones.length > 0 && !canMake && (
@@ -250,7 +243,7 @@ function PassportPage() {
                     track("keepsake_created", { kind: "milestone" });
                   }}
                 >
-                  Download milestone card
+                  Download achievement card
                 </button>
               </div>
             )}
@@ -278,7 +271,7 @@ function PassportPage() {
               </ul>
             ) : (
               <p className="pa-fine">
-                Nothing saved yet. Tap Love this on an adventure to keep it here.
+                Nothing saved yet. Tap “Save for later” on an adventure to keep it here.
               </p>
             )}
             <div className="pv11-links">
@@ -333,118 +326,98 @@ function PassportPage() {
           <p role="status" className="ed-meta">
             {saveState === "saved"
               ? entitled
-                ? "Your progress is saved in this browser and kept in sync with your passport account."
+                ? "Your progress is saved in this browser and kept in sync with your purchase."
                 : "Your progress is saved in this browser on this device. It isn't uploaded anywhere."
               : "This browser couldn't save your progress, so it is only kept while this tab stays open."}{" "}
             Photos are processed on your device and are not stored online, and photos and keepsake
             files you download are never part of your saved progress or backups.
           </p>
-          <SettingGroup title="Backup file">
-            <SettingRow
-              title="Download my data"
-              note="Saves a file with your profile, completed and saved adventures, memories and lists, to keep somewhere safe or move to another device."
-            >
-              <button type="button" className="pp-btn pp-btn-secondary" onClick={doExport}>
-                <Download size={18} aria-hidden="true" />
-                Download my data
-              </button>
-            </SettingRow>
-            <SettingRow
-              title="Restore data from a backup"
-              note={
-                <>
-                  Import a backup file you downloaded earlier. It is merged with what is already
-                  here. Only needed if you saved a file: signing in with your purchase code already
-                  brings back progress that synced to your account.{" "}
-                  {!entitled && (
-                    <AppLink to="/restore-access" className="pv11-inline">
-                      <KeyRound size={14} aria-hidden="true" /> Sign in
-                    </AppLink>
-                  )}
-                </>
-              }
-            >
-              <label className="pp-btn pp-btn-secondary">
-                <ArchiveRestore size={18} aria-hidden="true" />
-                Restore data from a backup
-                <input
-                  type="file"
-                  accept="application/json"
-                  className="sr-only"
-                  onChange={async (e) => {
-                    const f = e.target.files?.[0];
-                    if (!f) return;
-                    const r = importJson(await f.text());
-                    setMsg(r.ok ? "Backup merged into this passport." : r.error);
-                  }}
-                />
-              </label>
-            </SettingRow>
-            {msg && (
-              <p role="status" className="pv-msg ed-meta">
-                {msg}
-              </p>
-            )}
-          </SettingGroup>
-          <AccountPanel />
-          <SettingGroup title="This device">
-            <SettingRow
-              title="Delete data on this device"
-              note="Removes your progress, memories and collections from this browser only. It does not sign you out, and a synced account copy is not deleted. Back up first if you want to keep it."
-            >
-              {!askDelete ? (
-                <button
-                  type="button"
-                  className="pp-btn pp-btn-ghost"
-                  onClick={() => setAskDelete(true)}
+          <AccountPanel
+            localRows={
+              <>
+                <SettingRow
+                  title="Backup file"
+                  note="A file with your profile, completed and saved adventures, memories and lists, to keep safe or move to another device."
                 >
-                  <Trash2 size={18} aria-hidden="true" />
-                  Delete data on this device
-                </button>
-              ) : (
-                <>
-                  <p role="alert" className="ed-meta">
-                    <strong>
-                      This removes your progress, memories and collections from this device.
-                    </strong>{" "}
-                    It cannot be undone.
-                  </p>
-                  <div className="pa-row">
+                  <button type="button" className="pp-btn pp-btn-secondary" onClick={doExport}>
+                    <Download size={18} aria-hidden="true" />
+                    Download my data
+                  </button>
+                </SettingRow>
+                <SettingRow
+                  title="Bring back a backup"
+                  note="Merges a file you downloaded earlier with what is already here. Signing in with your purchase code already brings back progress that synced."
+                >
+                  <label className="pp-btn pp-btn-secondary">
+                    <ArchiveRestore size={18} aria-hidden="true" />
+                    Restore from a backup
+                    <input
+                      type="file"
+                      accept="application/json"
+                      className="sr-only"
+                      onChange={async (e) => {
+                        const f = e.target.files?.[0];
+                        if (!f) return;
+                        const r = importJson(await f.text());
+                        setMsg(r.ok ? "Backup merged into this passport." : r.error);
+                      }}
+                    />
+                  </label>
+                </SettingRow>
+                <SettingRow
+                  title="This device's data"
+                  note="Removes your progress, memories and collections from this browser only. It does not sign you out, and your synced progress is not deleted. Back up first if you want to keep it."
+                >
+                  {!askDelete ? (
                     <button
                       type="button"
                       className="pp-btn pp-btn-secondary pv12-danger-btn"
-                      onClick={() => {
-                        clearLocal();
-                        dismissLapsedNotice();
-                        setAskDelete(false);
-                        setMsg("Progress deleted from this device.");
-                      }}
+                      onClick={() => setAskDelete(true)}
                     >
-                      Yes, delete everything on this device
+                      <Trash2 size={18} aria-hidden="true" />
+                      Delete data on this device
                     </button>
-                    <button
-                      type="button"
-                      className="pp-btn pp-btn-ghost"
-                      onClick={() => setAskDelete(false)}
-                    >
-                      Keep it
-                    </button>
-                  </div>
-                </>
-              )}
-            </SettingRow>
-          </SettingGroup>
-          {facts.length + prefs.length > 0 && (
-            <ul className="pa-meta" aria-label="What we know">
-              {[...facts, ...prefs].map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-          )}
+                  ) : (
+                    <>
+                      <p role="alert" className="ed-meta">
+                        <strong>
+                          This removes your progress, memories and collections from this device.
+                        </strong>{" "}
+                        It cannot be undone.
+                      </p>
+                      <div className="pa-row">
+                        <button
+                          type="button"
+                          className="pp-btn pp-btn-secondary pv12-danger-btn"
+                          onClick={() => {
+                            clearLocal();
+                            dismissLapsedNotice();
+                            setAskDelete(false);
+                            setMsg("Progress deleted from this device.");
+                          }}
+                        >
+                          Yes, delete everything on this device
+                        </button>
+                        <button
+                          type="button"
+                          className="pp-btn pp-btn-ghost"
+                          onClick={() => setAskDelete(false)}
+                        >
+                          Keep it
+                        </button>
+                      </div>
+                    </>
+                  )}
+                </SettingRow>
+                {msg && (
+                  <p role="status" className="pv-msg ed-meta">
+                    {msg}
+                  </p>
+                )}
+              </>
+            }
+          />
           <TrustBlock heading="Where your data lives" entitled={entitled} />
-          <p className="ed-meta">
-            Questions? <AppLink to="/contact">Contact support</AppLink>
-          </p>
         </PassportSection>
       </div>
     </Container>

@@ -306,236 +306,94 @@
   }
 }
 
-/* ---------- Adventure guide ---------- */
+/* ---------- Adventure guide: one calm card, no boxes inside it ---------- */
 .pa-card.pd-card.qr-adv {
-  padding: 0 1.1rem 1.25rem;
-  gap: 0.9rem;
-  overflow: hidden;
+  padding: var(--sp-stack) 1.25rem 1.25rem;
+  gap: var(--sp-stack);
+  border: 1px solid var(--ed-rule);
+  border-radius: var(--ed-r);
+  box-shadow: none;
 }
-.qr-adv-hero {
-  margin: 0 -1.1rem;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-bottom: 3px solid var(--pp-ochre);
-}
-.qr-adv-hero img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 30%;
-}
-/* Face-safe crops: each photo is framed around the dog's face (and the people's), never the middle of a banner. */
-.qr-adv-hero[data-photo="picnic"] img {
-  object-position: 50% 38%;
-}
-.qr-adv-hero[data-photo="puppy"] img {
-  object-position: 50% 35%;
-}
-.qr-adv-hero[data-photo="cozy"] img {
-  object-position: 58% 42%;
-}
-.qr-adv-hero[data-photo="trail"] img {
-  object-position: 50% 75%;
-}
-@media (min-width: 900px) {
-  .qr-adv-hero {
-    aspect-ratio: 2 / 1;
-  }
+/* Sections breathe a little more than the lines inside them. */
+.qr-adv > section,
+.qr-adv > details,
+.qr-adv > .qr-actions,
+.qr-adv > .qr-done {
+  margin-top: calc(var(--sp-group) - var(--sp-stack));
 }
 .qr-adv-for {
   margin: 0;
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  font-weight: 700;
-  color: var(--pp-red);
+  color: var(--pp-muted);
+  font-size: var(--t-support);
+  line-height: var(--lh-support);
 }
 .qr-adv .pa-title {
-  font-size: clamp(1.6rem, 6vw, 2.1rem);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-}
-.qr-adv .pa-twist {
-  font-size: 1.05rem;
-}
-.qr-adv .pa-facts li,
-.qr-adv .pa-tags li {
-  font-size: 0.9rem;
-}
-.qr-adv .ux-before {
-  margin: 0.25rem 0;
-  padding: 0.9rem 1rem 0.5rem;
-  background: color-mix(in oklab, var(--pp-ochre) 22%, var(--pp-card));
-  border: 2px solid var(--pp-ochre);
-  border-radius: 1.1rem;
-  display: grid;
-  gap: 0.6rem;
-}
-.qr-adv .ux-before .pa-sec {
-  color: var(--pp-ink);
-}
-.qr-adv .pa-steps.ux-steps {
-  list-style: none;
-  padding: 0;
-  counter-reset: qr-step;
-  gap: 1.1rem;
-  font-size: 1.0625rem;
-  line-height: 1.55;
-}
-.qr-adv .pa-steps.ux-steps li {
-  counter-increment: qr-step;
-  position: relative;
-  padding-left: 2.6rem;
-  margin: 0;
-}
-.qr-adv .pa-steps.ux-steps li::before {
-  content: counter(qr-step);
-  position: absolute;
-  left: 0;
-  top: 0.05rem;
-  width: 1.9rem;
-  height: 1.9rem;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--pp-ochre);
-  color: var(--pp-ink);
-  font-weight: 700;
-  font-size: 0.95rem;
-}
-.qr-adv .qr-reward {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.6rem 0.9rem;
-  border-radius: 1rem;
-  background: color-mix(in oklab, var(--pp-strawberry) 30%, var(--pp-card));
-}
-.qr-adv .qr-reward p {
-  margin: 0;
-  font-size: 0.95rem;
-}
-.qr-adv .qr-reward ul {
-  flex: none;
-}
-.qr-adv .pa-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.6rem;
-}
-.qr-adv .pa-actions .pp-btn-primary {
-  grid-column: 1 / -1;
-  min-height: 3.25rem;
-  font-size: 1.1rem;
-}
-.qr-adv .pa-actions .pp-btn,
-.qr-adv .pa-more > .pp-btn {
-  min-height: 2.75rem;
-  width: 100%;
-}
-/* Narrow phones: one column so "Saved for later" never wraps to three lines. */
-@media (max-width: 24rem) {
-  .qr-adv .pa-actions {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* ---------- Completion ---------- */
-.ux-done.qr-done {
-  margin: 0.5rem -1.1rem -1.25rem;
-  padding: 1.4rem 1.1rem 1.5rem;
-  background: color-mix(in oklab, var(--pp-ochre) 28%, var(--pp-paper));
-  border-top: 3px solid var(--pp-ochre);
-  display: grid;
-  gap: 1rem;
-}
-.qr-done > .pa-h {
-  margin: 0;
-  font-size: clamp(1.7rem, 6.5vw, 2.3rem);
-  line-height: 1.05;
-}
-.qr-stamp {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-.qr-stamp p {
-  margin: 0;
-  font-weight: 600;
-}
-.qr-stamp ul {
-  rotate: -6deg;
-  flex: none;
-}
-.qr-done .kp-unlock-fig {
-  margin: 0;
-  display: grid;
-  justify-items: start;
-}
-.qr-done .kp-unlock-fig img {
-  border-radius: 0.9rem;
-  box-shadow: 0 4px 14px rgb(46 36 32 / 0.18);
-  max-width: min(150px, 100%) !important;
-  rotate: 2deg;
-}
-@media (min-width: 700px) {
-  .ux-done.qr-done {
-    margin-inline: -1.1rem;
-  }
-}
-
-/* ---------- V12: a polished mini lifestyle guide (calm sections, one key-facts row, one main action) ---------- */
-.pa-card.pd-card.qr-adv {
-  gap: 1.1rem;
-  padding: 0 1.15rem 1.4rem;
-}
-.qr-adv-hero {
-  border-bottom: 0;
-}
-.pa-card.pd-card.qr-adv .qr-adv-for {
-  margin: 0;
-  font-size: 0.9rem;
-  font-weight: 500;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--pp-muted);
-}
-.pa-card.pd-card.qr-adv .pa-title {
-  font: 600 clamp(1.4rem, 1.15rem + 1vw, 1.75rem) / 1.2 var(--font-display);
-  letter-spacing: -0.015em;
+  font-size: var(--t-h1);
+  line-height: var(--lh-h1);
+  letter-spacing: var(--ls-h1);
+  font-weight: var(--w-semibold);
   text-wrap: balance;
 }
-/* The one-line promise: plain text, not a tinted callout. */
 .pa-card.qr-adv .pa-twist {
   background: none;
   border: 0;
   border-radius: 0;
   padding: 0;
-  font-size: 1.05rem;
-  line-height: 1.55;
-  max-width: 65ch;
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+  max-width: var(--ed-read);
 }
 .qr-adv .ux-about {
   margin: 0;
   color: var(--pp-muted);
-  max-width: 65ch;
+  max-width: var(--ed-read);
 }
-/* Key facts: time, cost, supplies in one quiet row; where and effort underneath. No pills. */
+.qr-adv .pd-types {
+  margin: 0;
+  display: flex;
+  gap: var(--sp-chip);
+  align-items: center;
+  font-size: var(--t-support);
+}
+.qr-adv .pd-types li,
+.qr-adv .pd-types span {
+  background: none;
+  padding: 0;
+}
+.qr-adv .pd-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: var(--w-semibold);
+}
+.qr-adv .pd-why {
+  border-left: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  color: var(--pp-muted);
+  font-size: var(--t-support);
+}
+.qr-adv .pd-why strong {
+  color: var(--pp-ink);
+  font-weight: var(--w-semibold);
+}
+/* Key facts: time, cost, supplies in one quiet row; where and effort underneath. */
 .qr-adv .pa-facts.qr-facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0;
-  padding: 0.85rem 0;
+  padding-block: var(--sp-stack);
   border-block: 1px solid var(--ed-rule);
 }
 .qr-adv .pa-facts.qr-facts li {
   border: 0;
   border-radius: 0;
-  padding: 0 0.75rem;
+  padding: 0 var(--sp-chip);
   display: grid;
   gap: 0.1rem;
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: var(--t-body);
+  font-weight: var(--w-semibold);
   line-height: 1.3;
 }
 .qr-adv .pa-facts.qr-facts li + li {
@@ -545,161 +403,311 @@
   padding-left: 0;
 }
 .qr-adv .pa-facts.qr-facts .pa-facts-k {
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: var(--pp-muted);
   margin: 0;
+  font-size: var(--t-fine);
+  font-weight: var(--w-medium);
+  color: var(--pp-muted);
 }
 .qr-adv .pa-facts.qr-facts li.qr-where {
   grid-column: 1 / -1;
   display: block;
-  margin-top: 0.7rem;
+  margin-top: var(--sp-stack);
   padding: 0;
   border-left: 0;
-  font-weight: 500;
-  font-size: 0.95rem;
+  font-size: var(--t-support);
+  font-weight: var(--w-medium);
 }
 .qr-adv .pa-facts.qr-facts li.qr-where .pa-facts-k {
   display: inline;
-  margin-right: 0.35rem;
-  font-size: 0.95rem;
+  margin-right: var(--sp-chip);
+  font-size: inherit;
 }
-/* Fit for today: one plain sentence-style line. */
+/* Fit for today: one plain line. */
 .qr-adv .qr-fit {
   display: grid;
-  gap: 0.3rem;
+  gap: var(--sp-head);
 }
 .qr-adv .pa-tags {
   display: block;
-  color: var(--pp-ink);
-  font-size: 0.95rem;
-  line-height: 1.5;
+  font-size: var(--t-support);
+  line-height: var(--lh-support);
 }
 .qr-adv .pa-tags li {
   display: inline;
   background: none;
   padding: 0;
   border-radius: 0;
-  font-size: 0.95rem;
+  font-size: inherit;
 }
 .qr-adv .pa-tags li + li::before {
   content: " · ";
   color: var(--pp-muted);
 }
-/* Section labels: sentence case, calm. */
+/* Section labels: the shared card heading. */
 .qr-adv .pa-sec {
-  margin: 0;
-  padding-top: 0;
-  border-top: 0;
-  font: 600 1.05rem / 1.3 var(--font-display);
-  letter-spacing: -0.005em;
+  margin: 0 0 var(--sp-legend);
+  padding: 0;
+  border: 0;
+  font: var(--w-semibold) var(--t-h3) / var(--lh-h3) var(--font-sans);
+  letter-spacing: 0;
   text-transform: none;
   color: var(--pp-ink);
 }
-/* Safety is always visible and always calm: a soft surface, no heavy border. */
+/* Safety is always visible, always plain: no tint, no box. */
 .qr-adv .ux-before {
   margin: 0;
-  padding: 1rem 1.05rem 0.7rem;
-  background: var(--ed-surface);
+  padding: 0;
+  background: none;
   border: 0;
-  border-radius: var(--ed-r);
-  gap: 0.6rem;
+  border-radius: 0;
+  display: block;
 }
-.qr-adv .ux-before .pa-list-plain {
-  gap: 0.4rem;
+.qr-adv .pa-list-plain {
+  gap: var(--sp-chip);
 }
 .qr-adv .pa-list-plain li::marker {
   color: var(--pp-muted);
 }
+/* Disclosures are hairline rows, not tinted boxes. */
 .qr-adv .pa-gtk,
 .qr-adv .pa-fold {
   border: 0;
-  background: var(--ed-surface);
-  border-radius: var(--ed-r);
-}
-.qr-adv .ux-before .pa-gtk {
-  background: transparent;
+  border-top: 1px solid var(--ed-rule);
+  border-radius: 0;
+  background: none;
   padding-inline: 0;
 }
+.qr-adv .pa-gtk {
+  margin-top: var(--sp-stack);
+}
+.qr-adv .pa-gtk summary,
+.qr-adv .pa-fold summary {
+  font-weight: var(--w-medium);
+}
 .qr-adv .pa-steps.ux-steps {
-  gap: 1rem;
-  max-width: 65ch;
+  list-style: none;
+  padding: 0;
+  counter-reset: qr-step;
+  gap: var(--sp-stack);
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+  max-width: var(--ed-read);
+}
+.qr-adv .pa-steps.ux-steps li {
+  counter-increment: qr-step;
+  position: relative;
+  padding-left: 2.5rem;
+  margin: 0;
 }
 .qr-adv .pa-steps.ux-steps li::before {
-  background: var(--ed-tint);
-  color: var(--pp-red-ink, var(--pp-red));
-  font-weight: 600;
-}
-/* What happens when you finish: reward, memory, keepsake in one quiet block. */
-.qr-adv .qr-reward {
+  content: counter(qr-step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.75rem;
+  height: 1.75rem;
   display: grid;
-  gap: 0.5rem;
-  padding: 1rem 1.05rem;
-  border-radius: var(--ed-r);
-  background: var(--ed-surface);
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ed-tint);
+  color: var(--pp-ink);
+  font-weight: var(--w-semibold);
+  font-size: var(--t-support);
+}
+/* What happens when you finish: the stamp and one line, plain. */
+.qr-adv .qr-reward {
+  display: block;
 }
 .qr-adv .qr-reward-row {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: var(--sp-stack);
 }
 .qr-adv .qr-reward p {
   margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.5;
+  font-size: var(--t-support);
+  line-height: var(--lh-support);
+  max-width: var(--ed-read);
 }
-/* One dominant action; Save, Love and Try another are quiet text actions. */
-.qr-adv .pa-actions.qr-actions {
+/* Actions: one dominant button, then Save / Love / Try another / More options and Add to calendar on ONE left edge. */
+.qr-adv .qr-actions {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.6rem;
-  justify-items: stretch;
+  gap: var(--sp-chip);
+  justify-items: start;
 }
-.qr-adv .pa-actions.qr-actions > .ed-btn-primary {
-  min-height: 3.25rem;
-  font-size: 1.05rem;
+.qr-adv .qr-actions > .ed-btn-primary {
+  width: 100%;
+  margin-bottom: var(--sp-chip);
 }
 .qr-adv .qr-quiet {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 0.5rem;
-  justify-content: center;
-}
-.qr-adv .qr-quiet .pp-btn,
-.qr-adv .pa-more > .pp-btn {
-  width: auto;
-  font-weight: 500;
-  min-height: 2.75rem;
+  align-items: center;
+  gap: 0 var(--sp-chip);
+  /* The quiet buttons carry 0.5rem of inline padding: pull the row back so their words sit on the text edge. */
+  margin-inline-start: calc(-1 * var(--sp-chip));
 }
 .qr-adv .pa-more {
-  justify-self: center;
+  display: contents;
+}
+.qr-adv .pa-more-panel {
+  flex: 1 1 100%;
+  border: 0;
+  box-shadow: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+}
+.qr-adv .pa-more-panel .ed-btn {
+  justify-content: flex-start;
 }
 .qr-adv .qr-love-note {
   margin: 0;
-  text-align: center;
-  font-size: 0.85rem;
-  line-height: 1.45;
+  font-size: var(--t-support);
+  line-height: var(--lh-support);
   color: var(--pp-muted);
 }
-.qr-adv .pa-more-panel {
+.qr-adv .qr-actions .pd-status {
+  min-height: 0;
+  padding: 0;
   border: 0;
-  box-shadow: none;
-  background: var(--ed-surface);
+  border-radius: 0;
+  background: none;
+  color: var(--pp-ink);
+  font-size: var(--t-support);
+  font-weight: var(--w-semibold);
+}
+.qr-adv .qr-actions .pd-status:empty {
+  display: none;
+}
+.qr-adv .nt-sched {
+  margin: 0;
+  justify-self: stretch;
+}
+.qr-adv .nt-sched > .ed-btn-quiet {
+  margin-inline-start: calc(-1 * var(--sp-chip));
 }
 @media (min-width: 700px) {
-  .qr-adv .pa-actions.qr-actions {
-    justify-items: center;
-  }
-  .qr-adv .pa-actions.qr-actions > .ed-btn-primary {
-    min-width: 18rem;
+  .qr-adv .qr-actions > .ed-btn-primary {
+    width: auto;
+    min-width: 16rem;
   }
 }
-@media (max-width: 24rem) {
-  .qr-adv .pa-facts.qr-facts li {
-    padding: 0 0.5rem;
-    font-size: 0.95rem;
+
+/* ---------- Completion: part of the card, one hairline above it, one next step ---------- */
+.qr-adv .ux-done.qr-done {
+  display: grid;
+  gap: var(--sp-stack);
+  margin-top: 0;
+  padding: var(--sp-group) 0 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--ed-rule);
+}
+.qr-done-head {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-head);
+}
+.qr-done .qr-stamp-hero ul {
+  rotate: -5deg;
+}
+.qr-done .pv11-done-icon {
+  color: var(--pp-pine);
+}
+.qr-done > .qr-done-head > .pa-h {
+  margin: 0;
+  font-size: var(--t-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+  font-weight: var(--w-semibold);
+  text-wrap: balance;
+}
+.qr-done-line {
+  margin: 0;
+  max-width: var(--ed-read);
+}
+.qr-done .pa-field {
+  max-width: var(--ed-form);
+  width: 100%;
+}
+.qr-done .pa-field textarea {
+  border: 1px solid var(--ed-rule);
+  background: var(--pp-card);
+}
+.qr-next {
+  display: grid;
+  gap: var(--sp-stack);
+  justify-items: start;
+}
+.qr-next .ed-btn-primary {
+  min-width: min(100%, 16rem);
+}
+.qr-invite {
+  display: grid;
+  grid-template-columns: minmax(0, 7rem) minmax(0, 1fr);
+  gap: var(--sp-stack);
+  align-items: center;
+  padding-top: var(--sp-stack);
+  border-top: 1px solid var(--ed-rule);
+  max-width: var(--ed-form);
+  width: 100%;
+}
+.qr-invite .kp-unlock-fig {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  min-width: 0;
+}
+.qr-invite .kp-unlock-fig img {
+  max-width: min(110px, 100%) !important;
+  border-radius: var(--ed-r-sm);
+}
+.qr-invite .kp-unlock-fig figcaption {
+  font-size: var(--t-fine);
+  text-align: center;
+}
+.qr-invite-copy {
+  display: grid;
+  gap: var(--sp-chip);
+  justify-items: start;
+}
+.qr-invite-copy p {
+  margin: 0;
+}
+.qr-invite-h {
+  font-weight: var(--w-semibold);
+}
+@media (max-width: 30rem) {
+  .qr-invite {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+  .qr-invite .kp-unlock-fig {
+    justify-items: start;
   }
 }
+.qr-done .pa-fold {
+  max-width: var(--ed-form);
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--ed-rule);
+  border-radius: 0;
+  background: none;
+  padding-inline: 0;
+}
+/* An adventure opened inside a list row: the row is the container, so the card drops its own frame. */
+.co-row-detail {
+  max-width: var(--ed-col);
+}
+.co-row-detail .pa-card.pd-card.qr-adv {
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+
 /* Paid Discover result cards share the facts row. */
 .pa-card .qr-facts:not(.qr-adv .qr-facts) {
   display: grid;
@@ -755,135 +763,6 @@
   font-size: 0.9rem;
 }
 
-/* ---------- V12: completion, a warm moment with one next step ---------- */
-.ux-done.qr-done {
-  margin: 0.5rem -1.15rem -1.4rem;
-  padding: 1.75rem 1.15rem 1.75rem;
-  background: color-mix(in oklab, var(--pp-ochre) 20%, var(--pp-paper));
-  border-top: 0;
-  gap: 1.25rem;
-}
-.qr-done-head {
-  display: grid;
-  justify-items: center;
-  text-align: center;
-  gap: 0.4rem;
-}
-.qr-done .qr-stamp-hero ul {
-  rotate: -5deg;
-}
-.qr-done .pv11-done-icon {
-  color: var(--pp-garden, #5f7f52);
-}
-.qr-done > .qr-done-head > .pa-h {
-  margin: 0.25rem 0 0;
-  font: 600 clamp(1.4rem, 1.15rem + 1vw, 1.75rem) / 1.2 var(--font-display);
-  letter-spacing: -0.015em;
-}
-.qr-done-line {
-  margin: 0;
-  color: var(--pp-ink);
-  font-weight: 500;
-}
-.qr-done .pa-field {
-  max-width: 40rem;
-  width: 100%;
-  justify-self: center;
-}
-.qr-done .pa-field textarea {
-  border: 1px solid var(--ed-rule);
-  background: var(--pp-card);
-}
-.qr-next {
-  display: grid;
-  gap: 0.75rem;
-  justify-items: center;
-}
-.qr-next .ed-btn-primary {
-  min-width: min(100%, 18rem);
-}
-.qr-invite {
-  display: grid;
-  grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr);
-  gap: 1.25rem;
-  align-items: center;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--ed-rule);
-  max-width: 40rem;
-  width: 100%;
-  justify-self: center;
-}
-.qr-invite .kp-unlock-fig img {
-  max-width: min(110px, 100%) !important;
-}
-.qr-invite-copy {
-  display: grid;
-  gap: 0.5rem;
-  justify-items: start;
-}
-.qr-invite-copy p {
-  margin: 0;
-}
-.qr-invite-h {
-  font-weight: 600;
-}
-@media (max-width: 30rem) {
-  .qr-invite {
-    grid-template-columns: 1fr;
-    justify-items: center;
-  }
-  .qr-invite-copy {
-    justify-items: stretch;
-  }
-}
-.qr-done .pa-fold {
-  max-width: 40rem;
-  width: 100%;
-  justify-self: center;
-  border: 0;
-  background: var(--ed-surface);
-}
-.qr-adv .pd-types {
-  margin: 0;
-  display: flex;
-  gap: 0.75rem;
-  align-items: center;
-  font-size: 0.9rem;
-}
-.qr-adv .pd-types li,
-.qr-adv .pd-types span {
-  background: none;
-  padding: 0;
-}
-.qr-invite .kp-unlock-fig {
-  justify-items: center;
-}
-.qr-adv .pd-done {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  color: var(--pp-ink);
-  font-weight: 600;
-}
-.qr-adv .pd-why {
-  border-left: 0;
-  background: none;
-  padding: 0;
-  color: var(--pp-muted);
-  font-size: 0.95rem;
-}
-.qr-adv .pd-why strong {
-  color: var(--pp-ink);
-  font-weight: 600;
-}
-.qr-invite .kp-unlock-fig {
-  width: 100%;
-  min-width: 0;
-}
-.qr-invite .kp-unlock-fig figcaption {
-  font-size: 0.8rem;
-  text-align: center;
-}
 /* Discover result cards: the idea is plain text, the reason a quiet line. */
 .dt-results .pa-card:not(.qr-adv) .pa-twist {
   background: none;
@@ -901,5 +780,7 @@
   font-size: 0.95rem;
 }
 .dt-results .pa-card:not(.qr-adv) .pa-title {
-  font: 600 1.2rem / 1.25 var(--font-display);
+  font-size: var(--t-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
 }

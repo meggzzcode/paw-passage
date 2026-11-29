@@ -61,17 +61,17 @@ export const OPTIONAL_STEPS: readonly StepId[] = PERSONAL_STEPS;
 export const MAX_STEPS = 10;
 
 export const STEP_QUESTION: Record<StepId, string> = {
-  names: "Who's coming on the adventure?",
-  life: "Who is your sidekick?",
-  energy: "What's their usual vibe?",
+  names: "Who's coming along?",
+  life: "How old is your dog?",
+  energy: "How energetic is your dog usually?",
   mood: "What feels right today?",
-  enjoy: "What do they enjoy?",
+  enjoy: "What does your dog enjoy?",
   keep: "Anything we should keep in mind?",
   where: "Where would you like to go?",
   time: "How much time do you have?",
   spend: "How much would you like to spend?",
-  works: "What works for you?",
-  extra: "One more thing?",
+  works: "What is easy for you?",
+  extra: "Anything else about you?",
 };
 
 type Opt<T extends string> = { value: T; label: string };
@@ -90,7 +90,7 @@ export const LIFE_CHOICES: Opt<LifeStage | "mixed">[] = [
 ];
 export const MOOD_OPTIONS: Opt<Mood>[] = [
   { value: "cozy", label: "A cozy day at home" },
-  { value: "outing", label: "A little outing" },
+  { value: "outing", label: "An outing" },
   { value: "playful", label: "Something playful" },
   { value: "quiet", label: "Something quiet" },
   { value: "surprise", label: "Surprise us" },
@@ -141,8 +141,8 @@ export const TIME_OPTIONS: Opt<NonNullable<QuizAnswers["time"]>>[] = [
   { value: "longer", label: "Longer is fine" },
 ];
 export const SPEND_OPTIONS: Opt<NonNullable<QuizAnswers["spend"]>>[] = [
-  { value: "none", label: "Nothing" },
-  { value: "inexpensive", label: "Inexpensive (under $10)" },
+  { value: "none", label: "Free" },
+  { value: "inexpensive", label: "Under $10" },
   { value: "flexible", label: "Flexible" },
 ];
 export const WALK_OPTIONS: Opt<Adventure["ownerMobility"]>[] = [

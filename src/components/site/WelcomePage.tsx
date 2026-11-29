@@ -76,38 +76,28 @@ export function WelcomePage() {
 
   if (ent.status !== "entitled") {
     return (
-      <div className="pa-page ed-page-col ed-scope">
+      <div className="pa-page ed-page-col ed-scope pv12-restore">
         <h1 className="ed-h1">Welcome to the Adventure Passport</h1>
         <p className="ed-lede">
-          If you have just bought it, thank you. Paste your purchase code below to open the full
+          If you have just bought it, thank you. Enter your purchase code below to open the full
           Passport on this device.
         </p>
-        <p data-testid="welcome-code-note">{PURCHASE_CODE_NOTE}</p>
-        <ol className="co-plain" data-testid="welcome-steps">
-          <li>
-            Find the code (the license key) on your Gumroad receipt, in the receipt email (check
-            spam if it is not there) or on the Gumroad content page.
-          </li>
-          <li>Copy it and keep it somewhere safe.</li>
-          <li>Paste it below and press Sign in.</li>
-        </ol>
+        <p className="ed-meta ed-read" data-testid="welcome-code-note">
+          {PURCHASE_CODE_NOTE}
+        </p>
         {signIn}
-        <LostCodeHelp />
-        <p className="pa-fine">
-          You only buy once. On a new phone or computer, come back to Sign in with the same code;
-          there is nothing more to pay. Questions?{" "}
-          <AppLink to="/contact" className="pa-linkbtn">
-            Contact support
-          </AppLink>
-          .
+        <details className="ed-disclosure" data-testid="welcome-steps">
+          <summary>Can't find your code?</summary>
+          <LostCodeHelp bare />
+        </details>
+        <p className="ed-meta">
+          You only buy once. On a new phone or computer, sign in with the same code; there is
+          nothing more to pay. Questions? <AppLink to="/contact">Contact support</AppLink>.
         </p>
-        <p className="pa-fine" data-testid="welcome-returning">
-          Already signed in before?{" "}
-          <AppLink to="/restore-access" className="pa-linkbtn">
-            Sign in
-          </AppLink>
+        <p className="ed-meta" data-testid="welcome-returning">
+          Already signed in before? <AppLink to="/restore-access">Sign in</AppLink>
         </p>
-        <p className="pp-cta-row">
+        <p>
           <AppLink to="/unlock" className="ed-btn ed-btn-quiet">
             Not bought yet? See what is included
           </AppLink>
@@ -125,18 +115,20 @@ export function WelcomePage() {
     : { to: "/passport", label: "Open my Passport" };
 
   return (
-    <div className="pa-page">
-      <p className="pa-kicker">Thank you</p>
-      <h1 className="pa-h1">Welcome to the full Passport</h1>
-      <p className="pa-sub">
-        Your purchase is confirmed, and the Passport is yours to keep. Everything you have already
-        done together is still here.
-      </p>
+    <div className="pa-page ed-page-col ed-scope pv12-restore">
+      <div className="ed-head">
+        <p className="ed-overline">Thank you</p>
+        <h1 className="ed-h1">Welcome to the full Passport</h1>
+        <p className="ed-lede">
+          Your purchase is confirmed, and the Passport is yours to keep. Everything you have already
+          done together is still here.
+        </p>
+      </div>
       {submitted && signIn}
 
-      <section className="pa-card" aria-labelledby="wl-unlocked-h">
-        <h2 className="pa-h" id="wl-unlocked-h">
-          What you now have
+      <section className="ed-stack" aria-labelledby="wl-unlocked-h">
+        <h2 className="ed-h2" id="wl-unlocked-h">
+          What's included
         </h2>
         <ul className="co-plain">
           {t.adventures > 0 ? (
@@ -146,7 +138,7 @@ export function WelcomePage() {
               on top of your first adventure
             </li>
           ) : (
-            <li>The full library is loading on this device</li>
+            <li>Your full library is loading</li>
           )}
           <li>Personalized picks, mystery reveals, filters and your own collections</li>
           <li>
@@ -156,19 +148,22 @@ export function WelcomePage() {
         </ul>
       </section>
 
-      <section className="pa-card" aria-labelledby="wl-kept-h">
-        <h2 className="pa-h" id="wl-kept-h">
+      <section className="ed-stack" aria-labelledby="wl-kept-h">
+        <h2 className="ed-h2" id="wl-kept-h">
           Where you left off
         </h2>
         <ul className="co-plain">
           <li>
             {haveProfile
               ? `Your dog's profile is saved in the same passport.`
-              : "Tell us about your dog any time and the picks will fit them."}
+              : "Tell us about your dog and the picks will fit them."}
           </li>
           {done > 0 && <li>{n(done, "adventure", "adventures")} completed, with your stamps.</li>}
           {saved > 0 && (
-            <li>You saved {saved} previews, and their full adventures are now open.</li>
+            <li>
+              You saved {n(saved, "preview", "previews")}, and{" "}
+              {saved === 1 ? "its full adventure is" : "their full adventures are"} now open.
+            </li>
           )}
         </ul>
       </section>
@@ -184,10 +179,10 @@ export function WelcomePage() {
         )}
       </p>
 
-      {(installEligible || flags.notifications) && <h2 className="pa-h">Only if you like</h2>}
+      {(installEligible || flags.notifications) && <h2 className="ed-h2">Only if you like</h2>}
       <InstallCard />
       {flags.notifications && (
-        <p className="pa-fine">
+        <p className="ed-meta">
           Reminders are optional. If you ever want one, you can turn it on in My Passport. Nothing
           is switched on for you.
         </p>

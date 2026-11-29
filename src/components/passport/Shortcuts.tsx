@@ -3,7 +3,6 @@
 // and "Surprise us" uses pickSurprise with the same mystery and reveal surface as everywhere else. Free visitors get
 // the matching public previews, or a way into the free intro quiz; they never see premium content here.
 import { useMemo, useState } from "react";
-import { Heart, House, Moon, Pencil, Star, Sun, Umbrella, type LucideIcon } from "lucide-react";
 import "@/design/shortcuts.css";
 import { AppLink } from "@/components/shell/AppLink";
 import { AdventureCard, MysteryCard } from "./AdventureCard";
@@ -27,53 +26,40 @@ import { track } from "@/passport/events";
 
 const PAGE = 4;
 
-const MARKS: Record<string, LucideIcon> = {
-  umbrella: Umbrella,
-  sun: Sun,
-  heart: Heart,
-  home: House,
-  moon: Moon,
-  star: Star,
-  pencil: Pencil,
-};
-
-/** A shortcut tile's mark: a lucide icon for "icon:<name>", otherwise the short text itself ("15", "$0", "?"). */
-function Mark({ mark }: { mark: string }) {
-  const Icon = mark.startsWith("icon:") ? MARKS[mark.slice(5)] : undefined;
-  return Icon ? <Icon size={22} aria-hidden="true" /> : <>{mark}</>;
-}
-
-export function Shortcuts({ heading = "Quick ways in" }: { heading?: string }) {
+export function Shortcuts({
+  heading = "Quick ways in",
+  omit = [],
+}: {
+  heading?: string;
+  /** Shortcuts another control on the page already offers (Discover has its own Surprise us). */
+  omit?: readonly ShortcutSlug[];
+}) {
   const { unlocked } = useAdventureLibrary();
   const [slug, setSlug] = useState<ShortcutSlug | null>(null);
   const active = slug ? shortcutBySlug(slug) : undefined;
   const choose = (s: Shortcut) => setSlug((cur) => (cur === s.slug ? null : s.slug));
 
   return (
-    <section className="sc-wrap" aria-labelledby="sc-h">
-      <h2 className="pa-h" id="sc-h">
+    <section className="sc-wrap ed-stack ed-scope" aria-labelledby="sc-h">
+      <h2 className="ed-h2" id="sc-h">
         {heading}
       </h2>
-      <ul className="sc-tiles">
-        {SHORTCUTS.map((s) => (
-          <li key={s.slug}>
-            <button
-              type="button"
-              className="sc-tile"
-              aria-pressed={slug === s.slug}
-              onClick={() => choose(s)}
-            >
-              <span className="sc-mark" aria-hidden="true">
-                <Mark mark={s.mark} />
-              </span>
-              <span className="sc-label">{s.label}</span>
-              <span className="sc-blurb">{s.blurb}</span>
-            </button>
-          </li>
+      <div className="ed-chips">
+        {SHORTCUTS.filter((s) => !omit.includes(s.slug)).map((s) => (
+          <button
+            key={s.slug}
+            type="button"
+            className="ed-chip"
+            aria-pressed={slug === s.slug}
+            onClick={() => choose(s)}
+          >
+            {s.label}
+          </button>
         ))}
-      </ul>
+      </div>
       {active && (
-        <div className="sc-result" role="region" aria-label={active.label}>
+        <div className="sc-result ed-stack" role="region" aria-label={active.label}>
+          <p className="ed-meta">{active.blurb}</p>
           {unlocked ? <EntitledResult s={active} /> : <FreeResult s={active} />}
         </div>
       )}
@@ -245,7 +231,7 @@ function FreeResult({ s }: { s: Shortcut }) {
         </p>
         <div className="pa-row">
           <AppLink to="/discover" className="pp-btn pp-btn-primary">
-            Find our first adventure
+            Find your first adventure
           </AppLink>
         </div>
       </div>
@@ -257,7 +243,7 @@ function FreeResult({ s }: { s: Shortcut }) {
         <p className="pa-fine">
           You can still{" "}
           <AppLink to="/discover" className="pa-linkbtn">
-            find a free first adventure
+            find your first adventure
           </AppLink>
           .
         </p>

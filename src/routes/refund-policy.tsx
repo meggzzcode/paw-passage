@@ -24,7 +24,7 @@ This does not affect any statutory rights you may have under consumer law, such 
 
 ## How to ask
 
-Email [hello@pawsandpassage.com](mailto:hello@pawsandpassage.com) or use the link on your Gumroad receipt, and tell us the email address you used to buy and the date of the purchase. Do not send your license key. The refund is issued through Gumroad, to your original payment method. Gumroad's own timing applies to when the money reaches you. You can also [contact us](/contact).
+Email [hello@pawsandpassage.com](mailto:hello@pawsandpassage.com) or use the link on your Gumroad receipt, and tell us the email address you used to buy and the date of the purchase. Do not send your purchase code. The refund is issued through Gumroad, to your original payment method. Gumroad's own timing applies to when the money reaches you. You can also [contact us](/contact).
 
 ## What happens to your access
 
@@ -36,7 +36,7 @@ Your progress is yours. It stays on your device, and your synced copy is kept un
 
 ## If something went wrong
 
-If you were charged but cannot unlock the Passport, try [signing in](/restore-access) first, with the license key from your purchase email, then [contact us](/contact). A payment dispute or chargeback with your bank also switches access off, so please contact us first.`}
+If you were charged but cannot unlock the Passport, try [signing in](/restore-access) first, with the purchase code from your purchase email, then [contact us](/contact). A payment dispute or chargeback with your bank also switches access off, so please contact us first.`}
     />
   ),
 });

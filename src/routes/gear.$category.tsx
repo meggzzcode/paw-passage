@@ -1,3 +1,4 @@
+import { PassportNote } from "@/components/site/PassportNote";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { GearDisclosure } from "@/components/site/GearHubCards";
 import { CategoryHero, SafetyNote } from "@/components/gear/CategoryHero";
@@ -54,7 +55,7 @@ function GearCategoryPage() {
   const siblings = siblingCategories(slug);
   const all = [...view.primary, ...view.secondary];
   return (
-    <div className="container-page pt-6 md:pt-10">
+    <div className="container-page pg pt-6 md:pt-10">
       <GearHashTarget />
       <CategoryHero view={view} />
       <GearDisclosure products={all} />
@@ -64,7 +65,10 @@ function GearCategoryPage() {
       <HowToChoose view={view} />
       <RelatedGuides guides={view.guides} />
       <CategoryHowWePick />
-      <nav className="mt-12 text-sm" aria-label="More gear">
+      <div className="mt-12 max-w-[var(--ed-col)]">
+        <PassportNote />
+      </div>
+      <nav className="mt-8 text-sm" aria-label="More gear">
         <Link to="/gear" className="text-primary underline">
           All travel essentials
         </Link>

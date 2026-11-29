@@ -44,7 +44,7 @@ Priority: core = the pages we want to rank and convert; supporting = useful, hel
 | `/gear`                        | yes       | yes (while a category is live) | none                | supporting | Gear hub. Noindex automatically when no category has enough products, and for `?trip=` views                                                                                 |
 | `/gear/$category`              | yes       | yes (live categories)          | none                | supporting | Category pages. Noindex when the category is not live; unknown category is a 404                                                                                             |
 | `/tools/packing-list`          | yes       | yes                            | none                | supporting | The one remaining working tool                                                                                                                                               |
-| `/about`                       | yes       | yes                            | none                | supporting | Trust page                                                                                                                                                                   |
+| `/about`                       | no        | no                             | n/a                 | none       | 301 to `/our-story` (the single brand story page); not in the sitemap                                                                                                        |
 | `/contact`                     | yes       | yes                            | none                | none       | Indexable, low value                                                                                                                                                         |
 | `/privacy`                     | yes       | yes                            | none                | none       | Policy: indexable, low priority                                                                                                                                              |
 | `/terms`                       | yes       | yes                            | none                | none       | Policy                                                                                                                                                                       |
@@ -55,7 +55,7 @@ Priority: core = the pages we want to rank and convert; supporting = useful, hel
 | `/methodology`                 | yes       | yes                            | none                | supporting | Trust page                                                                                                                                                                   |
 | `/corrections`                 | yes       | yes                            | none                | none       | Trust page                                                                                                                                                                   |
 | `/how-we-write-adventures`     | yes       | yes                            | none                | supporting | Trust page                                                                                                                                                                   |
-| `/our-story`                   | yes       | no                             | none                | `/about`   | Same brand story as /about, so rel=canonical points to /about (one canonical brand page); unlisted; personal timeline is in My Passport                                      |
+| `/our-story`                   | yes       | yes                            | none (self)         | supporting | The one brand story page; `/about` 301s here; indexable, self canonical, in the sitemap                                                                                      |
 | `/passport`                    | no        | no                             | `noindex, nofollow` | none       | The visitor's own Passport (private, local data)                                                                                                                             |
 | `/welcome`                     | no        | no                             | `noindex, nofollow` | none       | Post-purchase page                                                                                                                                                           |
 | `/restore-access`              | no        | no                             | `noindex, nofollow` | none       | Restore form                                                                                                                                                                 |
@@ -91,7 +91,7 @@ Netlify's documentation (https://docs.netlify.com/site-deploys/overview/, "Searc
 
 ### 1.5 Sitemap rules
 
-The sitemap lists only canonical, indexable, current public URLs that answer 200 directly (no redirect, no query string). `lastmod` is written only where the repository has a genuine date (Journal articles' `dateModified`, guides' `lastReviewed`, the Journal index = newest article change); static pages carry none rather than an invented one. Tests (`google-setup.test.ts`) pin: no duplicates, no query strings, no noindex page (`/previews`, `/our-story`, `/passport`, `/concept`, customer printables, `/collections/mine`), lastmod valid and not in the future, locs on the canonical host. After deploy, `scripts/check-live-seo.mjs` fetches every loc and reports status, redirects, canonical, robots meta, X-Robots-Tag and mismatches.
+The sitemap lists only canonical, indexable, current public URLs that answer 200 directly (no redirect, no query string). `lastmod` is written only where the repository has a genuine date (Journal articles' `dateModified`, guides' `lastReviewed`, the Journal index = newest article change); static pages carry none rather than an invented one. Tests (`google-setup.test.ts`) pin: no duplicates, no query strings, no noindex page (`/previews`, `/passport`, `/concept`, customer printables, `/collections/mine`), lastmod valid and not in the future, locs on the canonical host. After deploy, `scripts/check-live-seo.mjs` fetches every loc and reports status, redirects, canonical, robots meta, X-Robots-Tag and mismatches.
 
 ### 1.6 Open items from the earlier review, now decided
 
@@ -99,7 +99,7 @@ The sitemap lists only canonical, indexable, current public URLs that answer 200
 - OD-G2 `/previews`: noindex. Decided by the amendment (same as OD7 in `COWORK-HANDOFF.md`).
 - `/collections?tab=mine|favorites`: noindex hardening implemented in `src/routes/collections.index.tsx`.
 - Policies stay indexable and are listed; priority "none" because nobody should expect them to rank.
-- Done earlier and kept: `/our-story` is not in the sitemap; `/how-we-write-adventures` and the two free sample printables (`/printables/adventure-bucket-list`, `/printables/indoor-discovery-bingo`) are.
+- `/about` now 301s to `/our-story`, which is indexable, self canonical and in the sitemap. Kept: `/how-we-write-adventures` and the two free sample printables (`/printables/adventure-bucket-list`, `/printables/indoor-discovery-bingo`) are.
 
 ## 2. Historical URL audit (before any removal)
 
@@ -332,7 +332,7 @@ Flags: READ-ONLY (no change anywhere), OWNER APPROVAL (a decision or a change th
 
 Done by this amendment (in the repository, tested; nothing deployed):
 
-- Indexing policy applied: `/previews` noindex; `/collections?tab=mine|favorites` noindex; `/discover` indexable with server-rendered public intro and an SSR test; `/our-story` still noindex; `/concept` has no route.
+- Indexing policy applied: `/previews` noindex; `/collections?tab=mine|favorites` noindex; `/discover` indexable (the public intro box was removed in V13, so its server HTML is a shell until the quiz renders in the browser; flagged for the owner); `/our-story` is the indexed brand page (`/about` 301s to it); `/concept` has no route.
 - Bare-to-www 301 rules (http and https) in `netlify.toml` with tests; non-production hosts get `X-Robots-Tag` from the app.
 - Sitemap tests; `scripts/check-live-seo.mjs` (not run in CI).
 - Events: `pp_checkout_started` renamed `pp_checkout_handoff` with a 2-second dedupe; `keepsake_downloaded` emitted; four unused definitions removed; an emitter test.
@@ -360,7 +360,7 @@ Pending (needs the owner or another worker): consent facts (4.8, from worker S);
 | L3  | Verify retired URLs answer 410 and the ten 301s land on their targets (spot-check one per group)       | Browser or terminal      | As in section 2.3                                            |
 | L4  | Property verified (Domain by DNS) and Owner access confirmed                                           | Search Console           | Verified                                                     |
 | L5  | Remove obsolete sitemaps from the report; submit the current sitemap                                   | Search Console, Sitemaps | One sitemap row, Success                                     |
-| L6  | Compare the live sitemap count with the report's discovered count                                      | Browser, Search Console  | Numbers agree; no `/previews`, `/our-story`, `/passport`     |
+| L6  | Compare the live sitemap count with the report's discovered count                                      | Browser, Search Console  | Numbers agree; no `/previews`, `/passport`                   |
 | L7  | URL Inspection with live test on representative URLs (section 5 step 10)                               | Search Console           | Expected status; canonical is the page itself for core pages |
 | L8  | Selective Request Indexing for the core pages only                                                     | Search Console           | Requests accepted                                            |
 | L9  | Final URL classification table filled and approved (section 2.2)                                       | Audit sheet              | Every historical URL has a decision                          |

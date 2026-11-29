@@ -33,7 +33,10 @@ export function CompletionPanel({
   useEffect(() => {
     if (focus) h.current?.focus();
   }, [focus]);
-  const names = a.stamps.map((s) => stamps.find((x) => x.slug === s)?.title ?? "").filter(Boolean);
+  const names = a.stamps
+    .map((s) => stamps.find((x) => x.slug === s)?.title ?? "")
+    .filter(Boolean)
+    .map((n) => `\u201c${n}\u201d`);
 
   const memoryField = (
     <label className="pa-field">
@@ -52,7 +55,7 @@ export function CompletionPanel({
         }}
       />
       <span className="pa-fine" role="status">
-        {memorySaved ? "Saved on this device" : ""}
+        {memorySaved ? "Saved" : ""}
       </span>
     </label>
   );
@@ -72,8 +75,8 @@ export function CompletionPanel({
         </h3>
         <p className="qr-done-line">
           {paid
-            ? `Added to your passport${names.length ? `, and it counts toward ${names.join(", ")}` : ""}.`
-            : "Your first stamp is in your passport."}
+            ? `Added to your Passport${names.length ? `, and it counts toward ${names.join(", ")}` : ""}.`
+            : "Your first stamp is in your Passport."}
         </p>
       </div>
       {memoryField}
@@ -137,10 +140,9 @@ export function CompletionPanel({
             <summary>Where is my progress kept?</summary>
             <div className="pa-fold-body">
               <p>
-                Your adventures and stamps are saved on this device, in this browser, and nothing is
-                uploaded. If you clear your browser's site data, or open Paws &amp; Passage in
-                another browser or on another device, they will not be there. You can save a backup
-                from My Passport any time.
+                Your free progress lives in this browser on this device and is never uploaded. Clear
+                your site data or switch browsers and it won't be there, so save a backup from My
+                Passport now and then.
               </p>
             </div>
           </details>

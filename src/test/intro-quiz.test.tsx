@@ -53,7 +53,7 @@ const heading = () => screen.getByRole("heading", { level: 2 }).textContent;
 /** From the first question: skip the three single-choice screens, then find the adventure. */
 const finish = () => {
   for (let i = 0; i < 3; i++) next();
-  fireEvent.click(screen.getByRole("button", { name: "Find our adventure" }));
+  fireEvent.click(screen.getByRole("button", { name: "Find your first adventure" }));
 };
 
 describe("step count and the honest counter", () => {
@@ -77,30 +77,30 @@ describe("step count and the honest counter", () => {
     setOwner({ where: "home" });
     await renderUi(<FreeStarter />);
     expect(counter()).toBe("Question 1 of 2");
-    expect(screen.queryByRole("group", { name: /sidekick/i })).toBeNull();
-    expect(screen.getByRole("group", { name: /vibe/i })).toBeInTheDocument();
+    expect(screen.queryByRole("group", { name: /How old/i })).toBeNull();
+    expect(screen.getByRole("group", { name: /energetic/i })).toBeInTheDocument();
   });
 });
 
 describe("single-choice screens move on by themselves", () => {
   it("auto-advances on tap with one heading and a labelled group (nothing is read twice)", async () => {
     await renderUi(<FreeStarter />);
-    expect(heading()).toBe("Who is your sidekick?");
-    const group = screen.getByRole("group", { name: "Who is your sidekick?" });
+    expect(heading()).toBe("How old is your dog?");
+    const group = screen.getByRole("group", { name: "How old is your dog?" });
     expect(group.querySelector("legend")).toBeNull();
     expect(group).toHaveAttribute("aria-labelledby", screen.getByRole("heading", { level: 2 }).id);
     fireEvent.click(within(group).getByRole("button", { name: "Senior" }));
     expect(counter()).toBe("Question 2 of 4");
-    expect(heading()).toBe("What's their usual vibe?");
+    expect(heading()).toBe("How energetic is your dog usually?");
     pickChip("Lively");
     expect(heading()).toBe("What feels right today?");
-    pickChip("A little outing");
+    pickChip("An outing");
     expect(heading()).toBe("Anything we should keep in mind?");
     // the last screen is multi-select: nothing moves on until the explicit button
     pickChip("Noise");
     pickChip("Crowds");
     expect(heading()).toBe("Anything we should keep in mind?");
-    fireEvent.click(screen.getByRole("button", { name: "Find our adventure" }));
+    fireEvent.click(screen.getByRole("button", { name: "Find your first adventure" }));
     expect(getSave().profile.data).toMatchObject({
       lifeStage: "senior",
       energy: "lively",
@@ -135,7 +135,7 @@ describe("single-choice screens move on by themselves", () => {
   const finishRest = () => {
     next();
     next();
-    fireEvent.click(screen.getByRole("button", { name: "Find our adventure" }));
+    fireEvent.click(screen.getByRole("button", { name: "Find your first adventure" }));
   };
 });
 
@@ -198,12 +198,12 @@ describe("the optional refinements sit behind one control and add no screens", (
       target: { value: "Luna and Milo" },
     });
     pickChip("Short (about 15 min)");
-    pickChip("Nothing");
+    pickChip("Free");
     pickChip("No car");
     pickChip("Step-free routes only");
     pickChip("Sniffing");
     expect(counter()).toBe("Question 4 of 4");
-    fireEvent.click(screen.getByRole("button", { name: "Find our adventure" }));
+    fireEvent.click(screen.getByRole("button", { name: "Find your first adventure" }));
     expect(getSave().profile.data.name).toBe("Luna and Milo");
     expect(getSave().owner.data).toMatchObject({
       time: "short",
@@ -446,7 +446,7 @@ describe("Starting from a Journal context", () => {
 
   it("works through the Discover page too", async () => {
     await renderUi(<DiscoverPage mode="made" onMode={() => undefined} ctx="at-home" />);
-    expect(screen.getByRole("heading", { name: "Who is your sidekick?" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "How old is your dog?" })).toBeInTheDocument();
   });
 });
 

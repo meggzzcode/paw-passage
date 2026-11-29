@@ -44,8 +44,8 @@ function SavedFull() {
       {favs.length === 0 ? (
         <div className="ed-stack ed-measure">
           <p>
-            Nothing saved yet. Tap "Save for later" on any adventure or preview, or the heart on one
-            you love, and it will wait for you here.
+            Nothing saved yet. Tap “Save for later” on any adventure or preview and it will wait for
+            you here.
           </p>
           <Button to="/discover">Find an adventure</Button>
         </div>
@@ -103,7 +103,7 @@ function SavedFull() {
                       {suited.includes(a) && doneIds.has(a.id) && (
                         <button
                           type="button"
-                          className="pp-btn pp-btn-secondary"
+                          className="ed-btn ed-btn-quiet"
                           onClick={() => repeatAdventure(a.id)}
                         >
                           Did it again

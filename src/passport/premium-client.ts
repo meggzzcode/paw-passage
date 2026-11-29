@@ -37,7 +37,7 @@ export const RETRY_SIGNED_OUT_TEXT = "You are signed out. Your progress stays on
 export const RETRY_CLEARED_TEXT = "This device is signed out and cleared.";
 export const RETRY_CONFIRM_MS = 6000;
 export const REVOKED_MESSAGE =
-  "Your full Passport access is no longer active, so premium adventures are hidden. Your progress is still saved and nothing was deleted.";
+  "Your full Passport access is no longer active, so the full Passport adventures are hidden. Your progress is still saved and nothing was deleted.";
 export const OFFLINE_MESSAGE = "Having a little trouble opening your Passport. Let's try again.";
 
 const FREE: EntitlementState = {

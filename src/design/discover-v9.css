@@ -2,44 +2,55 @@
 .dt {
   max-width: var(--ed-form);
 }
-.dt-opt {
-  margin: -0.2rem 0 0;
+/* Place tiles: two to a row on phones (a lone last tile spans the row, never a half-width orphan), then one row. */
+.dt-tiles {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.dt-results {
-  max-width: 44rem;
+.dt-tiles > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 @media (min-width: 640px) {
-  .dt-actions {
-    grid-template-columns: 2fr 1fr;
-    align-items: stretch;
+  .dt-tiles {
+    grid-template-columns: repeat(auto-fit, minmax(6.4rem, 1fr));
+  }
+  .dt-tiles > :last-child:nth-child(odd) {
+    grid-column: auto;
   }
 }
-.dt-prefs-body {
-  display: grid;
-  gap: 1rem;
-  margin-top: 0.75rem;
-  max-width: var(--ed-form);
+.dt-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-chip);
 }
-.dt-prefs-body .pa-panel {
-  border: 0;
-  box-shadow: none;
-  background: var(--ed-surface);
-  border-radius: var(--ed-r);
+.dt-results {
+  max-width: var(--ed-col);
+}
+.dt-self-start {
+  justify-self: start;
+}
+/* The secondary area: one list of disclosure rows, the body spaced by the group token. */
+.dt-more {
+  display: grid;
+  gap: var(--sp-chip);
+}
+.dt-more-body {
+  margin-top: var(--sp-stack);
+  min-width: 0;
 }
 .pd-filters.pa-panel {
   border: 0;
   box-shadow: none;
   background: transparent;
-  padding: 0.25rem 0;
+  padding: 0;
   display: grid;
-  gap: 1.25rem;
+  gap: var(--sp-group);
 }
-.dt-prefs-body > .ed-btn,
 .pd-filters > .ed-btn {
   justify-self: start;
 }
 .pd-filters .pa-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--sp-chip);
 }

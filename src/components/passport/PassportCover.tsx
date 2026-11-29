@@ -1,14 +1,15 @@
 // The front of the passport: whose it is, a short line of progress, and the stamps stuck on the cover so far.
 import type { ReactNode } from "react";
-import { StampArt } from "./art/StampArt";
+import { StampArt, STAMP_LABELS } from "./art/StampArt";
+import type { StampSlug } from "./art/StampArt";
 
 /**
  * The cover's one primary action, by state: a new or free visitor with no reveal is invited to the first adventure, a free
  * visitor who has revealed their intro adventure goes back to it, and a paying customer looks for another.
  */
 export function passportPrimaryLabel(entitled: boolean, revealed: boolean, completed = 0): string {
-  if (entitled) return completed > 0 ? "Find another adventure" : "Find an adventure";
-  return revealed ? "Revisit our adventure" : "Find our first adventure";
+  if (entitled) return completed > 0 ? "Find another adventure" : "Find your first adventure";
+  return revealed ? "Revisit your adventure" : "Find your first adventure";
 }
 
 export function PassportCover({
@@ -31,7 +32,7 @@ export function PassportCover({
   access?: "free" | "paid" | "unconfirmed";
   children?: ReactNode;
 }) {
-  const shown = earnedStamps.slice(0, 4);
+  const shown = earnedStamps;
   return (
     <header className="pv12-head">
       <p className="ed-overline">{name}'s Adventure Passport</p>
@@ -41,7 +42,7 @@ export function PassportCover({
         <p className="ed-lede">
           {adventures === 0
             ? access === "paid"
-              ? "Your Passport is ready. Nothing collected yet. Let's find your first adventure."
+              ? "Your Passport is ready. Let's find your first adventure."
               : "Your first adventure is waiting."
             : `${adventures} ${adventures === 1 ? "adventure" : "adventures"} collected · ${stamps} ${stamps === 1 ? "stamp" : "stamps"}`}
         </p>
@@ -50,7 +51,10 @@ export function PassportCover({
         <ul className="pv12-stamps" aria-label="Stamps you have earned">
           {shown.map((s) => (
             <li key={s}>
-              <StampArt id={s} state="earned" size={56} />
+              <StampArt id={s} state="earned" size={64} />
+              <span className="pv12-stamp-name" aria-hidden="true">
+                {STAMP_LABELS[s as StampSlug] ?? s}
+              </span>
             </li>
           ))}
         </ul>

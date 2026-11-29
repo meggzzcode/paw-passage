@@ -42,8 +42,8 @@ function answersFor(q: string): Answer[] | null {
 }
 
 /**
- * Adventures whose suitability depends on something we do not know yet. They stay on hold, never recommended,
- * until the visitor answers. Answers save to the profile and the held adventures move into the recommendations.
+ * Adventures whose suitability depends on something we do not know yet. They are never recommended until the
+ * visitor answers. Answers save to the profile and the held adventures move into the recommendations.
  */
 export function HeldQuestions({
   held,
@@ -56,14 +56,14 @@ export function HeldQuestions({
   const counts = new Map<string, number>();
   for (const h of held) for (const q of h.confirm) counts.set(q, (counts.get(q) ?? 0) + 1);
   return (
-    <section className="pa-panel pd-held" aria-labelledby="pd-held-h">
-      <h2 className="pa-h" id="pd-held-h">
+    <section className="pd-held ed-stack" aria-labelledby="pd-held-h">
+      <h2 className="ed-h2" id="pd-held-h">
         A couple of quick questions
       </h2>
-      <p className="pa-fine">
-        {held.length} {held.length === 1 ? "adventure is" : "adventures are"} on hold until we know
-        more. Answer to include them, or leave them: when we are unsure, we start with calmer
-        options.
+      <p className="ed-meta">
+        {held.length} {held.length === 1 ? "adventure needs" : "adventures need"} an answer first.
+        Answer to include {held.length === 1 ? "it" : "them"}, or skip: when we're unsure we start
+        with calmer options.
       </p>
       <ul className="pd-plain">
         {[...counts.entries()].map(([q, n]) => {
@@ -72,19 +72,19 @@ export function HeldQuestions({
             <li key={q} className="pd-question">
               <p className="pd-qtext">
                 {q}{" "}
-                <span className="pa-fine">
-                  (holding {n} {n === 1 ? "adventure" : "adventures"})
+                <span className="ed-meta">
+                  ({n} {n === 1 ? "adventure" : "adventures"} waiting)
                 </span>
               </p>
-              <div className="pa-chips" role="group" aria-label={q}>
+              <div className="ed-chips" role="group" aria-label={q}>
                 {answers ? (
                   answers.map((a) => (
-                    <button key={a.label} type="button" className="pa-chip" onClick={a.apply}>
+                    <button key={a.label} type="button" className="ed-chip" onClick={a.apply}>
                       {a.label}
                     </button>
                   ))
                 ) : (
-                  <button type="button" className="pa-chip" onClick={onOpenProfile}>
+                  <button type="button" className="ed-chip" onClick={onOpenProfile}>
                     Answer in my profile
                   </button>
                 )}

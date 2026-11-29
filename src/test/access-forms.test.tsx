@@ -51,10 +51,12 @@ describe("access forms", () => {
       reply(200, { ok: true, reason: "restored", entitled: true, csrf: "c", save: null }),
     );
     await renderUi(<AccessForm kind="restore" />);
-    expect(screen.getByText(/restore access on this device/)).toBeInTheDocument();
+    expect(screen.getByText(/No second purchase is needed/)).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("Purchase code"), { target: { value: CODE } });
     fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
-    expect(await screen.findByText(/Access is restored on this device/)).toBeInTheDocument();
+    expect(
+      await screen.findByText(/signed in again, and your saved progress is back/),
+    ).toBeInTheDocument();
     expect(fetchMock.mock.calls[0]![0]).toBe("/api/access/restore");
   });
 

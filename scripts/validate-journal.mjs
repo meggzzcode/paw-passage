@@ -167,7 +167,9 @@ export function validate(premiumDir = premiumDirFromEnv()) {
     )
       e("sources need {label,url}");
     const wc = wordCount(body);
-    if (wc < 400 || wc > 650) e(`word count ${wc} outside 400-650`);
+    // Floor 340 (was 400): the repeated Passport and "Keep exploring" paragraphs now live in the shared PassportNote
+    // component, not in each article, so articles are about 50 words shorter by design.
+    if (wc < 340 || wc > 650) e(`word count ${wc} outside 340-650`);
     const h1 = (body.match(/^# /gm) ?? []).length;
     if (h1 !== 0) e("body must not contain an h1 (the page renders the title)");
     const text = `${fm.title}\n${fm.description}\n${body}`;

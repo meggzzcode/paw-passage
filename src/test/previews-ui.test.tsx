@@ -301,7 +301,20 @@ describe("save before you buy", () => {
     state.ent = "entitled";
     await renderUi(<PreviewsPage />);
     expect(screen.queryByRole("link", { name: "See the full Passport" })).toBeNull();
-    expect(screen.getByText(/You have the full Passport/)).toBeInTheDocument();
+    // a compact, honest state: no teaser wall, no filters, a way into Discover
+    expect(screen.getByTestId("previews-entitled")).toBeInTheDocument();
+    expect(screen.getByText(/previews of the full library you already have/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Find an adventure" })).toHaveAttribute(
+      "href",
+      "/discover",
+    );
+    expect(screen.queryByRole("list", { name: "Previews" })).toBeNull();
+  });
+
+  it("a preview card shows at most three chips", async () => {
+    await renderUi(<PreviewsPage />);
+    for (const ul of screen.getAllByRole("list", { name: "At a glance" }))
+      expect(ul.querySelectorAll("li").length).toBeLessThanOrEqual(3);
   });
 });
 

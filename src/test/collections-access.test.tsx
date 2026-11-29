@@ -95,7 +95,7 @@ describe("a free visitor and the free pool", () => {
     act(() => bookmarkPreview("adv-zzz999"));
     await renderUi(<FavoriteCollections />);
     expect(screen.queryByRole("button", { name: /^Open/ })).toBeNull();
-    expect(text()).toMatch(/saved previews? (is|are) on this device|Nothing saved/);
+    expect(text()).toMatch(/You have \d+ saved previews?|Nothing saved/);
   });
 
   it("a collection page shows only the visitor's own intro adventure, not the others in it", async () => {

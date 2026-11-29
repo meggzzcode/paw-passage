@@ -13,7 +13,12 @@ export const Route = createFileRoute("/sitemap.xml")({
           });
         }
         return new Response(sitemapXml(site.siteUrl, sitemapEntries()), {
-          headers: { "Content-Type": "application/xml", "Cache-Control": "public, max-age=3600" },
+          headers: {
+            "Content-Type": "application/xml",
+            "Cache-Control": "public, max-age=3600",
+            "Referrer-Policy": "strict-origin-when-cross-origin",
+            "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+          },
         });
       },
     },

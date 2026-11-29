@@ -65,7 +65,7 @@ describe("/welcome and /restore-access", () => {
     const welcome = readFileSync("src/components/site/WelcomePage.tsx", "utf8");
     const restore = readFileSync("src/routes/restore-access.tsx", "utf8");
     expect(welcome).toContain('<AccessForm kind="activate" embedded />');
-    expect(restore).toContain('<AccessForm kind="restore" embedded />');
+    expect(restore).toContain('<AccessForm kind="restore" embedded onState={setState} />');
     for (const t of [welcome, restore]) expect(t).not.toContain("submitAccessCode");
     expect(readFileSync("src/components/passport/AccessForms.tsx", "utf8")).toContain(
       "submitAccessCode(kind, code,",
@@ -74,6 +74,6 @@ describe("/welcome and /restore-access", () => {
 
   it("/unlock tells the customer where the purchase code is", () => {
     const unlock = readFileSync("src/routes/unlock.tsx", "utf8");
-    expect(unlock.match(/PURCHASE_CODE_NOTE/g)!.length).toBeGreaterThanOrEqual(3); // import + delivery note + under the button
+    expect(unlock.match(/PURCHASE_DELIVERY_LINE/g)!.length).toBeGreaterThanOrEqual(2); // import + the one sentence under the button
   });
 });

@@ -634,7 +634,7 @@ export const BRAND_NAME = "Paws & Passage";
 export const BRAND_URL = "pawsandpassage.com";
 
 export function sealSize(f: FilterPrep): number {
-  return Math.round(f.W * 0.037);
+  return Math.round(f.W * 0.05);
 }
 
 /** A round paw-stamp seal. Drawn at the origin of the current transform. */
@@ -667,8 +667,8 @@ export function brandMark(
   tone: "light" | "dark" = "light",
 ): Slot {
   const d = sealSize(f);
-  const nameSize = 15;
-  const urlSize = 12;
+  const nameSize = 24;
+  const urlSize = 18;
   ctx.font = fRound(nameSize);
   const w1 = ctx.measureText(BRAND_NAME).width;
   ctx.font = fRoundReg(urlSize);
@@ -715,15 +715,15 @@ export function stampBadge(
     shape: "pill",
     fill: alpha(f.p.deep, 0.62),
     shadow: false,
-    rows: [{ text: f.stamp, font: fRoundReg, size: 18, min: 12, color: "#ffffff" }],
+    rows: [{ text: f.stamp, font: fRoundReg, size: 26, min: 22, color: "#ffffff" }],
     x,
     y,
-    maxW: opts.maxW ?? 240,
+    maxW: opts.maxW ?? 340,
     align,
-    padX: 12,
-    padY: 6,
-    lead: 22,
-    leadDraw: (c, cx, cy) => star(c, cx, cy, 9, f.p.pa),
+    padX: 16,
+    padY: 8,
+    lead: 30,
+    leadDraw: (c, cx, cy) => star(c, cx, cy, 12, f.p.pa),
   };
   return opts.bottom !== undefined ? labelUp(ctx, f, o, opts.bottom) : label(ctx, f, o);
 }

@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import {
+  exploreMore,
   freeNav,
   guidesLink,
   paidMore,
@@ -33,12 +34,13 @@ describe("shell navigation", () => {
   });
   it("keeps Guides out of the primary nav but in the footer", () => {
     expect([...freeNav, ...paidNav].map((n) => n.label as string)).not.toContain("Guides");
-    expect(readFileSync("src/components/shell/SiteFooter.tsx", "utf8")).toContain("guidesLink");
+    expect(readFileSync("src/components/shell/SiteFooter.tsx", "utf8")).toContain("exploreMore");
     expect(guidesLink.to).toBe("/guides");
+    expect(exploreMore.map((n) => n.to)).toContain("/guides");
   });
   it("the footer links to the legal and about pages", () => {
     const src = readFileSync("src/components/shell/SiteFooter.tsx", "utf8");
-    for (const p of ["/about", "/privacy", "/terms", "/affiliate-disclosure", "/contact"])
+    for (const p of ["/our-story", "/privacy", "/terms", "/affiliate-disclosure", "/contact"])
       expect(src).toContain(`"${p}"`);
     expect(src).toContain("Some links on this site are affiliate links");
   });
@@ -54,11 +56,11 @@ describe("homepage copy", () => {
       "A passport full of little adventures for you and your dog.",
     );
     expect(homePromo.lede).toBe(
-      "Your digital Adventure Passport: personalized things to do with your dog, on any kind of day, plus stamps and keepsakes to remember each one.",
+      "Find something fun to do together, whatever your day looks like. Earn a stamp for every adventure, and make keepsakes to remember them by.",
     );
     expect(homePromo.ctaNote).toBe("Your first adventure is free.");
     expect(homePromo.commercial).toBe("One payment of $19.99. Yours to keep.");
-    expect(homePromo.primaryCta).toBe("Find our first adventure for free");
+    expect(homePromo.primaryCta).toBe("Find your first adventure, free");
     expect(homePromo.collectionsCta).toBe("Browse collections");
     expect(homePromo.secondaryCta).toBe("See adventure previews");
     expect(src).toContain("KEEP_LINE");

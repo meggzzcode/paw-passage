@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { AppLink } from "@/components/shell/AppLink";
 import { Container } from "@/components/shell/Container";
-import { ONE_PAYMENT_LINE } from "@/config/commercial";
+import { KEEP_LINE, ONE_TIME_LINE } from "@/config/commercial";
 import { LIBRARY_CLAIM_MIN } from "@/config/brand";
 import { usePreviews } from "@/lib/usePreviews";
 import {
@@ -87,6 +87,30 @@ export function PreviewsPage() {
         }.`
       : "A selection of previews from a larger collection of adventures.";
 
+  // A customer already has every adventure: no teaser wall, just a straight way into the full library.
+  if (entitlement === "entitled")
+    return (
+      <Container>
+        <div className="ed-page ed-page-col" data-testid="previews-entitled">
+          <header className="ed-head">
+            <h1 className="ed-h1">Previews</h1>
+            <p className="ed-lede">
+              These are previews of the full library you already have. Open any adventure in
+              Discover.
+            </p>
+          </header>
+          <div className="dt-row">
+            <AppLink to="/discover" className="ed-btn ed-btn-primary">
+              Find an adventure
+            </AppLink>
+            <AppLink to="/collections" className="ed-btn ed-btn-quiet">
+              Browse collections
+            </AppLink>
+          </div>
+        </div>
+      </Container>
+    );
+
   return (
     <Container>
       <div className="pa-page pd-page ed-scope">
@@ -94,20 +118,10 @@ export function PreviewsPage() {
           <p className="ed-overline">Selected previews</p>
           <h1 className="pa-h1 ed-h1">A peek at the full Passport</h1>
           <p className="pa-sub ed-lede">
-            {intro} These are previews only: each shows what to expect, and the full instructions
-            are part of the full Passport. You can browse and save previews for later without an
-            account.
+            {intro} Each preview shows what to expect; the full instructions are part of the full
+            Passport. You can save previews for later without an account.
           </p>
         </div>
-        {entitlement === "entitled" && (
-          <p className="pa-fine" role="status">
-            You have the full Passport.{" "}
-            <AppLink to="/discover" className="pa-linkbtn">
-              Find an adventure
-            </AppLink>
-          </p>
-        )}
-
         {status === "loading" && <PreviewsLoading />}
         {status === "unavailable" && (
           <PreviewsError retry={retry}>
@@ -118,7 +132,7 @@ export function PreviewsPage() {
             )}
             <div className="pa-row">
               <AppLink to="/discover" className="pp-btn pp-btn-ghost">
-                Find our free first adventure
+                Find your first adventure
               </AppLink>
             </div>
           </PreviewsError>
@@ -129,7 +143,7 @@ export function PreviewsPage() {
             <p>{PREVIEWS_NONE_COPY}</p>
             <div className="pa-row">
               <AppLink to="/discover" className="pp-btn pp-btn-secondary">
-                Find our free first adventure
+                Find your first adventure
               </AppLink>
             </div>
           </div>
@@ -263,33 +277,31 @@ export function PreviewsPage() {
             )}
             <PreviewMatch items={items} hasIntro={!!save.starter} />
 
-            {entitlement !== "entitled" && (
-              <aside className="pa-panel ed-surface" aria-labelledby="pv-buy-h">
-                <h2 className="pa-h ed-h2" id="pv-buy-h">
-                  {saved.length > 0
-                    ? `You have saved ${saved.length} ${saved.length === 1 ? "preview" : "previews"}`
-                    : "Like what you see?"}
-                </h2>
-                <p>
-                  {saved.length > 0
-                    ? "They stay saved on this device, and they are still here if you get the full Passport. "
-                    : "The full Passport opens every adventure's instructions. "}
-                  {ONE_PAYMENT_LINE}
-                </p>
-                <div className="pa-row">
-                  <AppLink
-                    to="/unlock"
-                    className="ed-btn ed-btn-primary"
-                    onClick={() => flow("purchase_cta_clicked", { where: "previews" })}
-                  >
-                    See the full Passport
-                  </AppLink>
-                  <AppLink to="/discover" className="ed-btn ed-btn-quiet">
-                    Find our free first adventure
-                  </AppLink>
-                </div>
-              </aside>
-            )}
+            <aside className="pa-panel ed-surface" aria-labelledby="pv-buy-h">
+              <h2 className="pa-h ed-h2" id="pv-buy-h">
+                {saved.length > 0
+                  ? `You have saved ${saved.length} ${saved.length === 1 ? "preview" : "previews"}`
+                  : "Like what you see?"}
+              </h2>
+              <p>
+                {saved.length > 0
+                  ? "They stay saved on this device, and they are still here if you get the full Passport. "
+                  : "The full Passport opens every adventure's instructions. "}
+                {ONE_TIME_LINE} {KEEP_LINE}
+              </p>
+              <div className="pa-row">
+                <AppLink
+                  to="/unlock"
+                  className="ed-btn ed-btn-primary"
+                  onClick={() => flow("purchase_cta_clicked", { where: "previews" })}
+                >
+                  See the full Passport
+                </AppLink>
+                <AppLink to="/discover" className="ed-btn ed-btn-quiet">
+                  Find your first adventure
+                </AppLink>
+              </div>
+            </aside>
           </>
         )}
       </div>

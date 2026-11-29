@@ -16,7 +16,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../..");
 const srcDir = path.resolve(process.env.SRC_DIR ?? path.join(root, ".demo-photos"));
 const out = path.resolve(process.env.OUT ?? path.join(root, ".demo-sheets"));
-const base = "http://127.0.0.1:5192";
+const base = `http://127.0.0.1:${process.env.DEMO_PORT ?? 5192}`;
 const { chromium } = await import(
   process.env.PLAYWRIGHT_MODULE ? pathToFileURL(process.env.PLAYWRIGHT_MODULE).href : "playwright"
 );

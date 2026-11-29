@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import type { AccessFailure } from "@/lib/passport-api";
 import { AppLink } from "@/components/shell/AppLink";
 import { Container } from "@/components/shell/Container";
 import { AccessForm, LostCodeHelp } from "@/components/passport/AccessForms";
@@ -19,39 +21,51 @@ export const Route = createFileRoute("/restore-access")({
 
 function RestoreAccess() {
   const ent = useEntitlement();
+  const [state, setState] = useState<{ done: boolean; error: AccessFailure | null }>({
+    done: false,
+    error: null,
+  });
+  const { done, error } = state;
   return (
     <Container>
       <div className="pa-page ed-page-col ed-scope pv12-restore">
-        <h1 className="ed-h1">Sign in to your Passport</h1>
-        <p className="ed-lede">
-          You only need to do this on a new device, or after a device's sign-in expires. Each device
-          stays signed in for about 30 days.
-        </p>
-        <AccessForm kind="restore" embedded />
-        <p className="ed-meta ed-read" data-testid="restore-scope">
-          Signing in brings back your access and the progress that was synced to your account.
-          Progress that only exists on another device and never synced, and private records kept
-          only on that device, do not transfer automatically. Your first adventure works without any
-          code.
-        </p>
-        <details className="ed-disclosure">
-          <summary>Can't find your code?</summary>
-          <LostCodeHelp bare />
-        </details>
-        <p className="ed-meta">
-          Have a backup file instead? Open My Passport, then Account and privacy, then Restore data
-          from a backup. Still stuck? <AppLink to="/contact">Contact support</AppLink> with the
-          email you bought with (never your code).
-        </p>
-        {!ent.signedIn && (
-          <p className="ed-meta">
-            Haven't bought it? <AppLink to="/unlock">See the Passport</AppLink>.
+        <h1 className="ed-h1">{done ? "You're signed in" : "Sign in to your Passport"}</h1>
+        {!done && (
+          <p className="ed-lede">
+            You only need this on a new device, or when a sign-in expires, about every 30 days.
           </p>
         )}
-        {!ent.signedIn && (
-          <p className="ed-meta" data-testid="restore-new-buyer">
-            Just bought it? <AppLink to="/welcome">Start here</AppLink>.
+        <AccessForm kind="restore" embedded onState={setState} />
+        {error && (
+          <p className="ed-meta ed-read" data-testid="restore-scope">
+            Signing in restores your access and any progress you had synced. Anything saved only on
+            another device doesn't transfer, so use Download my data there first.
           </p>
+        )}
+        {!done && (
+          <>
+            {!error && (
+              <details className="ed-disclosure">
+                <summary>Can't find your code?</summary>
+                <LostCodeHelp bare />
+              </details>
+            )}
+            <p className="ed-meta">
+              Have a backup file instead? Open My Passport, then Account and privacy, then Restore
+              from a backup. Still stuck? <AppLink to="/contact">Contact support</AppLink> with the
+              email you bought with (never your code).
+            </p>
+            {!ent.signedIn && (
+              <p className="ed-meta">
+                Haven't bought it? <AppLink to="/unlock">See the Passport</AppLink>.
+              </p>
+            )}
+            {!ent.signedIn && (
+              <p className="ed-meta" data-testid="restore-new-buyer">
+                Just bought it? <AppLink to="/welcome">Start here</AppLink>.
+              </p>
+            )}
+          </>
         )}
       </div>
     </Container>

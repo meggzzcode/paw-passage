@@ -27,7 +27,7 @@ const toMystery = async () => {
     if (!next) break;
     fireEvent.click(next);
   }
-  fireEvent.click(screen.getByRole("button", { name: "Find our adventure" }));
+  fireEvent.click(screen.getByRole("button", { name: "Find your first adventure" }));
   await screen.findByRole("article", { name: "Recommended adventure" });
 };
 

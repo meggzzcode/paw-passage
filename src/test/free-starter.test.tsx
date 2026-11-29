@@ -188,7 +188,7 @@ describe("free Discover: the introductory flow", () => {
       if (!next) break;
       fireEvent.click(next);
     }
-    fireEvent.click(screen.getByRole("button", { name: "Find our adventure" }));
+    fireEvent.click(screen.getByRole("button", { name: "Find your first adventure" }));
   };
   const start = () => finishQuiz();
   const shownTitle = () => getSave().starter?.id;
@@ -197,12 +197,12 @@ describe("free Discover: the introductory flow", () => {
     const fetchSpy = vi.fn();
     vi.stubGlobal("fetch", fetchSpy);
     await show();
-    expect(screen.getByRole("heading", { name: "Who is your sidekick?" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "How old is your dog?" })).toBeInTheDocument();
     expect(screen.getByText("Question 1 of 4")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Find Our First Adventure" })).toBeNull();
     expect(screen.queryByText(/How it works/)).toBeNull();
     expect(screen.queryByLabelText("About personalized keepsakes")).toBeNull();
-    const stage = screen.getByRole("group", { name: "Who is your sidekick?" });
+    const stage = screen.getByRole("group", { name: "How old is your dog?" });
     fireEvent.click(within(stage).getByRole("button", { name: "Puppy" })); // auto-advances
     expect(screen.getByText("Question 2 of 4")).toBeInTheDocument();
     finishQuiz();
@@ -216,7 +216,7 @@ describe("free Discover: the introductory flow", () => {
   it("emits intro_started once, with no personal data, on the first quiz answer", async () => {
     await show();
     expect(flowSpy.mock.calls.filter((c) => c[0] === "intro_started")).toHaveLength(0);
-    const stage = screen.getByRole("group", { name: "Who is your sidekick?" });
+    const stage = screen.getByRole("group", { name: "How old is your dog?" });
     fireEvent.click(within(stage).getByRole("button", { name: "Puppy" }));
     expect(flowSpy.mock.calls.filter((c) => c[0] === "intro_started")).toEqual([["intro_started"]]);
     finishQuiz();
@@ -270,7 +270,7 @@ describe("free Discover: the introductory flow", () => {
     expect(new Set(seen).size).toBe(3);
     // the last remaining fit: the button is gone, a friendly line says so, and the pick is kept
     expect(screen.queryByRole("button", { name: "Show me another" })).toBeNull();
-    expect(screen.getByText(/the adventure that suits you best today/)).toBeInTheDocument();
+    expect(screen.getByText(/Our pick for today/)).toBeInTheDocument();
     expect(screen.queryByText(/That was every free fit/)).toBeNull();
     expect(getSave().starter?.id).toBe(seen[2]);
     expect(screen.getByRole("button", { name: "Scratch or tap to reveal." })).toBeInTheDocument();
@@ -297,7 +297,7 @@ describe("free Discover: the introductory flow", () => {
     expect(screen.queryByText(/Question \d of/)).toBeNull(); // no quiz repeat
     // a quiet way to edit preferences; re-taking never grants another reveal
     fireEvent.click(screen.getByRole("button", { name: "Edit preferences" }));
-    expect(screen.getByRole("heading", { name: "Who is your sidekick?" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "How old is your dog?" })).toBeInTheDocument();
     for (let i = 0; i < 3; i++)
       fireEvent.click(screen.getByRole("button", { name: /^(Skip|Next)$/ }));
     fireEvent.click(screen.getByRole("button", { name: "Save preferences" }));
@@ -314,10 +314,7 @@ describe("free Discover: the introductory flow", () => {
     fireEvent.click(screen.getByRole("button", { name: "Scratch or tap to reveal." }));
     await screen.findByText("How it goes");
     expect(screen.queryByText(/Want more little adventures/)).toBeNull(); // not before completing
-    expect(screen.getByRole("link", { name: "get the full Passport" })).toHaveAttribute(
-      "href",
-      "/unlock",
-    ); // but buying never waits for it
+    expect(screen.queryByRole("link", { name: "get the full Passport" })).toBeNull(); // no sales line inside the activity
     fireEvent.click(screen.getByRole("button", { name: "Complete adventure" }));
     expect(
       await screen.findByRole("heading", { name: "Another little memory made." }),
@@ -348,7 +345,7 @@ describe("free Discover: the introductory flow", () => {
     expect(screen.getByText(/included in the full Passport/i)).toBeInTheDocument();
     // One purchase invitation with the approved lines, no upload control and no file input.
     expect(screen.getAllByTestId("purchase-invite")).toHaveLength(1);
-    expect(screen.getByText(/One passport\. Over a hundred adventures\./)).toBeInTheDocument();
+    expect(screen.getByText(/over a hundred adventures to do together/)).toBeInTheDocument();
     expect(screen.getByText(`One payment of ${offer.price}. Yours to keep.`)).toBeInTheDocument();
     expect(document.querySelector("input[type=file]")).toBeNull();
   });
@@ -356,17 +353,17 @@ describe("free Discover: the introductory flow", () => {
   it("when nothing free suits the dog, says so warmly (no jargon) and offers editing, previews and the Passport", async () => {
     await show();
     fireEvent.click(
-      within(screen.getByRole("group", { name: "Who is your sidekick?" })).getByRole("button", {
+      within(screen.getByRole("group", { name: "How old is your dog?" })).getByRole("button", {
         name: "Senior",
       }),
     ); // none of the fixture adventures is meant for a senior
     finishQuiz();
     expect(
       await screen.findByRole("heading", {
-        name: "We haven't found a free adventure for you just yet",
+        name: "No free adventure matches these answers yet",
       }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/never loosen them/i)).toBeInTheDocument();
+    expect(screen.getByText(/keep to the answers that matter/i)).toBeInTheDocument();
     expect(
       screen.queryByText(/No free adventure fits yet|Widen where|Nothing free fits all/),
     ).toBeNull();

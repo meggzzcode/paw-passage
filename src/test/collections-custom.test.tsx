@@ -154,7 +154,7 @@ describe("shared completion", () => {
     await renderUi(<CuratedDetail c={rainy()} />);
     expect(screen.queryByRole("button", { name: /^Open/ })).toBeNull();
     expect(document.body.textContent).not.toMatch(/Cozy Treasure Hunt|Blanket Fort Picnic/);
-    expect(screen.getAllByRole("link", { name: /Find our first adventure/ }).length).toBe(1);
+    expect(screen.getAllByRole("link", { name: /Find your first adventure/ }).length).toBe(1);
   });
 
   it("an adventure that does not suit the dog is not counted in a collection", async () => {

@@ -59,6 +59,7 @@ import {
 } from "./ornaments-b";
 import { motif } from "./ornaments";
 import type { ThemeConfig } from "./themes";
+import { clampPlacement, type PlacedPhoto } from "./photo";
 
 const word = (p: Prep, k: string, d = "") => p.t.words[k] ?? d;
 const cased = (p: Prep, s: string) => (p.t.upper ? s.toUpperCase() : s);
@@ -371,7 +372,8 @@ export const seasonalFrame: FamilyDef = {
     ctx.fillRect(0, 0, W, H);
     ctx.restore();
     const w = 800;
-    const cx = W / 2;
+    // Left-aligned, handwriting-led caption inside a slim paper mat: the one family that is literally a frame.
+    const cx = z.left;
     const handText = sq && p.sub ? p.sub : sentence(word(p, "kicker"));
     const rows: Row[] = [
       {
@@ -383,7 +385,7 @@ export const seasonalFrame: FamilyDef = {
           min: 44,
           font: handFont,
           color: WHITE,
-          align: "center",
+          align: "left",
           shadow: 14,
         },
       },
@@ -392,11 +394,11 @@ export const seasonalFrame: FamilyDef = {
         style: {
           w: 900,
           lines: 2,
-          size: p.story ? 72 : sq ? 58 : 64,
-          min: 40,
-          font: displayFont(700),
+          size: p.story ? 92 : sq ? 72 : 80,
+          min: 52,
+          font: handFont,
           color: WHITE,
-          align: "center",
+          align: "left",
           lh: 1.06,
           shadow: 18,
         },
@@ -412,7 +414,7 @@ export const seasonalFrame: FamilyDef = {
           wrap: 2,
           font: sansFont,
           color: SOFT,
-          align: "center",
+          align: "left",
           shadow: 14,
         },
       },
@@ -427,14 +429,14 @@ export const seasonalFrame: FamilyDef = {
           wrap: 2,
           font: sansBold,
           color: WHITE,
-          align: "center",
+          align: "left",
           shadow: 14,
         },
       },
       {
         text: p.memory,
         gap: 14,
-        style: noteStyle(ctx, p.memory, 820, 2, WHITE, "center", 48),
+        style: noteStyle(ctx, p.memory, 820, 2, WHITE, "left", 48),
       },
     ];
     const by = brandY(p);
@@ -455,14 +457,20 @@ export const seasonalFrame: FamilyDef = {
     // a feathered patch behind the caption, darker when the photo there is bright (cream or snowy fur)
     textHalo(ctx, photos[0], s, 40, bottom - h - 70, W - 80, h + 110, k.deep);
     seasonDecor(ctx, t, k, p);
-    edgeFrame(ctx, t, 34, 34, W - 68, H - 68, k.a, 0.34);
+    // slim paper mat on all four sides (the photograph stays about 95 percent of the piece)
+    ctx.save();
+    ctx.strokeStyle = t.palette.card;
+    ctx.globalAlpha = 0.96;
+    ctx.lineWidth = 56;
+    ctx.strokeRect(0, 0, W, H);
+    ctx.restore();
     // top-down in the same order, with the rule between the title block and the name line
     const first = rows.slice(0, 3);
     const last = rows.slice(3);
     const lastTop = stackUp(ctx, last, cx, bottom);
-    sparkleRule(ctx, cx, lastTop - 20, 130, k.a, 0.9);
+    sparkleRule(ctx, cx + 65, lastTop - 20, 130, k.a, 0.9);
     stackUp(ctx, first, cx, lastTop - ruleH);
-    brandMark(ctx, cx, by, "center");
+    brandMark(ctx, W / 2, by, "center");
   },
 };
 
@@ -942,7 +950,8 @@ function grid(p: Prep, n: number): Grid {
 
 export const collage: FamilyDef = {
   slots(p, count) {
-    const n = p.t.variant === "quad" ? 4 : count <= 0 ? 3 : Math.min(4, count);
+    // one photo is shown as a strip of three crops of it, so the piece is honestly a collage
+    const n = p.t.variant === "quad" ? 4 : count <= 1 ? 3 : Math.min(4, count);
     const inset = p.t.variant === "stamps" ? 16 : 0;
     return grid(p, n).tiles.map((s) => ({
       x: s.x + inset,
@@ -951,13 +960,38 @@ export const collage: FamilyDef = {
       h: s.h - inset * 2,
     }));
   },
-  draw(ctx, p, photos, slots) {
+  draw(ctx, p, photosIn, slots) {
     const { t, H } = p;
     const c = t.palette;
     const k = tintOf(t);
     const v = t.variant ?? "";
     const z = zoneOf(p);
     const cx = W / 2;
+    const real = photosIn.filter(Boolean) as PlacedPhoto[];
+    const photos: readonly (PlacedPhoto | null | undefined)[] =
+      real.length === 1
+        ? [
+            real[0],
+            clampPlacement({
+              ...(real[0] as PlacedPhoto),
+              zoom: (real[0] as PlacedPhoto).zoom * 1.5,
+              panX: 0.35,
+              panY: 0.25,
+            }),
+            clampPlacement({
+              ...(real[0] as PlacedPhoto),
+              zoom: (real[0] as PlacedPhoto).zoom * 1.5,
+              panX: -0.2,
+              panY: -0.1,
+            }),
+            clampPlacement({
+              ...(real[0] as PlacedPhoto),
+              zoom: (real[0] as PlacedPhoto).zoom * 2.0,
+              panX: 0,
+              panY: 0,
+            }),
+          ]
+        : photosIn;
     // ground shows only in the thin gutters
     ctx.fillStyle = c.bg;
     ctx.fillRect(0, 0, W, H);
@@ -1204,7 +1238,7 @@ export const poster: FamilyDef = {
     const z = zoneOf(p);
     const kind = kindOf(t);
     const sq = p.spec.size === "square";
-    const left = kind === "report";
+    const left = kind !== "framed";
     paintPhoto(ctx, t, s, photos[0], 0);
     finish(ctx, s, k.deep, 0.22);
 
@@ -1242,13 +1276,13 @@ export const poster: FamilyDef = {
         },
       },
       {
-        text: p.head,
+        text: p.head.toUpperCase(),
         gap: 2,
         style: {
           w: 920,
           lines: 2,
-          size: p.story ? 80 : sq ? 62 : 70,
-          min: 42,
+          size: p.story ? 104 : sq ? 68 : 86,
+          min: 52,
           font: displayFont(800),
           color: WHITE,
           align,

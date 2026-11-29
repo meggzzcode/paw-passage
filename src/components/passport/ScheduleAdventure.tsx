@@ -98,7 +98,7 @@ export function ScheduleAdventure({ a }: { a: Adventure }) {
     <div className="nt-sched">
       <button
         type="button"
-        className="pp-btn pp-btn-ghost"
+        className="ed-btn ed-btn-quiet"
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((v) => !v)}
@@ -170,7 +170,7 @@ export function ScheduleAdventure({ a }: { a: Adventure }) {
           )}
           <p className="pa-fine">{CALENDAR_NOTE}</p>
           <div className="pa-row">
-            <button type="submit" className="pp-btn pp-btn-primary" disabled={busy}>
+            <button type="submit" className="ed-btn ed-btn-primary" disabled={busy}>
               {existing ? "Save changes" : "Save plan"}
             </button>
           </div>

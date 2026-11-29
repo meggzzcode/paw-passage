@@ -21,25 +21,25 @@ export const BRAND = {
     titleLead: "A passport full of",
     titleEm: "little adventures",
     titleTail: "for you and your dog.",
-    support: `Your digital Adventure Passport: personalized things to do with your dog, on any kind of day, plus stamps and keepsakes to remember each one.`,
-    primaryCta: "Find our first adventure",
+    support: `Find something fun to do together, whatever your day looks like. Earn a stamp for every adventure, and make keepsakes to remember them by.`,
+    primaryCta: "Find your first adventure",
     /** The home page's one primary action (starts the quiz directly). Other pages keep `primaryCta`. */
-    primaryCtaFree: "Find our first adventure for free",
+    primaryCtaFree: "Find your first adventure, free",
     ctaNote: "Your first adventure is free.",
     /** One plain line saying what the product is (home hero). */
-    productLine: "Your digital Adventure Passport.",
+    productLine: "The Adventure Passport is a digital journal of things to do with your dog.",
   },
   /** The two options a visitor chooses between (home invitation and /unlock). The paid label adds the price in commercial.ts. */
   freeOption: "Your first adventure is free.",
   fullOptionName: "The full Adventure Passport",
   testersHeading: "What people are saying",
   discoverHeadline: "What shall we do today?",
-  unlockHeadline: `One passport. ${LIBRARY_CLAIM_WORDS} adventures. Endless little memories.`,
+  unlockHeadline: `The full Adventure Passport: ${LIBRARY_CLAIM_WORDS.toLowerCase()} adventures to do together.`,
   keepsakeHeadline: "Adventures for your dog. Keepsakes for you.",
   passportHeadline: "Collect adventures, not just things.",
   ourStory: "A lifetime of little adventures.",
   mysteryHeadline: "A little adventure awaits...",
-  journalHeadline: "More than walks. More than fetch. More little adventures.",
+  journalHeadline: "Walks, fetch and everything in between.",
   /** Rendered only while flags.gifting is true (it stays false until gifting is verified). */
   giftLine: "Give a lifetime of little adventures.",
 } as const;

@@ -313,10 +313,10 @@
   align-items: flex-start;
   margin: 0;
   padding: 0.75rem 1rem;
-  border-radius: 1rem;
-  background: var(--pp-sage);
+  border-radius: var(--ed-r);
+  background: var(--ed-surface-2);
   color: var(--pp-ink);
-  font-weight: 600;
+  font-weight: var(--w-semibold);
 }
 .lst-notice svg {
   flex: none;
@@ -343,12 +343,18 @@
 .lst-rename .pp-btn-ghost {
   padding-inline: 0;
 }
-.lst-screen .co-row-actions .pp-btn,
-.co-page .co-row-actions .pp-btn {
-  padding-inline: 0.6rem;
-  font-size: 0.95rem;
-}
+/* Row actions are quiet text buttons (0.5rem inline padding): pull the group back so the words sit on the text edge. */
 .lst-screen .co-row-actions,
-.co-page .co-row-actions {
-  margin-left: -0.6rem;
+.co-page .co-row-actions,
+.co-detail .co-row-actions {
+  margin-inline-start: calc(-1 * var(--sp-chip));
+}
+
+/* A text link with a trailing chevron stays on one line. */
+.it-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+  line-height: 1.2;
 }

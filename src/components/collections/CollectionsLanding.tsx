@@ -14,7 +14,7 @@ import {
   worldOf,
   type World,
 } from "@/passport/worlds";
-import { CollectionRow, CountLine, Thumb } from "./parts";
+import { CollectionRow, CountLine } from "./parts";
 import { adventureWord, totalCollections, useCollectionStats, type CollectionStats } from "./stats";
 
 const bySlug = (slug: string): Collection | undefined => collections.find((c) => c.slug === slug);
@@ -72,7 +72,6 @@ export function CollectionsLanding() {
     <div className="co-landing">
       {featured && (
         <section aria-labelledby="co-feat-h" className="co-featured">
-          <Thumb world={worldOf(featured.slug)} accent={featured.accent} size="lg" />
           <div className="co-featured-body">
             <p className="ed-overline" id="co-feat-h">
               {lead}

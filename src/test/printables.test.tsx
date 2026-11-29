@@ -95,7 +95,7 @@ describe("printables", () => {
   it("free visitors can open the two samples and see the rest as part of the full Passport", () => {
     render(<PrintablesIndex />);
     expect(screen.getAllByRole("link", { name: /Open and print/ })).toHaveLength(2);
-    expect(screen.getAllByText("Included with the full Passport")).toHaveLength(4);
+    expect(screen.getAllByText("Included with the full Passport")).toHaveLength(1); // one group heading, not repeated per sheet
   });
 
   it("a locked printable shows no sheet to free visitors", () => {

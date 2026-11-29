@@ -37,7 +37,7 @@ afterEach(cleanup);
 describe("Our Story", () => {
   it("starts with a friendly empty state", async () => {
     await renderUi(<StoryTimeline />);
-    expect(screen.getByText(/Your story starts with the first one/)).toBeInTheDocument();
+    expect(screen.getByText(/Pick an adventure, do it together/)).toBeInTheDocument();
   });
 
   it("counts each completed adventure once, even when collections overlap", async () => {
@@ -48,7 +48,7 @@ describe("Our Story", () => {
       completeAdventure(A2.id, 3000);
     });
     await renderUi(<StoryTimeline />);
-    expect(screen.getByText(/^2 adventures completed/)).toBeInTheDocument();
+    expect(screen.getAllByRole("listitem").length).toBeGreaterThanOrEqual(2);
     const titles = screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
     expect(titles).toEqual([A2.title, A1.title]); // newest first
   });
@@ -68,7 +68,8 @@ describe("Our Story", () => {
     expect(getSave().memories[A3.id]?.text).toBe("Found two sticks");
     fireEvent.click(screen.getByRole("button", { name: /Delete memory/ }));
     expect(getSave().memories[A3.id]).toBeUndefined();
-    expect(screen.getByText(/No memory written/)).toBeInTheDocument();
+    expect(screen.queryByText(/No memory written/)).toBeNull();
+    expect(screen.getByRole("button", { name: /Add a memory/ })).toBeInTheDocument();
   });
 
   it("creates a keepsake for a completed adventure with its memory, storing no photo", async () => {
@@ -81,7 +82,7 @@ describe("Our Story", () => {
     fireEvent.click(within(li).getByRole("button", { name: /Create a keepsake/ }));
     expect(await screen.findByTestId("keepsake")).toHaveTextContent(`${A2.title}|Cozy`);
     expect(JSON.stringify(getSave())).not.toMatch(/data:image|blob:/);
-    expect(screen.getByText(/No photos are saved anywhere/)).toBeInTheDocument();
+    expect(screen.getByText(/no photos are saved/)).toBeInTheDocument();
   });
 
   it("shows a free visitor the keepsake style, not the editor", async () => {

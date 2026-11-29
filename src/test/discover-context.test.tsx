@@ -328,7 +328,7 @@ describe("DiscoverToday UI (free test library)", () => {
     const where = screen.getByRole("group", { name: "Where are we today?" });
     const tiles = within(where).getAllByRole("button");
     expect(tiles.length).toBeGreaterThanOrEqual(2);
-    expect(screen.getByRole("group", { name: "Something that fits our day." })).toBeTruthy();
+    expect(screen.getByRole("group", { name: "Anything that would help? Optional." })).toBeTruthy();
     fireEvent.click(within(where).getByRole("button", { name: /At home/ }));
     fireEvent.click(within(where).getByRole("button", { name: /Anywhere/ }));
     const pressed = tiles.filter((b) => b.getAttribute("aria-pressed") === "true");

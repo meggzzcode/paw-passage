@@ -63,9 +63,7 @@ function Entry({ a, at, dogName }: { a: Adventure; at: number; dogName: string |
         </form>
       ) : memory ? (
         <blockquote className="pv12-note">{memory}</blockquote>
-      ) : (
-        <p className="ed-meta">No memory written. That is perfectly fine.</p>
-      )}
+      ) : null}
       {repeats > 0 && (
         <p className="ed-meta">
           Done again {repeats} {repeats === 1 ? "time" : "times"}.
@@ -144,21 +142,15 @@ export function StoryTimeline() {
     .sort((x, y) => y.at - x.at);
   return (
     <>
-      {ids.length > 0 && (
-        <p className="ed-meta" role="status">
-          {`${ids.length} ${ids.length === 1 ? "adventure" : "adventures"} completed. Each counts once, however many collections it sits in.`}
-        </p>
-      )}
       {ids.length === 0 && (
         <div className="pv11-empty" data-testid="memories-empty">
           <p className="pv11-empty-title">Your first memory is one adventure away</p>
           <p className="ed-meta">
-            No adventures completed yet. Your story starts with the first one. Pick an adventure, do
-            it together, then tap "Complete adventure". It lands here with the date and a line about
-            how it went.
+            Pick an adventure, do it together, then tap “Complete adventure” and it lands here with
+            the date and a line about the day.
           </p>
           <Button to="/discover" variant="secondary">
-            Find an adventure
+            Find your first adventure
           </Button>
         </div>
       )}
@@ -172,8 +164,9 @@ export function StoryTimeline() {
       {unknown.length > 0 && (
         <>
           <p className="ed-meta">
-            {unknown.length === 1 ? "One adventure is" : `${unknown.length} adventures are`} counted
-            in your total but not available to show on this device right now.
+            {unknown.length === 1
+              ? "One adventure is counted but can't be shown right now."
+              : `${unknown.length} adventures are counted but can't be shown right now.`}
           </p>
           <ol className="pv12-memories" aria-label="Adventures not shown">
             {unknown.map(({ id, at }) => (
@@ -181,16 +174,15 @@ export function StoryTimeline() {
                 <p className="ed-meta pv12-memory-date">
                   {new Date(at).toLocaleDateString(undefined, { dateStyle: "medium" })}
                 </p>
-                <h3 className="ed-h3">Premium adventure (unlock to view)</h3>
+                <h3 className="ed-h3">Full Passport adventure</h3>
               </li>
             ))}
           </ol>
         </>
       )}
       <p className="ed-meta">
-        Memories are part of your passport progress (text only). No photos are saved anywhere. With
-        the full Passport, a keepsake is made on your device from a photo you choose, and you can
-        make it again at any time.
+        Memories are text only, and no photos are saved. With the full Passport you can make a
+        keepsake from a photo you choose, as often as you like.
       </p>
     </>
   );

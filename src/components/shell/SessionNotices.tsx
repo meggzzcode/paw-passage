@@ -23,12 +23,12 @@ import { Container } from "./Container";
 
 /** Only shown when this device really holds saved progress (see hasLocalProgress). */
 export const EXPIRED_NOTICE =
-  "Your sign-in on this device has expired. Sign in with your purchase code to restore access on this device. Your progress is safe here.";
+  "Your sign-in has expired on this device. Sign in again with your purchase code. Your progress here is safe.";
 /** Nothing is saved here (for example the device data was cleared): never claim progress is safe, point to what brings it back. */
 export const EXPIRED_NOTICE_EMPTY =
-  "Your sign-in on this device has expired. Sign in with your purchase code to restore access and bring back any progress saved to your account.";
+  "Your sign-in has expired on this device. Sign in again with your purchase code to bring back any progress saved to your purchase.";
 export const CONFLICT_NOTICE =
-  "Syncing is paused: this device holds someone else's saved progress.";
+  "Syncing is paused because this device has someone else's saved progress.";
 
 /** True when the local save holds anything at all (profile, completed or saved adventures, memories, lists). */
 export function hasLocalProgress(save: Save): boolean {

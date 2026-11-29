@@ -36,6 +36,14 @@ describe("HTML security headers", () => {
   });
 });
 
+describe("sitemap.xml headers", () => {
+  it("sends Referrer-Policy and Permissions-Policy", () => {
+    const src = readFileSync("src/routes/sitemap[.]xml.ts", "utf8");
+    expect(src).toContain('"Referrer-Policy": "strict-origin-when-cross-origin"');
+    expect(src).toContain('"Permissions-Policy": "camera=()');
+  });
+});
+
 describe("404 head", () => {
   it("detects a not-found lane", () => {
     expect(isNotFoundLane([{ status: "success" }, { _notFound: {} }])).toBe(true);

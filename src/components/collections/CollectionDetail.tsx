@@ -125,7 +125,7 @@ function PublicCollection({ c }: { c: Collection }) {
           collection, with every set of instructions, is part of the Passport.
         </p>
         <div className="pa-row">
-          <Button to={discoverHref(w?.ctx ?? "at-home")}>Find our first adventure</Button>
+          <Button to={discoverHref(w?.ctx ?? "at-home")}>Find your first adventure</Button>
           <Button to="/unlock" variant="secondary">
             See what's included
           </Button>
@@ -155,18 +155,25 @@ function FullCollection({ c }: { c: Collection }) {
           {saveNote}
         </p>
       )}
-      <p className="pa-fine" role="status">
-        {adventureWord(items.length)} in this collection
-        {s ? `, ${s.total} suit ${dogName || "your dog"}, ${s.done} done` : ""}.
-      </p>
-      {s && s.total > 0 && (
-        <progress
-          className="co-progress"
-          value={s.done}
-          max={Math.max(s.total, 1)}
-          aria-label={`${s.done} of ${s.total} done`}
-        />
-      )}
+      <div className="co-block">
+        <p className="pa-fine" role="status">
+          {adventureWord(items.length)} in this collection
+          {s ? `, ${s.total} suit ${dogName || "your dog"}` : ""}.
+        </p>
+        {s && s.total > 0 && (
+          <progress
+            className="co-progress"
+            value={s.done}
+            max={Math.max(s.total, 1)}
+            aria-label={`${s.done} of ${s.total} done`}
+          />
+        )}
+        {s && s.total > 0 && (
+          <p className="ed-meta" aria-hidden="true">
+            {s.done} of {s.total} done
+          </p>
+        )}
+      </div>
       {eligible.length === 0 ? (
         <p className="pa-fine">
           None of the adventures in this collection suit what we know about your dog right now.
@@ -186,7 +193,7 @@ function FullCollection({ c }: { c: Collection }) {
                   actions={
                     <button
                       type="button"
-                      className="pp-btn pp-btn-secondary"
+                      className="ed-btn ed-btn-quiet"
                       aria-pressed={saved}
                       onClick={() => {
                         if (saved) unsaveForLater(a.id);

@@ -15,7 +15,7 @@ export const staticPaths = [
   "/things-to-do-with-your-dog",
   "/guides",
   "/tools/packing-list",
-  "/about",
+  "/our-story",
   "/contact",
   "/affiliate-disclosure",
   "/privacy",

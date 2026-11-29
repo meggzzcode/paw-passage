@@ -9,15 +9,9 @@ type Cell = { yes: boolean; text: string };
 const ROWS: readonly { id: string; label: string; free: Cell; full: Cell }[] = [
   {
     id: "intro",
-    label: "A personalized adventure for your dog",
+    label: "An adventure picked for your dog",
     free: { yes: true, text: "One complete adventure, with an intro stamp" },
     full: { yes: true, text: "Included, plus the whole library" },
-  },
-  {
-    id: "setup",
-    label: "Cost and account",
-    free: { yes: true, text: "None needed" },
-    full: { yes: true, text: `One payment of ${price}, no subscription` },
   },
   {
     id: "library",
@@ -44,7 +38,7 @@ const ROWS: readonly { id: string; label: string; free: Cell; full: Cell }[] = [
     id: "stamps",
     label: "Stamps to collect",
     free: { yes: false, text: "Your intro stamp" },
-    full: { yes: true, text: "The full collection of stamps and badges" },
+    full: { yes: true, text: "The full collection of stamps and achievements" },
   },
   {
     id: "keepsake",
@@ -57,12 +51,6 @@ const ROWS: readonly { id: string; label: string; free: Cell; full: Cell }[] = [
     label: "Your progress on other devices",
     free: { yes: false, text: "Stays on this device, with a backup file" },
     full: { yes: true, text: "Your progress follows you once you sign in" },
-  },
-  {
-    id: "planning",
-    label: "Adventure planning",
-    free: { yes: false, text: "Not included" },
-    full: { yes: true, text: "Plan an outing and add it to your calendar" },
   },
 ];
 

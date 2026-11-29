@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import "@/design/print.css";
 import { AppLink } from "@/components/shell/AppLink";
 import { Container } from "@/components/shell/Container";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { useEntitlement } from "@/passport/useEntitlement";
 import { PRINTABLES, printableBySlug } from "./data";
 import { PrintableSheet } from "./PrintableSheet";
@@ -34,7 +35,14 @@ export function PrintablePage({ slug }: { slug: string }) {
   const open = p.sample || status === "entitled";
   return (
     <Container>
-      <div className="pa-page pr-page">
+      <div className="pa-page pr-page pg">
+        <Breadcrumbs
+          items={[
+            { label: "Home", to: "/" },
+            { label: "Printables", to: "/printables" },
+            { label: p.title },
+          ]}
+        />
         <div className="pr-toolbar no-print pr-noprint">
           <AppLink to="/printables" className="pa-linkbtn">
             All printables

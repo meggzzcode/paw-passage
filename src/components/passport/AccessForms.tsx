@@ -3,6 +3,8 @@
 import { AppLink } from "@/components/shell/AppLink";
 import { InstallPrompt } from "@/components/site/InstallPrompt";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import type { ReactNode } from "react";
+import { CheckCircle2, Download, KeyRound, Trash2 } from "lucide-react";
 import { importJson, getSave } from "@/passport/local-store";
 import {
   clearThisDevice,
@@ -46,7 +48,7 @@ export const SESSION_LENGTH_TEXT = "about 30 days";
 
 export const FAILURE_TEXT: Record<AccessFailure, string> = {
   invalid_format:
-    "That doesn't look like a purchase code. It is one long string of letters, numbers and dashes, so check for spaces or a missing part, and copy it from your purchase email.",
+    "That doesn't look like a purchase code. It's a long run of letters, numbers and dashes. Copy it again from your receipt.",
   invalid_code: "We couldn't match that code to a purchase. Check for typos or a missing part.",
   refunded:
     "This purchase was refunded, so it no longer unlocks the full Passport. Your free adventure and your progress on this device are unaffected.",
@@ -56,9 +58,9 @@ export const FAILURE_TEXT: Record<AccessFailure, string> = {
     "This code is no longer active, for example after a refund. Contact us if you think that is a mistake.",
   unavailable: "Gumroad isn't answering right now. Try again in a minute; your purchase is safe.",
   rate_limited: "Too many tries just now. Please wait a minute and try again.",
-  misconfigured: "Activation isn't switched on for this site yet. Please try again later.",
+  misconfigured: "Sign-in isn't available just yet. Please try again later.",
   network: "We couldn't reach the site. Check your connection and try again.",
-  error: "Something went wrong on our side. Please try again in a little while.",
+  error: "Something went wrong on our end. Please try again in a few minutes.",
 };
 
 /** Failures where finding the code again is the useful next step. */
@@ -99,8 +101,11 @@ export function LostCodeHelp({
 export function AccessForm({
   kind,
   embedded = false,
+  onState,
 }: {
   kind: AccessKind;
+  /** Lets the page around the form follow it: help hides after success, the recovery note shows after a failure. */
+  onState?: (s: { done: boolean; error: AccessFailure | null }) => void;
   /** Inside a disclosure whose summary already says "Already have a code?": no second heading. */
   embedded?: boolean;
 }) {
@@ -114,6 +119,9 @@ export function AccessForm({
   useEffect(() => {
     if (done || error) status.current?.focus({ preventScroll: true });
   }, [done, error]);
+  useEffect(() => {
+    onState?.({ done: done !== null, error });
+  }, [onState, done, error]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -144,11 +152,11 @@ export function AccessForm({
     });
     setDone(
       verdict === "conflict"
-        ? "Access is confirmed on this device. This device still holds saved progress from someone else, so nothing has been merged yet."
+        ? "You're signed in. This device still has someone else's saved progress, so nothing has been merged yet."
         : r.reason === "activated"
           ? "Your purchase is confirmed and your progress is now linked to it."
           : r.reason === "restored"
-            ? "Welcome back. Access is restored on this device and your saved progress has been restored and merged in."
+            ? "You're signed in again, and your saved progress is back."
             : "Your purchase is confirmed on this device. Welcome back.",
     );
   }
@@ -157,16 +165,18 @@ export function AccessForm({
     <form
       className={done ? "ed-stack" : "pa-card"}
       onSubmit={submit}
-      aria-label={restoring ? "Sign in" : "Activate your code"}
+      aria-label={restoring ? "Sign in" : "Enter your purchase code"}
     >
       {!done && (
         <>
           {!embedded && <h2 className="pa-h">{restoring ? "Sign in" : "Already have a code?"}</h2>}
-          <p className="pa-fine">
-            {restoring
-              ? "Sign in with your purchase code to restore access on this device. No second purchase, and the progress saved to your account comes back with it."
-              : "Enter the code from your purchase email to unlock the full Passport on this device."}
-          </p>
+          {!(embedded && !restoring) && (
+            <p className="ed-meta">
+              {restoring
+                ? "Enter your purchase code. No second purchase is needed."
+                : "Enter the purchase code from your receipt to open the full Passport on this device."}
+            </p>
+          )}
           <label className="pa-field">
             <span>Purchase code</span>
             <input
@@ -195,11 +205,16 @@ export function AccessForm({
       )}
       <div id="access-status" role="status" aria-live="polite" tabIndex={-1} ref={status}>
         {error && <p className="co-error">{FAILURE_TEXT[error]}</p>}
-        {done && <p>{done}</p>}
+        {done && (
+          <div className="pv12-done" data-testid="access-done">
+            <CheckCircle2 size={24} aria-hidden="true" />
+            <p>{done}</p>
+          </div>
+        )}
       </div>
       {error && NEEDS_CODE_HELP.includes(error) && <LostCodeHelp short />}
       {done && (
-        <p className="pa-fine">
+        <p className="ed-meta">
           This device stays signed in for {SESSION_LENGTH_TEXT}, or until you sign out of it. After
           that, sign in again with the same code.
         </p>
@@ -214,7 +229,7 @@ export function AccessForm({
       {done && <SharedDeviceChoice />}
       {done && <InstallPrompt where="purchase" />}
       {!done && (
-        <p className="pa-fine">
+        <p className="ed-meta">
           Your code is only sent to confirm your purchase. It is never added to a web address or
           saved in this browser.
         </p>
@@ -226,14 +241,18 @@ export function AccessForm({
 /** Shown to the customer when the server could not record the sign-out. The device itself is already signed out. */
 export { SIGNOUT_FAILED_TEXT };
 export const DELETE_CONFIRM_TEXT =
-  "Deleting your account copy removes your saved progress from our servers. Your purchase stays valid; you can sign in again with your purchase code.";
+  "Deleting your synced progress removes it from our servers. Your purchase stays valid; you can sign in again with your purchase code.";
 export const SIGNED_OUT_TEXT =
   "Signed out of this device. Your progress is still here. Sign back in anytime with your purchase code.";
 export const CLEARED_TEXT =
   "Signed out and cleared this device. Nothing from this account is left in this browser.";
 
-/** Shown on My Passport only when a signed-in session exists. Quietly absent for the free passport. */
-export function AccountPanel() {
+/**
+ * The account area of My Passport as three groups of settings rows: sign in and out, your data, your purchase.
+ * `localRows` are the rows about this device's own data (backup, restore, delete); the synced-progress rows join them when
+ * a purchase sign-in exists. Every sign-out path keeps its failed state, Retry and confirmation.
+ */
+export function AccountPanel({ localRows }: { localRows?: ReactNode }) {
   const ent = useEntitlement();
   const [msg, setMsg] = useState("");
   const [askDelete, setAskDelete] = useState(false);
@@ -287,37 +306,6 @@ export function AccountPanel() {
       {retrying ? "Trying…" : "Retry"}
     </button>
   );
-  if (!ent.signedIn && !outMsg && !failed) return null;
-  if (!ent.signedIn)
-    return (
-      <SettingGroup title="Full Passport account" labelId="acct-h">
-        {failed ? (
-          <SettingRow
-            title={SIGNOUT_FAILED_TEXT}
-            note={
-              failed.cleared
-                ? "This device's saved data is cleared, but your sign-in on our server is still active until this works."
-                : "This device is not using that sign-in, but it is still active on our server until this works."
-            }
-          >
-            {retryButton}
-          </SettingRow>
-        ) : (
-          <>
-            {retryOk && (
-              <p role="status" className="ed-meta" data-testid="signout-retry-ok">
-                {retryOk}
-              </p>
-            )}
-            <SettingRow title={outMsg}>
-              <AppLink to="/restore-access" className="pp-btn pp-btn-secondary">
-                Sign in
-              </AppLink>
-            </SettingRow>
-          </>
-        )}
-      </SettingGroup>
-    );
   /** Calls the API; if the token went stale, fetches a fresh one and tries once more. */
   async function withCsrf<T>(run: (csrf: string) => Promise<T | null | false>): Promise<T | null> {
     const first = await run(ent.csrf);
@@ -326,9 +314,11 @@ export function AccountPanel() {
     if (!csrf || csrf === ent.csrf) return null;
     return (await run(csrf)) || null;
   }
-  return (
-    <SettingGroup title="Full Passport account" labelId="acct-h">
-      {failed && !failed.cleared && ent.signedIn && (
+
+  const signedIn = ent.signedIn;
+  const sessionRows = signedIn ? (
+    <>
+      {failed && !failed.cleared && (
         <SettingRow
           title={SIGNOUT_FAILED_TEXT}
           note="You are still signed in on this device. Nothing was changed."
@@ -338,44 +328,25 @@ export function AccountPanel() {
       )}
       <SettingRow
         title={`Access: ${ent.status === "entitled" ? "active" : "not active"}`}
-        note={`This device stays signed in for ${SESSION_LENGTH_TEXT}, or until you sign out of it. To use the Passport on another device, sign in there with your purchase code.`}
+        note={`This device stays signed in for ${SESSION_LENGTH_TEXT}, or until you sign out. On another device, sign in with your purchase code.`}
       />
       <SettingRow
-        title="Account copy"
-        note="The progress we keep in your account, as a file. It is separate from the file you get from Download my data."
-      >
-        <button
-          type="button"
-          className="pp-btn pp-btn-ghost"
-          onClick={async () => {
-            const text = await withCsrf(exportAccount);
-            if (text === null) {
-              setMsg("Couldn't download your account data. Please try again.");
-              return;
-            }
-            downloadBlob(
-              new Blob([text], { type: "application/json" }),
-              "paw-and-passage-account.json",
-            );
-            setMsg("Account data downloaded.");
-          }}
-        >
-          Download account copy
-        </button>
-      </SettingRow>
-      <SettingRow
-        title="Sign out of this device"
-        note="Signing out ends this device's session; other devices you've signed in on stay signed in."
+        title="Sign out"
+        note="Ends this device's session. Other devices you've signed in on stay signed in."
       >
         {!askSignOut ? (
-          <button type="button" className="pp-btn pp-btn-ghost" onClick={() => setAskSignOut(true)}>
+          <button
+            type="button"
+            className="pp-btn pp-btn-secondary"
+            onClick={() => setAskSignOut(true)}
+          >
             Sign out of this device
           </button>
         ) : (
           <>
             <p className="ed-meta" id="signout-note">
-              Your progress stays on this device. This hides the premium adventures here until you
-              sign in again. Sign back in anytime with your purchase code.
+              Your progress stays on this device. The full Passport adventures are hidden here until
+              you sign in again with your purchase code.
             </p>
             <div className="pa-row">
               <button
@@ -410,11 +381,15 @@ export function AccountPanel() {
         )}
       </SettingRow>
       <SettingRow
-        title="Sign out and clear this device"
-        note="For shared or borrowed devices. Signs out and removes your saved progress from this browser."
+        title="Shared or borrowed device"
+        note="Signs out and removes your saved progress from this browser."
       >
         {!askClear ? (
-          <button type="button" className="pp-btn pp-btn-ghost" onClick={() => setAskClear(true)}>
+          <button
+            type="button"
+            className="pp-btn pp-btn-secondary pv12-danger-btn"
+            onClick={() => setAskClear(true)}
+          >
             Sign out and clear this device
           </button>
         ) : (
@@ -423,10 +398,10 @@ export function AccountPanel() {
               This signs this device out and removes from this browser your dog's names and profile,
               saved adventures, lists and completed adventures, memories, planned adventures,
               packing lists, the progress stamps and the notification subscription. It cannot be
-              undone on this device. Your account copy is not deleted (use "Delete account copy" for
-              that), and other devices stay signed in. Sign in with your purchase code and your
-              synced progress comes back. Photos and keepsake files you downloaded are not part of
-              this, and are not stored by us.
+              undone on this device. Your synced progress is not deleted (use "Delete synced
+              progress" for that), and other devices stay signed in. Sign in with your purchase code
+              and your synced progress comes back. Photos and keepsake files you downloaded are not
+              part of this, and are not stored by us.
             </p>
             <div className="pa-row">
               <button
@@ -460,52 +435,133 @@ export function AccountPanel() {
           </>
         )}
       </SettingRow>
-      <SettingRow
-        title="Delete account copy"
-        note="Removes your saved progress from our servers and signs this device out. Progress on this device stays."
-      >
-        {!askDelete ? (
-          <button type="button" className="pp-btn pp-btn-ghost" onClick={() => setAskDelete(true)}>
-            Delete account copy
-          </button>
-        ) : (
-          <>
-            <p className="ed-meta" id="delete-note">
-              {DELETE_CONFIRM_TEXT}
-            </p>
-            <div className="pa-row">
-              <button
-                type="button"
-                className="pp-btn pp-btn-secondary pv12-danger-btn"
-                aria-describedby="delete-note"
-                onClick={async () => {
-                  const ok = await withCsrf(deleteAccount);
-                  setAskDelete(false);
-                  if (ok) {
-                    clearEntitlement(); // premium, the sign-in flag and sync all stop; progress on this device stays
-                    setMsg("Your account copy was deleted. Progress on this device is untouched.");
-                  } else setMsg("Couldn't delete it right now. Please try again.");
-                }}
-              >
-                Yes, delete the account copy
-              </button>
-              <button
-                type="button"
-                className="pp-btn pp-btn-ghost"
-                onClick={() => setAskDelete(false)}
-              >
-                Keep it
-              </button>
-            </div>
-          </>
-        )}
-      </SettingRow>
-      {msg && (
-        <p role="status" className="ed-meta">
-          {msg}
+    </>
+  ) : failed ? (
+    <SettingRow
+      title={SIGNOUT_FAILED_TEXT}
+      note={
+        failed.cleared
+          ? "This device is cleared, but we couldn't finish signing you out online. Try again."
+          : "This device is not using that sign-in, but it is still active on our server until this works."
+      }
+    >
+      {retryButton}
+    </SettingRow>
+  ) : (
+    <>
+      {retryOk && (
+        <p role="status" className="ed-meta" data-testid="signout-retry-ok">
+          {retryOk}
         </p>
       )}
-    </SettingGroup>
+      <SettingRow
+        title={outMsg || "Bought the full Passport?"}
+        note={outMsg ? undefined : "Sign in with your purchase code."}
+      >
+        <AppLink to="/restore-access" className="pp-btn pp-btn-secondary">
+          <KeyRound size={18} aria-hidden="true" />
+          Sign in
+        </AppLink>
+      </SettingRow>
+    </>
+  );
+
+  return (
+    <>
+      <SettingGroup title="Sign in and out" labelId="acct-h">
+        {sessionRows}
+      </SettingGroup>
+      <SettingGroup title="Your data">
+        {localRows}
+        {signedIn && (
+          <>
+            <SettingRow
+              title="Synced progress"
+              note="The progress we keep for your purchase, as a file. It is separate from the file you get from Download my data."
+            >
+              <button
+                type="button"
+                className="pp-btn pp-btn-secondary"
+                onClick={async () => {
+                  const text = await withCsrf(exportAccount);
+                  if (text === null) {
+                    setMsg("Couldn't download your synced progress. Please try again.");
+                    return;
+                  }
+                  downloadBlob(
+                    new Blob([text], { type: "application/json" }),
+                    "paw-and-passage-account.json",
+                  );
+                  setMsg("Synced progress downloaded.");
+                }}
+              >
+                <Download size={18} aria-hidden="true" />
+                Download synced progress
+              </button>
+            </SettingRow>
+            <SettingRow
+              title="Remove from our servers"
+              note="Deletes your synced progress from our servers and signs this device out. Progress on this device stays."
+            >
+              {!askDelete ? (
+                <button
+                  type="button"
+                  className="pp-btn pp-btn-secondary pv12-danger-btn"
+                  onClick={() => setAskDelete(true)}
+                >
+                  <Trash2 size={18} aria-hidden="true" />
+                  Delete synced progress
+                </button>
+              ) : (
+                <>
+                  <p className="ed-meta" id="delete-note">
+                    {DELETE_CONFIRM_TEXT}
+                  </p>
+                  <div className="pa-row">
+                    <button
+                      type="button"
+                      className="pp-btn pp-btn-secondary pv12-danger-btn"
+                      aria-describedby="delete-note"
+                      onClick={async () => {
+                        const ok = await withCsrf(deleteAccount);
+                        setAskDelete(false);
+                        if (ok) {
+                          clearEntitlement(); // premium, the sign-in flag and sync all stop; progress on this device stays
+                          setMsg(
+                            "Your synced progress was deleted. Progress on this device is untouched.",
+                          );
+                        } else setMsg("Couldn't delete it right now. Please try again.");
+                      }}
+                    >
+                      Yes, delete synced progress
+                    </button>
+                    <button
+                      type="button"
+                      className="pp-btn pp-btn-ghost"
+                      onClick={() => setAskDelete(false)}
+                    >
+                      Keep it
+                    </button>
+                  </div>
+                </>
+              )}
+            </SettingRow>
+          </>
+        )}
+        {msg && (
+          <p role="status" className="ed-meta">
+            {msg}
+          </p>
+        )}
+      </SettingGroup>
+      <SettingGroup title="Your purchase">
+        <SettingRow title="Questions about your purchase" note="Access, refunds or anything else.">
+          <AppLink to="/contact" className="pp-btn pp-btn-secondary">
+            Contact support
+          </AppLink>
+        </SettingRow>
+      </SettingGroup>
+    </>
   );
 }
 

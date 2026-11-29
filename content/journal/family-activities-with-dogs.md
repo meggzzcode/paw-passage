@@ -25,7 +25,7 @@ sources:
     url: "https://www.aspca.org/pet-care/dog-care/canine-diy-enrichment"
 ---
 
-A dog who joins in the family fun is a joy, but the best family activities keep everyone comfortable, including the dog. The aim is not a perfect afternoon. It is a shared one where each person, furry or not, can step out.
+The best family activities keep everyone comfortable, including the dog. The aim is not a perfect afternoon. It is a shared one where each person, furry or not, can step out.
 
 ## The short answer
 
@@ -52,11 +52,3 @@ Adults supervise every interaction between children and dogs, and an adult watch
 ## Your dog, your pace
 
 Dogs who are cautious, older or very young may need quieter versions. Give your dog a bed or a gated space for breaks. If you have more than one dog, consider each dog's comfort and keep food and toys apart to avoid guarding. A dog who walks away has made a clear decision.
-
-## Where the Passport fits
-
-The Adventure Passport includes outdoor and family-friendly adventures. Tell us a little about your dog, and we choose one adventure for free, with effort, time and cost shown first. No account, email or card. The Great Outdoors is the collection for parks and yards. The full Passport is $19.99, one time and yours to keep, with a large library of adventures. A happy family day does not require it.
-
-## Keep exploring
-
-For weekend plans, read [things to do with your dog this weekend](/journal/things-to-do-with-your-dog-this-weekend), or see the [puppy bucket list](/journal/puppy-bucket-list). Browse [The Great Outdoors collection](/collections/the-great-outdoors).

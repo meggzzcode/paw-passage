@@ -4,7 +4,7 @@
 .pd-quiz.qr-quiz.iq {
   max-width: var(--ed-form);
   padding: 0;
-  gap: 0.9rem;
+  gap: var(--sp-stack);
   background: transparent;
   border: 0;
   border-radius: 0;
@@ -129,7 +129,7 @@
   max-width: var(--ed-read);
 }
 .iq > .pa-fine:last-child {
-  font-size: 0.85rem;
+  font-size: var(--t-fine);
   opacity: 1;
 }
 
@@ -143,6 +143,10 @@
 }
 .iq .pd-quiz-nav .ed-btn-primary {
   margin-left: auto;
+}
+.pd-quiz.qr-quiz.iq .pd-quiz-nav .qr-skip,
+.pd-quiz.qr-quiz.iq .pd-quiz-nav .ed-btn-quiet {
+  padding-inline: 0;
 }
 .iq .qr-skip {
   margin-left: auto;

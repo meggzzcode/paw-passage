@@ -1,3 +1,4 @@
+import { PassportNote } from "@/components/site/PassportNote";
 import { createFileRoute } from "@tanstack/react-router";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { GearDisclosure } from "@/components/site/GearHubCards";
@@ -62,7 +63,7 @@ function GearHub() {
     ...(selected?.groups.flatMap((g) => g.products) ?? []),
   ];
   return (
-    <div className="container-page pt-6 pb-16">
+    <div className="container-page pg pt-6 pb-16">
       <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Travel essentials" }]} />
       <GearHero tripHeading={selected?.collection.heading} />
       <div className="[&>p]:mt-4 [&>p]:p-3 [&>p]:text-xs sm:[&>p]:text-sm">
@@ -72,7 +73,7 @@ function GearHub() {
       <section id="trips" className="mt-8 scroll-mt-20" aria-labelledby="gear-trips">
         <GearSectionHeader
           id="gear-trips"
-          eyebrow="Shop by trip"
+          eyebrow="By trip"
           title="Where are you headed?"
           lead="Start with the kind of trip you're packing for."
         />
@@ -94,7 +95,7 @@ function GearHub() {
       <section id="categories" className="mt-14 scroll-mt-20" aria-labelledby="gear-cats">
         <GearSectionHeader
           id="gear-cats"
-          eyebrow="Shop by category"
+          eyebrow="By category"
           title="Find exactly what you need"
         />
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 sm:gap-4">
@@ -108,7 +109,7 @@ function GearHub() {
         <section className="mt-14" aria-labelledby="gear-dogs">
           <GearSectionHeader
             id="gear-dogs"
-            eyebrow="Shop by dog"
+            eyebrow="By dog"
             title="Every dog travels differently"
             lead="Start from your dog and jump to the gear categories and guides that fit."
           />
@@ -122,10 +123,14 @@ function GearHub() {
 
       <PlanTripSection guides={guides} />
 
-      <p className="mt-12 max-w-3xl text-sm text-muted-foreground">
+      <div className="mt-12 max-w-[var(--ed-col)]">
+        <PassportNote />
+      </div>
+
+      <p className="ed-meta mt-8 max-w-[var(--ed-col)]">
         Every product here comes from the maker's own page or a named independent source, and we say
         what we could not confirm. We have not tested these products.{" "}
-        <a className="text-primary underline" href="/methodology">
+        <a className="underline" href="/methodology">
           How we research gear
         </a>
         .

@@ -40,23 +40,22 @@ function GuidesPage() {
   return (
     <div className="container-page pg pt-10">
       <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Guides" }]} />
-      <header className="mt-6 max-w-3xl">
-        <h1 className="ed-h1">Guides</h1>
-        <p className="mt-3 text-muted-foreground">
-          Written to answer the questions most dog-travel articles skip. Each one is researched
-          against what's already out there and checked against official sources, which we list at
-          the end.
+      <header className="ed-head mt-6 max-w-[var(--ed-col)]">
+        <h1 className="ed-h1">Dog travel guides</h1>
+        <p className="ed-lede">
+          Practical guides for road trips and cabin stays with your dog. Each one is researched from
+          published sources, which we list at the end.
         </p>
       </header>
       {start.length > 0 && (
-        <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-          <span className="font-medium">Start here:</span>
+        <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <span className="ed-meta font-medium">Start here:</span>
           {start.map((s) => (
             <Link
               key={s.slug}
               to="/guides/$slug"
               params={{ slug: s.slug }}
-              className="inline-flex min-h-11 items-center text-primary underline"
+              className="ed-btn ed-btn-quiet"
             >
               {s.label}
             </Link>
@@ -82,7 +81,7 @@ function GuidesPage() {
         if (!list.length) return null;
         return (
           <section key={g.key} className="mt-16">
-            <h2 className="text-2xl">{g.title}</h2>
+            <h2 className="ed-h2">{g.title}</h2>
             <div className="mt-6 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
               {list.map((x) => (
                 <GuideCard key={x.slug} guide={x} />

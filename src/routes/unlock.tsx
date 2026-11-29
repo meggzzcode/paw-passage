@@ -19,7 +19,7 @@ import {
   KEEP_LINE,
   libraryLine,
   price,
-  PURCHASE_CODE_NOTE,
+  PURCHASE_DELIVERY_LINE,
   REFUND_GUARANTEE,
   REFUND_SUMMARY,
 } from "@/config/commercial";
@@ -176,9 +176,9 @@ function Unlock() {
       <header className="bp-hero">
         <h1 className="bp-h1">{BRAND.unlockHeadline}</h1>
         <p className="bp-lede">
-          The Adventure Passport is a personalized digital adventure journal for you and your dog:
-          something fun to do on any kind of day, and lasting ways to remember it. It works in your
-          browser, so nothing is shipped.
+          Your first adventure is free. The full Passport opens the whole library, with a stamp for
+          every adventure, keepsakes from your own photos and lists of your own. It opens in your
+          browser, so there is nothing to install.
         </p>
       </header>
     );
@@ -204,22 +204,6 @@ function Unlock() {
               <p className="bp-price">
                 <strong>{PASSPORT_PAYMENT}</strong> {KEEP_LINE}
               </p>
-              <p className="ed-meta" data-testid="guarantee-line">
-                {REFUND_GUARANTEE}.
-              </p>
-              <details className="pa-fold ed-disclosure" data-testid="refund-terms">
-                <summary>Refund terms, before you pay</summary>
-                <div className="pa-fold-body">
-                  <ul className="co-plain">
-                    {REFUND_SUMMARY.map((t) => (
-                      <li key={t}>{t}</li>
-                    ))}
-                  </ul>
-                  <AppLink to="/refund-policy" className="pa-linkbtn inline-flex items-center">
-                    Read the full refund policy
-                  </AppLink>
-                </div>
-              </details>
               {link ? (
                 <>
                   <a
@@ -233,10 +217,7 @@ function Unlock() {
                   >
                     Continue to checkout
                   </a>
-                  <p className="ed-meta">
-                    You pay once, securely, on Gumroad. {PURCHASE_CODE_NOTE} Then come back here and
-                    paste it to open the full Passport.
-                  </p>
+                  <p>{PURCHASE_DELIVERY_LINE}</p>
                 </>
               ) : (
                 <>
@@ -255,17 +236,27 @@ function Unlock() {
                   </p>
                 </>
               )}
-              <ul className="bp-reassure">
-                <li>Your photos stay private, on your device.</li>
-                <li>Lost access? Sign in with your purchase code to restore it.</li>
-                <li>
-                  Questions?{" "}
-                  <AppLink to="/contact" className="bp-link">
-                    Contact support
+              <p data-testid="guarantee-line">{REFUND_GUARANTEE}.</p>
+              <details className="pa-fold ed-disclosure" data-testid="refund-terms">
+                <summary>Refund terms</summary>
+                <div className="pa-fold-body">
+                  <ul className="co-plain">
+                    {REFUND_SUMMARY.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                  <AppLink to="/refund-policy" className="pa-linkbtn inline-flex items-center">
+                    Read the full refund policy
                   </AppLink>
-                  .
-                </li>
-              </ul>
+                </div>
+              </details>
+              <p className="bp-reassure">
+                Your photos stay on your device. Questions?{" "}
+                <AppLink to="/contact" className="bp-link">
+                  Contact support
+                </AppLink>
+                .
+              </p>
               <ul className="ux-access-links bp-access" aria-label="Already purchased?">
                 <li>
                   <a
@@ -319,13 +310,12 @@ function Unlock() {
                 </h2>
                 <p className="ed-meta">
                   Making keepsakes is part of the full Passport. These are examples, not customer
-                  stories: licensed dog photographs, made on your device with the same tool you
-                  would use, with sample names.
+                  stories, made on your device with the same tool you would use.
                 </p>
                 <PhotoFilterExamples
                   images={PURCHASE_EXAMPLES}
                   compact
-                  caption="Your photo on the left, your keepsake on the right. Photos are CC0 (public domain) from Wikimedia Commons."
+                  caption="Your photo on the left, your keepsake on the right."
                 />
                 <PurchaseStrip />
               </section>
@@ -337,7 +327,7 @@ function Unlock() {
                 <CompareTable />
                 <p>
                   <AppLink to="/discover" className="ed-btn ed-btn-quiet">
-                    Find our first adventure, free
+                    Find your first adventure, free
                   </AppLink>
                 </p>
               </section>
@@ -346,26 +336,14 @@ function Unlock() {
 
               <section aria-labelledby="delivery-h" data-testid="delivery">
                 <h2 className="bp-h2" id="delivery-h">
-                  How you get it, and get it back
+                  After you buy
                 </h2>
-                <p className="ed-meta bp-fine">
+                <p className="bp-fine">
                   Digital and browser-based, so nothing is shipped. One purchase covers your
-                  household on your own devices, with one shared profile for one dog or several (for
-                  example, Luna and Milo). {PURCHASE_CODE_NOTE} Enter it in the box below (or on the
-                  welcome page) and the full Passport opens on this device. On a new device, sign in
-                  with the same code. If you have a promo code, that is a discount you enter at the
-                  checkout, not here. Lost your code? Check your receipt email, or use the{" "}
-                  <a
-                    href="https://gumroad.com/license-key-lookup"
-                    className="pa-linkbtn"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    checkout provider's license key lookup
-                  </a>
-                  . Questions?{" "}
+                  household, with one shared profile for one dog or several. Lost your purchase
+                  code? Check your receipt, or{" "}
                   <AppLink to="/contact" className="pa-linkbtn">
-                    Contact support
+                    contact support
                   </AppLink>
                   .
                 </p>
@@ -390,9 +368,7 @@ function Unlock() {
               </p>
             </section>
 
-            <p className="ed-meta">
-              Every adventure is a gentle suggestion. Your dog can stop at any time.
-            </p>
+            <p className="ed-meta">Every adventure is a gentle suggestion. Stop any time.</p>
           </>
         )}
       </div>

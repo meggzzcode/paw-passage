@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { AppLink } from "./AppLink";
 import { AccountIcon } from "./AccountIcon";
 import { Button } from "./Button";
-import { accountMenu, signInLink, unlockCta, paidMore } from "./nav-items";
+import { accountMenu, exploreMore, signInLink, unlockCta, paidMore } from "./nav-items";
 import { linkProps, primaryLinks, useNavMode } from "./useNavMode";
 
 /** Simple dropdown sheet under the header (no focus trap needed: it is part of the page flow). Escape closes it. */
@@ -30,6 +30,23 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
             {n.label}
           </AppLink>
         ))}
+        {mode !== "loading" && mode !== "error" && (
+          <>
+            <p className="pp-sheet-k">Explore</p>
+            {exploreMore
+              .filter((n) => mode !== "paid" || n.to !== "/collections")
+              .map((n) => (
+                <AppLink
+                  key={n.label}
+                  {...linkProps(n)}
+                  className="pp-sheetlink pp-sheetlink-quiet"
+                  onClick={onClose}
+                >
+                  {n.label}
+                </AppLink>
+              ))}
+          </>
+        )}
         {mode === "paid" && (
           <>
             <p className="pp-sheet-k">More</p>

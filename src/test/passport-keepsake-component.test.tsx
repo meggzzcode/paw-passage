@@ -85,13 +85,13 @@ describe("<Keepsake />", () => {
     expect(container.querySelectorAll('input[type="file"]').length).toBe(2);
     expect(screen.getByRole("button", { name: "Take a photo" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Choose from photos" })).toBeInTheDocument();
-    expect(screen.getByText("Illustrated for now")).toBeInTheDocument();
+    expect(screen.queryByText("Illustrated for now")).toBeNull();
     expect(screen.getByDisplayValue("Biscuit")).toBeInTheDocument();
   });
 
   it("prefills the dog name from the profile when none is passed, limits the memory to 140", () => {
     render(<Keepsake adventure={adventure} memory={"m".repeat(200)} />);
-    fireEvent.click(screen.getByRole("radio", { name: /Keepsake card/ }));
+    fireEvent.click(screen.getByRole("radio", { name: /Illustrated keepsake/ }));
     expect(screen.getByDisplayValue("Pip")).toBeInTheDocument();
     expect(screen.getByText("140 of 140")).toBeInTheDocument();
   });
@@ -111,11 +111,11 @@ describe("<Keepsake />", () => {
 
   it("makes the photo keepsake the default, with the keepsake card as a labelled second choice", () => {
     render(<Keepsake adventure={adventure} memory="" />);
-    expect(screen.getByRole("radio", { name: /Make my photo keepsake/ })).toBeChecked();
-    expect(screen.getByRole("radio", { name: /Keepsake card/ })).not.toBeChecked();
+    expect(screen.getByRole("radio", { name: /Photo keepsake/ })).toBeChecked();
+    expect(screen.getByRole("radio", { name: /Illustrated keepsake/ })).not.toBeChecked();
     expect(screen.getByRole("button", { name: "Try another look" })).toBeInTheDocument();
     expect(screen.queryByText(/A short memory/)).toBeNull();
-    fireEvent.click(screen.getByRole("radio", { name: /Keepsake card/ }));
+    fireEvent.click(screen.getByRole("radio", { name: /Illustrated keepsake/ }));
     expect(screen.queryByRole("button", { name: "Try another look" })).toBeNull();
     expect(screen.getByText(/A short memory/)).toBeInTheDocument();
   });
@@ -145,7 +145,7 @@ describe("<Keepsake />", () => {
 
   it("downloads with a size-specific name", async () => {
     render(<Keepsake adventure={adventure} memory="" />);
-    fireEvent.click(screen.getByRole("radio", { name: /Keepsake card/ }));
+    fireEvent.click(screen.getByRole("radio", { name: /Illustrated keepsake/ }));
     fireEvent.click(screen.getByRole("radio", { name: /Square/ }));
     fireEvent.click(screen.getByRole("button", { name: "Download photo" }));
     await waitFor(() => expect(downloaded).toEqual(["paw-and-passage-magazine-cover-square.png"]));
@@ -155,7 +155,7 @@ describe("<Keepsake />", () => {
   it("falls back to a download with an honest message and never claims a post", async () => {
     sharedResult.value = "download";
     render(<Keepsake adventure={adventure} memory="" />);
-    fireEvent.click(screen.getByRole("radio", { name: /Keepsake card/ }));
+    fireEvent.click(screen.getByRole("radio", { name: /Illustrated keepsake/ }));
     fireEvent.click(screen.getByRole("button", { name: "Share" }));
     await waitFor(() => expect(downloaded).toHaveLength(1));
     const msg = screen.getByRole("status").textContent ?? "";
@@ -167,7 +167,7 @@ describe("<Keepsake />", () => {
   it("says so when sharing is cancelled", async () => {
     sharedResult.value = "cancelled";
     render(<Keepsake adventure={adventure} memory="" />);
-    fireEvent.click(screen.getByRole("radio", { name: /Keepsake card/ }));
+    fireEvent.click(screen.getByRole("radio", { name: /Illustrated keepsake/ }));
     fireEvent.click(screen.getByRole("button", { name: "Share" }));
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/cancelled/));
     expect(downloaded).toHaveLength(0);
@@ -211,7 +211,7 @@ describe("<Keepsake />", () => {
   it("then-and-now asks for two photos", () => {
     render(<Keepsake adventure={collageAdv} memory="" />);
     expect(screen.queryByText("Then photo")).toBeNull();
-    fireEvent.click(screen.getByRole("radio", { name: /Keepsake card/ }));
+    fireEvent.click(screen.getByRole("radio", { name: /Illustrated keepsake/ }));
     expect(screen.getByText("Then photo")).toBeInTheDocument();
     expect(screen.getByText("Now photo")).toBeInTheDocument();
   });

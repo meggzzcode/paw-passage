@@ -29,9 +29,12 @@ function Stars({ rating }: { rating: number }) {
 export function RatingSummary({
   entries = TESTIMONIALS,
   min = RATING_SUMMARY_MIN,
+  shown,
 }: {
   entries?: readonly Testimonial[];
   min?: number;
+  /** How many of the reviews are on the page, so the summary never implies more are shown than are. */
+  shown?: number;
 }) {
   const s = ratingSummary(entries, min);
   if (!s) return null;
@@ -40,6 +43,7 @@ export function RatingSummary({
       <Stars rating={Math.round(s.average)} />
       <span>
         <strong>{s.average.toFixed(1)}</strong> from {s.count} reviews
+        {typeof shown === "number" && shown < s.count ? `, ${shown} shown` : ""}
       </span>
     </p>
   );
@@ -83,7 +87,7 @@ export function EarlyTesters({
       <H id="testers-h" className="tm-h">
         {BRAND.testersHeading}
       </H>
-      {summary && <RatingSummary entries={pool} />}
+      {summary && <RatingSummary entries={pool} shown={shown.length} />}
       <ul className="tm-list">
         {shown.map((e) => (
           <li key={e.id || e.displayName}>

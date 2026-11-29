@@ -118,7 +118,8 @@ describe("photo-first families (B): the photograph is the picture", () => {
         for (const n of [1, 2, 3, 4]) {
           const slots = photoSlots(base("collage", th, size), n);
           const quad = th === "four-seasons-grid";
-          expect(slots).toHaveLength(quad ? 4 : n);
+          // one photo is shown as three crops of it, so a collage is never a single full-bleed picture
+          expect(slots).toHaveLength(quad ? 4 : n === 1 ? 3 : n);
           // a long caption strip is the most a collage gives up; the stamp style adds a thin paper margin
           expect(coverage("collage", th, size, n), `${th}/${size}/${n}`).toBeGreaterThan(
             th === "stamp-montage" ? 0.6 : 0.68,

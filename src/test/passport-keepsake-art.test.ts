@@ -336,8 +336,16 @@ describe("artwork drawing", () => {
 
   it("gives then-and-now two slots and collage up to four", () => {
     expect(photoSlots(baseSpec("then-and-now", "then-and-now", "square"), 1)).toHaveLength(2);
-    for (const n of [1, 2, 3, 4])
-      expect(photoSlots(baseSpec("collage", "favorite-moments", "portrait"), n)).toHaveLength(n);
+    // one photo is laid out as three crops of it, so a collage is never a single full-bleed picture
+    for (const [n, tiles] of [
+      [1, 3],
+      [2, 2],
+      [3, 3],
+      [4, 4],
+    ] as const)
+      expect(photoSlots(baseSpec("collage", "favorite-moments", "portrait"), n)).toHaveLength(
+        tiles,
+      );
     expect(photoSlots(baseSpec("collage", "favorite-moments", "portrait"), 9)).toHaveLength(4);
   });
 

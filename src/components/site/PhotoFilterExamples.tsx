@@ -11,7 +11,7 @@ export type ExampleImage = {
   height?: number;
   /** The original photo the keepsake was made from. */
   before?: { src: string; alt: string; width?: number; height?: number };
-  /** Photographer, shown in the small credits disclosure ("Photo by <author>, CC0, via Wikimedia Commons"). */
+  /** Photographer, listed on the editorial standards page ("Photo by <author>, CC0, via Wikimedia Commons"). */
   credit?: { author: string; url: string };
   /** An illustration rather than a keepsake made from a photo. */
   illustration?: boolean;
@@ -34,7 +34,6 @@ export function PhotoFilterExamples({
   const items: ExampleImage[] = images.map((it) =>
     typeof it === "string" ? { src: it, alt: "" } : it,
   );
-  const credited = items.filter((e) => e.credit);
   return (
     <figure className={compact ? "kx kx-compact" : "kx"}>
       <ul className="kx-row" tabIndex={0} aria-label="Keepsake examples">
@@ -78,22 +77,6 @@ export function PhotoFilterExamples({
         ))}
       </ul>
       <figcaption>{caption}</figcaption>
-      {credited.length > 0 && (
-        <details className="kx-credits">
-          <summary>Photo credits</summary>
-          <ul>
-            {credited.map((e) => (
-              <li key={e.src}>
-                {e.label}: Photo by{" "}
-                <a href={e.credit!.url} rel="noopener noreferrer" target="_blank">
-                  {e.credit!.author}
-                </a>
-                , CC0, via Wikimedia Commons.
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
     </figure>
   );
 }

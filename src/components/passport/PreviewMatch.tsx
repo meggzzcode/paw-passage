@@ -45,8 +45,8 @@ export function PreviewMatch({
         What fits your answers?
       </h2>
       <p className="pa-fine">
-        Press the button to count the adventures that suit what you told us. It sends your dog's
-        answers to our server to be counted. Your dog's name and notes are not sent.
+        Count the adventures that suit your answers. Your dog's answers are sent to our server to be
+        counted; your dog's name and notes are not.
       </p>
       <div className="pa-row">
         <button type="button" className="ed-btn ed-btn-secondary" disabled={busy} onClick={check}>

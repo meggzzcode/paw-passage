@@ -395,7 +395,7 @@ describe("empty results in the page", () => {
       if (!next) break;
       fireEvent.click(next);
     }
-    fireEvent.click(screen.getByRole("button", { name: /Find our adventure/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Find your first adventure/ }));
   };
   const NO_MATCH = "We haven't found the right adventure yet";
 

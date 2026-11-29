@@ -50,7 +50,7 @@ How the separation works (code: `src/server/passport/config.ts`, `provider.ts`, 
 
 Open the preview URL on a phone and a desktop. Record pass or fail for each:
 
-1. `/` loads, headline "A lifetime of little adventures.", price text exactly "One payment of $19.99. Yours to keep. No subscription. No renewals."
+1. `/` loads, headline "A passport full of little adventures for you and your dog.", price text exactly "One payment of $19.99. Yours to keep. No subscription. No renewals."
 2. `/discover`, `/unlock`, `/journal`, `/guides`, `/passport` load with no blank page.
 3. Retired address `/stays` returns **410** (browser Network tab or `curl -I`), shows the gone page, and `/doggy-date-ideas` returns **301** to its new page. All ten 301 sources should redirect and no retired address should land on the home page.
 4. Response headers on `/` (page, from the server function) and on `/robots.txt` (static, from `netlify.toml`) both include `Referrer-Policy: strict-origin-when-cross-origin` and `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()`. Both also send `X-Content-Type-Options: nosniff`; pages also send `Content-Security-Policy-Report-Only`. No `X-Frame-Options`, no enforced CSP.
@@ -115,7 +115,7 @@ The keepsake editor (`src/components/passport/Keepsake.tsx`) has two native file
 - **CSP:** only `Content-Security-Policy-Report-Only` is sent, on pages. The root document has inline scripts, so enforcing now would break pages. Violations appear in the browser console only (no reporting endpoint). **Cowork follow-up:** on the preview, open `/`, `/discover`, `/unlock`, `/passport` and `/journal` with the console open, list every violation, then move to hashes or nonces and enforce in a later change.
 - **Frame policy (deliberate, none today):** no `X-Frame-Options`, no `frame-ancestors`, because the Lovable preview may embed the site in an iframe and DENY would blank it. Revisit once embedding is not needed.
 - **HSTS:** not set by the app or `netlify.toml`; Netlify serves it on its HTTPS domains. **UNVERIFIED:** confirm `Strict-Transport-Security` on the deployed domain (`curl -I https://<domain>/`), including the custom domain once attached.
-- **`/api/previews` caching:** `netlify.toml` has `/api/*` `Cache-Control: no-store`, while the previews handler sends `public, max-age=300`. Netlify `[[headers]]` apply to static files, not to responses a function builds, so the function's own header should win and previews stay cacheable. Whether it really does is **UNVERIFIED**: on the preview, `curl -I https://<preview>/api/previews` and read `Cache-Control`. I did not add a more specific rule (precedence between overlapping `[[headers]]` rules is not something I could verify). If `no-store` shows, the endpoint is uncached, which is acceptable at this scale (see `OPERATING-COSTS.md`).
+- **`/api/previews` caching (verified):** `netlify.toml` has `/api/*` `Cache-Control: no-store`, while the previews handler sends `public, max-age=300`. Netlify `[[headers]]` apply to static files, not to responses a function builds, and a deploy preview check confirmed the function's own `public, max-age=300` wins, so previews are cacheable. No more specific rule was needed. The API helper and `/sitemap.xml` also send `Referrer-Policy` and `Permissions-Policy`.
 - **Cost pointer:** `docs/OPERATING-COSTS.md` covers function invocations and credits.
 
 ## 8. Owner-machine leak and overlap checks (need the real library)

@@ -24,8 +24,6 @@ export type Shortcut = {
   slug: ShortcutSlug;
   label: string;
   blurb: string;
-  /** The tile mark (decorative): short text like "15", or "icon:<name>" for a lucide icon chosen in Shortcuts.tsx. */
-  mark: string;
   /** The engine preset. */
   filters: SessionFilters;
   /** One plain extra check on the adventure's own facts, for what SessionFilters cannot say. */
@@ -44,7 +42,6 @@ export const SHORTCUTS: readonly Shortcut[] = [
     slug: "ten-minutes",
     label: "Up to 15 minutes",
     blurb: "Quick ones, 15 minutes at most",
-    mark: "15",
     filters: { minutes: 15, quick: true },
     preview: {
       filters: {},
@@ -55,7 +52,6 @@ export const SHORTCUTS: readonly Shortcut[] = [
     slug: "rainy-day",
     label: "Rainy-day adventures",
     blurb: "Indoors, or fine in the rain",
-    mark: "icon:umbrella",
     filters: { setting: "indoor", weather: "rain" },
     preview: { filters: { setting: "indoor" } },
   },
@@ -63,7 +59,6 @@ export const SHORTCUTS: readonly Shortcut[] = [
     slug: "no-spend",
     label: "No additional spending",
     blurb: "Nothing to buy",
-    mark: "$0",
     filters: { budget: 0 },
     refine: (a) => a.costMax === 0,
     preview: { filters: { budget: "free" } },
@@ -72,7 +67,6 @@ export const SHORTCUTS: readonly Shortcut[] = [
     slug: "weekend",
     label: "Weekend adventures",
     blurb: "Longer outings, an hour or more",
-    mark: "icon:sun",
     filters: {},
     refine: (a) => a.minutesMax >= 60,
     preview: { filters: {}, refine: (i) => i.minutesMax >= 60 },
@@ -81,7 +75,6 @@ export const SHORTCUTS: readonly Shortcut[] = [
     slug: "doggy-dates",
     label: "Doggy dates",
     blurb: "Treat-yourselves time together",
-    mark: "icon:heart",
     filters: { collection: "doggy-date-club" },
     preview: { filters: {}, refine: (i) => i.collections.includes("doggy-date-club") },
   },
@@ -89,32 +82,28 @@ export const SHORTCUTS: readonly Shortcut[] = [
     slug: "family",
     label: "Family adventures",
     blurb: "Good for the whole household",
-    mark: "icon:home",
     filters: { household: ["family"] },
     // Previews do not say who can join in, so free visitors start with the intro quiz.
     preview: null,
   },
   {
     slug: "gentle",
-    label: "Gentle experiences",
+    label: "Gentle adventures",
     blurb: "Calm, easy and unhurried",
-    mark: "icon:moon",
     filters: { energy: ["gentle"], quiet: true },
     preview: { filters: {}, refine: (i) => i.effort === "gentle" },
   },
   {
     slug: "playful",
-    label: "Playful experiences",
+    label: "Playful adventures",
     blurb: "Games and good silliness",
-    mark: "icon:star",
     filters: { types: ["play-and-games"] },
     preview: { filters: {}, refine: (i) => i.category === "Play and games" },
   },
   {
     slug: "creative",
-    label: "Creative activities",
+    label: "Creative adventures",
     blurb: "Make something together",
-    mark: "icon:pencil",
     filters: { types: ["creative-projects"] },
     preview: { filters: {}, refine: (i) => i.category === "Creative projects" },
   },
@@ -122,7 +111,6 @@ export const SHORTCUTS: readonly Shortcut[] = [
     slug: "surprise",
     label: "Surprise us",
     blurb: "One mystery adventure",
-    mark: "?",
     filters: {},
     preview: null,
     surprise: true,

@@ -69,7 +69,7 @@ export function WorldPage({ w }: { w: World }) {
             your dog.
           </p>
           <div className="pa-row">
-            <Button to={discoverHref(w.ctx)}>Find our first adventure</Button>
+            <Button to={discoverHref(w.ctx)}>Find your first adventure</Button>
             <Button to="/unlock" variant="secondary">
               See what's included
             </Button>

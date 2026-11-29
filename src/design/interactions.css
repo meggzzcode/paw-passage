@@ -196,15 +196,6 @@
   padding: 0;
 }
 
-/* Footer: the Analytics choices button sits on the dark footer; the page red is too dim there. */
-.pp-footer .cn-link {
-  color: var(--pp-ochre);
-  text-decoration: underline;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-}
-
 /* ---- Session notices (expired sign-in, paused sync) ---- */
 .pp-notice {
   border-bottom: 1.5px solid var(--pp-hairline);

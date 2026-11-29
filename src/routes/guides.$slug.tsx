@@ -14,6 +14,8 @@ import { site } from "@/config/site";
 import { TableOfContents } from "@/components/site/TableOfContents";
 import { guideReadingMinutes } from "@/lib/reading-time";
 import { pickIdsInBody } from "@/lib/product-display";
+import { PassportNote } from "@/components/site/PassportNote";
+import "@/design/guide-article.css";
 import { ArticleActions, TrustStrip } from "@/components/site/ArticleActions";
 
 const toolLabels = {
@@ -105,12 +107,10 @@ function GuidePage() {
             </ul>
           </div>
         )}
-        <header className="mx-auto mt-3 max-w-3xl text-center sm:mt-10">
-          <p className="ed-overline">{g.category} guide</p>
-          <h1 className="ed-h1 mt-1.5 sm:mt-3">{g.title}</h1>
-          <p className="mt-2 text-[0.95rem] leading-snug text-muted-foreground sm:mt-4 sm:text-lg sm:leading-normal">
-            {g.dek}
-          </p>
+        <header className="mt-3 max-w-[var(--ed-col)] sm:mt-10">
+          {g.category !== "Planning" && <p className="ed-overline">{g.category} guide</p>}
+          <h1 className="ed-h1">{g.title}</h1>
+          <p className="ed-lede">{g.dek}</p>
           <TrustStrip
             guide={g}
             lead={
@@ -122,25 +122,26 @@ function GuidePage() {
         </header>
       </div>
       {g.layout !== "emergency" && (
-        <img
-          src={img.src}
-          srcSet={g.heroUpload ? undefined : srcSetForKey(g.heroImage)}
-          sizes="(max-width: 800px) 100vw, 1152px"
-          alt={img.alt}
-          width={1600}
-          height={1008}
-          decoding="async"
-          fetchPriority="high"
-          className="mx-auto mt-2 aspect-[2/1] max-h-[96px] w-full max-w-6xl object-cover sm:mt-10 sm:aspect-[21/9] sm:max-h-none md:rounded-xl"
-        />
+        <div className="container-page guide-hero">
+          <img
+            src={img.src}
+            srcSet={g.heroUpload ? undefined : srcSetForKey(g.heroImage)}
+            sizes="(max-width: 800px) 100vw, 1152px"
+            alt={img.alt}
+            width={1600}
+            height={1008}
+            decoding="async"
+            fetchPriority="high"
+          />
+        </div>
       )}
       {g.layout !== "emergency" && (
         <div className="container-page max-sm:hidden">
           <ArticleActions slug={g.slug} title={g.title} />
         </div>
       )}
-      <div className="container-page mt-4 grid gap-12 sm:mt-12 lg:grid-cols-[minmax(0,1fr)_260px]">
-        <div className="mx-auto w-full min-w-0 max-w-[42rem]">
+      <div className="container-page mt-4 grid gap-12 sm:mt-12 lg:grid-cols-[minmax(0,var(--ed-col))_16rem] lg:justify-between">
+        <div className="w-full min-w-0 max-w-[var(--ed-col)]">
           <AffiliateNotice guide={g} />
           <TableOfContents headings={headings} variant="mobile" />
           <Markdown source={g.body} sources={g.sources} />
@@ -216,6 +217,9 @@ function GuidePage() {
               <ArticleActions slug={g.slug} title={g.title} />
             </div>
           )}
+          <div className="mt-16">
+            <PassportNote />
+          </div>
           <section className="mt-16 rounded-xl bg-muted p-6 text-sm">
             <h2 className="font-display text-xl">Sources and how we researched this</h2>
             <SourcesList sources={g.sources} />

@@ -361,7 +361,7 @@ describe("trust and objections", () => {
     expect(t).toMatch(/Digital/);
     expect(t).toContain(`One payment of ${price}, no subscription`);
     expect(t).toMatch(/cost nothing extra/);
-    expect(t).toMatch(/Photos stay on your device/);
+    expect(t).toMatch(/photos never leave your device/i);
     expect(t).toMatch(/Sign in with your purchase code/);
     const hrefs = screen.getAllByRole("link").map((a) => a.getAttribute("href"));
     expect(hrefs).toEqual(["/refund-policy", "/restore-access", "/contact"]);
@@ -372,7 +372,7 @@ describe("trust and objections", () => {
     expect(readFileSync("src/routes/faq.tsx", "utf8")).toContain("<TrustStrip");
     // The focused purchase page states delivery, restore, support and refund terms itself (before the buy button).
     const unlock = readFileSync("src/routes/unlock.tsx", "utf8");
-    expect(unlock).toContain("Refund terms, before you pay");
+    expect(unlock).toContain("Refund terms");
     expect(unlock).toContain("/refund-policy");
   });
   it("answers household and multi-dog honestly: one shared profile, no separate profiles", () => {

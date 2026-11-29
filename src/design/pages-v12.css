@@ -8,7 +8,13 @@
   padding: 0;
   background: none;
   border-radius: 0;
-  gap: 0 0.1rem;
+  gap: 0 0.35rem;
+}
+.pg nav[aria-label="Breadcrumb"] li {
+  gap: var(--sp-chip);
+}
+.pg nav[aria-label="Breadcrumb"] li > span[aria-hidden] {
+  margin-left: 0;
 }
 .pg nav[aria-label="Breadcrumb"] li > a {
   text-decoration: underline;
@@ -22,24 +28,15 @@
   font-weight: 500;
   max-width: 16rem;
 }
-.pg .ed-h1 {
-  margin-top: 0.75rem;
-}
-
 /* Policy / info pages: reading column on the page itself, no card, no drop shadow */
-.pg-doc.ws-paper {
+.pg-doc {
   max-width: var(--ed-read);
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  padding: 0 0 2rem;
 }
-.pg-doc > .ed-h1 {
-  margin-top: 0;
+.pg-doc > .pg-updated {
+  margin: var(--sp-head) 0 0;
 }
-.pg-doc .ws-lead {
-  font-size: 1.0625rem;
+.pg-doc-body {
+  margin-top: var(--sp-group);
 }
 .pg-doc .prose-article {
   font-size: 1rem;
@@ -80,10 +77,6 @@
 }
 
 /* FAQ: tinted full-width rows, readable answers */
-.pg .pp-landing,
-.pp-landing.pg {
-  max-width: 48rem;
-}
 .pg-faq {
   gap: 0.75rem;
 }
@@ -248,9 +241,120 @@
 /* FAQ page: five short groups. Headings are quiet; the rows keep their own spacing. */
 .pg-faq-groups {
   display: grid;
-  gap: 2rem;
+  gap: var(--sp-section);
+  margin-top: var(--sp-group);
 }
 .pg-faq-group {
   display: grid;
-  gap: 0.75rem;
+  gap: var(--sp-stack);
+}
+
+/* 404 and error screens: same left edge as the header logo, two actions in a row. */
+.ed-notfound {
+  place-content: center start;
+  max-width: var(--page-max);
+  padding-inline: var(--page-gutter);
+}
+@media (min-width: 48rem) {
+  .ed-notfound {
+    padding-inline: var(--page-gutter-lg);
+  }
+}
+.ed-notfound-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-chip);
+  margin-top: var(--sp-stack);
+}
+
+/* Contact: the email action leads, short guidance follows. */
+.ct-action {
+  display: grid;
+  gap: var(--sp-stack);
+  justify-items: start;
+  margin-top: var(--sp-group);
+}
+.ct-guide {
+  margin-top: var(--sp-group);
+}
+
+/* Footer: one grid, even 44px rows, every link and the Analytics choices button in the same style. */
+.pp-footer .sf-grid {
+  display: grid;
+  gap: var(--sp-group) var(--sp-stack);
+  grid-template-columns: 1fr 1fr;
+  padding-block: var(--sp-section);
+}
+.pp-footer .sf-grid > div:first-child {
+  grid-column: 1 / -1;
+}
+@media (min-width: 48rem) {
+  .pp-footer .sf-grid {
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: var(--sp-group) var(--sp-section);
+    padding-block: var(--sp-section-lg) var(--sp-section);
+  }
+  .pp-footer .sf-grid > div:first-child {
+    grid-column: auto;
+  }
+}
+.pp-footer .sf-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-chip);
+  margin: 0;
+  font: var(--w-semibold) 1.15rem / 1.2 var(--font-display);
+}
+.pp-footer .sf-tag {
+  margin: var(--sp-head) 0 0;
+  max-width: 20rem;
+  font-size: var(--t-support);
+  line-height: var(--lh-support);
+}
+.pp-footer .sf-h {
+  margin: 0 0 var(--sp-chip);
+  font-size: var(--t-support);
+  font-weight: var(--w-semibold);
+  color: var(--pp-ochre);
+}
+.pp-footer nav ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pp-footer nav a,
+.pp-footer .cn-link {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  min-height: var(--c-h);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: var(--w-regular) var(--t-body) / var(--lh-support) var(--font-sans);
+  color: inherit;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+}
+.pp-footer nav a:hover,
+.pp-footer .cn-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.pp-footer .pp-footer-fine {
+  border-top: 1px solid rgb(247 240 225 / 0.2);
+}
+.pp-footer .sf-fine {
+  padding-block: var(--sp-stack);
+}
+.pp-footer .sf-fine p {
+  margin: 0;
+}
+.pp-footer .sf-fine a {
+  display: inline;
+  min-height: 0;
+  min-width: 0;
 }

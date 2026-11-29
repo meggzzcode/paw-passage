@@ -15,7 +15,7 @@ export interface FilterStyleInfo {
 export const FILTER_STYLES: readonly FilterStyleInfo[] = [
   { id: "caption-strip", label: "Caption strip" },
   { id: "corner-polaroid", label: "Polaroid label" },
-  { id: "camcorder-rec", label: "Camcorder" },
+  { id: "camcorder-rec", label: "Film date stamp" },
   { id: "ticket-corner", label: "Ticket stub" },
   { id: "soft-badge", label: "Soft badge" },
   { id: "field-note", label: "Field note" },

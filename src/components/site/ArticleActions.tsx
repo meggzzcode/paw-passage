@@ -26,10 +26,9 @@ export function ArticleActions({ slug, title }: { slug?: string; title?: string 
     }
     setTimeout(() => setState("idle"), 2500);
   }
-  const btn =
-    "inline-flex min-h-9 items-center rounded-full border border-input px-3.5 text-sm hover:bg-muted";
+  const btn = "ed-btn ed-btn-secondary ed-btn-sm";
   return (
-    <div className="no-print mx-auto mt-4 flex max-w-3xl flex-wrap items-center justify-center gap-2">
+    <div className="no-print mt-4 flex flex-wrap items-center gap-2">
       <button type="button" onClick={() => window.print()} className={btn}>
         Print
       </button>
@@ -100,7 +99,7 @@ export function TrustStrip({
   return (
     <ul
       aria-label="About this guide"
-      className="mt-2 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs text-muted-foreground sm:mt-3 sm:gap-y-1.5 sm:text-sm"
+      className="ed-meta mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 sm:mt-3 sm:gap-y-1.5"
     >
       {lead ? <li>{lead}</li> : null}
       <li className={chip}>

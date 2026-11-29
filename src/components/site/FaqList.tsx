@@ -6,13 +6,13 @@ const LINKS: Record<string, { to: string; label: string }> = {
   refund: { to: "/refund-policy", label: "Read the refund policy" },
   contact: { to: "/contact", label: "Go to the contact page" },
   recover: { to: "/restore-access", label: "Sign in" },
-  "try-first": { to: "/discover", label: "Find our first adventure" },
+  "try-first": { to: "/discover", label: "Find your first adventure" },
 };
 
 const EXTERNAL: Record<string, { href: string; label: string }> = {
   recover: {
     href: "https://gumroad.com/license-key-lookup",
-    label: "Find your license key (opens the checkout provider's lookup)",
+    label: "Find your purchase code (opens the checkout provider's lookup)",
   },
 };
 

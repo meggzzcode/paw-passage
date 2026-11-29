@@ -20,7 +20,8 @@ describe("/our-story is the public brand story", () => {
   it("shows the brand story, not the personal timeline, and no memories link without progress", async () => {
     await renderUi(<Page />);
     expect(screen.getByRole("heading", { level: 1, name: "Our Story" })).toBeInTheDocument();
-    expect(document.body.textContent).toMatch(/Who publishes this/);
+    expect(document.body.textContent).toMatch(/Who is behind it/);
+    expect(document.body.textContent).not.toMatch(/Last updated/);
     expect(document.body.textContent).not.toMatch(/Your story starts with the first one/);
     expect(screen.queryByRole("link", { name: /memories in My Passport/ })).toBeNull();
   });
@@ -36,12 +37,12 @@ describe("/our-story is the public brand story", () => {
     );
   });
 
-  it("canonicals to /about and carries no noindex", () => {
+  it("canonicals to /our-story and carries no noindex", () => {
     const head = Route.options.head!({} as never) as {
       meta?: Array<Record<string, string>>;
       links?: Array<Record<string, string>>;
     };
     expect(JSON.stringify(head.meta)).not.toMatch(/noindex/);
-    expect(head.links?.[0]?.["href"]).toMatch(/\/about$/);
+    expect(head.links?.[0]?.["href"]).toMatch(/\/our-story$/);
   });
 });

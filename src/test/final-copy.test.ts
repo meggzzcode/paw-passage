@@ -37,11 +37,12 @@ describe("free flow: swapping happens before the reveal", () => {
   it("the demo step, quiz intro and FAQ say another pick is before the reveal and the first reveal is the free one", () => {
     const d = DEMO_STEPS.find((s) => s.id === "discover")!;
     expect(d.body).toMatch(/before you reveal/);
-    expect(d.body).toMatch(/first adventure you reveal is your free one/);
+    expect(d.body).toMatch(/first one you reveal is your free adventure/);
     expect(d.body).not.toMatch(/as often as you like/);
-    const intro = read("src/components/passport/DiscoverPage.tsx");
-    expect(intro).not.toMatch(/as often as you like|every question is optional/);
-    expect(intro).toMatch(/before you reveal/);
+    // The /discover explainer box was removed in V13; the same promise is pinned in FreeStarter and the FAQ below.
+    expect(read("src/components/passport/DiscoverPage.tsx")).not.toMatch(
+      /as often as you like|every question is optional/,
+    );
     expect(read("src/components/passport/FreeStarter.tsx")).toMatch(
       /Choose another before you reveal/,
     );
@@ -51,8 +52,7 @@ describe("free flow: swapping happens before the reveal", () => {
   });
   it("the quiz does not call every question optional and treats unknown cautiously", () => {
     const q = read("src/components/passport/IntroQuiz.tsx");
-    expect(q).toMatch(/keep suggestions suitable/);
-    expect(q).toMatch(/treated cautiously, never as safe/);
+    expect(q).toMatch(/treated cautiously/);
     expect(q).not.toMatch(/Skipped questions stay unknown\./);
   });
 });
@@ -103,7 +103,7 @@ describe("refund wording matches the approved, configured Gumroad guarantee", ()
     }
   });
   it("the home reassurance and the trust points name the guarantee", () => {
-    expect(read("src/routes/index.tsx")).toContain("14-day money-back guarantee");
+    expect(read("src/routes/index.tsx")).toContain("REFUND_GUARANTEE");
     expect(TRUST_POINTS.map((p) => p.text)).toContain("14-day money-back guarantee");
   });
 });
@@ -131,10 +131,8 @@ describe("access duration is honest", () => {
 describe("restore access says what comes back", () => {
   it("synced progress returns; unsynced and local-only records do not transfer automatically", () => {
     const r = read("src/routes/restore-access.tsx");
-    expect(r).toMatch(/access and the progress that was synced to your account/);
-    expect(r).toMatch(/never synced/);
-    expect(r).toMatch(/do not transfer automatically/);
-    expect(r).toMatch(/first adventure works without any code/);
+    expect(r).toMatch(/restores your access and any progress you had synced/);
+    expect(r).toMatch(/saved only on\s+another device doesn't transfer/);
     expect(r).not.toMatch(/progress comes with you/);
     expect(read("src/components/site/WelcomePage.tsx")).not.toMatch(/Nothing is lost either way/);
   });

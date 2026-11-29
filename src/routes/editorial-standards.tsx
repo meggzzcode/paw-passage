@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { InfoPage } from "@/components/site/InfoPage";
+import { PhotoCredits } from "@/components/site/PhotoCredits";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/editorial-standards")({
@@ -54,6 +55,8 @@ We research products from maker specifications and independent standards bodies.
 ## Corrections
 
 Found something wrong or out of date? [Tell us](/contact). We fix verified errors and update the review date, and we record notable changes in our [corrections log](/corrections).`}
-    />
+    >
+      <PhotoCredits />
+    </InfoPage>
   ),
 });

@@ -93,7 +93,7 @@ describe("itineraries UI", () => {
     render(<Itineraries />);
     const it = ITINERARIES[0]!;
     const card = screen.getByRole("article", { name: it.title });
-    fireEvent.click(within(card).getByRole("button", { name: "View the combination" }));
+    fireEvent.click(within(card).getByRole("button", { name: "See the plan" }));
     expect(within(card).getAllByRole("listitem")).toHaveLength(it.ids.length);
 
     fireEvent.click(within(card).getByRole("button", { name: "Save as a list" }));
@@ -114,7 +114,7 @@ describe("itineraries UI", () => {
     render(<Itineraries />);
     const it = ITINERARIES.find((i) => i.ids.some((id) => !freeIds.has(id)))!;
     const card = screen.getByRole("article", { name: it.title });
-    fireEvent.click(within(card).getByRole("button", { name: "View the combination" }));
+    fireEvent.click(within(card).getByRole("button", { name: "See the plan" }));
     const notes = within(card).getAllByText(new RegExp(MAY_NOT_SUIT));
     expect(notes.length).toBe(it.ids.filter((id) => !freeIds.has(id)).length);
     expect(within(card).getAllByRole("button", { name: /^Plan it/ }).length).toBe(

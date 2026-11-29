@@ -2,9 +2,9 @@ import type { KeyboardEvent } from "react";
 
 export type DiscoverMode = "made" | "surprise" | "browse";
 export const DISCOVER_MODES: { id: DiscoverMode; label: string }[] = [
-  { id: "made", label: "Made for You" },
-  { id: "surprise", label: "Surprise Me" },
-  { id: "browse", label: "Browse All" },
+  { id: "made", label: "Made for you" },
+  { id: "surprise", label: "Surprise me" },
+  { id: "browse", label: "Browse all" },
 ];
 export const tabId = (m: DiscoverMode) => `discover-tab-${m}`;
 export const panelId = (m: DiscoverMode) => `discover-panel-${m}`;

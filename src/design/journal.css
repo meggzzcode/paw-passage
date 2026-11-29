@@ -1,184 +1,155 @@
-/* The Adventure Journal: index cards and the article reading layout. Brand tokens only. */
+/* The Adventure Journal: index cards and the article layout. Page rules only: type, colour, radius and spacing come from the shared tokens. */
 .jn-wrap {
-  max-width: 72rem;
-  margin-inline: auto;
-  padding: 1.25rem 1rem 3rem;
+  padding-block: var(--sp-page-top) var(--sp-page-bottom);
 }
 .jn-head {
-  max-width: 42rem;
-  margin: 1.5rem 0 2rem;
-}
-.jn-head h1 {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 6vw, 3rem);
-  line-height: 1.1;
-  margin: 0;
-}
-.jn-lead {
-  margin: 0.75rem 0 0;
-  font-size: 1.125rem;
-  line-height: 1.55;
-  color: var(--pp-muted);
+  margin: var(--sp-group) 0;
+  max-width: var(--ed-col);
 }
 .jn-grid {
   list-style: none;
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 1.25rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: var(--sp-group);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 40rem) {
+  .jn-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Index: three columns and a wide lead card (1 + 3 x 3 = ten) from desktop; two even columns before that. */
+@media (min-width: 64rem) {
+  .jn-index {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .jn-index > li:first-child {
+    grid-column: 1 / -1;
+  }
+  .jn-index > li:first-child .jn-card {
+    flex-direction: row;
+  }
+  .jn-index > li:first-child .jn-card > img,
+  .jn-index > li:first-child .jn-card > .jn-cover {
+    width: 58%;
+    aspect-ratio: 16 / 9;
+    flex: none;
+  }
+  .jn-index > li:first-child .jn-card-body {
+    justify-content: center;
+    padding: var(--sp-group);
+  }
+  .jn-index > li:first-child h2 {
+    font-size: var(--t-mkt-h2);
+  }
 }
 .jn-card {
   background: var(--pp-card);
-  border: 1.5px solid var(--pp-line);
-  border-radius: var(--pp-radius);
-  box-shadow: var(--pp-shadow);
+  border: 1px solid var(--ed-rule);
+  border-radius: var(--ed-r);
   overflow: hidden;
   height: 100%;
   display: flex;
   flex-direction: column;
 }
-.jn-card img {
+.jn-card > img,
+.jn-cover {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-bottom: 1.5px solid var(--pp-line);
+}
+/* An article without approved photography: a typographic cover that holds the same 16:9 slot as a photo. */
+.jn-cover {
+  display: grid;
+  place-items: center;
+  padding: var(--sp-stack);
+  background: var(--ed-tint);
+  text-align: center;
+}
+.jn-cover span {
+  font: var(--w-semibold) var(--t-h2) / var(--lh-h2) var(--font-display);
+  letter-spacing: var(--ls-h2);
+  color: var(--pp-ink);
+  text-wrap: balance;
 }
 .jn-card-body {
-  padding: 1rem 1.1rem 1.25rem;
+  padding: var(--sp-stack);
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--sp-chip);
   flex: 1;
 }
-.jn-card h2 {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  line-height: 1.25;
+.jn-card-body > .ed-overline,
+.jn-card-body > p {
   margin: 0;
 }
-.jn-card h2 a {
+.jn-card-body > p:not(.ed-overline, .ed-meta) {
+  color: var(--pp-muted);
+  font-size: var(--t-support);
+  line-height: var(--lh-support);
+}
+.jn-card-body > .ed-meta:last-child {
+  margin-top: auto;
+}
+.jn-card h2,
+.jn-card h3 {
+  margin: 0;
+}
+.jn-card h2 a,
+.jn-card h3 a {
   color: inherit;
   text-decoration: none;
-  display: block;
 }
-.jn-card h2 a:hover {
+.jn-card h2 a:hover,
+.jn-card h3 a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.jn-card p {
-  margin: 0;
-  color: var(--pp-muted);
-  font-size: 0.95rem;
-  line-height: 1.5;
-}
-.jn-meta {
-  font-size: 0.8125rem;
-  color: var(--pp-muted);
-}
+
+/* Article: one working column on the page grid's left edge. */
 .jn-article {
-  max-width: 44rem;
-  margin-inline: auto;
-}
-.jn-article h1 {
-  font-family: var(--font-display);
-  font-size: clamp(1.9rem, 6vw, 2.9rem);
-  line-height: 1.1;
-  margin: 0.5rem 0 0;
+  max-width: var(--ed-col);
 }
 .jn-hero {
-  margin: 1.5rem 0 0;
+  margin: var(--sp-group) 0 0;
 }
 .jn-hero img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
-  border: 1.5px solid var(--pp-line);
-  border-radius: var(--pp-radius);
-  box-shadow: var(--pp-shadow);
+  border-radius: var(--ed-r);
+}
+@media (min-width: 48rem) {
+  .jn-hero img {
+    aspect-ratio: 16 / 9;
+  }
 }
 .jn-prose {
-  font-size: 1.125rem;
-  line-height: 1.7;
-  margin-top: 1.75rem;
-}
-.jn-prose p {
-  margin: 0 0 1.1em;
-  max-width: 40rem;
-}
-.jn-prose h2 {
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  line-height: 1.2;
-  margin: 2.2rem 0 0.7rem;
-}
-.jn-prose h3 {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  line-height: 1.25;
-  margin: 1.6rem 0 0.5rem;
-}
-.jn-prose ul,
-.jn-prose ol {
-  padding-left: 1.4rem;
-  margin: 0 0 1.1em;
-}
-.jn-prose li {
-  margin-bottom: 0.45em;
-}
-.jn-prose a {
-  color: var(--pp-red);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  margin-top: var(--sp-group);
+  max-width: var(--ed-read);
 }
 .jn-section {
-  margin-top: 2.75rem;
+  margin-top: calc(var(--sp-group) * 1.5);
 }
-.jn-section h2 {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  margin: 0 0 0.75rem;
-}
-.jn-cta {
-  border: 1.5px solid var(--pp-line);
-  background: var(--pp-card);
-  border-radius: var(--pp-radius);
-  box-shadow: var(--pp-shadow);
-  padding: 1.25rem;
-}
-.jn-cta p {
-  margin: 0 0 0.9rem;
-  line-height: 1.55;
-}
-.jn-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-  margin-top: 0.5rem;
-}
-.jn-links a {
-  color: var(--pp-red);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
+.jn-section > h2 {
+  margin: 0 0 var(--sp-stack);
 }
 .jn-previews {
   list-style: none;
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 0.9rem;
+  gap: var(--sp-stack);
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
 }
 .jn-preview {
-  border: 1.5px solid var(--pp-hairline);
-  border-radius: var(--pp-radius);
-  padding: 0.9rem 1rem;
+  border: 1px solid var(--ed-rule);
+  border-radius: var(--ed-r);
+  padding: var(--sp-stack);
   background: var(--pp-card);
   height: 100%;
 }
@@ -189,43 +160,50 @@
 }
 .jn-preview strong {
   display: block;
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  line-height: 1.25;
+  font: var(--w-semibold) var(--t-h3) / var(--lh-h3) var(--font-sans);
 }
 .jn-preview span {
   display: block;
-  margin-top: 0.35rem;
+  margin-top: var(--sp-head);
   color: var(--pp-muted);
-  font-size: 0.9rem;
-  line-height: 1.45;
+  font-size: var(--t-support);
+  line-height: var(--lh-support);
 }
 .jn-note {
-  font-size: 0.875rem;
+  font-size: var(--t-support);
   color: var(--pp-muted);
-  margin-top: 0.75rem;
+  margin-top: var(--sp-stack);
 }
 .jn-sources {
-  font-size: 0.9rem;
+  font-size: var(--t-support);
   color: var(--pp-muted);
 }
+.jn-sources ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+.jn-sources li + li {
+  margin-top: var(--sp-chip);
+}
 .jn-sources a {
-  color: inherit;
+  color: var(--pp-red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .jn-ctx-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  margin: 0 0 1rem;
+  gap: var(--sp-chip);
+  margin: 0 0 var(--sp-stack);
   padding: 0.25rem 0.5rem 0.25rem 0.9rem;
-  border: 1.5px solid var(--pp-line);
-  border-radius: 999px;
-  background: var(--pp-card);
-  font-size: 0.9rem;
+  border-radius: var(--r-pill);
+  background: var(--ed-surface-2);
+  font-size: var(--t-support);
 }
 .jn-ctx-chip button {
-  min-height: 2.75rem;
-  min-width: 2.75rem;
+  min-height: var(--c-h);
+  min-width: var(--c-h);
   border: 0;
   background: transparent;
   color: var(--pp-red);
@@ -233,46 +211,9 @@
   text-decoration: underline;
   cursor: pointer;
 }
-
-/* Articles without approved photography show a type-only card, sized to its text. */
-.jn-grid > li:has(.jn-card:not(:has(img))) {
-  align-self: start;
+.jn-article .jn-head .ed-meta {
+  margin: var(--sp-stack) 0 0;
 }
-.jn-card:not(:has(img)) {
-  height: auto;
-}
-
-/* An article with no cover photo: the header is set as an editorial title page (category, type scale, a hairline rule). */
-.jn-kicker {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.6rem;
-}
-.jn-kicker span::before {
-  content: "/";
-  margin-right: 0.6rem;
-  color: var(--ed-rule, var(--pp-line));
-}
-.jn-typeonly {
-  padding: 1.25rem 0 1.5rem;
-  border-bottom: 1px solid var(--ed-rule, var(--pp-line));
-}
-.jn-typeonly .jn-kicker {
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  margin: 0 0 1rem;
-}
-.jn-typeonly h1 {
-  font-size: clamp(2rem, 6.5vw, 3.1rem);
-  line-height: 1.08;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-  margin: 0 0 1.1rem;
-}
-.jn-typeonly h1 + .jn-meta {
-  margin: 0;
-}
-.jn-typeonly + .jn-prose {
-  margin-top: 2rem;
+.jn-sources > h2 {
+  color: var(--pp-ink);
 }

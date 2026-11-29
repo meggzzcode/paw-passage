@@ -16,20 +16,19 @@
 }
 
 .pr-sheet {
-  --pr-ink: #14283a;
-  --pr-paper: #fffdf7;
-  --pr-red: #a82f23;
-  --pr-ochre: #e0a53a;
-  --pr-line: #14283a;
-  --pr-soft: #efe5cf;
+  --pr-ink: var(--pp-ink);
+  --pr-paper: var(--pp-card);
+  --pr-red: var(--pp-red);
+  --pr-ochre: var(--pp-ochre);
+  --pr-line: var(--pp-ink);
+  --pr-soft: var(--ed-surface-2);
   display: grid;
   gap: 1rem;
   padding: 1.25rem;
   color: var(--pr-ink);
   background: var(--pr-paper);
-  border: 3px solid var(--pr-line);
-  border-radius: 8px;
-  box-shadow: 4px 4px 0 rgb(20 40 58 / 0.85);
+  border: 1px solid var(--ed-rule);
+  border-radius: var(--ed-r);
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
@@ -38,20 +37,18 @@
   gap: 0.25rem;
   text-align: center;
   padding-bottom: 0.8rem;
-  border-bottom: 3px double var(--pr-line);
+  border-bottom: 1px solid var(--pr-line);
 }
 .pr-brand {
   margin: 0;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: var(--t-support);
+  font-weight: var(--w-semibold);
   color: var(--pr-red);
 }
 .pr-title {
   margin: 0;
-  font-size: clamp(1.5rem, 5vw, 2.1rem);
-  line-height: 1.1;
+  font: var(--w-semibold) var(--t-h1) / var(--lh-h1) var(--font-display);
+  letter-spacing: var(--ls-h1);
 }
 .pr-intro {
   margin: 0;
@@ -262,7 +259,7 @@
     margin: 0;
   }
   .pr-sheet {
-    box-shadow: none;
+    border: 0;
     border-radius: 0;
     break-inside: avoid;
     page-break-inside: avoid;

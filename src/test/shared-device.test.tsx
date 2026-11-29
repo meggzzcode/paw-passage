@@ -258,7 +258,7 @@ describe("where the choice appears on My Passport", () => {
     const choice = page.indexOf("<SharedDeviceChoice />");
     expect(choice).toBeGreaterThan(-1);
     expect(choice).toBeLessThan(page.indexOf("<PassportCover"));
-    expect(choice).toBeLessThan(page.indexOf("<AccountPanel />"));
+    expect(choice).toBeLessThan(page.indexOf("<AccountPanel"));
     // one copy only: the account panel does not render a second, hidden one
     const forms = readFileSync("src/components/passport/AccessForms.tsx", "utf8");
     const panel = forms.slice(
@@ -371,7 +371,7 @@ describe("Sign out and clear this device", () => {
     ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Retry" })).toBeInTheDocument();
     // Local data is wiped, and the customer is told the server session is still active (its cookie was kept for Retry).
-    expect(screen.getByText(/your sign-in on our server is still active/)).toBeInTheDocument();
+    expect(screen.getByText(/we couldn't finish signing you out online/)).toBeInTheDocument();
     expect(window.localStorage.getItem("pp.save.v1")).toBeNull();
     expect(screen.queryByText(CLEARED_TEXT)).toBeNull();
     // Retry succeeds once the site answers: only then does it confirm.

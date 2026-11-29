@@ -31,7 +31,7 @@ Choose a few experiences, keep each one short and positive, and let your puppy s
 
 ## Seven first-year ideas
 
-**1. The first sniff of grass.** Sit on a clean patch of your own yard with your puppy and let them explore. No agenda.
+**1. The first sniff of grass.** Sit on a clean patch of your own yard with your puppy and let them explore. Nowhere to be.
 
 **2. The first quiet car ride.** Use a secure carrier or harness, drive a few minutes and stop somewhere calm. Treat the trip as a success if your puppy stays comfortable.
 
@@ -52,11 +52,3 @@ Vaccination timing matters. The AVSAB position statement describes the first thr
 ## Your puppy, your pace
 
 Participation is voluntary. If a puppy freezes, hides or turns away, increase distance and end on something easy. Puppies tire quickly, so short outings and plenty of naps are normal. Ask your veterinarian before starting running, jumping or long outings with a growing dog. If you have more than one dog at home, introduce new games separately.
-
-## Where the Passport fits
-
-The Adventure Passport includes puppy-friendly adventures in Puppy's First Chapter. Tell us a little about your puppy, and we choose one adventure for free, with the practical details first. No account, email or card. The full Passport is $19.99, one time, yours to keep, and opens a large library. Your puppy's first year does not require it.
-
-## Keep exploring
-
-Planning for a busy household? Read [family activities with dogs](/journal/family-activities-with-dogs), or see [activities to bond with your dog](/journal/activities-to-bond-with-your-dog). You can also browse [Puppy's First Chapter](/collections/puppys-first-chapter).

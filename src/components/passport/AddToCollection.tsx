@@ -38,7 +38,7 @@ export function AddToCollection({ adventureId, title }: { adventureId: string; t
     setNote(
       made
         ? { text: `Added to your new list “${clean}”.`, id }
-        : { text: "We couldn't save that list on this device. Try again.", id: "" },
+        : { text: "We couldn't save that list. Try again.", id: "" },
     );
     if (made) setName("");
   }

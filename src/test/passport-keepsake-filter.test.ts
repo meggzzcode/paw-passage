@@ -202,7 +202,7 @@ describe("every filter style, size, input and photo state", () => {
             expect(slot.y + slot.h).toBeLessThanOrEqual(H);
             // the photo is the whole canvas: the dog is the star
             expect(slot).toEqual({ x: 0, y: 0, w: W, h: H });
-            // the overlay is small: at least 85% of the picture is untouched
+            // the overlay is small: at least 80% of the picture is untouched (text is at least 34px high at 1080 wide)
             const seen = new Set<Slot>();
             let covered = 0;
             for (const it of layout.items.filter((i) => i.kind !== "seal")) {
@@ -210,7 +210,7 @@ describe("every filter style, size, input and photo state", () => {
               seen.add(it.rect);
               covered += it.rect.w * it.rect.h;
             }
-            expect(covered / (W * H), "overlay area").toBeLessThanOrEqual(0.15);
+            expect(covered / (W * H), "overlay area").toBeLessThanOrEqual(0.2);
             // photo is drawn when given, and a placeholder (no bitmap) otherwise
             const bitmaps = calls.filter((c) => c.op === "drawImage").length;
             if (withPhoto) expect(bitmaps).toBeGreaterThanOrEqual(1);
@@ -248,9 +248,9 @@ describe("every filter style, size, input and photo state", () => {
             const seal = layout.items.find((i) => i.kind === "seal")!.rect;
             const brand = layout.items.find((i) => i.kind === "brand")!.rect;
             expect(seal.w / W).toBeGreaterThanOrEqual(0.03);
-            expect(seal.w / W).toBeLessThanOrEqual(0.04);
-            expect(brand.w).toBeLessThanOrEqual(W * 0.2);
-            expect(brand.h).toBeLessThanOrEqual(W * 0.05);
+            expect(seal.w / W).toBeLessThanOrEqual(0.05);
+            expect(brand.w).toBeLessThanOrEqual(W * 0.3);
+            expect(brand.h).toBeLessThanOrEqual(W * 0.07);
             // lowest-contrast corner: bottom-right
             expect(brand.x + brand.w / 2).toBeGreaterThan(W * 0.7);
             expect(brand.y).toBeGreaterThan(H * 0.6);

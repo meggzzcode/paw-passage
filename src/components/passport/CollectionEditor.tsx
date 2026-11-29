@@ -71,7 +71,7 @@ function Rename({ c, notify }: { c: CustomCollection; notify: (m: string) => voi
             renameCustomCollection(c.id, n);
             const stored = listCollections(getSave()).find((x) => x.id === c.id);
             if (stored?.name !== n) {
-              setErr("We couldn't save that name on this device. Try again.");
+              setErr("We couldn't save that name. Try again.");
               return;
             }
             setName(n);

@@ -1,4 +1,4 @@
-/* Everyday Magic homepage pieces: polaroid collage and marquee strip. Uses --pp-* tokens. */
+/* Everyday Magic homepage pieces: polaroid collage. Uses --pp-* tokens. */
 .pp-collage {
   position: relative;
   height: 32rem;
@@ -64,28 +64,6 @@
   color: var(--pp-muted);
   text-align: center;
 }
-.pp-marquee {
-  background: var(--pp-ink);
-  color: var(--pp-ochre);
-  padding: 0.9rem 0;
-  white-space: nowrap;
-  overflow: hidden;
-  font: 700 1.35rem/1.2 var(--font-display);
-}
-.pp-marquee > div {
-  display: inline-block;
-  animation: pp-scroll 40s linear infinite;
-}
-@keyframes pp-scroll {
-  to {
-    transform: translateX(-50%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pp-marquee > div {
-    animation: none;
-  }
-}
 html .pp-h1 em {
   background: var(--pp-ochre);
   color: inherit;
@@ -149,10 +127,7 @@ main article p a:hover {
   background: var(--pp-ink);
 }
 
-/* Footer: banner strip on top, butter column headings. */
-.pp-footer .pp-marquee {
-  border-bottom: 1px dashed color-mix(in oklab, var(--pp-paper) 30%, transparent);
-}
+/* Footer: butter column headings. */
 .pp-footer nav > p {
   color: var(--pp-ochre);
   opacity: 1;
@@ -226,9 +201,6 @@ main figure img {
   left: 46%;
   top: 52%;
   font-size: 1rem;
-}
-.pp-marquee {
-  font-size: 1.4rem;
 }
 
 /* Facts strip */

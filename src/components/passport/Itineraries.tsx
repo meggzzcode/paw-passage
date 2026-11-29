@@ -29,12 +29,11 @@ export function Itineraries({ heading = "Suggested weekends" }: { heading?: stri
   const { unlocked } = useAdventureLibrary();
   return (
     <section className="it-wrap" aria-labelledby="it-h">
-      <h2 className="pa-h" id="it-h">
+      <h2 className="ed-h2" id="it-h">
         {heading}
       </h2>
-      <p className="pa-fine">
-        Ready-made combinations of adventures to try together. Nothing is scheduled unless you
-        choose to plan it.
+      <p className="ed-meta">
+        Ready-made plans for a weekend together. Nothing is scheduled unless you plan it.
       </p>
       <ul className="it-list">
         {ITINERARIES.map((it) => (
@@ -50,10 +49,10 @@ export function Itineraries({ heading = "Suggested weekends" }: { heading?: stri
 /** Free visitors: title, teaser and a count. The adventures themselves are part of the full Passport. */
 function FreeItinerary({ it }: { it: Itinerary }) {
   return (
-    <article className="pa-card it-card" aria-label={it.title}>
-      <h3 className="pa-title">{it.title}</h3>
+    <article className="ed-surface-card it-card" aria-label={it.title}>
+      <h3 className="ed-h3">{it.title}</h3>
       <p>{it.teaser}</p>
-      <p className="pa-fine">{countText(it.ids.length)} in the full Passport</p>
+      <p className="ed-meta">{countText(it.ids.length)} in the full Passport</p>
     </article>
   );
 }
@@ -87,18 +86,18 @@ function EntitledItinerary({ it }: { it: Itinerary }) {
   }
 
   return (
-    <article className="pa-card it-card" aria-label={it.title}>
-      <h3 className="pa-title">{it.title}</h3>
+    <article className="ed-surface-card it-card" aria-label={it.title}>
+      <h3 className="ed-h3">{it.title}</h3>
       <p>{it.teaser}</p>
-      <p className="pa-fine">{countText(it.ids.length)}</p>
+      <p className="ed-meta">{countText(it.ids.length)}</p>
       <div className="pa-row">
         <button
           type="button"
-          className="pp-btn pp-btn-secondary"
+          className="ed-btn ed-btn-secondary"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? "Hide the combination" : "View the combination"}
+          {open ? "Hide the plan" : "See the plan"}
           {open ? (
             <ChevronUp size={18} aria-hidden="true" />
           ) : (
@@ -107,7 +106,7 @@ function EntitledItinerary({ it }: { it: Itinerary }) {
         </button>
         <button
           type="button"
-          className="pp-btn pp-btn-ghost"
+          className="ed-btn ed-btn-quiet"
           disabled={!!existing || usable.length === 0}
           onClick={saveCollection}
         >
@@ -115,7 +114,7 @@ function EntitledItinerary({ it }: { it: Itinerary }) {
           {existing ? "Saved as a list" : "Save as a list"}
         </button>
       </div>
-      <p className="pa-fine" role="status">
+      <p className="ed-meta" role="status">
         {note}
       </p>
       {open && (
@@ -139,7 +138,7 @@ function EntitledItinerary({ it }: { it: Itinerary }) {
                   )}
                   {i.adventure.title}
                 </p>
-                <p className="pa-fine">
+                <p className="ed-meta">
                   {timeText(i.adventure)} · {costText(i.adventure)}
                 </p>
                 {i.kind === "may-not-suit" ? (
@@ -150,7 +149,7 @@ function EntitledItinerary({ it }: { it: Itinerary }) {
                   <div className="pa-row">
                     <button
                       type="button"
-                      className="pp-btn pp-btn-ghost"
+                      className="ed-btn ed-btn-quiet"
                       aria-expanded={planning === i.id}
                       onClick={() => setPlanning(planning === i.id ? null : i.id)}
                     >
@@ -159,7 +158,7 @@ function EntitledItinerary({ it }: { it: Itinerary }) {
                     </button>
                     <button
                       type="button"
-                      className="pp-btn pp-btn-ghost"
+                      className="ed-btn ed-btn-quiet"
                       aria-expanded={opened === i.id}
                       onClick={() => setOpened(opened === i.id ? null : i.id)}
                     >
@@ -178,10 +177,14 @@ function EntitledItinerary({ it }: { it: Itinerary }) {
         </ol>
       )}
       {(existing || !open) && (
-        <p className="pa-fine">
-          <AppLink to="/collections" search={{ tab: "mine" } as never} className="pa-linkbtn">
+        <p className="ed-meta">
+          <AppLink
+            to="/collections"
+            search={{ tab: "mine" } as never}
+            className="pa-linkbtn it-link"
+          >
             {existing ? "Open My lists" : "My lists"}
-            <ChevronRight size={16} aria-hidden="true" style={{ verticalAlign: "-0.2em" }} />
+            <ChevronRight size={16} aria-hidden="true" />
           </AppLink>
         </p>
       )}

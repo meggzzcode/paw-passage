@@ -180,6 +180,8 @@ describe("premium e2e: protected API response shape", () => {
     for (const r of [act, ses, prem, prog, exp]) {
       expect(r.res.headers.get("cache-control")).toBe("no-store");
       expect(r.res.headers.get("x-content-type-options")).toBe("nosniff");
+      expect(r.res.headers.get("referrer-policy")).toBe("strict-origin-when-cross-origin");
+      expect(r.res.headers.get("permissions-policy")).toContain("camera=()");
       expect(r.res.headers.get("content-type")).toContain("application/json");
       // never the key, the customer id or a sealed code
       expect(r.text).not.toContain(KEY);

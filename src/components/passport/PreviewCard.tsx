@@ -22,9 +22,13 @@ export function PreviewCard({ item }: { item: PreviewItem }) {
   const { save } = usePassport();
   const saved = has(save.saved, item.id);
   const [said, setSaid] = useState(false);
-  const labels = goodLabels(item);
-  const needs = needChips(item);
-  const badges = ownerBadges(item);
+  // Three chips at most (time, cost, setting); everything else is one plain line of text.
+  const notes = [
+    ...effortChips(item),
+    ...ownerBadges(item),
+    ...needChips(item),
+    ...goodLabels(item),
+  ];
   return (
     <li className="pa-card pv-card">
       <article aria-label={item.title} className="pv-article">
@@ -36,33 +40,21 @@ export function PreviewCard({ item }: { item: PreviewItem }) {
           <li>{timeText(item)}</li>
           <li>{costText(item)}</li>
           <li>{settingText(item.setting)}</li>
-          {effortChips(item).map((c) => (
-            <li key={c}>{c}</li>
-          ))}
-          {badges.map((b) => (
-            <li key={b} className="pv-badge">
-              {b}
-            </li>
-          ))}
         </ul>
-        {needs.length > 0 && (
-          <ul className="pa-meta pv-needs" aria-label="Good to know before you start">
-            {needs.map((n) => (
-              <li key={n}>{n}</li>
+        {notes.length > 0 && (
+          <p className="ed-meta pv-notes">
+            {notes.map((n, i) => (
+              <span key={n}>
+                {i > 0 && " · "}
+                <span>{n}</span>
+              </span>
             ))}
-          </ul>
-        )}
-        {labels.length > 0 && (
-          <ul className="pa-tags" aria-label="Good fit">
-            {labels.slice(0, 6).map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
+          </p>
         )}
         <div className="pa-actions">
           <button
             type="button"
-            className="pp-btn pp-btn-secondary"
+            className="ed-btn ed-btn-secondary"
             aria-pressed={saved}
             aria-label={`${saved ? "Saved" : "Save"}: ${item.title}`}
             onClick={() => {

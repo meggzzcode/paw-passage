@@ -1,5 +1,6 @@
 // Dev-only harness for scripts/demo/render-examples.mjs. Mounts the REAL keepsake editor component with a sample
 // adventure description taken from the URL (?spec=<json>). Not part of the site build or any route.
+import "@/styles.css";
 import { createRoot } from "react-dom/client";
 
 import { Keepsake } from "@/components/passport/Keepsake";

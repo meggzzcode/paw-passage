@@ -103,7 +103,7 @@ describe("discover: onboarding and browsing", () => {
   it("exposes the tabs accessibly and moves between them with arrow keys", () => {
     show("made");
     const tabs = screen.getAllByRole("tab");
-    expect(tabs.map((t) => t.textContent)).toEqual(["Made for You", "Surprise Me", "Browse All"]);
+    expect(tabs.map((t) => t.textContent)).toEqual(["Made for you", "Surprise me", "Browse all"]);
     expect(tabs[0]).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("tabpanel")).toHaveAttribute("aria-labelledby", tabs[0]!.id);
     fireEvent.keyDown(tabs[0]!, { key: "ArrowRight" });
@@ -272,9 +272,9 @@ describe("discover: completion and cards", () => {
     expect(within(first).queryByTestId("purchase-invite")).toBeNull();
     expect(screen.getByText(new RegExp(`^1 of ${library.length} adventures`))).toBeTruthy();
     // Same card, same completion, in another tab.
-    fireEvent.click(screen.getByRole("tab", { name: "Made for You" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Made for you" }));
     expect(screen.getByText(new RegExp(`^1 of ${library.length} adventures`))).toBeTruthy();
-    fireEvent.click(screen.getByRole("tab", { name: "Browse All" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Browse all" }));
     const again = panelCards()[0]!;
     openMore(again);
     fireEvent.click(within(again).getByRole("button", { name: "Do it again" }));

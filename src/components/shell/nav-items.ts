@@ -40,6 +40,15 @@ export const limitedNav: readonly NavItem[] = [
 
 export const unlockCta = { to: "/unlock", label: "Get the Passport" } as const;
 export const restoreLink = { to: "/restore-access", label: "Sign in" } as const;
+/** Secondary places for everyone (footer and phone menu): the main nav stays short. */
+export const exploreMore: readonly NavItem[] = [
+  { to: "/collections", label: "Collections" },
+  { to: "/guides", label: "Guides" },
+  { to: "/gear", label: "Gear" },
+  { to: "/printables", label: "Printables" },
+  { to: "/tools/packing-list", label: "Packing list" },
+];
+
 /** Guides are not a primary destination: the footer and the home page link to them. */
 export const guidesLink = { to: "/guides", label: "Guides" } as const;
 

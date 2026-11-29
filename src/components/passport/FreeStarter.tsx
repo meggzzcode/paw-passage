@@ -40,8 +40,7 @@ import { useAdventureLibrary } from "./collections-shared";
 import { flow } from "./flow-events";
 import { needChips, glanceOf, suitabilityNotes, SUPPLY_LABELS } from "./labels";
 
-export const FREE_PROMISE =
-  "Tell us about your dog or dogs. Get one adventure picked for them, free.";
+export const FREE_PROMISE = "Tell us about your dog and we'll pick one adventure for them, free.";
 
 /** One concise safety question before this adventure's reveal, using the same "confirm" idea as held adventures. */
 function ConfirmBeforeReveal({
@@ -81,30 +80,9 @@ function ConfirmBeforeReveal({
         </button>
       </div>
       <p className="pa-fine">
-        We never guess about your dog, so an unsure answer means a different pick or new answers.
+        Not sure? We'll find a different pick, or you can change your answers.
       </p>
     </div>
-  );
-}
-
-/** A quiet line, shown while the introductory adventure is still in progress: buying never has to wait. */
-function SkipAheadLine() {
-  return (
-    <p className="pa-fine">
-      You do not need to finish this first. You can{" "}
-      <AppLink
-        to="/unlock"
-        className="pa-linkbtn"
-        onClick={() => flow("purchase_cta_clicked", { where: "intro-inline" })}
-      >
-        get the full Passport
-      </AppLink>{" "}
-      or{" "}
-      <AppLink to={PREVIEWS_PATH} className="pa-linkbtn">
-        browse previews
-      </AppLink>{" "}
-      any time.
-    </p>
   );
 }
 
@@ -155,8 +133,8 @@ function Recommendation({
         </p>
         <p className="qr-gift-line">
           {who
-            ? `Picked just for ${who}. Here is what to expect.`
-            : "Picked just for you and your dog. Here is what to expect."}
+            ? `Picked for ${who}. Here is what to expect.`
+            : "Picked for you and your dog. Here is what to expect."}
         </p>
         {a.teaser && <p className="pa-clue">“{a.teaser}”</p>}
         <Chips a={a} />
@@ -192,7 +170,7 @@ function Recommendation({
             </button>
           ) : (
             <p className="pa-fine" role="status">
-              This is the adventure that suits you best today.
+              Our pick for today.
             </p>
           )}
         </div>
@@ -461,7 +439,6 @@ export function FreeStarter({ ctx }: { ctx?: CtxKey | undefined } = {}) {
           focusOnMount={justRevealed}
           entering={justRevealed}
         />
-        {!done && <SkipAheadLine />}
         <p className="pa-fine">
           <button type="button" className="pa-linkbtn" onClick={editPrefs}>
             Edit preferences
@@ -477,7 +454,7 @@ export function FreeStarter({ ctx }: { ctx?: CtxKey | undefined } = {}) {
         <h1 className="ed-h1">{editing ? "Your preferences" : "Your first adventure is free"}</h1>
         {!editing && (
           <p className="ed-lede">
-            A few quick taps and we will pick one for you. No account needed.
+            A few quick questions, then we pick one for you. No account needed.
           </p>
         )}
         <div
@@ -492,7 +469,11 @@ export function FreeStarter({ ctx }: { ctx?: CtxKey | undefined } = {}) {
             onDone={() => (adventure && revealed ? setStage("welcome") : submit())}
             onCancel={editing ? () => setStage("welcome") : undefined}
             submitLabel={
-              revealed ? "Save preferences" : adventure ? "Update my pick" : "Find our adventure"
+              revealed
+                ? "Save preferences"
+                : adventure
+                  ? "Update my pick"
+                  : "Find your first adventure"
             }
           />
         </div>
@@ -531,7 +512,7 @@ export function FreeStarter({ ctx }: { ctx?: CtxKey | undefined } = {}) {
       <>
         <h1 className="ed-h1" tabIndex={-1} ref={head}>
           {none.kind === "hard"
-            ? "We haven't found a free adventure for you just yet"
+            ? "No free adventure matches these answers yet"
             : "We haven't found the right adventure yet"}
         </h1>
         <div className="ed-stack" role="status">
@@ -579,8 +560,8 @@ export function FreeStarter({ ctx }: { ctx?: CtxKey | undefined } = {}) {
             })()}
           {none.kind === "hard" && (
             <p>
-              We stay careful with the answers that keep your dog safe and comfortable, and we never
-              loosen them. If you picked something by mistake, you can change your answers.
+              We keep to the answers that matter for your dog's safety and comfort. If one was a
+              slip, you can change your answers.
             </p>
           )}
           <button

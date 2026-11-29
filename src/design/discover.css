@@ -1,45 +1,34 @@
 /* Discover screens (tabs, cards, filters, onboarding). Uses the tokens from passport.css. Import after adventure.css. */
+/* Tabs: a quiet pill strip. Look comes from the tokens; the active tab takes the selection tint. */
 .pd-tabs {
   display: flex;
-  gap: 0.25rem;
-  border-bottom: 2px solid var(--pp-line);
-  overflow-x: auto;
+  flex-wrap: wrap;
+  gap: var(--sp-chip);
 }
 .pd-tab {
-  flex: 1 1 auto;
-  min-height: 44px;
-  padding: 0.5rem 1rem;
-  font: inherit;
-  font-weight: 600;
-  background: transparent;
+  min-height: var(--c-h);
+  padding-inline: 1rem;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--ed-surface);
   color: var(--pp-ink);
-  border: 2px solid transparent;
-  border-bottom: 0;
-  border-radius: var(--pp-radius) var(--pp-radius) 0 0;
+  font: inherit;
+  font-weight: var(--w-medium);
   cursor: pointer;
-  white-space: nowrap;
+}
+.pd-tab:hover {
+  background: var(--ed-surface-2);
+}
+.pd-tab:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
 }
 .pd-tab[aria-selected="true"] {
-  background: var(--pp-card);
-  border-color: var(--pp-line);
-  margin-bottom: -2px;
-  padding-bottom: calc(0.5rem + 2px);
-}
-@media (max-width: 479px) {
-  .pd-tab {
-    padding-inline: 0.4rem;
-    font-size: 0.92rem;
-  }
-}
-@media (max-width: 359px) {
-  .pd-tab {
-    padding-inline: 0.2rem;
-    font-size: 0.84rem;
-  }
+  background: var(--ed-tint);
+  font-weight: var(--w-semibold);
 }
 .pd-panel {
-  display: grid;
-  gap: 1.1rem;
+  min-width: 0;
 }
 .pd-panel:focus-visible {
   outline: 3px solid var(--pp-focus);
@@ -91,12 +80,6 @@
   color: var(--pp-pine);
   font-weight: 600;
   font-size: 0.93rem;
-}
-.pd-status:not(:empty) {
-  padding: 0.6rem 0.8rem;
-  border: 2px dashed var(--pp-pine);
-  border-radius: var(--pp-radius);
-  background: color-mix(in srgb, var(--pp-pine) 8%, transparent);
 }
 .pd-addto {
   position: relative;

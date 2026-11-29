@@ -114,7 +114,8 @@ describe("journal link validator", () => {
 
   it("states the offer accurately and never invents a refund period", () => {
     for (const a of articles) {
-      expect(a.body, a.slug).toContain("$19.99");
+      // The offer line now lives once in the shared PassportNote (rendered on every article), not in each body.
+      expect(a.body, a.slug).not.toMatch(/\$\d+\.\d\d/);
       expect(a.body, a.slug).not.toMatch(/\b\d+[- ]day (money[- ]back|refund)/i);
       expect(a.body, a.slug).not.toMatch(
         /lifetime updates|unlimited updates|forever updates|new adventures every/i,

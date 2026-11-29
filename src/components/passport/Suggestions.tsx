@@ -64,7 +64,7 @@ function PickSlot({
         {s.skipped.length > 0 && (
           <button
             type="button"
-            className="pp-btn pp-btn-secondary"
+            className="ed-btn ed-btn-secondary"
             onClick={() => setSt({ ...s, skipped: [], sticky: null, revealed: false })}
           >
             Start over
@@ -91,8 +91,8 @@ function PickSlot({
 
 function Panel({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section className="pa-panel" aria-labelledby={id}>
-      <h2 className="pa-h" id={id}>
+    <section className="ed-surface" aria-labelledby={id}>
+      <h2 className="ed-h2" id={id}>
         {title}
       </h2>
       {children}
@@ -116,7 +116,7 @@ function Chip({ on, label, onClick }: { on: boolean; label: string; onClick: () 
   return (
     <button
       type="button"
-      className={`pp-btn ${on ? "pp-btn-secondary" : "pp-btn-ghost"}`}
+      className={`ed-btn ${on ? "ed-btn-secondary" : "ed-btn-quiet"}`}
       aria-pressed={on}
       onClick={onClick}
     >
@@ -228,7 +228,7 @@ export function Suggestions({
   return (
     <>
       <Panel id="sg-today-h" title="For you today">
-        <p className="pa-fine">
+        <p className="ed-meta">
           One idea, chosen from your answers and the {season} season (worked out from today's date).
           Tap what fits today, or leave it open.
         </p>
@@ -279,7 +279,7 @@ export function Suggestions({
           emptyText="Nothing suited to your answers fits those choices today. Loosen a choice above, or see the list below."
         />
         {!unlocked && (
-          <p className="pa-fine">
+          <p className="ed-meta">
             This idea comes from the free library. The full Passport suggests from a much larger
             library. <a href="/unlock">See what it adds</a>.
           </p>
@@ -305,19 +305,19 @@ export function Suggestions({
             <>
               <button
                 type="button"
-                className="pp-btn pp-btn-secondary"
+                className="ed-btn ed-btn-secondary"
                 aria-describedby="sg-cal-note"
                 onClick={addToCalendar}
               >
                 Add to my calendar
               </button>
-              <p className="pa-fine" id="sg-cal-note" role="status">
+              <p className="ed-meta" id="sg-cal-note" role="status">
                 {calendarNote ||
                   "Makes a small file on this device with a yearly all-day reminder. Nothing is sent anywhere."}
               </p>
             </>
           ) : (
-            <p className="pa-fine">
+            <p className="ed-meta">
               The full Passport can make a yearly calendar reminder for your dog's birthday and
               adoption anniversary, built on your device.
             </p>
@@ -327,7 +327,7 @@ export function Suggestions({
 
       <Panel id="sg-season-h" title="This season">
         {shelf.length === 0 ? (
-          <p className="pa-fine" role="status">
+          <p className="ed-meta" role="status">
             No adventures tagged for {season} suit your answers right now.
           </p>
         ) : (

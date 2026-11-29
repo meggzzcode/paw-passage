@@ -21,8 +21,6 @@ imageAlt: A couple smiling at a cafe table with a small black dog beside them
 sources:
   - label: "ASPCA: People foods to avoid feeding your pets"
     url: "https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets"
-  - label: "Google: SEO starter guide"
-    url: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
 ---
 
 A doggy date is just an outing with a theme and nowhere else to be. Search for it and you will find a lot of lists built around restaurants, breweries and stadiums, which suit some dogs very well and others not at all. The idea here is simpler: an unhurried hour or two that is about your dog.
@@ -39,7 +37,7 @@ The best doggy date is one your dog finds easy. Pick a quiet place, bring a few 
 
 **3. A slow sunset walk.** Walk somewhere your dog loves, at a time when it is cooler and quieter, and let them lead for a block or two.
 
-**4. A stay-in movie night.** Dim the lights, bring a stuffed chew and cuddle up. This is a lovely option for dogs who prefer home.
+**4. A stay-in movie night.** Dim the lights, bring a stuffed chew and cuddle up. This suits dogs who prefer home.
 
 **5. A paint-and-pawprint evening.** Use pet-safe, non-toxic materials and make a simple pawprint card. Skip it if your dog dislikes having their paws handled.
 
@@ -54,11 +52,3 @@ Confirm a venue's dog policy before you go, and choose off-peak hours. Bring wat
 ## Your dog, your pace
 
 A senior dog may love a bench and a slow sniff; a young dog may want more to do. A shy dog may prefer a date at home. If your dog is reactive or easily overwhelmed, quiet places and early hours help. Skip anything that needs them to meet strangers.
-
-## When you want a theme and a plan
-
-The Adventure Passport creates a date for two: tell us a little about your dog, and we pick one adventure for free, with the details up front. No account, email or card. Doggy Date Club is the collection of themed outings made for this. The full Passport is $19.99, paid once with no renewals, and opens a large library of dates and other adventures, though a good date never needs one.
-
-## Keep exploring
-
-Looking for something for the whole weekend? Read [things to do with your dog this weekend](/journal/things-to-do-with-your-dog-this-weekend), or try [activities to bond with your dog](/journal/activities-to-bond-with-your-dog). You can also browse the [Doggy Date Club collection](/collections/doggy-date-club).

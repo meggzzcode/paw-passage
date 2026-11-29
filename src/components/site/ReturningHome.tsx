@@ -1,50 +1,69 @@
-// The home page for a verified customer: a warm welcome and the day's adventure, with no price, purchase action, free
-// pitch or restore link (a customer already has all of it). The visitor home stays in routes/index.tsx.
-import { Link } from "@tanstack/react-router";
+// The home page for a verified customer: the product title, one calm line, and the Discover controls directly. No price,
+// purchase action, free pitch, marketing collage or restore link (a customer already has all of it). The visitor home
+// stays in routes/index.tsx.
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { useNavigate } from "@tanstack/react-router";
 import { Container } from "@/components/shell/Container";
-import { HeroCollage } from "@/components/site/HeroCollage";
 import { AppLink } from "@/components/shell/AppLink";
 import { useNavMode } from "@/components/shell/useNavMode";
-
-const QUIET_LINKS = [
-  { label: "Collections", to: "/collections" as const, search: undefined },
-  { label: "Saved", to: "/collections" as const, search: { tab: "favorites" } },
-  { label: "My Passport", to: "/passport" as const, search: undefined },
-];
+import { DiscoverToday, TodayHead } from "@/components/passport/DiscoverToday";
+import { hasLapsedSession, subscribeLapsed } from "@/passport/premium-client";
+import { readToday, writeToday, type TodayState } from "@/passport/context";
+import { usePassport } from "@/passport/usePassport";
 
 export function ReturningHome() {
+  const { ready } = usePassport();
+  const navigate = useNavigate();
+  // Today's choices are temporary (this tab only) and never touch the saved profile; Discover reads the same state.
+  const [today, setToday] = useState<TodayState>(() => readToday());
+  useEffect(() => writeToday(today), [today]);
   return (
-    <section className="pp-hero pp-hero-returning" aria-labelledby="home-h1">
-      <Container>
-        <div className="pp-hero-grid">
-          <div className="ed-hero-copy">
-            <p className="ed-overline">Welcome back</p>
-            <h1 id="home-h1" className="ed-home-h1">
-              What shall we do <em>today</em>?
-            </h1>
-            <p className="ed-lede">
-              Your Passport is open and your dog is ready. Pick something fun and make another
-              memory.
-            </p>
-            <Link to="/discover" className="ed-btn ed-btn-primary">
-              Find today's adventure
-            </Link>
-            <ul className="ed-links pp-plainlist" aria-label="Your Passport">
-              {QUIET_LINKS.map((l) => (
-                <li key={l.label}>
-                  <Link to={l.to} {...(l.search ? { search: l.search as never } : {})}>
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <HeroCollage />
-          </div>
+    <Container>
+      <div className="ed-page ed-page-col">
+        <TodayHead id="home-h1" />
+        {ready ? (
+          <DiscoverToday
+            state={today}
+            onChange={setToday}
+            onSeeMore={() => void navigate({ to: "/discover", search: { mode: "browse" } })}
+          />
+        ) : (
+          <div aria-busy="true" />
+        )}
+      </div>
+    </Container>
+  );
+}
+
+/** True when this device remembers a purchase sign-in that has expired (the notice under the header says so). */
+export function useLapsed(): boolean {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const lapsed = useSyncExternalStore(subscribeLapsed, hasLapsedSession, () => false);
+  return mounted && lapsed;
+}
+
+/**
+ * What sits under the expired-sign-in notice for a device that remembers a purchase: a way back in, and none of the free
+ * funnel (no "first adventure is free", no "no account needed", no quiz). The notice above carries the explanation.
+ */
+export function LapsedHome({ title = "Your Passport is waiting" }: { title?: string }) {
+  return (
+    <Container>
+      <div className="ed-page ed-page-col" data-testid="lapsed-home">
+        <header className="ed-head">
+          <h1 id="home-h1" className="ed-home-h1">
+            {title}
+          </h1>
+          <p className="ed-lede">Sign in with your purchase code to pick up where you left off.</p>
+        </header>
+        <div className="ed-actions">
+          <AppLink to="/restore-access" className="ed-btn ed-btn-secondary">
+            Sign in
+          </AppLink>
         </div>
-      </Container>
-    </section>
+      </div>
+    </Container>
   );
 }
 
@@ -72,29 +91,25 @@ export function HomeSkeleton() {
 export function AccessCheckFailed() {
   const { retry } = useNavMode();
   return (
-    <section
-      className="pp-hero pp-hero-returning pp-home-error"
-      aria-labelledby="home-h1"
-      data-testid="access-check-failed"
-    >
-      <Container>
-        <div className="ws-state">
-          <h1 id="home-h1" className="pp-h1">
-            Having a little trouble opening your Passport. Let's try again.
+    <Container>
+      <div className="ed-page ed-page-col" data-testid="access-check-failed">
+        <header className="ed-head">
+          <h1 id="home-h1" className="ed-h1">
+            We couldn't open your Passport. Try again, your progress is safe.
           </h1>
-          <p className="pp-cta-row">
-            <button type="button" className="pp-btn pp-btn-primary" onClick={retry}>
-              Retry
-            </button>
-          </p>
-          <p className="pp-fine">
-            Your adventures and progress on this device are safe.{" "}
-            <AppLink to="/contact" className="pp-textlink">
-              Contact support
-            </AppLink>
-          </p>
+        </header>
+        <div className="ed-actions">
+          <button type="button" className="ed-btn ed-btn-primary" onClick={retry}>
+            Retry
+          </button>
         </div>
-      </Container>
-    </section>
+        <p className="ed-meta">
+          Still stuck?{" "}
+          <AppLink to="/contact" className="pp-textlink">
+            Contact support
+          </AppLink>
+        </p>
+      </div>
+    </Container>
   );
 }

@@ -1,8 +1,6 @@
 // Plain-language answer to "where does my stuff live?". Shared by /unlock and /passport.
-import { AppLink } from "@/components/shell/AppLink";
-
 export function TrustBlock({
-  heading = "How it works and where your data lives",
+  heading = "Your data and your photos",
   entitled = false,
 }: {
   heading?: string;
@@ -10,14 +8,14 @@ export function TrustBlock({
   entitled?: boolean;
 }) {
   return (
-    <section className="pa-panel" aria-labelledby="trust-h">
-      <h2 id="trust-h" className="pa-h">
+    <section className="ed-surface ed-stack pv12-trust" aria-labelledby="trust-h">
+      <h3 id="trust-h" className="ed-h3">
         {heading}
-      </h2>
+      </h3>
       <ul className="co-plain">
         <li>
-          <strong>Your progress is saved on your device.</strong> No account is needed to use the
-          free passport.
+          <strong>Your progress is saved on your device.</strong>
+          {entitled ? "" : " No account is needed to use the free Passport."}
         </li>
         <li>
           <strong>Download my data any time, free.</strong> It is a small file you can keep or move
@@ -34,17 +32,11 @@ export function TrustBlock({
           </li>
         ) : (
           <li>
-            <strong>Buying adds sync.</strong> With the full Passport your progress follows you
-            across devices, and you can restore it with your purchase code.
+            <strong>The full Passport adds sync.</strong> With it your progress follows you across
+            devices, and you can restore it with your purchase code.
           </li>
         )}
       </ul>
-      <p className="pa-fine">
-        Read your dog: three short signs on every adventure card that tell you when to ease off.{" "}
-        <AppLink to="/how-we-write-adventures" className="pa-linkbtn">
-          How we write adventures
-        </AppLink>
-      </p>
     </section>
   );
 }

@@ -13,7 +13,7 @@ import { collections } from "@/passport/content";
 import { useAdventureLibrary } from "./collections-shared";
 import { FreeStarter } from "./FreeStarter";
 import { useDiscoverData } from "./discover-data";
-import { DiscoverToday } from "./DiscoverToday";
+import { DiscoverToday, TodayHead } from "./DiscoverToday";
 import "@/design/ux-detail.css";
 import { FILTER_LABELS, pickSurprise, rank, type Ctx, type History } from "@/passport/engine";
 import type { CustomCollection, DogProfile, Scope } from "@/passport/profile";
@@ -35,38 +35,7 @@ import { CtxChip } from "@/components/journal/CtxChip";
 import type { CtxKey } from "@/passport/journal-context";
 import { AppLink } from "@/components/shell/AppLink";
 import { useNavMode } from "@/components/shell/useNavMode";
-import { AccessCheckFailed } from "@/components/site/ReturningHome";
-
-/**
- * Public, server-rendered explanation of free adventure discovery. It is plain text that search engines can read without
- * running any script (the interactive starter below it renders only in the browser). It holds no adventure steps and
- * nothing from the protected library. Shown to visitors who have not unlocked the full Passport.
- */
-export const DISCOVER_INTRO_HEADING = "How personalized adventure discovery works";
-function DiscoverIntro() {
-  return (
-    <Container>
-      <section className="pa-panel" aria-labelledby="dp-about-h" data-testid="discover-intro">
-        <h2 className="pa-h" id="dp-about-h">
-          {DISCOVER_INTRO_HEADING}
-        </h2>
-        <p>
-          Answer a few quick questions about your dog and we pick one adventure for them, with the
-          practical details first: time, cost, place and effort. Anything you skip or answer with
-          “Not sure” is treated cautiously, never as safe. If it suits you, reveal it and the
-          instructions are yours to keep. If not, ask for another before you reveal. Your first
-          adventure is free, with no account, email or card.
-        </p>
-        <p className="pa-fine">
-          Prefer to look around first? Browse the{" "}
-          <AppLink to="/previews">adventure previews</AppLink>, read the{" "}
-          <AppLink to="/journal">Adventure Journal</AppLink>, or see what the{" "}
-          <AppLink to="/unlock">full Passport</AppLink> includes.
-        </p>
-      </section>
-    </Container>
-  );
-}
+import { AccessCheckFailed, LapsedHome, useLapsed } from "@/components/site/ReturningHome";
 
 /**
  * Free visitors get one adventure picked for their dog (a short quiz, then "Your first adventure"). The full
@@ -80,20 +49,17 @@ export function DiscoverPage(props: {
   onClearCtx?: () => void;
 }) {
   const { unlocked } = useAdventureLibrary();
-  const { ready, save } = usePassport();
   const { mode: accessMode } = useNavMode();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  // The public explainer is for visitors still deciding. Server HTML and the first render keep it (crawlable); a returning
-  // customer's browser or a visitor who already revealed an adventure no longer sees it.
-  const showIntro = !(mounted && (hasAccountFlag() || (ready && isRevealed(save))));
   const chip = props.ctx && props.onClearCtx && (
     <Container>
       <CtxChip ctx={props.ctx} onClear={props.onClearCtx} />
     </Container>
   );
+  const lapsed = useLapsed();
   // A paying customer whose access could not be confirmed gets the friendly retry, not the free quiz.
   if (accessMode === "error") return <AccessCheckFailed />;
+  // This device remembers a purchase whose sign-in expired: the notice above explains, and this is a way back in, not the free funnel.
+  if (!unlocked && lapsed) return <LapsedHome />;
   return unlocked ? (
     <>
       {chip}
@@ -103,7 +69,6 @@ export function DiscoverPage(props: {
     <>
       {chip}
       <FreeStarter ctx={props.ctx} />
-      {showIntro && <DiscoverIntro />}
     </>
   );
 }
@@ -150,13 +115,7 @@ function FullDiscoverBody({
   return (
     <Container>
       <div className="ed-page ed-page-col pd-page">
-        <header className="ed-head">
-          <p className="ed-overline dt-hello">
-            {profile.name ? `Hello, you and ${profile.name}.` : "Hello, adventurer."}
-          </p>
-          <h1 className="ed-h1">What shall we do today?</h1>
-          <p className="ed-lede">Find something fun that fits your day.</p>
-        </header>
+        <TodayHead />
 
         <DiscoverToday
           state={today}
@@ -165,86 +124,94 @@ function FullDiscoverBody({
           startSearched={!!ctxKey}
         />
 
-        <details className="ux-more ed-disclosure ed-scope dt-prefs" open={prefsOpen}>
-          <summary
-            onClick={(e) => {
-              e.preventDefault();
-              setPrefsOpen((v) => !v);
-            }}
-          >
-            More preferences
-          </summary>
-          {prefsOpen && (
-            <div className="dt-prefs-body">
-              <FilterPanel
-                simple
-                filters={today.filters}
-                onChange={(f) => setToday({ ...today, filters: f })}
-                onSaveSmart={(name, f) =>
-                  newCollection({ id: newCollectionId(), kind: "smart", name, filters: f })
-                }
-              />
-              <button
-                type="button"
-                className="ed-btn ed-btn-quiet"
-                aria-expanded={editing}
-                onClick={() => setEditing((v) => !v)}
-              >
-                Our dog and household details
-              </button>
-              {editing && (
-                <section className="pa-panel" aria-labelledby="pd-edit-h">
-                  <h2 className="pa-h" id="pd-edit-h">
-                    Your dog and you
-                  </h2>
-                  <ProfileEditor part="all" />
-                  <h3 className="pa-h">About you</h3>
-                  <OwnerPrefsEditor />
-                  <div className="pa-row">
-                    <button
-                      type="button"
-                      className="pp-btn pp-btn-primary"
-                      onClick={() => setEditing(false)}
-                    >
-                      Done
-                    </button>
-                  </div>
-                </section>
-              )}
-            </div>
-          )}
-        </details>
-
-        <details className="ux-more ed-disclosure ed-scope" open={moreOpen}>
-          <summary
-            onClick={(e) => {
-              e.preventDefault();
-              setMoreOpen((v) => !v);
-            }}
-          >
-            More ways to find an adventure
-          </summary>
-          {moreOpen && (
-            <>
-              <Shortcuts />
-              <Itineraries />
-              <DiscoverTabs mode={mode} onChange={onMode} />
-              <div
-                role="tabpanel"
-                id={panelId(mode)}
-                aria-labelledby={tabId(mode)}
-                tabIndex={0}
-                className="pd-panel"
-              >
-                {mode === "made" && <MadeForYou onEditProfile={() => setEditing(true)} />}
-                {mode === "surprise" && <SurpriseMe />}
-                {mode === "browse" && (
-                  <BrowseAll onMode={onMode} today={today} onReset={() => setToday(EMPTY_TODAY)} />
+        <div className="dt-more ed-scope">
+          <details className="ux-more ed-disclosure" open={prefsOpen}>
+            <summary
+              onClick={(e) => {
+                e.preventDefault();
+                setPrefsOpen((v) => !v);
+              }}
+            >
+              More preferences
+            </summary>
+            {prefsOpen && (
+              <div className="dt-more-body ed-stack-lg">
+                <FilterPanel
+                  simple
+                  filters={today.filters}
+                  onChange={(f) => setToday({ ...today, filters: f })}
+                  onSaveSmart={(name, f) =>
+                    newCollection({ id: newCollectionId(), kind: "smart", name, filters: f })
+                  }
+                />
+                <button
+                  type="button"
+                  className="ed-btn ed-btn-quiet dt-self-start"
+                  aria-expanded={editing}
+                  onClick={() => setEditing((v) => !v)}
+                >
+                  Our dog and household details
+                </button>
+                {editing && (
+                  <section className="ed-surface ed-stack" aria-labelledby="pd-edit-h">
+                    <h2 className="ed-h2" id="pd-edit-h">
+                      Your dog and you
+                    </h2>
+                    <ProfileEditor part="all" />
+                    <h3 className="ed-h3">About you</h3>
+                    <OwnerPrefsEditor />
+                    <div className="ed-actions">
+                      <button
+                        type="button"
+                        className="ed-btn ed-btn-secondary dt-self-start"
+                        onClick={() => setEditing(false)}
+                      >
+                        Done
+                      </button>
+                    </div>
+                  </section>
                 )}
               </div>
-            </>
-          )}
-        </details>
+            )}
+          </details>
+
+          <details className="ux-more ed-disclosure" open={moreOpen}>
+            <summary
+              onClick={(e) => {
+                e.preventDefault();
+                setMoreOpen((v) => !v);
+              }}
+            >
+              More ways to find an adventure
+            </summary>
+            {moreOpen && (
+              <div className="dt-more-body ed-stack-lg">
+                <Shortcuts omit={["surprise"]} />
+                <Itineraries />
+                <section className="ed-stack" aria-label="Ways to discover adventures">
+                  <DiscoverTabs mode={mode} onChange={onMode} />
+                  <div
+                    role="tabpanel"
+                    id={panelId(mode)}
+                    aria-labelledby={tabId(mode)}
+                    tabIndex={0}
+                    className="pd-panel ed-stack"
+                  >
+                    {mode === "made" && <MadeForYou onEditProfile={() => setEditing(true)} />}
+                    {mode === "surprise" && <SurpriseMe />}
+                    {mode === "browse" && (
+                      <BrowseAll
+                        onMode={onMode}
+                        today={today}
+                        onReset={() => setToday(EMPTY_TODAY)}
+                      />
+                    )}
+                  </div>
+                </section>
+              </div>
+            )}
+          </details>
+        </div>
       </div>
     </Container>
   );
@@ -267,10 +234,10 @@ function useStableOrder<T extends { adventure: { id: string } }>(
 
 function Empty({ reason, onReset }: { reason: string; onReset?: (() => void) | undefined }) {
   return (
-    <div className="pa-card" role="status">
-      <h2 className="pa-title">{reason}</h2>
+    <div className="ed-stack" role="status">
+      <h2 className="ed-h3">{reason}</h2>
       {onReset && (
-        <button type="button" className="pp-btn pp-btn-secondary" onClick={onReset}>
+        <button type="button" className="ed-btn ed-btn-secondary dt-self-start" onClick={onReset}>
           Reset filters
         </button>
       )}
@@ -322,7 +289,7 @@ function MadeForYou({ onEditProfile }: { onEditProfile: () => void }) {
         <>
           <HeldQuestions held={result.held} onOpenProfile={onEditProfile} />
           {result.ranked.length === 0 ? (
-            <Empty reason="You have done everything suited to these answers. Try Browse All to revisit saved adventures." />
+            <Empty reason="You've done everything that suits these answers. Try Browse all to revisit saved adventures." />
           ) : (
             <ul className="pd-list" aria-label="Made for you">
               {result.ranked.slice(0, shown).map((r) => (
@@ -335,7 +302,7 @@ function MadeForYou({ onEditProfile }: { onEditProfile: () => void }) {
           {result.ranked.length > shown && (
             <button
               type="button"
-              className="pp-btn pp-btn-secondary"
+              className="ed-btn ed-btn-secondary dt-self-start"
               onClick={() => setShown(shown + PAGE)}
             >
               Show more ({result.ranked.length - shown} more)
@@ -426,7 +393,7 @@ function SurpriseMe() {
 
   return (
     <>
-      <section className="pa-panel" aria-label="Surprise settings">
+      <section className="ed-surface ed-stack" aria-label="Surprise settings">
         <label className="pa-field">
           <span>Surprise me from</span>
           <select
@@ -506,7 +473,7 @@ function SurpriseMe() {
           {s.skipped.size > 0 && (
             <button
               type="button"
-              className="pp-btn pp-btn-secondary"
+              className="ed-btn ed-btn-secondary dt-self-start"
               onClick={() => update({ skipped: new Set() })}
             >
               Start over
@@ -573,7 +540,11 @@ function BrowseAll({
               Try loosening: {result.relax.map((k) => FILTER_LABELS[k]).join(", ") || "a filter"}.
               Your dog's comfort answers stay as you set them.
             </p>
-            <button type="button" className="pp-btn pp-btn-secondary" onClick={onReset}>
+            <button
+              type="button"
+              className="ed-btn ed-btn-secondary dt-self-start"
+              onClick={onReset}
+            >
               Reset today's choices
             </button>
           </div>
@@ -585,8 +556,8 @@ function BrowseAll({
             {result.held.length > 0 && (
               <>
                 {" "}
-                {result.held.length} more {result.held.length === 1 ? "is" : "are"} on hold until
-                you answer a couple of questions.{" "}
+                {result.held.length} more {result.held.length === 1 ? "needs" : "need"} an answer
+                first.{" "}
                 <button type="button" className="pa-linkbtn" onClick={() => onMode("made")}>
                   Answer them
                 </button>
@@ -603,7 +574,7 @@ function BrowseAll({
           {result.ranked.length > shown && (
             <button
               type="button"
-              className="pp-btn pp-btn-secondary"
+              className="ed-btn ed-btn-secondary dt-self-start"
               onClick={() => setShown(shown + BROWSE_PAGE)}
             >
               Show more

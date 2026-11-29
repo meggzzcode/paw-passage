@@ -194,7 +194,7 @@ describe("free visitor", () => {
     expect(srv.fn).not.toHaveBeenCalled();
     expect(screen.getByTestId("unlocked").textContent).toBe("false");
     expect(getEntitlement().status).toBe("free");
-    expect(screen.queryByText(/Full Passport account/)).toBeNull();
+    expect(screen.queryByText(/Synced progress/)).toBeNull();
     expect(document.body.textContent).not.toMatch(/Saved|Saving|Offline/);
   });
 });
@@ -266,7 +266,7 @@ describe("entitled visitor", () => {
     expect(titles("all")).not.toContain("Lighthouse Secret Walk");
     expect(has(getSave().done, PREMIUM.id)).toBe(true); // the completed id stays in progress
     expect(screen.getByText(REVOKED_MESSAGE)).toBeInTheDocument();
-    expect(screen.getByText("Premium adventure (unlock to view)")).toBeInTheDocument();
+    expect(screen.getByText("Full Passport adventure")).toBeInTheDocument();
     expect(screen.queryByText(/Lighthouse/)).toBeNull();
   });
 
@@ -375,11 +375,12 @@ describe("activation and live sync", () => {
 });
 
 describe("account panel", () => {
-  it("is absent for a free visitor and makes no call", async () => {
+  it("shows no synced-progress rows to a free visitor and makes no call", async () => {
     install(server());
     await renderUi(<AccountPanel />);
     await settle();
-    expect(screen.queryByText(/Full Passport account/)).toBeNull();
+    expect(screen.queryByText(/Synced progress/)).toBeNull();
+    expect(screen.queryByRole("button", { name: "Download synced progress" })).toBeNull();
     expect(srv.fn).not.toHaveBeenCalled();
   });
 
@@ -387,11 +388,11 @@ describe("account panel", () => {
     flag();
     install(server());
     await renderUi(<AccountPanel />);
-    fireEvent.click(await screen.findByRole("button", { name: "Download account copy" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Download synced progress" }));
     await waitFor(() => expect(downloads).toHaveBeenCalled());
     const call = srv.s.lastBodies.find((b) => b.path === "/api/account/export")!;
     expect(call.csrf).toBe("csrf-1");
-    expect(await screen.findByText("Account data downloaded.")).toBeInTheDocument();
+    expect(await screen.findByText("Synced progress downloaded.")).toBeInTheDocument();
   });
 
   it("delete asks first, sends {confirm:'DELETE'} with the CSRF header, then clears premium and sign-in but keeps device progress", async () => {
@@ -406,14 +407,14 @@ describe("account panel", () => {
       </>,
     );
     await waitFor(() => expect(screen.getByTestId("unlocked").textContent).toBe("true"));
-    fireEvent.click(screen.getByRole("button", { name: "Delete account copy" }));
+    fireEvent.click(screen.getByRole("button", { name: "Delete synced progress" }));
     expect(srv.s.deleted).toBe(false); // needs a second, explicit click
-    fireEvent.click(screen.getByRole("button", { name: "Yes, delete the account copy" }));
+    fireEvent.click(screen.getByRole("button", { name: "Yes, delete synced progress" }));
     await waitFor(() => expect(srv.s.deleted).toBe(true));
     const call = srv.s.lastBodies.find((b) => b.path === "/api/account/delete")!;
     expect(call.body).toEqual({ confirm: "DELETE" });
     expect(call.csrf).toBe("csrf-1");
-    await waitFor(() => expect(screen.queryByText(/Full Passport account/)).toBeNull());
+    await waitFor(() => expect(screen.queryByText(/Synced progress/)).toBeNull());
     expect(getEntitlement()).toMatchObject({
       status: "free",
       premium: [],
@@ -445,7 +446,7 @@ describe("account panel", () => {
     fireEvent.click(screen.getByRole("button", { name: "Sign out of this device" }));
     expect(srv.s.signedOut).toBe(false); // needs a second, explicit click
     expect(screen.getByText(/Your progress stays on this device/)).toBeInTheDocument();
-    expect(screen.getByText(/Sign back in anytime with your purchase code/)).toBeInTheDocument();
+    expect(screen.getByText(/until you sign in again with your purchase code/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Yes, sign out of this device" }));
     await waitFor(() => expect(srv.s.signedOut).toBe(true));
     const call = srv.s.lastBodies.find((b) => b.path === "/api/session/signout")!;
@@ -513,8 +514,8 @@ describe("account panel", () => {
     flag();
     install(server());
     await renderUi(<AccountPanel />);
-    const t = (await screen.findByText(/Signing out ends this device's session/)).textContent;
-    expect(t).toContain("other devices you've signed in on stay signed in");
+    const t = (await screen.findByText(/Ends this device's session/)).textContent;
+    expect(t).toContain("Other devices you've signed in on stay signed in");
     expect(document.body.textContent).not.toMatch(/stateless/i);
   });
 
@@ -522,10 +523,10 @@ describe("account panel", () => {
     flag();
     install(server());
     await renderUi(<AccountPanel />);
-    fireEvent.click(await screen.findByRole("button", { name: "Delete account copy" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Delete synced progress" }));
     srv.s.offline = true;
-    fireEvent.click(screen.getByRole("button", { name: "Yes, delete the account copy" }));
+    fireEvent.click(screen.getByRole("button", { name: "Yes, delete synced progress" }));
     expect(await screen.findByText(/Couldn't delete it right now/)).toBeInTheDocument();
-    expect(screen.getByText(/Full Passport account/)).toBeInTheDocument();
+    expect(screen.getByText("Your data")).toBeInTheDocument();
   });
 });

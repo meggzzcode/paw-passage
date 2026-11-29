@@ -21,8 +21,6 @@ imageAlt: A reddish-brown dog in a pink quilted jacket running through bright sn
 sources:
   - label: "ASPCA: Canine DIY enrichment"
     url: "https://www.aspca.org/pet-care/dog-care/canine-diy-enrichment"
-  - label: "Google: Creating helpful, reliable, people-first content"
-    url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
 ---
 
 If your dog greets every day at full volume, you already know that another lap of the block is rarely the whole answer. Lively dogs often have plenty to give, and they are usually happiest when the day mixes movement with something for the brain to chew on.
@@ -52,11 +50,3 @@ Check heat before any active game and bring water. Ask your veterinarian when a 
 ## Your dog, your pace
 
 Not every energetic dog wants the same thing. A scent-lover may prefer a search to a chase, and a retriever may want a job. Rest is part of the plan. With more than one dog, make sure each can take part comfortably, and keep toys and food games apart so nobody guards. Whichever ideas you try, let your dog stop when they want to.
-
-## Where the Passport fits
-
-The Adventure Passport includes games and puzzles in The Playful Pup collection. Tell us a little about your dog, and we choose one adventure for free, with effort and time shown first. No account, email or card. The full Passport is $19.99, one time, yours to keep, and opens a large library. Your dog does not need it to have a good day.
-
-## Keep exploring
-
-On a wet day, try [rainy day dog activities](/journal/rainy-day-dog-activities), or read [family activities with dogs](/journal/family-activities-with-dogs). Browse [The Playful Pup collection](/collections/the-playful-pup) for more games.

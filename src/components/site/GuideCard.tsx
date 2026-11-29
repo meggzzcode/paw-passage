@@ -27,7 +27,7 @@ export function GuideCard({
         />
         <div>
           <p className="eyebrow">{guide.category}</p>
-          <p className="mt-1 font-display text-lg leading-snug group-hover:text-primary">
+          <p className="mt-1 font-semibold group-hover:underline group-hover:underline-offset-4">
             {guide.title}
           </p>
         </div>
@@ -40,7 +40,7 @@ export function GuideCard({
       params={{ slug: guide.slug }}
       className={`group block ${variant === "wide" ? "md:grid md:grid-cols-2 md:gap-8" : ""}`}
     >
-      <div className="overflow-hidden rounded-lg">
+      <div className="overflow-hidden rounded-[var(--ed-r)]">
         <img
           src={img.card ?? img.src}
           alt={img.alt}
@@ -48,23 +48,19 @@ export function GuideCard({
           decoding="async"
           width={1600}
           height={1008}
-          className="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-[1.03]"
+          className="aspect-[16/10] w-full object-cover"
         />
       </div>
       <div className={variant === "wide" ? "mt-5 md:mt-0 md:self-center" : "mt-4"}>
-        <div className="flex items-center gap-2">
-          <p className="eyebrow">{guide.category}</p>
-          {!isPublic(guide) && <PreviewBadge>Draft, preview only</PreviewBadge>}
-        </div>
-        <h3
-          className={`mt-2 font-display leading-tight group-hover:text-primary ${variant === "wide" ? "text-3xl" : "text-xl"}`}
-        >
-          {guide.title}
-        </h3>
-        <p className="mt-2 text-sm text-muted-foreground">{guide.dek}</p>
-        <p className="mt-3 text-xs text-muted-foreground">
-          {guideReadingMinutes(guide)} min read · Reviewed {guide.lastReviewed}
-        </p>
+        {(guide.category !== "Planning" || !isPublic(guide)) && (
+          <div className="flex items-center gap-2">
+            {guide.category !== "Planning" && <p className="eyebrow">{guide.category}</p>}
+            {!isPublic(guide) && <PreviewBadge>Draft, preview only</PreviewBadge>}
+          </div>
+        )}
+        <h3 className="mt-1 group-hover:underline group-hover:underline-offset-4">{guide.title}</h3>
+        <p className="ed-meta mt-2">{guide.dek}</p>
+        <p className="ed-meta mt-2">{guideReadingMinutes(guide)} min read</p>
       </div>
     </Link>
   );

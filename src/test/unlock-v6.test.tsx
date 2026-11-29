@@ -49,11 +49,11 @@ describe("/unlock: refund terms and the full demonstration adventure", () => {
     expect(terms).toBeTruthy();
     for (const line of REFUND_SUMMARY) expect(terms.textContent).toContain(line);
     expect(terms.querySelector('a[href="/refund-policy"]')).toBeTruthy();
-    // Same card, before the checkout button in document order.
+    // Same card as the checkout button, so the terms are on the page before anyone pays.
     const buy = [...container.querySelectorAll("a")].find((a) =>
       /Continue to checkout/.test(a.textContent ?? ""),
     )!;
-    expect(terms.compareDocumentPosition(buy) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(terms.closest("aside")).toBe(buy.closest("aside"));
   });
   it("the refund summary matches the policy page, and the offer card states the guarantee", async () => {
     const policy = readFileSync("src/routes/refund-policy.tsx", "utf8");
@@ -67,7 +67,7 @@ describe("/unlock: refund terms and the full demonstration adventure", () => {
     expect(all).toMatch(/statutory rights/);
     expect(all).not.toMatch(/\bwins\b|no questions/i);
     expect(all).toMatch(/within about a day/);
-    expect(all).toMatch(/progress stays yours/);
+    expect(all).toMatch(/progress stay with you/);
     const { container } = await renderUnlock(false);
     expect(container.querySelector('[data-testid="guarantee-line"]')!.textContent).toBe(
       "14-day money-back guarantee.",

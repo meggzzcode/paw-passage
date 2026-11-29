@@ -19,7 +19,6 @@ import { CompletionPanel } from "./CompletionPanel";
 import "@/design/ux-detail.css";
 import { AddToCollection } from "./AddToCollection";
 import { DogSigns } from "./ReadYourDog";
-import { journeyPhoto, journeyPhotoKey } from "./journey-art";
 import { useKeepsakeEntitled } from "@/passport/useKeepsakeEntitled";
 import { StampGrid } from "@/passport/art/stamps";
 import { stamps as stampList } from "@/passport/content";
@@ -169,16 +168,16 @@ function MoreMenu({ label, children }: { label: string; children: ReactNode }) {
       <button
         ref={btn}
         type="button"
-        className="pp-btn pp-btn-ghost"
+        className="ed-btn ed-btn-quiet"
         aria-expanded={open}
         aria-controls={panel}
         onClick={() => setOpen((v) => !v)}
       >
         More options
         {open ? (
-          <ChevronUp size={18} aria-hidden="true" style={{ marginLeft: "0.4rem" }} />
+          <ChevronUp size={18} aria-hidden="true" />
         ) : (
-          <ChevronDown size={18} aria-hidden="true" style={{ marginLeft: "0.4rem" }} />
+          <ChevronDown size={18} aria-hidden="true" />
         )}
       </button>
       {open && (
@@ -228,6 +227,7 @@ export function AdventureCard({
   const stampNames = a.stamps
     .map((s) => stampList.find((x) => x.slug === s)?.title)
     .filter(Boolean)
+    .map((n) => `\u201c${n}\u201d`)
     .join(", ");
   useEffect(() => {
     const el = titleRef.current;
@@ -275,9 +275,7 @@ export function AdventureCard({
     if (fav) {
       unfavorite(a.id);
       if (feedback === "liked") setFeedback(a.id, null);
-      setNote(
-        "Removed from Loved. It's no longer in Saved adventures unless you saved it for later.",
-      );
+      setNote("Removed from Loved.");
     } else {
       favorite(a.id);
       setFeedback(a.id, "liked");
@@ -286,20 +284,15 @@ export function AdventureCard({
     }
   }
   const loveButton = (
-    <button type="button" className="pp-btn pp-btn-ghost" aria-pressed={fav} onClick={toggleLove}>
-      <Heart
-        size={18}
-        aria-hidden="true"
-        fill={fav ? "currentColor" : "none"}
-        style={{ verticalAlign: "-0.2em", marginRight: "0.4rem" }}
-      />
+    <button type="button" className="ed-btn ed-btn-quiet" aria-pressed={fav} onClick={toggleLove}>
+      <Heart size={18} aria-hidden="true" fill={fav ? "currentColor" : "none"} />
       {fav ? "Loved" : "Love this"}
     </button>
   );
   const saveButton = (
     <button
       type="button"
-      className="pp-btn pp-btn-ghost"
+      className="ed-btn ed-btn-quiet"
       aria-pressed={later}
       onClick={() => {
         setNote("");
@@ -315,9 +308,6 @@ export function AdventureCard({
       className={`pa-card pd-card qr-adv ed-scope${entering ? " qr-unwrap" : ""}`}
       aria-label={a.title}
     >
-      <div className="qr-adv-hero" data-photo={journeyPhotoKey(a)} aria-hidden="true">
-        <img src={journeyPhoto(a)} alt="" width={640} height={360} decoding="async" />
-      </div>
       {(done || repeats > 0) && (
         <p className="pd-types">
           {done && (
@@ -432,12 +422,12 @@ export function AdventureCard({
             <p>
               {paid
                 ? `It joins your Passport${stampNames ? ` and counts toward ${stampNames}` : ""}. Add a line about the day and make a keepsake from your own photo.`
-                : "You earn your first passport stamp. Add a line about the day and it is kept in My Passport."}
+                : "You've earned your first stamp. Add a line about the day and it's kept in My Passport."}
             </p>
           </div>
         </section>
       )}
-      <div className="pa-actions qr-actions">
+      <div className="qr-actions">
         {!done && (
           <button type="button" className="ed-btn ed-btn-primary" onClick={complete}>
             Complete adventure
@@ -447,18 +437,19 @@ export function AdventureCard({
           {saveButton}
           {loveButton}
           {onAnother && (
-            <button type="button" className="pp-btn pp-btn-ghost" onClick={onAnother}>
+            <button type="button" className="ed-btn ed-btn-quiet" onClick={onAnother}>
               {anotherLabel}
             </button>
           )}
+          <MoreMenu label={`More for ${a.title}`}>{moreItems()}</MoreMenu>
         </div>
         <p className="qr-love-note">Save it for later. Love it to see more like it.</p>
-        <MoreMenu label={`More for ${a.title}`}>{moreItems()}</MoreMenu>
+        {/* The confirmation sits with the buttons that caused it. */}
+        <p className="pd-status" role="status">
+          {note || savedNote}
+        </p>
+        <ScheduleAdventure a={a} />
       </div>
-      <ScheduleAdventure a={a} />
-      <p className="pd-status" role="status">
-        {note || savedNote}
-      </p>
 
       {done && <CompletionPanel a={a} dogName={dogName} focus={justDone} />}
     </article>
@@ -471,17 +462,17 @@ export function AdventureCard({
           <>
             <button
               type="button"
-              className="pp-btn pp-btn-ghost"
+              className="ed-btn ed-btn-quiet"
               onClick={() => {
                 repeatAdventure(a.id);
-                setNote("Logged another time. Your unique adventure count stays the same.");
+                setNote("Logged again. It counts once toward your total.");
               }}
             >
               Do it again
             </button>
             <button
               type="button"
-              className="pp-btn pp-btn-ghost"
+              className="ed-btn ed-btn-quiet"
               onClick={() => {
                 undoCompletion(a.id);
                 setJustDone(false);
@@ -494,7 +485,7 @@ export function AdventureCard({
         )}
         <button
           type="button"
-          className="pp-btn pp-btn-ghost"
+          className="ed-btn ed-btn-quiet"
           aria-pressed={feedback === "not-for-us"}
           onClick={() => {
             if (feedback === "not-for-us") setFeedback(a.id, null);

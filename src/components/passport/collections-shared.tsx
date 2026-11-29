@@ -125,28 +125,36 @@ export function AdventureRow({
   const canOpen = unlocked || a.id === introId;
   // A saved adventure that was never revealed stays a mystery here: no title, no instructions, until it is revealed.
   const mystery = !done && isSavedMystery(a.id);
+  const expanded = open && canOpen;
   return (
-    <li className="co-row lst-row" data-mystery={mystery ? "true" : undefined}>
-      <div className="co-row-main">
-        <p className="co-row-title">
-          {done && (
-            <CheckCircle2 className="lst-done-icon" aria-label="Completed" role="img" size={18} />
-          )}
-          {mystery ? "Mystery adventure, saved for later" : a.title}
-        </p>
-        <p className="pa-fine">
-          {timeText(a)} · {costText(a)}
-          {done ? " · completed" : ""}
-          {mystery ? " · not revealed yet" : ""}
-          {note ? ` · ${note}` : ""}
-        </p>
-      </div>
+    <li
+      className="co-row lst-row"
+      data-mystery={mystery ? "true" : undefined}
+      data-open={expanded ? "true" : undefined}
+    >
+      {/* Open: the card carries the title, facts and Save, so the row keeps only its Close control. */}
+      {!expanded && (
+        <div className="co-row-main">
+          <p className="co-row-title">
+            {done && (
+              <CheckCircle2 className="lst-done-icon" aria-label="Completed" role="img" size={18} />
+            )}
+            {mystery ? "Mystery adventure, saved for later" : a.title}
+          </p>
+          <p className="pa-fine">
+            {timeText(a)} · {costText(a)}
+            {done ? " · completed" : ""}
+            {mystery ? " · not revealed yet" : ""}
+            {note ? ` · ${note}` : ""}
+          </p>
+        </div>
+      )}
       <div className="co-row-actions">
-        {actions}
+        {!expanded && actions}
         {canOpen && (
           <button
             type="button"
-            className="pp-btn pp-btn-ghost"
+            className="ed-btn ed-btn-quiet"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
           >
@@ -160,7 +168,7 @@ export function AdventureRow({
           </button>
         )}
       </div>
-      {open && canOpen && (
+      {expanded && (
         <div className="co-row-detail">
           {mystery ? (
             <MysteryCard a={a} onReveal={() => bump((n) => n + 1)} />

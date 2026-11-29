@@ -9,17 +9,15 @@ import { usePreviews } from "@/lib/usePreviews";
 import { collections } from "@/passport/content";
 import { track } from "@/passport/events";
 import { discoverHref } from "@/passport/journal-context";
+import { PassportNote } from "@/components/site/PassportNote";
+import { formatDate } from "@/components/site/ArticleActions";
+import "@/design/guide-article.css";
+import { coverFocus } from "@/components/journal/focus";
 import { timeText, costText } from "@/components/passport/labels";
 
 const PREVIEW_LIMIT = 3;
 
-const fmtDate = (d: string) =>
-  new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC",
-  });
+const fmtDate = formatDate;
 
 export function JournalArticleView({
   article: a,
@@ -47,7 +45,7 @@ export function JournalArticleView({
       void track(name, { source: a.slug, ...extra });
 
   return (
-    <div className="jn-wrap pg">
+    <div className="container-page jn-wrap pg">
       <Breadcrumbs
         items={[
           { label: "Home", to: "/" },
@@ -57,13 +55,10 @@ export function JournalArticleView({
         hideCurrentOnPhone
       />
       <article className="jn-article">
-        <header className={a.image ? undefined : "jn-typeonly"}>
-          <p className="jn-meta jn-kicker">
-            <AppLink to="/journal">{JOURNAL_NAME}</AppLink>
-            {!a.image && collection && <span>{collection.title}</span>}
-          </p>
-          <h1>{a.title}</h1>
-          <p className="jn-meta">
+        <header className="jn-head">
+          {collection && <p className="ed-overline">{collection.title}</p>}
+          <h1 className="ed-h1">{a.title}</h1>
+          <p className="ed-meta">
             By Paws &amp; Passage · Published{" "}
             <time dateTime={a.datePublished}>{fmtDate(a.datePublished)}</time>
             {a.dateModified !== a.datePublished && (
@@ -83,10 +78,11 @@ export function JournalArticleView({
               height={720}
               decoding="async"
               fetchPriority="high"
+              style={{ objectPosition: coverFocus(a.slug) }}
             />
           </figure>
         )}
-        <div className="jn-prose" dangerouslySetInnerHTML={{ __html: html }} />
+        <div className="jn-prose prose-article" dangerouslySetInnerHTML={{ __html: html }} />
 
         {picks.length > 0 && (
           <section className="jn-section" aria-labelledby="jn-previews-h">
@@ -108,32 +104,32 @@ export function JournalArticleView({
           </section>
         )}
 
-        <section className="jn-section jn-cta" aria-label="Find an adventure">
-          <p>
-            Want one picked for your dog? Answer a few questions and get one adventure to try, free.
-            No account, no card.
-          </p>
-          <a
-            className="ed-btn ed-btn-primary"
-            href={discoverHref(a.ctaContext)}
-            onClick={ev("journal_cta_click", { where: a.ctaContext })}
-          >
-            {a.ctaLabel}
-          </a>
-          <div className="jn-links">
-            {collection && (
-              <AppLink
-                to={`/collections/${collection.slug}`}
-                onClick={ev("journal_collection_click", { where: collection.slug })}
-              >
-                Browse the {collection.title} collection
-              </AppLink>
-            )}
-            <AppLink to="/unlock" onClick={ev("purchase_cta_clicked", { where: "journal" })}>
-              See what the full Passport includes
-            </AppLink>
-          </div>
-        </section>
+        <div className="jn-section">
+          <PassportNote
+            primary
+            cta={{
+              label: a.ctaLabel,
+              href: discoverHref(a.ctaContext),
+              onClick: ev("journal_cta_click", { where: a.ctaContext }),
+            }}
+            links={[
+              ...(collection
+                ? [
+                    {
+                      label: `Browse the ${collection.title} collection`,
+                      to: `/collections/${collection.slug}`,
+                      onClick: ev("journal_collection_click", { where: collection.slug }),
+                    },
+                  ]
+                : []),
+              {
+                label: "See what the full Passport includes",
+                to: "/unlock",
+                onClick: ev("purchase_cta_clicked", { where: "journal" }),
+              },
+            ]}
+          />
+        </div>
 
         {related.length > 0 && (
           <section className="jn-section" aria-labelledby="jn-related-h">
@@ -143,7 +139,7 @@ export function JournalArticleView({
                 <li key={r.slug}>
                   <article className="jn-card">
                     <div className="jn-card-body">
-                      <h3 className="font-display text-lg">
+                      <h3>
                         <AppLink
                           to={articlePath(r.slug)}
                           onClick={ev("journal_related_click", { where: r.slug })}
@@ -152,6 +148,7 @@ export function JournalArticleView({
                         </AppLink>
                       </h3>
                       <p>{r.description}</p>
+                      <p className="ed-meta">{fmtDate(r.datePublished)}</p>
                     </div>
                   </article>
                 </li>

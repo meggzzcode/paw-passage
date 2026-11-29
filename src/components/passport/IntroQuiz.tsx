@@ -398,8 +398,8 @@ export function IntroQuiz({
       body = (
         <fieldset className="pa-field pd-choices qr-compact" aria-labelledby={qid}>
           <p className="pa-fine">
-            Pick any that apply. Only you know your dog. “Not sure” stays unknown, and we ask before
-            an adventure that depends on it.
+            Pick any that apply. “Not sure” is fine: we'll ask before suggesting anything that
+            depends on it.
           </p>
           <div className="pa-chips">
             {KEEP_OPTIONS.map((o) => (
@@ -464,6 +464,7 @@ export function IntroQuiz({
           {STEP_QUESTION[id]}
         </h2>
         <div className="pd-editor">{body}</div>
+        {idx === 0 && <p className="pa-fine">Anything we're unsure about is treated cautiously.</p>}
       </div>
       {last && (
         <div className="pd-quiz-more">
@@ -553,7 +554,7 @@ export function IntroQuiz({
                   </Chip>
                 ))}
               </Group>
-              <Group legend="Interests (a gentle nudge, never a rule)">
+              <Group legend="Interests (optional)">
                 {ENJOY_OPTIONS.map((o) => (
                   <Chip
                     key={o.value}
@@ -596,11 +597,6 @@ export function IntroQuiz({
           </button>
         )}
       </div>
-      <p className="pa-fine">
-        The questions about your dog are what keep suggestions suitable. A skipped or “Not sure”
-        answer stays unknown and is treated cautiously, never as safe. Names, time, budget and
-        interests are optional extras. Nothing leaves this device.
-      </p>
     </section>
   );
 }

@@ -21,15 +21,13 @@ imageAlt: A white and black dog in an orange harness sitting on a rocky trail
 sources:
   - label: "Cornell Riney Canine Health Center: Senior dog enrichment"
     url: "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/senior-dog-enrichment"
-  - label: "Google: Creating helpful, reliable, people-first content"
-    url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
 ---
 
 It is Friday evening and the weekend is wide open. You want something better than the usual loop, but not a three-hour project. Search results this time of week are full of event listings and long lists, and most of them are about places, not about your dog. A good weekend plan starts with the dog and the day you actually have.
 
 ## The short answer
 
-Pick one theme for the weekend, keep the plan small, and have a backup. A single slow outing, one calm game at home and a little time to rest is a full weekend for most dogs.
+Pick one theme for the weekend, keep the plan small, and have a backup. A single slow outing, one calm game at home and some time to rest is a full weekend for most dogs.
 
 ## Six weekend ideas
 
@@ -52,11 +50,3 @@ Check the weather, the surface temperature of pavement and the shade before you 
 ## Your dog, your pace
 
 A lively dog may enjoy two outings; a senior or a nervous dog may be happiest with one gentle one. Crowded events can be a lot for some dogs, so look for quieter times of day. If your dog turns away or stalls, the plan is over, and that is fine. Every dog gets a vote.
-
-## When you want the plan made for you
-
-If you would like someone to do the choosing, the Adventure Passport picks one adventure for your dog, free, with time, cost and effort shown before you start. No account, email or card is needed. The Curious Explorer collection is built for fresh-eyed outings close to home. The full Passport is $19.99, paid once and yours to keep, and opens a large library for more weekends. A good weekend never requires it.
-
-## Keep exploring
-
-For a date-style outing, see our [doggy date ideas](/journal/doggy-date-ideas). Watching the budget? Read [free things to do with your dog](/journal/free-things-to-do-with-your-dog), or browse [The Curious Explorer collection](/collections/the-curious-explorer).

@@ -1,22 +1,22 @@
-// The public brand story, shared by /about and /our-story (the personal timeline lives in My Passport, "Our little memories").
+// The public brand story, shown on /our-story (/about redirects there). The personal timeline lives in My Passport ("Our little memories").
 import { BRAND } from "@/config/brand";
 
 export const ABOUT_INTRO = BRAND.lifetime;
-export const ABOUT_UPDATED = "2026-11-26";
-export const ABOUT_BODY = `Paws & Passage makes the **Adventure Passport**: a collectible, self-paced set of little adventures to share with your dog. There are no daily streaks and nothing to keep up with. You pick an adventure when you feel like it, and your dog can stop any time.
+export const ABOUT_UPDATED = "2026-11-29";
+export const ABOUT_BODY = `Most days with a dog are ordinary days. A walk, a sofa, a rainy afternoon, and sometimes no idea what to do next. Paws & Passage exists for those days.
 
-## What is here
+The **Adventure Passport** is a set of small things to do together: a game at home, a new street to explore, a picnic, a quiet evening. Pick one when you feel like it and enjoy it at your dog's pace. Finish it and a stamp lands in your Passport, and you can make a keepsake from your own photo. There are no daily streaks and nothing to keep up with.
 
-- **The Adventure Passport.** One complete free adventure to try with no account, and a one-time purchase that unlocks the full library, personalized keepsakes from your own photos and progress that follows you across devices. See [get the Passport](/unlock).
-- **Guides.** Researched dog travel and outdoor guides: car safety, first aid, water and cold-weather gear, and what to pack. Sources are listed at the end of each guide. See [guides](/guides).
-- **A road trip packing list.** A free planner that runs in your browser. See the [packing list](/tools/packing-list).
+Your first adventure is free, with no account. If you want more, one payment opens the full library. See [get the Passport](/unlock).
 
-## Who publishes this
+## How we write adventures
 
-Paws & Passage is an independent publication. Guides carry the byline "Paws & Passage Editors." That is an editorial process with written standards, not a named individual: the site owner has chosen not to publish a personal bio, and we do not invent people, credentials or experience. We hold no veterinary or trainer credentials, so use a vet for health decisions and a qualified trainer for behavior. How we work is set out in our [editorial standards](/editorial-standards), [methodology](/methodology) and [corrections log](/corrections).
+Every adventure is a gentle idea, not a training plan or health advice, and your dog can stop at any time. Where an adventure depends on something we can't know, it asks you first. The details are in [how we write adventures](/how-we-write-adventures).
 
-## What we don't do
+## Who is behind it
 
-We don't publish fake reviews, ratings or customer numbers. We don't claim to have visited places or tested products we haven't. We don't ask you to upload your dog's photos: keepsakes in the full Passport are made on your own device. If we don't know something, we say so.
+Paws & Passage is an independent publication. Our guides are bylined "Paws & Passage Editors", an editorial process with written standards rather than a named person, and we hold no veterinary or trainer credentials, so use a vet for health decisions and a qualified trainer for behaviour. See our [editorial standards](/editorial-standards) and [corrections log](/corrections).
 
-Questions or press: see [contact](/contact). Read our [privacy policy](/privacy), [terms](/terms) and [affiliate disclosure](/affiliate-disclosure).`;
+We never invent reviews, ratings or customer numbers: the reviews on this site come from customers who agreed to share them. Your dog's photos are never uploaded, because keepsakes are made on your own device.
+
+Questions? See [contact](/contact).`;

@@ -1,0 +1,181 @@
+/* Guide and article reading furniture: one link style and the product pick card. Tokens only (see docs/DESIGN-SYSTEM.md). */
+
+/* One link style in running text: cherry, underlined. The older paragraph highlighter (everyday.css) never applies
+   inside an article body, and never to a button. */
+.prose-article a:not(.ed-btn, .pp-btn) {
+  background: none;
+  color: var(--pp-red);
+  font-weight: inherit;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: 3px;
+}
+.prose-article a:not(.ed-btn, .pp-btn):hover {
+  background: none;
+  color: var(--pp-red-hover);
+  text-decoration-thickness: 2px;
+}
+.prose-article .src-paren a:not(:hover, :focus-visible) {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Product pick card: the card surface, one primary pill, a quiet secondary link. */
+.prose-article aside.pick-card {
+  margin-block: var(--sp-group);
+  padding: var(--sp-stack);
+  background: var(--pp-card);
+  border: 1px solid var(--ed-rule);
+  border-radius: var(--ed-r);
+}
+.prose-article aside.pick-card > * + * {
+  margin-top: var(--sp-chip);
+}
+.pick-card-label {
+  margin: 0;
+  font-size: var(--t-support);
+  font-weight: var(--w-medium);
+  color: var(--pp-muted);
+}
+.pick-card-spec {
+  margin-top: var(--sp-chip);
+}
+.prose-article .pick-card-note {
+  font-size: var(--t-support);
+  line-height: var(--lh-support);
+  color: var(--pp-muted);
+}
+.prose-article .pick-card-why {
+  color: var(--pp-ink);
+}
+.pick-card-why > span {
+  font-weight: var(--w-medium);
+}
+.pick-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-chip);
+  margin-top: var(--sp-stack);
+}
+.prose-article .pick-card-disclosure {
+  font-size: var(--t-fine);
+}
+.prose-article aside.pick-card .ed-btn-primary {
+  color: var(--pp-on-red);
+}
+.prose-article aside.pick-card .ed-btn-quiet {
+  color: var(--pp-ink);
+}
+
+/* The shared Passport note: one calm surface at the end of a page. */
+.passport-note {
+  display: grid;
+  gap: var(--sp-head);
+  padding: var(--sp-stack);
+  background: var(--ed-surface);
+  border-radius: var(--ed-r);
+}
+.passport-note h2 {
+  margin: 0;
+  font-size: var(--t-h3);
+  line-height: var(--lh-h3);
+  letter-spacing: 0;
+  font-family: var(--font-sans);
+}
+.passport-note p {
+  margin: 0;
+  color: var(--pp-muted);
+  font-size: var(--t-support);
+  line-height: var(--lh-support);
+}
+.passport-note-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-chip);
+  margin-top: var(--sp-stack);
+}
+
+/* Guide hero: 16:9 on phones (the photo is the page's only image, so it is not cropped to a strip), 21:9 from 48rem. */
+.guide-hero {
+  margin-top: var(--sp-group);
+}
+.guide-hero > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--ed-r);
+}
+@media (min-width: 48rem) {
+  .guide-hero > img {
+    aspect-ratio: 21 / 9;
+  }
+}
+
+/* Tables on phones: each row stacks as a labelled card instead of scrolling sideways. */
+@media (max-width: 40rem) {
+  .prose-article .table-scroll:has(td[data-label]) table {
+    display: block;
+    min-width: 0;
+    border: 0;
+  }
+  .prose-article .table-scroll:has(td[data-label]) {
+    overflow: visible;
+    background: none;
+  }
+  .prose-article .table-scroll:has(td[data-label]) thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .prose-article .table-scroll:has(td[data-label]) :is(tbody, tr, td) {
+    display: block;
+  }
+  .prose-article .table-scroll:has(td[data-label]) tr {
+    margin-top: var(--sp-stack);
+    border: 1px solid var(--ed-rule);
+    border-radius: var(--ed-r);
+    overflow: hidden;
+  }
+  .prose-article .table-scroll:has(td[data-label]) td {
+    min-width: 0;
+    max-width: none;
+    position: static;
+    box-shadow: none;
+    border: 0;
+    border-bottom: 1px solid var(--ed-rule);
+    background: var(--pp-card);
+  }
+  .prose-article .table-scroll:has(td[data-label]) td:last-child {
+    border-bottom: 0;
+  }
+  .prose-article .table-scroll:has(td[data-label]) td:first-child {
+    font-weight: var(--w-semibold);
+    background: var(--ed-surface);
+  }
+  .prose-article .table-scroll:has(td[data-label]) td:not(:first-child)::before {
+    content: attr(data-label);
+    display: block;
+    font-size: var(--t-fine);
+    font-weight: var(--w-medium);
+    color: var(--pp-muted);
+  }
+}
+
+/* The shared `main h2 { margin: 0 }` would flatten the article rhythm; headings in running text get their space back. */
+.prose-article h2 {
+  margin-top: 2.2em;
+}
+.prose-article h3 {
+  margin-top: 1.8em;
+}
+.prose-article > :is(h2, h3) + * {
+  margin-top: var(--sp-head);
+}
+.prose-article > :first-child {
+  margin-top: 0;
+}

@@ -106,7 +106,7 @@ export const WORLDS: readonly World[] = [
     title: "Every chapter",
     blurb: "Puppyhood, the golden years, birthdays and the days in between.",
     intro:
-      "Adventures shaped around where your dog is in life, plus the milestones and celebrations worth marking and a place to keep your story.",
+      "Adventures shaped around where your dog is in life, plus birthdays and other days worth marking, and a place to keep your story.",
     image: puppyImg,
     imageDescription: "A corgi puppy in a yellow raincoat splashing along a wet city pavement.",
     imagePosition: "55% 28%",

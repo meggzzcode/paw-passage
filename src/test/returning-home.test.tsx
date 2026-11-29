@@ -5,6 +5,7 @@ import { renderUi } from "./collections-fixtures";
 import { _resetForTests } from "@/passport/local-store";
 import { ACCOUNT_FLAG } from "@/passport/premium-client";
 import { Route } from "@/routes/index";
+import { LapsedHome } from "@/components/site/ReturningHome";
 
 vi.mock("@/passport/content", async () => (await import("./collections-fixtures")).contentMock);
 
@@ -35,7 +36,7 @@ describe("home page by access state", () => {
     await renderUi(<Home />);
     expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/little adventures/i);
     expect(
-      screen.getAllByRole("link", { name: /Find our first adventure/ }).length,
+      screen.getAllByRole("link", { name: /Find your first adventure/ }).length,
     ).toBeGreaterThan(0);
     expect(document.body.textContent).toMatch(/\$19\.99/);
     expect(
@@ -43,24 +44,17 @@ describe("home page by access state", () => {
     ).toBeGreaterThan(0);
   });
 
-  it("entitled: a short welcome, Find today's adventure, quiet links, and no price, purchase, free pitch or restore", async () => {
+  it("entitled: the product title, one calm line, the Discover controls, and no price, marketing, free pitch or restore", async () => {
     window.localStorage.setItem(ACCOUNT_FLAG, "1");
     ent.status = "entitled";
     await renderUi(<Home />);
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("What shall we do today?");
-    expect(screen.getByRole("link", { name: "Find today's adventure" })).toHaveAttribute(
-      "href",
-      "/discover",
-    );
-    expect(screen.getByRole("link", { name: "Collections" })).toHaveAttribute(
-      "href",
-      "/collections",
-    );
-    expect(screen.getByRole("link", { name: "Saved" })).toHaveAttribute(
-      "href",
-      expect.stringContaining("tab=favorites"),
-    );
-    expect(screen.getByRole("link", { name: "My Passport" })).toHaveAttribute("href", "/passport");
+    expect(
+      screen.getByText("Find something fun to do together, whatever your day looks like."),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Find our adventure" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Browse all adventures" })).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/Welcome back|Illustrative images/i);
     expect(document.body.textContent).not.toMatch(priceOrPitch);
     expect(screen.queryByRole("link", { name: /unlock|restore/i })).toBeNull();
     expect(document.querySelector('a[href="/unlock"]')).toBeNull();
@@ -80,7 +74,7 @@ describe("home page by access state", () => {
     ent.status = "offline";
     await renderUi(<Home />);
     expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(
-      /Having a little trouble opening your Passport/,
+      /We couldn't open your Passport/,
     );
     expect(screen.getByRole("button", { name: "Retry" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Contact support" })).toHaveAttribute(
@@ -94,7 +88,7 @@ describe("home page by access state", () => {
 
   it("states the product in one line and the steps say the first stamp is free, keepsakes are in the full Passport", async () => {
     await renderUi(<Home />);
-    expect(document.body.textContent).toMatch(/Your digital Adventure Passport:/);
+    expect(document.body.textContent).toMatch(/Find something fun to do together/);
     expect(document.body.textContent).toMatch(/first adventure is free/);
     expect(document.body.textContent).toMatch(/keepsakes made from your own photos/);
   });
@@ -103,5 +97,14 @@ describe("home page by access state", () => {
     const { readFileSync } = await import("node:fs");
     const css = readFileSync("src/design/collections-v8.css", "utf8");
     expect(css).toMatch(/html\[data-acct\] \.pp-home-visitor\s*\{\s*visibility: hidden/);
+  });
+
+  it("expired sign-in: a way back in and none of the free-funnel strings", async () => {
+    await renderUi(<LapsedHome />);
+    expect(screen.getByRole("link", { name: "Sign in" })).toHaveAttribute(
+      "href",
+      "/restore-access",
+    );
+    expect(document.body.textContent).not.toMatch(/first adventure is free|No account needed/i);
   });
 });

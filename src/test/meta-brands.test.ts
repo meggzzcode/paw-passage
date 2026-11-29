@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { allGuides } from "@/content/guides";
 import { pageHead } from "@/lib/seo";
 import { Route as home } from "@/routes/index";
-import { Route as about } from "@/routes/about";
+import { Route as about } from "@/routes/our-story";
 import { Route as contact } from "@/routes/contact";
 import { Route as privacy } from "@/routes/privacy";
 import { Route as terms } from "@/routes/terms";
@@ -37,7 +37,7 @@ describe("meta tags", () => {
   it("no brand name in any page's title, description, og or twitter tags, and titles/descriptions stay short", () => {
     const heads: [string, Head][] = [
       ["/", headOf(home)],
-      ["/about", headOf(about)],
+      ["/our-story", headOf(about)],
       ["/contact", headOf(contact)],
       ["/privacy", headOf(privacy)],
       ["/terms", headOf(terms)],

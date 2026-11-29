@@ -20,11 +20,7 @@ export function SaveLabel({ saved }: { saved: boolean }) {
   const Icon = saved ? BookmarkCheck : Bookmark;
   return (
     <>
-      <Icon
-        size={18}
-        aria-hidden="true"
-        style={{ verticalAlign: "-0.2em", marginRight: "0.4rem" }}
-      />
+      <Icon size={18} aria-hidden="true" />
       {saved ? SAVED_LABEL : SAVE_LABEL}
     </>
   );

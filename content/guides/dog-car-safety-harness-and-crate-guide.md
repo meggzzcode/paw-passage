@@ -200,7 +200,7 @@ Pick a harness or crate whose test record you can look up, and match your dog's 
 
 **A leash clipped to a seat belt or a collar is not a restraint.**
 
-> **Quick picks** (CPS listings read 2026-11-19)
+> **Quick picks** (CPS listings read Nov 19, 2026)
 >
 > - **70 to 110 lb, SUV cargo area:** Lucky Duck Lucky Kennel Large with the Lucky Ratchet Strap Kit. Under 70 lb: the Intermediate.
 > - **Up to 12 lb:** Sleepypod Atom carrier, secured the way the maker says.

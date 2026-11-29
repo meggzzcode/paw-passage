@@ -1,5 +1,5 @@
 // A compact "what you get" strip next to the price card on the purchase page: three real keepsake examples, a few
-// collectible stamps and badges in full colour (the paid ones wear the Full Passport ribbon) and one collection world.
+// collectible stamps and achievements in full colour (the paid ones wear the Full Passport ribbon) and one collection world.
 // Decorative: every piece is explained in text elsewhere on the page, so the strip itself is hidden from assistive tech
 // except for one summary line.
 import { StampArt } from "@/components/passport/art/StampArt";
@@ -15,7 +15,7 @@ export function PurchaseStrip() {
   return (
     <div className="ps-strip" data-testid="purchase-strip">
       <p className="ps-sum">
-        A peek at what is inside: keepsakes, stamps and badges to collect, and collections to
+        A peek at what is inside: keepsakes, stamps and achievements to collect, and collections to
         explore.
       </p>
       <ul className="ps-row" aria-hidden="true">
@@ -61,7 +61,7 @@ export function PurchaseStrip() {
         </li>
       </ul>
       <p className="ps-cap">
-        Sample stamps and badges. Those with a ribbon come with the full Passport.
+        Sample stamps and achievements. Those with a ribbon come with the full Passport.
       </p>
     </div>
   );

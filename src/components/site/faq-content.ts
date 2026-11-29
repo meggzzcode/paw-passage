@@ -21,7 +21,7 @@ const BASE_FAQS: readonly Faq[] = [
     id: "what-you-buy",
     group: "buying",
     q: "What exactly do I get when I buy?",
-    a: `${price}, paid once, unlocks the full Adventure Passport library: every adventure in every collection, picks matched to your dog, and keepsakes made from your own photos. The one free introductory adventure and your passport pages stay free either way.`,
+    a: `${price}, paid once, unlocks the full Adventure Passport library: every adventure in every collection, picks matched to your dog, and keepsakes made from your own photos. Your free first adventure and your passport pages stay free either way.`,
   },
   {
     id: "subscription",
@@ -129,13 +129,13 @@ const BASE_FAQS: readonly Faq[] = [
     id: "recover",
     group: "buying",
     q: "What if I lose access or switch devices?",
-    a: "Your purchase code is the license key from your receipt email, sent by our checkout provider when you paid. On a new device, use Sign in and enter that code. If you cannot find it, search your inbox for that receipt, or use the checkout provider's license key lookup, which lets you look up your key. Keep the code somewhere safe, and never send it to anyone by email.",
+    a: "Your purchase code is on the receipt email our checkout provider sent when you paid. On a new device, use Sign in and enter that code. If you cannot find it, search your inbox for that receipt, or use the checkout provider's lookup to find your purchase code. Keep the code somewhere safe, and never send it to anyone by email.",
   },
   {
     id: "promo-code",
     group: "buying",
     q: "What is the difference between a promo code and a purchase code?",
-    a: "A promo code, if you have one, is a discount: you enter it on the checkout page when you pay. A purchase code is the license key from your receipt, and you enter it on this site to activate the Passport, or to restore it on another device. They are not interchangeable.",
+    a: "A promo code, if you have one, is a discount: you enter it on the checkout page when you pay. A purchase code is on your receipt, and you enter it on this site to activate the Passport, or to restore it on another device. They are not interchangeable.",
   },
   {
     id: "sync",

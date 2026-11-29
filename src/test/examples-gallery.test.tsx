@@ -1,6 +1,7 @@
-// The public keepsake gallery: honest labels, fixed-ratio boxes, lazy images, a credits disclosure, no screenshots.
+// The public keepsake gallery: honest labels, fixed-ratio boxes, lazy images, credits on the editorial standards page, no screenshots.
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { PhotoCredits } from "@/components/site/PhotoCredits";
 import { PhotoFilterExamples } from "@/components/site/PhotoFilterExamples";
 import { HOME_EXAMPLES, PURCHASE_EXAMPLES } from "@/components/site/keepsake-examples";
 
@@ -27,12 +28,16 @@ describe("keepsake gallery", () => {
       expect(box.style.aspectRatio).toMatch(/\d+ \/ \d+/);
   });
 
-  it("shows no interface screenshot and credits every photographer in a disclosure", () => {
+  it("shows no interface screenshot and keeps photographer credits off the gallery", () => {
     const { container } = render(<PhotoFilterExamples images={PURCHASE_EXAMPLES} compact />);
     expect(container.innerHTML).not.toMatch(/\/demo\//);
-    const credits = container.querySelector("details.kx-credits");
-    expect(credits).toBeTruthy();
-    expect(credits!.textContent).toContain("CC0, via Wikimedia Commons");
-    for (const e of PURCHASE_EXAMPLES) expect(credits!.textContent).toContain(e.credit!.author);
+    expect(container.querySelector("details.kx-credits")).toBeNull();
+    expect(container.textContent).not.toMatch(/Wikimedia/);
+  });
+
+  it("credits every photographer on the credits section", () => {
+    const { container } = render(<PhotoCredits />);
+    expect(container.textContent).toContain("CC0, via Wikimedia Commons");
+    for (const e of PURCHASE_EXAMPLES) expect(container.textContent).toContain(e.credit!.author);
   });
 });

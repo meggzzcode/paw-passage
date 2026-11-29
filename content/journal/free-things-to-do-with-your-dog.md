@@ -21,8 +21,6 @@ imageAlt: A happy brown and white dog with a flower crown in a wildflower meadow
 sources:
   - label: "ASPCA: Canine DIY enrichment"
     url: "https://www.aspca.org/pet-care/dog-care/canine-diy-enrichment"
-  - label: "Google: Creating helpful, reliable, people-first content"
-    url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
 ---
 
 A good day with your dog should not need a budget. Many "free" lists quietly include a campsite fee, a parking meter or a pet store treat. This one sticks to things that cost nothing if you use what you already have.
@@ -41,9 +39,9 @@ The best free dog activities are sniff walks, scent games, short training sessio
 
 **4. A trick you will never need.** Teach something silly like spin or "touch." It takes five minutes a day.
 
-**5. A new route.** Walk a block you have never used. Novelty is free.
+**5. A new route.** Walk a block you have never used. New smells cost nothing.
 
-**6. Porch time.** Sit outside together and watch the world go by. No agenda.
+**6. Porch time.** Sit outside together and watch the world go by. Nowhere to be.
 
 **7. A photo walk.** Take a few pictures of your dog doing what they do. They stay on your phone and cost nothing.
 
@@ -58,11 +56,3 @@ Use only what your dog normally eats, and keep anything small enough to swallow 
 ## Your dog, your pace
 
 A cautious dog may prefer porch time to a new route. A senior may love a slow sniff. If you have more than one dog, give food games separate spaces. If your dog turns away, change the plan.
-
-## Where the Passport fits
-
-The Adventure Passport includes a large number of adventures that are free to do, meaning they need no spending to complete. Free to do is not the same as free access. You can try one personalized adventure free, with no account, email or card, and the full Passport is $19.99, one time, with no subscription and no renewals. Adventures Without Spending is the collection built around no-cost days. You never need to pay to enjoy your dog.
-
-## Keep exploring
-
-Ready for ideas inside your own home? Read [things to do with your dog at home](/journal/things-to-do-with-your-dog-at-home), or plan a free outing with [things to do with your dog this weekend](/journal/things-to-do-with-your-dog-this-weekend). You can also see the [Adventures Without Spending collection](/collections/adventures-without-spending).

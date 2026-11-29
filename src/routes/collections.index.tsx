@@ -14,7 +14,7 @@ export type CollectionsTab = "curated" | "mine" | "favorites";
 const TABS: { tab: CollectionsTab; label: string; hint: string; paid?: boolean }[] = [
   {
     tab: "curated",
-    label: "Explore collections",
+    label: "Explore",
     hint: "Browse by the kind of day you are having.",
   },
   { tab: "favorites", label: "Saved adventures", hint: "Adventures you saved for later." },

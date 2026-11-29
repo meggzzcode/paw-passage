@@ -1,16 +1,16 @@
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { BRAND } from "@/config/brand";
 import { site } from "@/config/site";
 import { hasApprovedAffiliates } from "@/lib/launch";
 import { AnalyticsChoicesButton } from "../site/ConsentNotice";
 import { AppLink } from "./AppLink";
 import { LogoMark } from "./Logo";
-import { freeNav, guidesLink, paidNav, restoreLink, unlockCta } from "./nav-items";
+import { exploreMore, freeNav, paidNav, restoreLink, unlockCta, type NavItem } from "./nav-items";
 import { linkProps, useNavMode } from "./useNavMode";
 
 const about = [
-  ["/about", "About"],
-  ["/how-we-write-adventures", "How we write adventures"],
+  ["/our-story", "Our Story"],
+  ["/how-we-write-adventures", "How we write"],
   ["/contact", "Contact"],
   ["/privacy", "Privacy"],
   ["/terms", "Terms"],
@@ -18,55 +18,40 @@ const about = [
   ["/affiliate-disclosure", "Affiliate disclosure"],
 ] as const;
 
-/** Task pages (signing in, My Passport, the welcome page) are quiet: the decorative band adds nothing there. */
-const QUIET_PATHS = ["/restore-access", "/passport", "/welcome"];
+/** Places to go, in the same order for everyone; the first group follows the access state (Our Story lives under About). */
+const more: readonly NavItem[] = [
+  exploreMore[0]!,
+  { to: "/journal", label: "Journal" },
+  ...exploreMore.slice(1),
+];
 
 export function SiteFooter() {
   const { mode } = useNavMode();
-  const path = useRouterState({ select: (st) => st.location.pathname });
-  const quiet = QUIET_PATHS.some((q) => path === q || path.startsWith(`${q}/`));
-  const exploreLinks = mode === "paid" ? paidNav : freeNav;
+  const lead = (mode === "paid" ? paidNav : freeNav).filter(
+    (n) => n.to !== "/our-story" && !more.some((m) => m.to === n.to),
+  );
   return (
-    <footer className="pp-footer no-print mt-16">
-      {!quiet && (
-        <div className="pp-marquee" aria-hidden="true">
-          <div>
-            {Array(2)
-              .fill(
-                "Better adventures, together ✿ Everyday moments, lasting memories ✿ Made for the two of you ✿ ",
-              )
-              .join("")}
-          </div>
-        </div>
-      )}
-      <div className="pp-container grid gap-8 py-12 md:grid-cols-[1.3fr_1fr_1fr]">
+    <footer className="pp-footer no-print">
+      <div className="pp-container sf-grid">
         <div>
-          <p className="flex items-center gap-2 font-display text-2xl">
+          <p className="sf-brand">
             <LogoMark size={30} /> {site.name}
           </p>
-          <p className="mt-3 max-w-xs text-sm opacity-90">{BRAND.lifetime}</p>
+          <p className="sf-tag">{BRAND.lifetime}</p>
         </div>
         <nav aria-label="Explore">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] opacity-80">Explore</p>
-          <ul className="mt-2">
-            {exploreLinks.map((n) => (
+          <p className="sf-h">Explore</p>
+          <ul>
+            {lead.map((n) => (
               <li key={n.label}>
                 <AppLink {...linkProps(n)}>{n.label}</AppLink>
               </li>
             ))}
-            <li>
-              <AppLink to={guidesLink.to}>{guidesLink.label}</AppLink>
-            </li>
-            {mode === "paid" && (
-              <>
-                <li>
-                  <AppLink to="/journal">The Adventure Journal</AppLink>
-                </li>
-                <li>
-                  <AppLink to="/our-story">Our Story</AppLink>
-                </li>
-              </>
-            )}
+            {more.map((n) => (
+              <li key={n.to}>
+                <AppLink to={n.to}>{n.label}</AppLink>
+              </li>
+            ))}
             {mode === "free" && (
               <>
                 <li>
@@ -80,8 +65,8 @@ export function SiteFooter() {
           </ul>
         </nav>
         <nav aria-label="About and legal">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] opacity-80">About</p>
-          <ul className="mt-2">
+          <p className="sf-h">About</p>
+          <ul>
             {about.map(([to, label]) => (
               <li key={to}>
                 <AppLink to={to}>{label}</AppLink>
@@ -94,7 +79,7 @@ export function SiteFooter() {
         </nav>
       </div>
       <div className="pp-footer-fine">
-        <div className="pp-container py-5">
+        <div className="pp-container sf-fine">
           <p>
             © {new Date().getFullYear()} {site.name}.
             {hasApprovedAffiliates() && (
@@ -106,7 +91,11 @@ export function SiteFooter() {
                 </Link>
                 .
               </>
-            )}
+            )}{" "}
+            <Link to="/editorial-standards" hash="photo-credits" className="underline">
+              Photo credits
+            </Link>
+            .
           </p>
         </div>
       </div>

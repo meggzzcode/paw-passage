@@ -36,15 +36,17 @@ export const Route = createFileRoute("/faq")({
 function Faq() {
   return (
     <Container>
-      <div className="pp-landing pg">
+      <div className="ed-page pg">
         <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "FAQ" }]} />
-        <h1 className="pp-h1 ed-h1">Questions, answered</h1>
-        <p className="pp-lede ed-lede">
-          What the Adventure Passport is, what is free, what you pay for, and how your dog and your
-          photos are treated.
-        </p>
-        <FaqList grouped />
-        <TrustStrip />
+        <div className="ed-page-col">
+          <h1 className="ed-h1">Questions, answered</h1>
+          <p className="ed-lede">
+            What the Adventure Passport is, what is free, what you pay for, and how your dog and
+            your photos are treated.
+          </p>
+          <FaqList grouped />
+          <TrustStrip />
+        </div>
       </div>
     </Container>
   );

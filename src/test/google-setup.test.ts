@@ -120,14 +120,13 @@ const rows: Row[] = [
     false,
     "/tools/packing-list",
   ),
-  r("/our-story", () => import("@/routes/our-story"), plain, false, null), // canonical /about, unlisted
+  r("/our-story", () => import("@/routes/our-story"), plain, false, "/our-story"), // the one brand story page; /about redirects here
   r("/passport", () => import("@/routes/passport"), plain, true, null),
   r("/welcome", () => import("@/routes/welcome"), plain, true, null),
   r("/restore-access", () => import("@/routes/restore-access"), plain, true, null),
   r("/install", () => import("@/routes/install"), plain, true, null),
   ...(
     [
-      ["/about", "about"],
       ["/contact", "contact"],
       ["/privacy", "privacy"],
       ["/terms", "terms"],
@@ -198,7 +197,7 @@ describe("indexing table matches the code", () => {
   it("the sitemap lists no private or unbuilt page", () => {
     for (const p of [
       "/passport",
-      "/our-story",
+      "/about",
       "/welcome",
       "/restore-access",
       "/install",
@@ -271,9 +270,10 @@ describe("analytics facts used by the GA4 steps", () => {
 });
 
 describe("indexing policy (owner amendment 2026-11-26)", () => {
-  it("/previews and /concept are noindex and unlisted, /our-story canonicals to /about and is unlisted; /discover is indexable and listed", () => {
+  it("/previews and /concept are noindex and unlisted, /about redirects to the listed /our-story; /discover is indexable and listed", () => {
     expect(sitemap.has("/discover")).toBe(true);
-    for (const p of ["/previews", "/our-story", "/concept"]) expect(sitemap.has(p)).toBe(false);
+    for (const p of ["/previews", "/about", "/concept"]) expect(sitemap.has(p)).toBe(false);
+    expect(sitemap.has("/our-story")).toBe(true);
     expect(readdirSync("src/routes")).not.toContain("concept.tsx"); // no such route; if one is added it must be noindex
   });
 

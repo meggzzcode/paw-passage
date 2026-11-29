@@ -34,10 +34,10 @@ describe("approved brand copy", () => {
       "A passport full of little adventures for you and your dog.",
     );
     expect(BRAND.hero.support).toBe(
-      "Your digital Adventure Passport: personalized things to do with your dog, on any kind of day, plus stamps and keepsakes to remember each one.",
+      "Find something fun to do together, whatever your day looks like. Earn a stamp for every adventure, and make keepsakes to remember them by.",
     );
-    expect(BRAND.hero.primaryCta).toBe("Find our first adventure");
-    expect(BRAND.hero.primaryCtaFree).toBe("Find our first adventure for free");
+    expect(BRAND.hero.primaryCta).toBe("Find your first adventure");
+    expect(BRAND.hero.primaryCtaFree).toBe("Find your first adventure, free");
     expect(BRAND.freeOption).toBe("Your first adventure is free.");
     expect(FULL_OPTION_LABEL).toBe("The full Adventure Passport — $19.99 once.");
     expect(BRAND.testersHeading).toBe("What people are saying");
@@ -45,13 +45,13 @@ describe("approved brand copy", () => {
     expect(ONE_TIME_LINE).toBe("One payment of $19.99. Yours to keep.");
     expect(BRAND.discoverHeadline).toBe("What shall we do today?");
     expect(BRAND.unlockHeadline).toBe(
-      "One passport. Over a hundred adventures. Endless little memories.",
+      "The full Adventure Passport: over a hundred adventures to do together.",
     );
     expect(BRAND.keepsakeHeadline).toBe("Adventures for your dog. Keepsakes for you.");
     expect(BRAND.passportHeadline).toBe("Collect adventures, not just things.");
     expect(BRAND.ourStory).toBe("A lifetime of little adventures.");
     expect(BRAND.mysteryHeadline).toBe("A little adventure awaits...");
-    expect(BRAND.journalHeadline).toBe("More than walks. More than fetch. More little adventures.");
+    expect(BRAND.journalHeadline).toBe("Walks, fetch and everything in between.");
     expect(BRAND.giftLine).toBe("Give a lifetime of little adventures.");
     expect([...SIGNATURE_PHRASES]).toEqual([
       "A lifetime of little adventures.",
@@ -124,7 +124,7 @@ describe("library-size claim", () => {
     expect(LIBRARY_CLAIM_MIN).toBe(100);
     expect(LIBRARY_CLAIM_WORDS).toBe("Over a hundred");
     expect(BRAND.hero.support).not.toMatch(/\d/);
-    expect(BRAND.unlockHeadline).toContain(LIBRARY_CLAIM_WORDS);
+    expect(BRAND.unlockHeadline.toLowerCase()).toContain(LIBRARY_CLAIM_WORDS.toLowerCase());
   });
 
   it("no public page claims a bigger number than the constant (free-only check)", () => {

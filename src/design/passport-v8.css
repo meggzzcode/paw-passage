@@ -37,10 +37,6 @@
   outline-offset: 2px;
   border-radius: 0.75rem;
 }
-.pv8-h {
-  margin: 0;
-  font: 700 1.15rem/1.2 var(--font-display);
-}
 .pv8-sumline {
   display: block;
   color: var(--pp-muted);
@@ -65,10 +61,6 @@
   display: grid;
   gap: 1.4rem;
 }
-.pv8-h3 {
-  margin: 0 0 0.2rem;
-  font: 700 1rem/1.2 var(--font-display);
-}
 .pv8-shelf {
   list-style: none;
   margin: 0.5rem 0;
@@ -89,22 +81,6 @@
   max-width: 100%;
   height: auto;
   filter: drop-shadow(0 6px 5px oklch(0.27 0.015 40 / 0.18));
-}
-.pv8-tile-name {
-  font: 700 0.85rem/1.2 var(--font-display);
-}
-.pv8-tile-state {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--pp-ochre-text);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-.pv8-tile[data-state="earned"] .pv8-tile-state {
-  color: var(--pp-pine);
-}
-.pv8-tile[data-state="full-passport"] .pv8-tile-state {
-  color: var(--pp-red);
 }
 .pv8-tile-note {
   font-size: 0.78rem;

@@ -25,8 +25,7 @@ import {
   useLibrary,
 } from "./collections-shared";
 
-const CANT_CREATE =
-  "We couldn't save that list on this device. Try again, or delete a list you no longer use.";
+const CANT_CREATE = "We couldn't save that list. Try again, or delete a list you no longer use.";
 
 function NameForm({
   label,

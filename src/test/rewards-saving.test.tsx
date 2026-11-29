@@ -228,7 +228,7 @@ describe("Save for later", () => {
     expect(screen.queryByText(A.title)).toBeNull();
     expect(screen.getByText(/Mystery adventure, saved for later/)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: /Reveal/ }));
-    fireEvent.click(screen.getByRole("button", { name: /Scratch or tap to reveal/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Reveal your adventure/ }));
     expect(screen.getAllByText(A.title).length).toBeGreaterThan(0);
     expect(isSavedMystery(A.id)).toBe(false);
     expect(members(getSave().saved)).toEqual([A.id]); // same id, still saved

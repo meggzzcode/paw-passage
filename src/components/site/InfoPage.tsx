@@ -3,6 +3,7 @@ import { Markdown } from "./Markdown";
 
 export function InfoPage({
   title,
+  crumb,
   intro,
   body,
   updated,
@@ -10,6 +11,8 @@ export function InfoPage({
   children,
 }: {
   title: string;
+  /** Breadcrumb label when the heading is longer than the page's name. */
+  crumb?: string;
   intro?: string;
   body?: string;
   updated?: string;
@@ -20,7 +23,7 @@ export function InfoPage({
   return (
     <div className="container-page pg">
       <div className="ed-page">
-        <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: title }]} />
+        <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: crumb ?? title }]} />
         <div className="pg-doc">
           <h1 className="ed-h1">{title}</h1>
           {intro && <p className="ed-lede">{intro}</p>}

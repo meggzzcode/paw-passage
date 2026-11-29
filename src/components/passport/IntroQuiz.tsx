@@ -83,7 +83,7 @@ export const TILE_ICON: Record<string, string> = {
   "Happy to walk further": "hike",
   "I have a car": "car",
   "No car": "walk",
-  "Short (about 15 min)": "timer",
+  "Up to 15 minutes": "timer",
   "Medium (about 30 min)": "medium",
   "Longer is fine": "long",
   Nothing: "free",

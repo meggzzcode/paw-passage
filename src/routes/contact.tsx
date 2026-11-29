@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { InfoPage } from "@/components/site/InfoPage";
 import { ContactEmail } from "@/components/site/ContactEmail";
+import { site } from "@/config/site";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
@@ -13,23 +14,25 @@ export const Route = createFileRoute("/contact")({
     }),
   component: () => (
     <InfoPage
-      title="Contact"
-      intro="A question about the Passport, a purchase, or something out of date? We'd like to hear from you."
+      title="We're here to help."
+      crumb="Contact"
+      intro="Have a question about your Adventure Passport, purchase or adventures? We'd love to hear from you."
     >
       <div className="ct-action">
-        <ContactEmail subject="Hello from the Paws & Passage site" />
+        <ContactEmail subject="Hello from the Paws & Passage site" label="Email us" />
         <p className="ed-meta">
-          Email only: there is no phone line, chat or contact form. Please do not send photos of
-          your dog; the Passport never needs them.
+          {site.contactEmail}. Never send your purchase code, and please do not send photos of your
+          dog.
         </p>
       </div>
       <div className="prose-article ct-guide">
-        <h2>Purchases and access</h2>
+        <h2>Need help signing in?</h2>
         <p>
-          First try <a href="/restore-access">signing in</a> with your purchase code. If that does
-          not work, email us the address you bought with, the date, and which device and browser you
-          used. Never send your purchase code. For refunds, see our{" "}
-          <a href="/refund-policy">refund policy</a>.
+          Find your purchase code or visit our <a href="/restore-access">Sign in</a> page.
+        </p>
+        <h2>Questions about a refund?</h2>
+        <p>
+          Read our <a href="/refund-policy">14-day refund policy</a>.
         </p>
         <h2>Your data</h2>
         <p>

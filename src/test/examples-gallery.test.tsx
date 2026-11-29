@@ -14,10 +14,10 @@ describe("keepsake gallery", () => {
       expect(it.textContent).toContain("Your photo");
       expect(it.textContent).toContain("Your keepsake");
     }
-    // the first two pairs load eagerly (above the fold), the rest lazily
+    // the first four pairs (the first desktop rows) load eagerly, the rest lazily
     items.forEach((it, i) => {
       for (const img of it.querySelectorAll("img"))
-        expect(img.getAttribute("loading")).toBe(i < 2 ? "eager" : "lazy");
+        expect(img.getAttribute("loading")).toBe(i < 4 ? "eager" : "lazy");
     });
     for (const img of container.querySelectorAll("img")) {
       expect(img.getAttribute("alt")!.length).toBeGreaterThan(20);

@@ -11,7 +11,7 @@ secondaryQueries:
   - how to bond with a rescue dog
 intent: Find everyday shared activities that build trust and connection, including for new, shy or rescued dogs.
 collection: creative-companions
-ctaLabel: Find a bonding adventure for your dog
+ctaLabel: Find your first bonding adventure — free
 ctaContext: bond
 related:
   - things-to-do-with-your-dog-at-home

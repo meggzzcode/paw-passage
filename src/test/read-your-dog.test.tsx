@@ -114,3 +114,21 @@ describe("Safety copy on cards", () => {
     expect(css).not.toMatch(/\.pa-(gtk|fold|ryd)[^{]*:hover/);
   });
 });
+
+describe("Optional alternatives on the adventure card", () => {
+  const withExtras = (variations: string[]) => ({ ...A1, variations, substitutes: [] });
+  it("renders no section at all when there are none", () => {
+    render(<AdventureCard a={withExtras([])} />);
+    expect(screen.queryByText(/Optional/)).toBeNull();
+  });
+  it("shows one as a plain optional line", () => {
+    const { container } = render(<AdventureCard a={withExtras(["Play it indoors."])} />);
+    expect(screen.getByText("Optional: Play it indoors.")).toBeInTheDocument();
+    expect(container.querySelector("summary")?.textContent).not.toMatch(/Optional/);
+  });
+  it("puts several in one labelled fold", () => {
+    render(<AdventureCard a={withExtras(["One easier.", "Two harder."])} />);
+    expect(screen.getByText("Optional: make it easier or change it up")).toBeInTheDocument();
+    expect(screen.getByText("Two harder.")).toBeInTheDocument();
+  });
+});

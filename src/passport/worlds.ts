@@ -144,11 +144,14 @@ export const worldBySlug = (slug: string | undefined): World | undefined =>
 export const worldOf = (collectionSlug: string): World | undefined =>
   WORLDS.find((w) => w.slugs.includes(collectionSlug));
 
+/** The longest adventure in the Quick Wonders collection (verified: 20 adventures, longest 40 min). The "Quick Adventures" list in My lists is a separate 30-minute filter. */
+export const QUICK_MINUTES = 40;
+
 /** Practical shortcuts: each one is an existing collection, so nothing here is a new filter or a new count. */
 export const SHORTCUT_COLLECTIONS: readonly { slug: string; label: string }[] = [
-  { slug: "adventures-without-spending", label: "No spend" },
-  { slug: "rainy-day-club", label: "Rainy day" },
-  { slug: "five-minute-wonders", label: "Quick" },
+  { slug: "adventures-without-spending", label: "No spending" },
+  { slug: "rainy-day-club", label: "Rainy days" },
+  { slug: "five-minute-wonders", label: `Quick adventures, up to ${QUICK_MINUTES} minutes` },
   { slug: "home-sweet-home", label: "At home" },
 ];
 

@@ -228,9 +228,7 @@ describe("free Discover: the introductory flow", () => {
     await show();
     start();
     const card = await screen.findByRole("article", { name: "Recommended adventure" });
-    expect(
-      screen.getByRole("heading", { name: "A little adventure awaits..." }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Your adventure awaits." })).toBeInTheDocument();
     const t = within(card).getByLabelText("At a glance");
     expect(t.textContent).toMatch(/min/);
     expect(t.textContent).toMatch(/Free/);
@@ -247,8 +245,8 @@ describe("free Discover: the introductory flow", () => {
     expect(screen.queryByText("A twist")).toBeNull();
     expect(getSave().starter?.revealedAt).toBeUndefined();
     // one card, one primary gesture, one secondary, one quiet link; no acceptance screen or product explainer
-    expect(screen.getByRole("button", { name: "Scratch or tap to reveal." })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Show me another" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Reveal your adventure" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Find another adventure" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Edit preferences" })).toBeInTheDocument();
   });
 
@@ -263,21 +261,21 @@ describe("free Discover: the introductory flow", () => {
     expect(getSave().owner.data.where).toBeUndefined();
   });
 
-  it("'Show me another' never repeats one and never consumes the only match", async () => {
+  it("'Find another adventure' never repeats one and never consumes the only match", async () => {
     await show();
     start();
     await screen.findByRole("article", { name: "Recommended adventure" });
     const seen = [shownTitle()];
     for (let i = 0; i < 2; i++) {
-      fireEvent.click(screen.getByRole("button", { name: "Show me another" }));
+      fireEvent.click(screen.getByRole("button", { name: "Find another adventure" }));
       seen.push(shownTitle());
     }
     expect(new Set(seen).size).toBe(3);
     // the last remaining fit: the button is gone and the pick is kept
-    expect(screen.queryByRole("button", { name: "Show me another" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Find another adventure" })).toBeNull();
     expect(screen.queryByText(/That was every free fit/)).toBeNull();
     expect(getSave().starter?.id).toBe(seen[2]);
-    expect(screen.getByRole("button", { name: "Scratch or tap to reveal." })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Reveal your adventure" })).toBeInTheDocument();
   });
 
   it("reveals on tap, locks the intro adventure in, and returns straight to it", async () => {
@@ -285,13 +283,13 @@ describe("free Discover: the introductory flow", () => {
     start();
     await screen.findByRole("article", { name: "Recommended adventure" });
     const id = shownTitle();
-    fireEvent.click(screen.getByRole("button", { name: "Scratch or tap to reveal." }));
+    fireEvent.click(screen.getByRole("button", { name: "Reveal your adventure" }));
     expect(await screen.findByText("How it goes")).toBeInTheDocument();
     const h = screen.getByRole("heading", { name: "Your first adventure" });
     expect(h).toBeInTheDocument();
     expect(document.activeElement).toBe(document.querySelector(".pd-card h2")); // focus lands on the adventure title
     expect(getSave().starter?.revealedAt).toBeTypeOf("number");
-    expect(screen.queryByRole("button", { name: "Show me another" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Find another adventure" })).toBeNull();
     first.unmount();
     _resetForTests(); // a fresh page load reads the saved copy
     setProfile({ lifeStage: "senior" }); // answers changed: it is still ours to read
@@ -315,7 +313,7 @@ describe("free Discover: the introductory flow", () => {
     await show();
     start();
     await screen.findByRole("article", { name: "Recommended adventure" });
-    fireEvent.click(screen.getByRole("button", { name: "Scratch or tap to reveal." }));
+    fireEvent.click(screen.getByRole("button", { name: "Reveal your adventure" }));
     await screen.findByText("How it goes");
     expect(screen.queryByText(/Want more little adventures/)).toBeNull(); // not before completing
     expect(screen.queryByRole("link", { name: "get the full Passport" })).toBeNull(); // no sales line inside the activity
@@ -327,7 +325,7 @@ describe("free Discover: the introductory flow", () => {
     expect(screen.queryByText(/Want more little adventures/)).toBeNull();
     expect(screen.queryByRole("link", { name: "get the full Passport" })).toBeNull();
     expect(screen.getAllByTestId("purchase-invite")).toHaveLength(1);
-    expect(screen.getAllByRole("link", { name: "See the full Passport" })).toHaveLength(1);
+    expect(screen.getAllByRole("link", { name: "Explore the full Passport" })).toHaveLength(1);
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
@@ -335,7 +333,7 @@ describe("free Discover: the introductory flow", () => {
     await show();
     start();
     await screen.findByRole("article", { name: "Recommended adventure" });
-    fireEvent.click(screen.getByRole("button", { name: "Scratch or tap to reveal." }));
+    fireEvent.click(screen.getByRole("button", { name: "Reveal your adventure" }));
     await screen.findByText("How it goes");
     fireEvent.click(screen.getByRole("button", { name: "Complete adventure" }));
     await screen.findByRole("heading", { name: "Another little memory made." });
@@ -346,13 +344,14 @@ describe("free Discover: the introductory flow", () => {
     expect(screen.getAllByAltText(/keepsake/i)).toHaveLength(1);
     expect(screen.queryAllByLabelText("About personalized keepsakes")).toHaveLength(0);
     expect(screen.queryByRole("button", { name: "See the keepsake style" })).toBeNull();
-    expect(screen.getByText(/included in the full Passport/i)).toBeInTheDocument();
+    expect(screen.getByText(/personalized keepsakes/i)).toBeInTheDocument();
     // One purchase invitation with the approved lines, no upload control and no file input.
     expect(screen.getAllByTestId("purchase-invite")).toHaveLength(1);
-    expect(screen.getByText(/over a hundred adventures to do together/)).toBeInTheDocument();
     expect(
-      screen.getByText(new RegExp(`One payment of \\${offer.price}. Yours to keep.`)),
+      screen.getByText(/Discover over \d+ adventures, create your own lists/),
     ).toBeInTheDocument();
+    // The free completion no longer repeats the price (V14).
+    expect(screen.queryByText(new RegExp(`\\${offer.price}`))).toBeNull();
     expect(document.querySelector("input[type=file]")).toBeNull();
   });
 
@@ -366,7 +365,7 @@ describe("free Discover: the introductory flow", () => {
     finishQuiz();
     expect(
       await screen.findByRole("heading", {
-        name: "No free adventure matches these answers yet",
+        name: "Nothing fits those answers yet",
       }),
     ).toBeInTheDocument();
     expect(screen.getByText(/keep to the answers that matter/i)).toBeInTheDocument();

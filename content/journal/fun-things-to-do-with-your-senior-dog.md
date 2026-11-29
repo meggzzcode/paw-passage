@@ -11,7 +11,7 @@ secondaryQueries:
   - gentle things to do with an old dog
 intent: Find comfortable, enjoyable activities for an older dog that match their current abilities.
 collection: the-golden-years
-ctaLabel: Find a senior-friendly adventure
+ctaLabel: Find your first senior-friendly adventure — free
 ctaContext: senior
 related:
   - activities-to-bond-with-your-dog
@@ -45,7 +45,7 @@ Think gentle, nose-led and unhurried: slow sniff walks, scent games, simple tric
 
 ## Practical considerations
 
-Check with your veterinarian at the annual wellness visit about activities that suit your dog. Reassess often, because dogs who want to please you may push past their limits. If your dog goes around a low obstacle instead of over it, that may be a sign they are no longer comfortable jumping. Keep swims short, avoid currents and use a long line. Provide non-slip floors and a soft place to rest.
+Check with your veterinarian at the annual wellness visit about activities that suit your dog. Reassess often, because dogs who want to please you may push past their limits. If your dog goes around a low obstacle instead of over it, that may be a sign they are no longer comfortable jumping. Keep swims short, avoid currents, use a well-fitted canine life jacket and stay within reach. Provide non-slip floors and a soft place to rest.
 
 ## Your dog, your pace
 

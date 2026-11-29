@@ -19,7 +19,7 @@ vi.mock("@/passport/content", async () => {
   return { ...m.contentMock, adventures: lib, freeLibrary: () => lib };
 });
 
-const REVEAL = { name: "Scratch or tap to reveal." };
+const REVEAL = { name: "Reveal your adventure" };
 const show = () => renderUi(<DiscoverPage mode="made" onMode={() => undefined} />);
 const toMystery = async () => {
   for (let i = 0; i < 12; i++) {
@@ -149,17 +149,17 @@ describe("in-place reveal", () => {
     }
     expect(screen.getByText("How it goes")).toBeInTheDocument();
     expect(screen.queryByRole("button", REVEAL)).toBeNull();
-    expect(screen.queryByRole("button", { name: "Show me another" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Find another adventure" })).toBeNull();
     expect(getSave().starter?.id).toBe(id);
   });
 
   it("rerolling is only possible before the reveal", async () => {
     await show();
     await toMystery();
-    fireEvent.click(screen.getByRole("button", { name: "Show me another" }));
+    fireEvent.click(screen.getByRole("button", { name: "Find another adventure" }));
     fireEvent.click(screen.getByRole("button", REVEAL));
     await screen.findByText("How it goes");
-    expect(screen.queryByRole("button", { name: "Show me another" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Find another adventure" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Try another" })).toBeNull();
   });
 

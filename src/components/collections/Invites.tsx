@@ -95,8 +95,11 @@ export function SavedPublic() {
       )}
       {empty && savedTotal === 0 && (
         <div className="ed-stack ed-measure">
+          <p className="co-empty-h">
+            <strong>Save a little inspiration for later.</strong>
+          </p>
           <p>
-            Nothing saved yet. Tap "Save for later" on any preview and it will wait for you here.
+            See an adventure you'd love to try? Save it here and come back whenever you're ready.
           </p>
           <Button to="/previews">Explore adventures</Button>
         </div>

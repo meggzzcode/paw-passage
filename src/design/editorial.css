@@ -4,16 +4,33 @@
    No animation beyond a 120ms colour change. Weights: 400, 500, 600 only (the logo is the one exception, see shell.css). */
 
 :root {
-  /* ---- Layout: ONE page container, ONE working column, ONE reading measure ---- */
-  --page-max: 72rem; /* container width incl. gutters; header logo and page content share its left edge */
-  --page-gutter: 1.25rem; /* 20px on phones */
+  /* ---- Spacing scale (px): 4, 8, 12, 16, 24, 32, 40, 48, 64. Use these, never an ad-hoc value ---- */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-6: 1.5rem;
+  --s-8: 2rem;
+  --s-10: 2.5rem;
+  --s-12: 3rem;
+  --s-16: 4rem;
+
+  /* ---- Layout widths: one token per composition. Marketing, product, form, reading, quiz and legal are different on purpose ---- */
+  --w-marketing: 75rem; /* 1200: marketing, collections and editorial landing pages (the page container) */
+  --w-product: 68.75rem; /* 1100: paid product screens (content inside the container) */
+  --w-form: 35rem; /* 560: focused forms (sign-in, welcome). Never below 27.5rem (440) except on phones */
+  --w-read: 65ch; /* reading measure, 60-70ch */
+  --w-quiz: 40rem; /* 640: quiz, mystery, instructions (560-680) */
+  --w-legal: 47.5rem; /* 760: legal and policy text */
+  --page-max: var(
+    --w-marketing
+  ); /* container width incl. gutters; header logo and page content share its left edge */
+  --page-gutter: 1.25rem; /* 20px at 390 (16px at 360 and below, see below) */
   --page-gutter-lg: 2rem; /* 32px from 768px */
-  --ed-page: 68rem; /* content width inside the container at desktop (72rem minus two 2rem gutters) */
-  --ed-form: 40rem; /* forms and simple controls never stretch past this */
-  --ed-col: var(
-    --ed-form
-  ); /* working column for task screens: the same measure as its controls, so cards and the controls under them share edges */
-  --ed-read: 65ch; /* reading measure for running text */
+  --ed-page: var(--w-product); /* product content width */
+  --ed-form: var(--w-quiz); /* the working column's controls share its edge */
+  --ed-col: var(--w-quiz); /* working column for task screens */
+  --ed-read: var(--w-read);
 
   /* ---- Colour surfaces (palette tokens live in passport.css) ---- */
   --ed-surface: color-mix(in oklab, var(--pp-ink) 4.5%, var(--pp-paper));
@@ -22,52 +39,57 @@
   --ed-tint: color-mix(in oklab, var(--pp-red) 13%, var(--pp-card));
   --ed-rule: color-mix(in oklab, var(--pp-ink) 11%, transparent);
 
-  /* ---- Radii: three, plus the lg surface ---- */
-  --ed-r-sm: 0.6rem; /* inputs, menu rows */
-  --ed-r: 1rem; /* cards, surfaces, menus, tiles. --pp-radius is the same value */
-  --ed-r-lg: 1.25rem; /* hero panels only */
-  --r-pill: 999px; /* buttons, chips, nav items */
+  /* ---- Radii: cards and images 12-16, controls 8-12 ---- */
+  --ed-r-sm: 0.625rem; /* 10: inputs, menu rows, nav items */
+  --r-ctl: 0.625rem; /* 10: buttons, chips, inputs */
+  --ed-r: 1rem; /* 16: cards, surfaces, menus, tiles, images. --pp-radius is the same value */
+  --ed-r-lg: 1rem; /* hero panels: same as cards (one card radius) */
+  --r-pill: var(--r-ctl); /* legacy name: controls are no longer pills */
 
-  /* ---- Type scale: families, sizes, leading, tracking, weights ---- */
-  --t-hero: clamp(
-    2rem,
-    1.55rem + 1.8vw,
-    2.5rem
-  ); /* home and purchase hero ONLY, capped at 2.5rem */
-  --t-h1: clamp(1.5rem, 1.35rem + 0.6vw, 1.75rem); /* every product and info page title */
-  --t-mkt-h2: clamp(
-    1.5rem,
-    1.25rem + 1vw,
-    1.875rem
-  ); /* marketing section heading (home, purchase) */
-  --t-h2: 1.25rem; /* section heading */
-  --t-h3: 1rem; /* card or item heading */
-  --t-body: 1rem;
-  --t-support: 0.9375rem; /* meta, captions, helper lines */
+  /* ---- Type scale (desktop values; the phone values are set under 48rem below). Families: Bricolage display, Figtree UI/body ---- */
+  --t-hero: 3.5rem; /* 56/38: home hero ONLY */
+  --t-hero-purchase: 3rem; /* 48/34: purchase hero */
+  --t-title-pub: 2.5rem; /* 40/32: public interior page title */
+  --t-title-app: 2.25rem; /* 36/30: paid product page title */
+  --t-h1: var(
+    --t-title-pub
+  ); /* what .ed-h1 and main h1 use. Re-pointed to --t-title-app inside .ed-scope-app / main[data-app] */
+  --t-h2: 1.75rem; /* 28/24: major section */
+  --t-h2-sub: 1.375rem; /* 22/20: secondary section */
+  --t-h3: 1.25rem; /* 20/18: card heading */
+  --t-mkt-h2: var(--t-h2);
+  --t-body: 1.0625rem; /* 17/16 */
+  --t-ui: 0.9375rem; /* 15: buttons, labels, chips */
+  --t-support: 0.875rem; /* 14: meta, captions, helper lines */
+  --t-nav: 1rem; /* 16/15 */
   --t-fine: 0.8125rem; /* legal, footnotes */
   --lh-hero: 1.1;
-  --lh-h1: 1.15;
-  --lh-h2: 1.25;
-  --lh-h3: 1.35;
-  --lh-body: 1.55;
+  --lh-title: 1.2;
+  --lh-h1: var(--lh-title);
+  --lh-h2: 1.3;
+  --lh-h3: 1.3;
+  --lh-body: 1.6;
+  --lh-ui: 1.4;
   --lh-support: 1.5;
-  --ls-hero: -0.02em;
-  --ls-h1: -0.015em;
-  --ls-h2: -0.01em;
+  --ls-hero: -0.01em;
+  --ls-h1: -0.01em;
+  --ls-h2: -0.005em;
   --w-regular: 400;
   --w-medium: 500;
   --w-semibold: 600;
 
-  /* ---- Spacing between related elements (rem). One ladder; do not invent per-item margins ---- */
-  --sp-head: 0.35rem; /* title to lede */
-  --sp-legend: 0.6rem; /* legend or label to its controls */
-  --sp-chip: 0.5rem; /* between chips and between buttons in a row */
-  --sp-stack: 1rem; /* between related blocks */
-  --sp-group: 1.75rem; /* between groups on a screen */
-  --sp-page-top: 1.25rem; /* header to page title */
+  /* ---- Spacing between related elements. One ladder; do not invent per-item margins ---- */
+  --sp-head: 0.5rem; /* title to lede (8-12) */
+  --sp-lede: 1rem; /* description to content (16-24) */
+  --sp-legend: 0.375rem; /* legend or label to its controls (6-8) */
+  --sp-chip: 0.5rem; /* between chips and between buttons in a row (8-12) */
+  --sp-stack: 1rem; /* between related blocks and related cards (16-24) */
+  --sp-group: 1.5rem; /* between groups on a screen */
+  --sp-page-top: 1.5rem; /* header to page title */
   --sp-page-bottom: 3rem;
-  --sp-section: 3rem; /* marketing section padding, phone */
-  --sp-section-lg: 4.5rem; /* marketing section padding, 768px and up */
+  --sp-section: 2.5rem; /* section gap, phone (32-40) */
+  --sp-section-lg: 4rem; /* section gap, 768px and up (48-64) */
+  --card-pad: 1rem; /* 16 on phones, 24 from 48rem */
 
   /* ---- Controls ---- */
   --c-h: 2.75rem; /* 44px minimum for every control */
@@ -79,11 +101,39 @@
   --focus-offset: 2px;
 }
 
-/* Narrowest phones: the hero steps down to 1.375rem so the purchase headline wraps to three lines or fewer at 320px. */
-@media (max-width: 22rem) {
+/* Phones (under 48rem): the phone half of each type pair. */
+@media (max-width: 47.99rem) {
   :root {
-    --t-hero: 1.375rem;
+    --t-hero: 2.375rem; /* 38 */
+    --t-hero-purchase: 2.125rem; /* 34 */
+    --t-title-pub: 2rem; /* 32 */
+    --t-title-app: 1.875rem; /* 30 */
+    --t-h2: 1.5rem; /* 24 */
+    --t-h2-sub: 1.25rem; /* 20 */
+    --t-h3: 1.125rem; /* 18 */
+    --t-body: 1rem; /* 16 */
+    --t-nav: 0.9375rem; /* 15 */
   }
+}
+@media (min-width: 48rem) {
+  :root {
+    --card-pad: 1.5rem;
+  }
+}
+/* Smallest phones: 16px gutters; the heroes step down once so long headlines wrap to a sensible length at 320. */
+@media (max-width: 22.5rem) {
+  :root {
+    --page-gutter: 1rem;
+    --t-hero: 2rem;
+    --t-hero-purchase: 1.875rem;
+  }
+}
+/* Product title by context: ONE mechanism. Inside a paid product page the page title is --t-title-app (36/30); anywhere else it is
+   --t-title-pub (40/32). Put .ed-scope-app on the page root (or data-app on main); .ed-h1 and every main h1 then resolve themselves. */
+.ed-scope-app,
+main[data-app],
+main:has(.ed-scope-app) {
+  --t-h1: var(--t-title-app);
 }
 
 /* ---- Layout ---- */
@@ -147,39 +197,58 @@
 }
 
 /* ---- Type scale. Display (hero) sizes belong to marketing moments only. ----
-   An H1 is the same on every product and info page, with or without a class. */
+   A page title (h1) is the same on every page of its kind, with or without a class: --t-h1 resolves to the public title (40/32) or,
+   inside .ed-scope-app / main[data-app], the paid product title (36/30). .ed-title-app and .ed-title-pub force one explicitly. */
 main h1:not(.pp-h1):not(.bp-h1),
 main .ed-h1,
 .ed-h1 {
-  font: var(--w-semibold) var(--t-h1) / var(--lh-h1) var(--font-display);
+  font: var(--w-semibold) var(--t-h1) / var(--lh-title) var(--font-display);
   letter-spacing: var(--ls-h1);
   margin: 0;
   text-wrap: balance;
 }
+.ed-title-app {
+  --t-h1: var(--t-title-app);
+}
+.ed-title-pub {
+  --t-h1: var(--t-title-pub);
+}
 main h1.pp-h1,
-.pp-h1,
-main h1.bp-h1 {
+.pp-h1 {
   font: var(--w-semibold) var(--t-hero) / var(--lh-hero) var(--font-display);
   letter-spacing: var(--ls-hero);
+  text-wrap: balance;
 }
+main h1.bp-h1,
+.bp-h1 {
+  font: var(--w-semibold) var(--t-hero-purchase) / var(--lh-hero) var(--font-display);
+  letter-spacing: var(--ls-hero);
+  text-wrap: balance;
+}
+/* Major section heading (28/24). Inside a card or surface the same tag is a card heading (20/18), see below. */
 main h2,
 main .ed-h2,
-.ed-h2 {
+.ed-h2,
+.pp-h2 {
   font: var(--w-semibold) var(--t-h2) / var(--lh-h2) var(--font-display);
   letter-spacing: var(--ls-h2);
   margin: 0;
+  text-wrap: balance;
 }
+/* Secondary section heading (22/20). */
+main .ed-h2-sub,
+.ed-h2-sub {
+  font: var(--w-semibold) var(--t-h2-sub) / var(--lh-h2) var(--font-display);
+  letter-spacing: var(--ls-h2);
+}
+/* Card heading (20/18): h3, and an h2 that sits inside a card or surface. */
 main h3,
 main .ed-h3,
-.ed-h3 {
+.ed-h3,
+:where(.pp-card, .pa-card, .pa-panel, .ed-surface, .ed-surface-card, aside) h2 {
   font: var(--w-semibold) var(--t-h3) / var(--lh-h3) var(--font-sans);
   letter-spacing: 0;
   margin: 0;
-}
-.pp-h2 {
-  font: var(--w-semibold) var(--t-mkt-h2) / var(--lh-h2) var(--font-display);
-  letter-spacing: var(--ls-h2);
-  text-wrap: balance;
 }
 .ed-lede {
   margin: var(--sp-head) 0 0;
@@ -195,7 +264,7 @@ main .ed-h3,
 }
 /* A quiet sentence-case line above a heading. Not a pill, not uppercase. */
 .ed-overline {
-  margin: 0 0 0.25rem;
+  margin: 0 0 var(--s-1);
   font-size: var(--t-support);
   color: var(--pp-muted);
   background: none;
@@ -206,20 +275,20 @@ main .ed-h3,
 }
 .ed-head {
   display: grid;
-  gap: 0.1rem;
+  gap: var(--s-1);
 }
 
 /* ---- Surfaces: tint and spacing instead of outlines ---- */
 .ed-surface {
   background: var(--ed-surface);
   border-radius: var(--ed-r);
-  padding: 1rem 1.1rem;
+  padding: var(--card-pad);
 }
 .ed-surface-card {
   background: var(--pp-card);
   border: 1px solid var(--ed-rule);
   border-radius: var(--ed-r);
-  padding: 1rem 1.1rem;
+  padding: var(--card-pad);
 }
 .ed-group {
   border: 0;
@@ -227,13 +296,13 @@ main .ed-h3,
   margin: 0;
   min-width: 0;
   display: grid;
-  gap: 0.6rem;
+  gap: var(--sp-chip);
 }
 .ed-group > legend {
   padding: 0;
   float: left;
   width: 100%;
-  margin-bottom: 0.6rem;
+  margin-bottom: var(--sp-legend);
 }
 .ed-group > legend + * {
   clear: both;
@@ -247,10 +316,10 @@ main .ed-h3,
   justify-content: center;
   gap: 0.5rem;
   min-height: var(--c-h);
-  padding: 0.6rem 1.1rem;
-  border: 0;
-  border-radius: var(--r-pill);
-  font: var(--w-semibold) var(--t-body) / 1.2 var(--font-sans);
+  padding: 0.6rem var(--s-4);
+  border: 1px solid transparent;
+  border-radius: var(--r-ctl);
+  font: var(--w-semibold) var(--t-ui) / var(--lh-ui) var(--font-sans);
   text-decoration: none;
   cursor: pointer;
   box-shadow: none;
@@ -266,7 +335,7 @@ main .ed-h3,
   background: var(--pp-red);
   color: var(--pp-on-red);
   min-height: var(--c-h-primary);
-  padding-inline: 1.6rem;
+  padding-inline: var(--s-6);
 }
 .ed-btn-primary:hover,
 .pp-btn-primary:hover {
@@ -274,18 +343,20 @@ main .ed-h3,
 }
 .ed-btn-secondary,
 .pp-btn-secondary {
-  background: var(--ed-surface-2);
+  background: var(--ed-surface);
+  border-color: var(--ed-input-line);
   color: var(--pp-ink);
 }
 .ed-btn-secondary:hover,
 .pp-btn-secondary:hover {
-  background: var(--ed-surface-3);
+  background: var(--ed-surface-2);
 }
 .ed-btn-quiet,
 .pp-btn-ghost {
   background: transparent;
+  border-color: transparent;
   color: inherit;
-  padding-inline: 0.5rem;
+  padding-inline: var(--s-2);
   text-decoration: underline;
   text-decoration-color: var(--ed-rule);
   text-underline-offset: 0.25em;
@@ -298,9 +369,9 @@ main .ed-h3,
 .ed-btn-sm,
 .pp-btn-sm {
   min-height: var(--c-h);
-  padding-block: 0.5rem;
-  padding-inline: 0.9rem;
-  font-size: 0.9375rem;
+  padding-block: var(--s-2);
+  padding-inline: var(--s-3);
+  font-size: var(--t-ui);
 }
 .ed-btn-block {
   width: 100%;
@@ -316,13 +387,13 @@ main .ed-h3,
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  min-height: 2.75rem;
-  padding: 0.3rem 0.85rem;
+  min-height: var(--c-h);
+  padding: 0.3rem var(--s-3);
   border: 0;
-  border-radius: var(--r-pill);
+  border-radius: var(--r-ctl);
   background: var(--ed-surface);
   color: var(--pp-ink);
-  font: 500 0.9rem / 1.2 var(--font-sans);
+  font: var(--w-medium) var(--t-ui) / var(--lh-ui) var(--font-sans);
   cursor: pointer;
   box-shadow: none;
   transition: background-color 0.12s;
@@ -447,13 +518,13 @@ main .ed-h3,
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  min-height: 2.75rem;
-  padding: 0.3rem 0.85rem;
+  min-height: var(--c-h);
+  padding: 0.3rem var(--s-3);
   border: 0;
-  border-radius: var(--r-pill);
+  border-radius: var(--r-ctl);
   background: var(--ed-surface);
   color: var(--pp-ink);
-  font: 500 0.9rem / 1.2 var(--font-sans);
+  font: var(--w-medium) var(--t-ui) / var(--lh-ui) var(--font-sans);
   box-shadow: none;
 }
 .ed-scope .pa-chip:hover {
@@ -475,8 +546,8 @@ main .ed-h3,
 }
 .ed-scope .pa-field > legend,
 .ed-scope .pa-field legend {
-  font: 600 0.95rem / 1.3 var(--font-sans);
-  margin-bottom: 0.4rem;
+  font: var(--w-semibold) var(--t-ui) / var(--lh-ui) var(--font-sans);
+  margin-bottom: var(--sp-legend);
 }
 /* ---- Disclosure: a tinted heading row that looks clickable. Put .ed-disclosure on a details element; the turning chevron comes from interactions.css (down closed, up open). ---- */
 .ed-disclosure > summary {
@@ -545,12 +616,6 @@ main .ed-h3,
   }
 }
 
-/* Cards inside an .ed-scope area: hairline, no offset shadow, calmer radius. */
-.ed-scope .pa-card {
-  border: 1px solid var(--ed-rule);
-  box-shadow: none;
-  border-radius: var(--ed-r);
-}
 .ed-scope .ed-btn-quiet,
 .ed-stack > .ed-btn-quiet {
   justify-self: start;
@@ -649,17 +714,11 @@ progress.co-progress::-moz-progress-bar {
   margin: 0.2rem 0 0;
 }
 
-/* ---- Quieter free-journey surfaces: hairline cards, no dashes, readable notes ---- */
-.ed-scope .pa-card,
-.ed-scope .pa-panel {
-  border: 1px solid var(--ed-rule);
-  box-shadow: none;
-  border-radius: var(--ed-r);
-}
+/* ---- Readable notes ---- */
 .ed-note {
   margin: 0;
-  font-size: 1rem;
-  line-height: 1.45;
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
   color: var(--pp-ink);
 }
 .ed-ask {
@@ -710,19 +769,32 @@ progress.co-progress::-moz-progress-bar {
   padding: 0;
 }
 
-/* 404 */
+/* 404 and error states: same left edge as the header logo */
 .ed-notfound {
+  width: 100%;
   min-height: 60vh;
   display: grid;
-  place-content: center;
+  place-content: center start;
   justify-items: start;
-  gap: 0.75rem;
-  max-width: 28rem;
+  gap: var(--sp-head);
+  max-width: var(--page-max);
   margin-inline: auto;
-  padding: 2rem 1rem;
+  padding: var(--s-8) var(--page-gutter);
+}
+@media (min-width: 48rem) {
+  .ed-notfound {
+    padding-inline: var(--page-gutter-lg);
+  }
 }
 .ed-notfound > * {
   margin: 0;
+  max-width: 34rem;
+}
+.ed-notfound-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-chip);
+  margin-top: var(--sp-lede);
 }
 
 /* Quiet text actions line up with the text above them, not 8px inside it. */
@@ -737,7 +809,7 @@ progress.co-progress::-moz-progress-bar {
   padding: 0;
   border-radius: 0;
   rotate: none;
-  font-size: 0.95rem;
+  font-size: var(--t-ui);
   letter-spacing: 0;
   text-transform: none;
   font-weight: 600;
@@ -804,7 +876,7 @@ body {
 
 /* ---- Product H1 reaches marketing landing pages too; only the home and purchase heroes use --t-hero ---- */
 main .pp-landing h1.pp-h1 {
-  font: var(--w-semibold) var(--t-h1) / var(--lh-h1) var(--font-display);
+  font: var(--w-semibold) var(--t-title-pub) / var(--lh-title) var(--font-display);
   letter-spacing: var(--ls-h1);
 }
 /* Title to the line under it: one token, whichever supporting-line class the page uses. */
@@ -842,11 +914,14 @@ main nav[aria-label="Breadcrumb"] li {
   gap: var(--sp-chip);
 }
 main nav[aria-label="Breadcrumb"] li > span[aria-hidden] {
+  display: inline !important;
   margin: 0;
   color: var(--pp-muted);
   opacity: 1;
 }
 main nav[aria-label="Breadcrumb"] li > a {
+  display: inline-flex;
+  align-items: center;
   justify-content: flex-start;
   min-width: 0;
   padding-inline: 0;
@@ -868,6 +943,7 @@ main nav[aria-label="Breadcrumb"] li > [aria-current="page"] {
   border: 1px solid var(--ed-rule);
   border-radius: var(--ed-r);
   box-shadow: none;
+  padding: var(--card-pad);
 }
 
 /* ---- State cards, notes and callouts: hairline and tint, never dashed or heavy ---- */

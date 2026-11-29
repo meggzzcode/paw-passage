@@ -51,7 +51,7 @@ describe("access forms", () => {
       reply(200, { ok: true, reason: "restored", entitled: true, csrf: "c", save: null }),
     );
     await renderUi(<AccessForm kind="restore" />);
-    expect(screen.getByText(/No second purchase is needed/)).toBeInTheDocument();
+    expect(screen.getByText(/pick up where you left off/)).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("Purchase code"), { target: { value: CODE } });
     fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
     expect(
@@ -95,8 +95,9 @@ describe("access forms", () => {
 
   it("each refusal reads differently and names no other customer's data", () => {
     const texts = Object.values(FAILURE_TEXT);
-    expect(new Set(texts).size).toBe(texts.length);
-    expect(FAILURE_TEXT.revoked).not.toBe(FAILURE_TEXT.refunded);
+    // V14: a refunded and a withdrawn code share the one approved "no longer active" message.
+    expect(new Set(texts).size).toBe(texts.length - 1);
+    expect(FAILURE_TEXT.revoked).toBe(FAILURE_TEXT.refunded);
     for (const t of texts)
       expect(t).not.toMatch(/@|cus_|another customer|linked to (an?|another)/i);
   });

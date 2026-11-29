@@ -15,7 +15,7 @@ homes:
 crowd: none
 strangers: false
 otherDogs: false
-noise: some
+noise: quiet
 food: false
 water: none
 household:
@@ -37,26 +37,25 @@ stepFree: true
 id: adv-l4d7h3
 title: A Dog's-Eye Adventure
 clue: Everyone in the house gets down on the floor, and the guide has four legs.
-reveal: Your family sees the house the way your dog does. Everyone follows your dog on hands and knees through one room, then draws a map of what they noticed. The route ends at a low-down treasure the grownups planted for the dog.
-objective: Follow your dog slowly around one room at floor level, map what you notice and find the treasure at the end.
+reveal: Hide three of your dog's own toys low around one room, then sketch your dog's route as they hunt them down. The family sits at the edge of the room, and drawing the spots from dog height afterwards turns the route into a map.
+objective: Hide three toys at dog height, watch your dog hunt them down at their own pace and draw their route as a map.
 instructions:
-  - "Before the tour, an adult hides one safe treasure low in a room your dog knows: a favorite toy tucked behind a cushion or under a bed skirt, where your dog can reach it without squeezing."
-  - Keep the group to 2 or 3 people. Gather them with paper and pens. Each person agrees to move at floor level, speak softly and let the dog lead. Nobody grabs, hugs or follows closely behind.
-  - Let your dog wander in the room at their pace. Follow at least 6 feet behind on hands and knees, staying out of their way. Anyone who spots something interesting at the dog's level, such as a crumb of sunlight or a table leg, makes a quick sketch.
-  - When your dog lingers somewhere, everyone stays put and draws that spot. Say what they might be thinking, in a kind voice, as a story.
-  - After a few minutes, an adult quietly points toward the hiding place with a finger; let your dog decide if they want to go. When your dog reaches it, celebrate quietly, let them have the toy and a short play, and add a big X and a paw print to the map.
-  - Pool the sketches into one map on a big sheet. Draw an X at the treasure spot and write the tour title across the top. Prop it up where your dog can see it.
-twist: Everyone shares your dog's height and point of view, and the map is drawn from what the dog notices, not what the people think matters.
+  - 'Before the tour, an adult hides three of your dog''s toys low in one room: behind a cushion, under a bed skirt or beside a chair leg, where your dog can reach them without squeezing or climbing. Leave the first one half visible.'
+  - Keep the group to 2 or 3 people with paper and pens. Everyone sits along one edge of the room, at least 6 feet from your dog, and speaks softly. Nobody follows, grabs, hugs or crowds the dog.
+  - Let your dog in to hunt at their own pace. The Mapmaker draws a line from the doorway for each place the dog goes and an X at each find. The others sketch what they notice, such as a patch of sunlight or a table leg.
+  - Each find is the dog's to keep for a short play. If a toy has not been found after a few minutes, an adult sits near the hiding spot and waits, with no pointing or calling.
+  - When your dog is done, one person at a time crawls to the spots your dog lingered at to see them from dog height and adds a note.
+  - Pool the sketches into one map on a big sheet, with an X for each toy and the tour title across the top. Prop it up where your dog can see it.
+twist: The map is drawn from what the dog chooses to visit, not from what the people think matters.
 variations:
-  - "For young kids: use a camera instead of drawing and take one photo at each stop."
-  - "For a shy dog: do it in the room where they feel safest and keep the group to two people."
-  - "For a dog with limited mobility: pick a small room and let them lie down while you sketch."
-  - "For a seated grownup: draw from a low stool and let the kids crawl."
-completion: The family has followed your dog, drawn the map and your dog has found or ignored the treasure.
+  - 'For young kids: use a camera instead of drawing and take one photo at each find.'
+  - 'For a shy dog: do it in the room where they feel safest and keep the group to two people.'
+  - 'For a dog with limited mobility: pick a small room, use two toys and let them lie down while you sketch.'
+completion: The family has watched your dog hunt, drawn the map and your dog has found or passed by the toys.
 photoIdea: The finished map with your dog sniffing beside it, shot from the floor.
 memoryPrompt: What was the most surprising thing your family noticed at dog level?
 minutesMin: 20
-minutesMax: 40
+minutesMax: 35
 activeMinutes: 15
 costMin: 0
 costMax: 0
@@ -64,7 +63,7 @@ prep: light
 supplies:
   - Paper
   - Pens or crayons
-  - A favorite toy
+  - Three of your dog's toys
 requires:
   - paper-and-pens
   - toys

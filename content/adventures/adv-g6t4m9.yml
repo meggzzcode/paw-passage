@@ -2,26 +2,25 @@ schema: 2
 id: adv-g6t4m9
 title: The Family Storybook Afternoon
 clue: "By teatime there will be a book nobody has read, written about someone who was in the room all along."
-reveal: "Your family writes a tiny picture book about a real afternoon with your dog. Three calm watching moments become three pages, a fourth page holds the ending, and the finished book is read aloud once, quietly, to the hero."
-objective: "Watch your dog at three calm moments across an afternoon, turn each into a page of a folded paper book and read it aloud to your dog."
+reveal: Your family writes a tiny picture book about a real afternoon with your dog. Three chapters, the Explorer, the Player and the Sleeper, each give your dog something to do and each becomes a page. The finished book is read aloud once, quietly, to the hero.
+objective: Give your dog three small things to do across an afternoon, turn each into a page of a folded paper book and read it aloud to your dog.
 instructions:
-  - "Fold one sheet of paper into a small eight-page booklet (fold in half three times, or stack and fold four sheets). Pick a working title and a hero name, such as your dog's own name. An adult sets up a cozy spot with paper and pens at least 6 feet from where your dog likes to rest, and stays in the room while the book is being made."
-  - "Moment one: watch quietly for a few minutes at the start of the afternoon. Each person writes or draws one sentence or one picture about what the hero did, such as arriving in the room, sniffing, stretching or choosing a spot. Make it a gentle story, never an order or a lesson for the dog. Do not call, pose or follow the dog."
-  - "Go and do something else for a while, then come back for moment two. Whatever the hero is doing now becomes page two. If they are sleeping, that is a very good page: write about the dream."
-  - "Moment three comes when the hero settles for the afternoon, or leaves. Everyone adds a last page together: the ending. Add a title page and a back-cover line from an adult. Do not write the children's names or ages in the book."
-  - "Read the book aloud once, in a soft voice, from your cozy spot. Your dog may listen, nap, wander off or ignore it, and every choice is a fine one. Nobody hugs, lifts or reaches for them."
-  - "Leave the finished book on a shelf where the dog's resting place is in view. Tidy the pens away and let the hero rest."
-twist: "Nothing in the story is invented about the dog. Every page comes from something the hero really chose to do."
+  - Fold one sheet of paper into a small eight-page booklet. Choose a working title and a hero name, such as your dog's own. An adult sets up a cozy spot with paper and pens at least 6 feet from where your dog likes to rest, and stays in the room throughout.
+  - 'Chapter one, the Explorer: while your dog is in another room, an adult puts a clean towel and an empty cardboard box (no tape or staples) on the floor. Let your dog in and watch quietly for a few minutes. Each person adds a quick drawing to a page, no words needed. Do not call, pose or follow the dog.'
+  - 'Chapter two, the Player: later, an adult puts two of the hero''s toys down a few feet apart and sits back. Whichever toy the hero goes to is the star of the story. The adult plays one short game with that toy, such as rolling it along the floor, and stops when the hero does. Draw the star on page two. Children watch from the cozy spot.'
+  - 'Chapter three, the Sleeper: when the hero settles for the afternoon, or leaves, that is page three. Everyone draws the ending together on the last page. An adult adds the title and one back-cover line. Leave the children''s names and ages out.'
+  - Read the book aloud once, in a soft voice, from your cozy spot. Your dog may listen, nap, wander off or ignore it, and any choice is fine. Nobody hugs, lifts or reaches for them.
+  - Leave the finished book on a shelf where you can see the dog's resting place, put the pens away, remove the box and let the hero rest.
+twist: Nothing in the story is invented about the dog. Every page comes from something the hero really chose to do.
 variations:
-  - "For young children: draw one picture each instead of writing, and let an adult write the words underneath."
-  - "For a puppy: watch for one short moment at a time, and write the pages while the puppy naps."
-  - "For a senior or limited-mobility dog: let them stay on their own bed all afternoon. Their story is about a long nap."
-  - "For a quiet household of two: take turns, one watching while the other writes."
-completion: "The family has written three real moments and an ending into a booklet and read it aloud once to your dog."
+  - 'For young children: let them draw big pictures only, and an adult adds any words.'
+  - 'For a puppy: run one short chapter at a time, and draw the pages while the puppy naps.'
+  - 'For a senior or limited-mobility dog: make the Player chapter a slow toy roll across a rug, or skip it and let a long nap be the story.'
+completion: The family has written three real chapters and an ending into a booklet and read it aloud once to your dog.
 photoIdea: "The finished booklet open beside the dog's resting place, no faces needed."
 memoryPrompt: "Which page was the favorite in your dog's story?"
-minutesMin: 30
-minutesMax: 60
+minutesMin: 25
+minutesMax: 40
 activeMinutes: 20
 costMin: 0
 costMax: 0
@@ -29,8 +28,14 @@ prep: light
 supplies:
   - Paper
   - Pens or crayons
+  - A clean towel
+  - An empty cardboard box
+  - Two of your dog's toys
 requires:
   - paper-and-pens
+  - towels
+  - cardboard-boxes
+  - toys
 substitutes:
   - No spare paper? Staple or fold the back of used printer sheets.
 transport: none
@@ -67,7 +72,7 @@ water: none
 safety:
   - An adult stays in the room throughout. Children and the dog are never alone together; everyone stays 6 feet back.
   - Nobody hugs, kisses, lifts, corners or leans over the dog. The dog may leave or retreat to rest at any time.
-  - If your dog stiffens, lip licks, yawns, turns away or hides, stop the story and give them space.
+  - If your dog stiffens, lip licks, turns away or hides, stop the story. Take the box away if it gets chewed.
 household:
   - family
 activityTypes:

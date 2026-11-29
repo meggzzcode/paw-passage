@@ -14,8 +14,8 @@ export type CollectionsTab = "curated" | "mine" | "favorites";
 const TABS: { tab: CollectionsTab; label: string; hint: string; paid?: boolean }[] = [
   {
     tab: "curated",
-    label: "Explore",
-    hint: "Browse by the kind of day you are having.",
+    label: "Explore collections",
+    hint: "",
   },
   { tab: "favorites", label: "Saved adventures", hint: "Adventures you saved for later." },
   {
@@ -59,6 +59,7 @@ function CollectionsPage() {
         {!inWorld && (
           <>
             <h1 className="ed-h1">Collections</h1>
+            <p className="ed-lede co-lede">Find inspiration for every kind of day.</p>
             <nav aria-label="Collections sections" className="co-tabs">
               {TABS.filter((t) => !t.paid || unlocked || tab === t.tab).map((t) => (
                 <AppLink
@@ -72,7 +73,9 @@ function CollectionsPage() {
                 </AppLink>
               ))}
             </nav>
-            <p className="ed-meta co-tab-hint">{TABS.find((t) => t.tab === tab)?.hint}</p>
+            {TABS.find((t) => t.tab === tab)?.hint && (
+              <p className="ed-meta co-tab-hint">{TABS.find((t) => t.tab === tab)?.hint}</p>
+            )}
           </>
         )}
         {tab === "mine" ? (

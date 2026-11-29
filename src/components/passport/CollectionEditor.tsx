@@ -585,7 +585,7 @@ export function CollectionEditor({ id }: { id: string }) {
   const p = collectionProgress(save, c, memberIdsOf(c, lib, save));
   const unavailable = c.kind === "handpicked" ? c.ids.length - p.total : 0;
   return (
-    <div className="lst-screen">
+    <div className="lst-screen ed-scope-app">
       <BackToLists />
       <Notice>{notice}</Notice>
       {c.kind === "smart" && <p className="ed-overline">Fills itself</p>}

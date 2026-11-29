@@ -129,7 +129,7 @@ describe("single-choice screens move on by themselves", () => {
     pickChip("A mix of ages");
     expect(screen.getByText("Question 2 of 4")).toBeInTheDocument();
     finishRest();
-    await screen.findByRole("heading", { level: 1, name: /adventure/i });
+    await screen.findByRole("heading", { level: 1, name: /adventure|fits/i });
     expect(getSave().profile.data.lifeStages).toEqual(["puppy", "adult", "senior"]);
   });
   const finishRest = () => {
@@ -197,7 +197,7 @@ describe("the optional refinements sit behind one control and add no screens", (
     fireEvent.change(screen.getByLabelText("Your dog's name, or names"), {
       target: { value: "Luna and Milo" },
     });
-    pickChip("Short (about 15 min)");
+    pickChip("Up to 15 minutes");
     pickChip("Free");
     pickChip("No car");
     pickChip("Step-free routes only");
@@ -379,7 +379,7 @@ describe("activity-specific safety question", () => {
     finish();
     await screen.findByRole("article", { name: "Recommended adventure" });
     // The fixture cards are quiet, so no question is shown and the reveal is offered at once.
-    expect(screen.getByRole("button", { name: "Scratch or tap to reveal." })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Reveal your adventure" })).toBeInTheDocument();
   });
 });
 
@@ -459,13 +459,13 @@ describe("keepsake creation is paid", () => {
     finish();
     await screen.findByRole("article", { name: "Recommended adventure" });
     expect(screen.queryByLabelText("About personalized keepsakes")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Scratch or tap to reveal." }));
+    fireEvent.click(screen.getByRole("button", { name: "Reveal your adventure" }));
     await screen.findByText("How it goes");
     fireEvent.click(screen.getByRole("button", { name: "Complete adventure" }));
     await screen.findByRole("heading", { name: "Another little memory made." });
     // one static example and one plain line, with no separate keepsake explainer to open
     expect(screen.queryByLabelText("About personalized keepsakes")).toBeNull();
-    expect(screen.getByText(/included in the full Passport/i)).toBeInTheDocument();
+    expect(screen.getByText(/personalized keepsakes/i)).toBeInTheDocument();
     expect(container.querySelector('input[type="file"]')).toBeNull();
   });
 

@@ -44,7 +44,7 @@ function MoreMenu() {
         aria-controls="more-nav"
         onClick={() => setOpen((v) => !v)}
       >
-        More{" "}
+        More
         {open ? (
           <ChevronUp size={16} aria-hidden="true" />
         ) : (
@@ -99,7 +99,7 @@ function AccountMenu() {
         aria-controls="account-nav"
         onClick={() => setOpen((v) => !v)}
       >
-        Account{" "}
+        Account
         {open ? (
           <ChevronUp size={16} aria-hidden="true" />
         ) : (
@@ -135,7 +135,7 @@ export function SiteHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   useEffect(() => setOpen(false), [pathname]);
   const { mode, introStarted, retry } = useNavMode();
-  // The free journey never changes the main nav: the way back to the first adventure is a quiet link beside Sign in.
+  // The free journey never changes the main nav: the way back to the first adventure is one more item on the shared nav row (same gap).
   const links = primaryLinks(mode, introStarted).filter((n) => n !== firstAdventureLink);
   return (
     <header className="pp-header no-print" data-nav={mode}>
@@ -167,15 +167,19 @@ export function SiteHeader() {
             ))
           )}
           {mode === "paid" && <MoreMenu />}
+          {mode === "free" && introStarted && (
+            <AppLink
+              to={firstAdventureLink.to}
+              className="pp-navlink pp-nav-first"
+              activeProps={{ className: "pp-navlink pp-nav-first active" }}
+            >
+              {firstAdventureLink.label}
+            </AppLink>
+          )}
         </nav>
         <div className="pp-header-actions">
           {mode === "free" && (
             <>
-              {introStarted && (
-                <AppLink to={firstAdventureLink.to} className="pp-first-link">
-                  {firstAdventureLink.label}
-                </AppLink>
-              )}
               <AppLink to={signInLink.to} className="pp-restore-link">
                 {signInLink.label}
               </AppLink>

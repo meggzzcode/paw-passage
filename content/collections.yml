@@ -2,21 +2,21 @@ collections:
   - slug: "five-minute-wonders"
     title: "Quick Wonders"
     tagline: "Small adventures for busy days."
-    description: "Short, low-prep adventures that fit between emails and errands and still leave a memory behind."
+    description: "Short adventures of up to 40 minutes for days when time is tight but you still want to do something together."
     order: 1
     accent: "poppy"
     premiumOnly: false
   - slug: "rainy-day-club"
     title: "Rainy Day Club"
     tagline: "Bad weather, good company."
-    description: "Cozy indoor adventures for wet, cold or windy days when staying in is the plan."
+    description: "Cozy adventures for wet, cold or windy days, from games and puzzles to quiet projects, mostly without leaving home."
     order: 2
     accent: "sky"
     premiumOnly: false
   - slug: "creative-companions"
     title: "Creative Companions"
     tagline: "Make something together."
-    description: "Adventures that turn an ordinary afternoon into photographs, pages and keepsakes you made with your dog."
+    description: "Make something together: photographs, pages and keepsakes from an ordinary afternoon."
     order: 3
     accent: "plum"
     premiumOnly: false
@@ -30,14 +30,14 @@ collections:
   - slug: "the-curious-explorer"
     title: "The Curious Explorer"
     tagline: "Fresh eyes on familiar streets."
-    description: "Walks that let your dog's nose and curiosity decide what is worth stopping for."
+    description: "Sniff-led walks and nose games that let your dog's curiosity choose what is worth stopping for."
     order: 5
     accent: "sage"
     premiumOnly: false
   - slug: "taste-and-treat"
     title: "Taste & Treat"
     tagline: "Food-led fun, vet-first."
-    description: "Adventures around food and snacks, built to use only what your dog already eats well. Ask your vet about diet before trying anything new."
+    description: "Food-led fun that uses only what your dog already eats well. Ask your vet about diet before trying anything new."
     order: 6
     accent: "ochre"
     premiumOnly: false
@@ -51,7 +51,7 @@ collections:
   - slug: "home-sweet-home"
     title: "Home Sweet Home"
     tagline: "The best adventures start at the front door."
-    description: "Adventures you can have without leaving the house, using what you already own and the rooms your dog knows best."
+    description: "Find new ways to enjoy the place you call home."
     order: 8
     accent: "ochre"
     premiumOnly: false
@@ -65,42 +65,42 @@ collections:
   - slug: "the-great-outdoors"
     title: "The Great Outdoors"
     tagline: "Fresh air at your dog's pace."
-    description: "Adventures in yards, parks and green corners, planned around comfort, shade and a slow pace."
+    description: "Time outside with your dog, from park strolls to longer outings, planned around comfort, shade and your dog's pace."
     order: 10
     accent: "sage"
     premiumOnly: false
   - slug: "beach-days-and-waterside"
     title: "Beach Days & Waterside Escapes"
     tagline: "Shores, lakes and riverbanks."
-    description: "Waterside adventures need extra care with conditions and supervision. The premium library fills this collection; there are no free adventures here yet."
+    description: "Adventures by the shore, a lake or a riverbank, with extra care over conditions, water safety and supervision."
     order: 11
     accent: "sky"
     premiumOnly: true
   - slug: "road-trip-adventures"
     title: "Road Trip Adventures"
     tagline: "Stops, stamps and memories along the way."
-    description: "Adventures for the road and for days away from home. The premium library fills this collection; there are no free adventures here yet."
+    description: "Adventures for the road and for days away from home: planned stops, new places and mementos along the way."
     order: 12
     accent: "ochre"
     premiumOnly: true
   - slug: "camping-companions"
     title: "Camping Companions"
     tagline: "Nights away, under canvas or stars."
-    description: "Camping-inspired adventures with a careful eye on weather, gear and rest. This collection starts with an indoor campsite; the premium library adds more."
+    description: "Camping-inspired adventures with a careful eye on weather, gear and rest, from an indoor campsite to nights away."
     order: 13
     accent: "sage"
     premiumOnly: false
   - slug: "puppys-first-chapter"
     title: "Puppy's First Chapter"
     tagline: "Gentle firsts, at a puppy's own speed."
-    description: "Early adventures planned around your vet's guidance and your puppy's own development. The premium library fills this collection; there are no free adventures here yet."
+    description: "Early adventures planned around your vet's guidance and your puppy's own development."
     order: 14
     accent: "poppy"
     premiumOnly: true
   - slug: "rescue-and-new-beginnings"
     title: "Rescue & New Beginnings"
     tagline: "No pressure, no timetable."
-    description: "Adventures for dogs settling into a new home, with no forced meetings and no milestones to hit. The premium library fills this collection; there are no free adventures here yet."
+    description: "Adventures for dogs settling into a new home, with no forced meetings and no milestones to hit."
     order: 15
     accent: "plum"
     premiumOnly: true
@@ -121,14 +121,14 @@ collections:
   - slug: "holidays-and-celebrations"
     title: "Holidays & Celebrations"
     tagline: "Marking the days that matter."
-    description: "Calm ways to celebrate with your dog that keep the dog's comfort first. The premium library fills this collection; there are no free adventures here yet."
+    description: "Make birthdays, holidays and special occasions even more memorable with your dog."
     order: 18
     accent: "poppy"
     premiumOnly: true
   - slug: "little-splurges"
     title: "Little Splurges"
-    tagline: "Optional treats, never required."
-    description: "Adventures with an optional small spend, always finishable without buying anything. The premium library fills this collection; there are no free adventures here yet."
+    tagline: "A little something special."
+    description: "Occasional treats for you and your dog, each with its likely cost shown so you can decide before you go."
     order: 19
     accent: "ochre"
     premiumOnly: true
@@ -142,35 +142,35 @@ collections:
   - slug: "after-hours"
     title: "After Hours"
     tagline: "Evenings with your dog."
-    description: "Calm, easy adventures for after work, when the light is soft and you have a little time and a lot of affection to spare. The premium library fills this collection."
+    description: "Easy, unhurried adventures for the end of the day, when you have a little time and a lot of affection to spare."
     order: 21
     accent: "ink"
     premiumOnly: true
   - slug: "apartment-adventures"
     title: "Apartment Adventures"
     tagline: "Big fun, small space."
-    description: "Adventures that need no yard and no car: a hallway, a window, a few steps from your door. The premium library fills this collection."
+    description: "Adventures that need no yard and no car: a hallway, a window, a few steps from your door."
     order: 22
     accent: "sky"
     premiumOnly: true
   - slug: "adventures-without-spending"
     title: "Adventures Without Spending"
     tagline: "Nothing to buy."
-    description: "Every adventure here can be done with what you already have, so the only thing you spend is time together. The premium library fills this collection."
+    description: "Adventures planned around spending nothing extra, using things you already have at home."
     order: 23
     accent: "sage"
     premiumOnly: true
   - slug: "the-gentle-soul"
     title: "The Gentle Soul"
     tagline: "For the sensitive, the shy and the slow."
-    description: "Quiet, low-pressure adventures at your dog's own pace, with plenty of room to say no thanks. The premium library fills this collection."
+    description: "Quiet, low-pressure adventures at your dog's own pace, with plenty of room to say no thanks."
     order: 24
     accent: "plum"
     premiumOnly: true
   - slug: "birthday-and-gotcha-day"
     title: "Birthday and Gotcha Day"
     tagline: "Celebrate the day they arrived."
-    description: "Small celebrations for birthdays and adoption anniversaries, made from your dog's favorite things. The premium library fills this collection."
+    description: "Small celebrations for birthdays and adoption anniversaries, made from your dog's favorite things."
     order: 25
     accent: "poppy"
     premiumOnly: true

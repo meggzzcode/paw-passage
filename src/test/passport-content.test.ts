@@ -217,6 +217,12 @@ describe("collections, stamps, achievements", () => {
     expect(new Set(collections.map((c) => c.slug)).size).toBe(collections.length);
     expect(new Set(collections.map((c) => c.order)).size).toBe(collections.length);
   });
+  it("gives every collection its own description, with no sales or empty-state wording", () => {
+    const d = collections.map((c) => c.description);
+    expect(new Set(d).size).toBe(d.length);
+    for (const c of collections)
+      expect(c.description, c.slug).not.toMatch(/premium library|no free adventures/i);
+  });
   it("fills every non-premium collection with at least 1 free adventure and leaves premium-only ones empty", () => {
     // Doggy Date Club and Seasons Together are held only by the rewritten drafts (Picnic, Sunrise) until re-scored.
     const TEMPORARILY_EMPTY = ["doggy-date-club", "seasons-together"];
@@ -228,7 +234,7 @@ describe("collections, stamps, achievements", () => {
         c.slug,
       ).toBeGreaterThanOrEqual(1);
     for (const c of collections.filter((x) => x.premiumOnly)) {
-      expect(c.description).toMatch(/premium library/i);
+      expect(c.description, c.slug).not.toMatch(/premium library|no free adventures/i);
       expect(adventures.filter((a) => a.collections.includes(c.slug)).length, c.slug).toBe(0);
     }
   });

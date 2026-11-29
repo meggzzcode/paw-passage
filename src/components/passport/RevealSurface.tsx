@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { RevealFoil } from "@/components/passport/RevealFoil";
 
-export const REVEAL_LABEL = "Scratch or tap to reveal.";
+export const REVEAL_LABEL = "Reveal your adventure";
 const KEY = "pp.revealed.v1";
 const SCRATCH_PX = 90;
 

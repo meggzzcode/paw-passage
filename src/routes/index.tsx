@@ -1,14 +1,13 @@
-import { collections } from "@/passport/content";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AppLink } from "@/components/shell/AppLink";
 import { Container } from "@/components/shell/Container";
 import { pageHead } from "@/lib/seo";
 import { site } from "@/config/site";
-import { BRAND, LIBRARY_CLAIM_MIN } from "@/config/brand";
+import { BRAND } from "@/config/brand";
 import { PhotoFilterExamples } from "@/components/site/PhotoFilterExamples";
 import { HOME_EXAMPLES } from "@/components/site/keepsake-examples";
 import { FaqList } from "@/components/site/FaqList";
-import { FAQS } from "@/components/site/faq-content";
+import { HOME_FAQ } from "@/components/site/faq-content";
 import { HeroCollage } from "@/components/site/HeroCollage";
 import {
   AccessCheckFailed,
@@ -21,13 +20,13 @@ import { EarlyTesters } from "@/components/site/EarlyTesters";
 import { useNavMode } from "@/components/shell/useNavMode";
 import {
   homePromo,
-  libraryLine,
-  ONE_TIME_LINE,
-  KEEP_LINE,
+  HOME_EXPLAIN,
+  HOME_KEEPSAKE_SUB,
+  HOME_WORLDS_SUB,
+  HOME_WORLD_BLURBS,
   price,
-  REFUND_GUARANTEE,
 } from "@/config/commercial";
-import { unlockLine, usePremiumSummary } from "@/lib/premium-summary";
+import { OFFER_POINTS } from "@/components/passport/purchase-copy";
 import { track } from "@/passport/events";
 import { WORLDS } from "@/passport/worlds";
 import "@/design/home-v9.css";
@@ -62,30 +61,21 @@ function Home() {
   );
 }
 
-const HOME_FAQ_IDS = [
-  "what-you-buy",
-  "subscription",
-  "try-first",
-  "digital-not-book",
-  "puppies",
-  "photos-not-uploaded",
-];
-
 /** Discover, Experience, Collect: each with a whole, uncropped screen from the free adventure (sample dog, nothing premium). */
 const STEPS = [
   {
     h: "Discover",
-    p: "Tell us about your dog and what feels right today. We suggest something that fits.",
+    p: "Tell us about your dog and the kind of day you're having. Find an adventure that feels right for you both.",
     shot: {
       src: "/demo/home-1-discover.webp",
       width: 560,
       height: 585,
-      alt: "The free first adventure card before it is revealed: a cozy photo of a dog, its title, a one-line teaser and the time, cost and setting.",
+      alt: "The free adventure before it is revealed: a cozy photo, a one-line teaser, and its time, cost and setting.",
     },
   },
   {
     h: "Experience",
-    p: "Reveal your adventure, then go and do it together. Clear steps, and you can stop any time.",
+    p: "Reveal your adventure and enjoy something different together, at your dog's pace.",
     shot: {
       src: "/demo/home-2-experience.webp",
       width: 560,
@@ -95,22 +85,17 @@ const STEPS = [
   },
   {
     h: "Collect",
-    p: "Finish and a stamp lands in your Passport. Your progress is waiting whenever you come back.",
+    p: "Collect stamps, record your adventures and make memories along the way.",
     shot: {
       src: "/demo/home-3-stamp.webp",
       width: 560,
-      height: 393,
-      alt: "A red paw-print stamp with the line: Your first stamp is in your passport.",
+      height: 585,
+      alt: "The finished free adventure: a paw-print stamp and the line Another little memory made.",
     },
   },
 ] as const;
 
 function SalesHome() {
-  const summary = usePremiumSummary();
-  // Public counts: the verified summary count when it is at least the approved claim, else the claim itself (never a smaller number).
-  const variety = summary
-    ? unlockLine(summary)
-    : libraryLine(LIBRARY_CLAIM_MIN, collections.length);
   const buy = (where: string) => () => track("purchase_cta_clicked", { where });
   return (
     <>
@@ -128,7 +113,7 @@ function SalesHome() {
                   {homePromo.primaryCta}
                 </AppLink>
                 <AppLink to="/unlock" className="ed-btn ed-btn-quiet" onClick={buy("home-hero")}>
-                  Get the full Adventure Passport — {price}
+                  {homePromo.secondaryCta}
                 </AppLink>
               </div>
               <p className="ed-meta">{homePromo.ctaNote}</p>
@@ -143,13 +128,9 @@ function SalesHome() {
       <section className="pp-section hm-section" aria-labelledby="steps-h">
         <Container>
           <h2 id="steps-h" className="hm-h2">
-            How it works
+            Three simple steps to your next adventure
           </h2>
-          <p className="hm-sub">
-            Paws &amp; Passage is a digital adventure journal for you and your dog: things to do
-            together, and keepsakes to remember them by. It opens in your browser, so there is
-            nothing to install.
-          </p>
+          <p className="hm-sub">{HOME_EXPLAIN}</p>
           <ol className="hm-steps" aria-label="How it works">
             {STEPS.map((s, i) => (
               <li key={s.h}>
@@ -180,10 +161,7 @@ function SalesHome() {
           <h2 id="variety-h" className="hm-h2">
             Something for every kind of day
           </h2>
-          <p className="hm-sub">
-            Rainy afternoons, ordinary walks, quick activities, days when you would rather not spend
-            anything, and quiet moments with an older dog. {variety}
-          </p>
+          <p className="hm-sub">{HOME_WORLDS_SUB}</p>
           <ul className="hm-tiles" aria-label="Collections">
             {WORLDS.map((w) => (
               <li key={w.id}>
@@ -201,7 +179,7 @@ function SalesHome() {
                     style={{ objectPosition: w.imagePosition }}
                   />
                   <span className="hm-tile-title">{w.title}</span>
-                  <span className="hm-tile-blurb">{w.blurb}</span>
+                  <span className="hm-tile-blurb">{HOME_WORLD_BLURBS[w.id] ?? w.blurb}</span>
                 </Link>
               </li>
             ))}
@@ -219,15 +197,17 @@ function SalesHome() {
           <h2 id="keepsake-h" className="hm-h2">
             {BRAND.keepsakeHeadline}
           </h2>
-          <p className="hm-sub">
-            Every adventure earns a stamp for your Passport. The full Passport adds keepsakes made
-            from your own dog's photo: a postcard, magazine cover or trading card. Your photo stays
-            on your device.
-          </p>
+          <p className="hm-sub">{HOME_KEEPSAKE_SUB}</p>
+          <p className="ed-meta">Your photos stay on your device.</p>
+          <ul className="hm-value" aria-label="What the full Passport includes">
+            {OFFER_POINTS.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
           <div className="hm-keepsakes">
             <PhotoFilterExamples
               images={HOME_EXAMPLES}
-              caption="Sample keepsakes made with the same tool you would use. Examples, not customer stories."
+              caption="Real before and after, made with the same tool you would use. Examples, not customer stories."
             />
           </div>
         </Container>
@@ -238,22 +218,20 @@ function SalesHome() {
       <section className="pp-section hm-section" aria-labelledby="invite-h">
         <Container>
           <h2 id="invite-h" className="hm-h2">
-            Start with a free adventure
+            Your next adventure starts here.
           </h2>
           <p className="hm-sub">
-            One complete adventure picked for your dog, with a stamp. No account or card needed.
+            Try one complete adventure personalized for you and your dog. No account, no payment,
+            just something fun to do together.
           </p>
           <div className="hm-actions">
             <AppLink to="/discover" className="ed-btn ed-btn-primary">
               {homePromo.primaryCta}
             </AppLink>
             <AppLink to="/unlock" className="ed-btn ed-btn-quiet" onClick={buy("home-invite")}>
-              Get the full Adventure Passport — {price}
+              {homePromo.secondaryCta}
             </AppLink>
           </div>
-          <p className="ed-meta hm-reassure">
-            {ONE_TIME_LINE} {KEEP_LINE} {REFUND_GUARANTEE}.
-          </p>
         </Container>
       </section>
 
@@ -263,7 +241,7 @@ function SalesHome() {
             Quick answers
           </h2>
           <div className="ed-measure hm-faq">
-            <FaqList items={FAQS.filter((f) => HOME_FAQ_IDS.includes(f.id))} />
+            <FaqList items={HOME_FAQ} />
           </div>
           <p className="hm-links">
             <AppLink to="/faq" className="ed-btn ed-btn-quiet">

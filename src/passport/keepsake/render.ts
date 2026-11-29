@@ -255,8 +255,8 @@ export function postmark(
     font: (s) => `700 ${s}px ${SERIF}`,
   });
   ctx.fillText(lines[0] ?? "", cx, cy + r * 0.1);
-  ctx.font = `700 ${Math.round(r * 0.17)}px ${SERIF}`;
-  ctx.fillText("PAW & PASSAGE", cx, cy - r * 0.35 + 4);
+  ctx.font = `700 ${Math.round(r * 0.2)}px ${SERIF}`;
+  ctx.fillText("PAW & PASSAGE", cx, cy - r * 0.35 + 4, r * 1.5);
   // wavy cancellation bars leaving the ring
   ctx.lineWidth = 3;
   for (let k = 0; k < 4; k++) {

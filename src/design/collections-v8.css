@@ -6,7 +6,7 @@
 }
 .co-tabs {
   gap: 0.5rem;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
 }
 .co-tab {
   flex: 0 1 auto;
@@ -21,10 +21,15 @@
 .co-tab:hover {
   background: var(--ed-surface-2);
 }
-.co-tab[aria-current="page"] {
+.co-tabs .co-tab[aria-current="page"] {
   background: var(--ed-tint);
   color: var(--pp-ink);
   font-weight: 600;
+  /* Not colour alone: a solid ink outline and underline mark where you are. */
+  border: 1px solid var(--pp-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
 }
 .co-landing,
 .co-detail {
@@ -447,10 +452,6 @@ a.pa-linkbtn {
   display: inline-block;
   padding-block: 0.7rem;
   margin-block: -0.7rem;
-}
-.pp-footer a {
-  min-width: 2.75rem;
-  justify-content: center;
 }
 #access-status:focus {
   outline: none;

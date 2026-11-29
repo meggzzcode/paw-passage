@@ -129,7 +129,7 @@ describe("trust block", () => {
     const t = document.body.textContent ?? "";
     for (const w of [
       "saved on your device",
-      "Download my data",
+      "Back up my Passport",
       "Photos never leave",
       "sync",
       "purchase code",

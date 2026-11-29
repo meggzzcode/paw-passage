@@ -4,77 +4,93 @@ import { hasApprovedAffiliates } from "@/lib/launch";
 import { AnalyticsChoicesButton } from "../site/ConsentNotice";
 import { AppLink } from "./AppLink";
 import { LogoMark } from "./Logo";
-import { exploreMore, freeNav, paidNav, restoreLink, unlockCta, type NavItem } from "./nav-items";
+import { unlockCta, restoreLink, type NavItem } from "./nav-items";
 import { linkProps, useNavMode } from "./useNavMode";
 
-const about = [
-  ["/our-story", "Our Story"],
-  ["/how-we-write-adventures", "How we write"],
-  ["/contact", "Contact"],
-  ["/privacy", "Privacy"],
-  ["/terms", "Terms"],
-  ["/disclaimer", "Disclaimer"],
-  ["/affiliate-disclosure", "Affiliate disclosure"],
-] as const;
+type Group = { heading: string; links: readonly NavItem[] };
 
-/** Places to go, in the same order for everyone; the first group follows the access state (Our Story lives under About). */
-const more: readonly NavItem[] = [
-  exploreMore[0]!,
-  { to: "/journal", label: "Journal" },
-  ...exploreMore.slice(1),
-];
+const help: Group = {
+  heading: "Help",
+  links: [
+    { to: "/faq", label: "FAQ" },
+    { to: "/contact", label: "Contact" },
+    { to: "/how-we-write-adventures", label: "How we write" },
+  ],
+};
+
+const legal: Group = {
+  heading: "Legal",
+  links: [
+    { to: "/privacy", label: "Privacy" },
+    { to: "/terms", label: "Terms" },
+    { to: "/refund-policy", label: "Refund policy" },
+    { to: "/disclaimer", label: "Disclaimer" },
+    { to: "/affiliate-disclosure", label: "Affiliate disclosure" },
+  ],
+};
+
+/** Four short link groups, the same for everyone except the first two, which follow the access state. */
+function groups(mode: string): Group[] {
+  const paid = mode === "paid";
+  return [
+    {
+      heading: "Explore",
+      links: [
+        paid
+          ? { to: "/discover", label: "Discover" }
+          : { to: "/previews", label: "Explore adventures" },
+        { to: "/collections", label: "Collections" },
+        { to: "/journal", label: "Journal" },
+        { to: "/guides", label: "Guides" },
+        { to: "/gear", label: "Gear" },
+        { to: "/printables", label: "Printables" },
+        { to: "/our-story", label: "Our Story" },
+      ],
+    },
+    {
+      heading: "Your Passport",
+      links: paid
+        ? [
+            { to: "/passport", label: "My Passport" },
+            { to: restoreLink.to, label: "Sign in on another device" },
+          ]
+        : [
+            { to: unlockCta.to, label: unlockCta.label },
+            { to: restoreLink.to, label: restoreLink.label },
+          ],
+    },
+    help,
+    legal,
+  ];
+}
 
 export function SiteFooter() {
   const { mode } = useNavMode();
-  const lead = (mode === "paid" ? paidNav : freeNav).filter(
-    (n) => n.to !== "/our-story" && !more.some((m) => m.to === n.to),
-  );
   return (
     <footer className="pp-footer no-print">
       <div className="pp-container sf-grid">
-        <div>
+        <div className="sf-brand-cell">
           <p className="sf-brand">
             <LogoMark size={30} /> {site.name}
           </p>
         </div>
-        <nav aria-label="Explore">
-          <p className="sf-h">Explore</p>
-          <ul>
-            {lead.map((n) => (
-              <li key={n.label}>
-                <AppLink {...linkProps(n)}>{n.label}</AppLink>
-              </li>
-            ))}
-            {more.map((n) => (
-              <li key={n.to}>
-                <AppLink to={n.to}>{n.label}</AppLink>
-              </li>
-            ))}
-            {mode === "free" && (
-              <>
-                <li>
-                  <AppLink to={unlockCta.to}>{unlockCta.label}</AppLink>
+        {groups(mode).map((g) => (
+          <nav key={g.heading} aria-label={g.heading}>
+            <p className="sf-h">{g.heading}</p>
+            <ul>
+              {g.links.map((n) => (
+                <li key={n.label}>
+                  <AppLink {...linkProps(n)}>{n.label}</AppLink>
                 </li>
+              ))}
+              {g.heading === "Legal" && (
                 <li>
-                  <AppLink to={restoreLink.to}>{restoreLink.label}</AppLink>
+                  <AnalyticsChoicesButton />
                 </li>
-              </>
-            )}
-          </ul>
-        </nav>
-        <nav aria-label="About and legal">
-          <p className="sf-h">About</p>
-          <ul>
-            {about.map(([to, label]) => (
-              <li key={to}>
-                <AppLink to={to}>{label}</AppLink>
-              </li>
-            ))}
-            <li>
-              <AnalyticsChoicesButton />
-            </li>
-          </ul>
-        </nav>
+              )}
+            </ul>
+          </nav>
+        ))}
       </div>
       <div className="pp-footer-fine">
         <div className="pp-container sf-fine">

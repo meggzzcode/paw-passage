@@ -42,7 +42,7 @@ export function WelcomePage() {
       data-testid="welcome-signin"
       onSubmitCapture={() => setSubmitted(true)}
     >
-      <AccessForm kind="activate" embedded />
+      <AccessForm kind="activate" embedded submitLabel="Open your Passport" />
     </div>
   );
 
@@ -77,22 +77,15 @@ export function WelcomePage() {
   if (ent.status !== "entitled") {
     return (
       <div className="pa-page ed-page-col ed-scope pv12-restore">
-        <h1 className="ed-h1">Welcome to the Adventure Passport</h1>
-        <p className="ed-lede">
-          Thank you. Your purchase code opens the full Passport on this device.
-        </p>
-        <p className="ed-meta ed-read" data-testid="welcome-code-note">
-          {PURCHASE_CODE_NOTE}
-        </p>
+        <h1 className="ed-h1">Your next adventure awaits!</h1>
+        <p className="ed-lede">Welcome to the Adventure Passport. Let's get you started.</p>
+        <p className="ed-read">Enter your purchase code from your Gumroad purchase details.</p>
         {signIn}
         <div data-testid="welcome-steps">
-          <LostCodeHelp />
+          <LostCodeHelp label="Can't find your code?" />
         </div>
-        <p className="ed-meta">
-          Questions? <AppLink to="/contact">Contact support</AppLink>.
-        </p>
-        <p className="ed-meta" data-testid="welcome-returning">
-          Already signed in before? <AppLink to="/restore-access">Sign in</AppLink>
+        <p className="ed-meta" data-testid="welcome-code-note">
+          {PURCHASE_CODE_NOTE}
         </p>
       </div>
     );

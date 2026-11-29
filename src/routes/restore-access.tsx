@@ -31,25 +31,22 @@ function RestoreAccess() {
       <div className="pa-page ed-page-col ed-scope pv12-restore">
         <h1 className="ed-h1">{done ? "You're signed in" : "Sign in to your Passport"}</h1>
         {!done && (
-          <p className="ed-lede">Enter your purchase code. No second purchase is needed.</p>
+          <p className="ed-lede">Enter your purchase code to pick up where you left off.</p>
         )}
         <AccessForm kind="restore" embedded onState={setState} />
         {error && (
           <p className="ed-meta ed-read" data-testid="restore-scope">
             Signing in restores your access and any progress you had synced. Anything saved only on
-            another device doesn't transfer, so use Download my data there first.
+            another device doesn't transfer, so use Back up my Passport there first.
           </p>
         )}
         {!done && (
           <>
             {!error && <LostCodeHelp />}
-            <p className="ed-meta">
-              Still stuck? <AppLink to="/contact">Contact support</AppLink> with the email you
-              bought with (never your code).
-            </p>
             {!ent.signedIn && (
               <p className="ed-meta" data-testid="restore-new-buyer">
-                Just bought it? <AppLink to="/welcome">Start here</AppLink>.
+                New to the Adventure Passport?{" "}
+                <AppLink to="/unlock">Explore what's included</AppLink>.
               </p>
             )}
           </>

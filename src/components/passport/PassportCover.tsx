@@ -34,7 +34,7 @@ export function PassportCover({
 }) {
   const shown = earnedStamps;
   return (
-    <header className="pv12-head">
+    <header className="pv12-head ed-scope-app">
       <h1 className="ed-h1">{headline}</h1>
       {/* While access cannot be confirmed with nothing collected, say nothing about progress: the error card below speaks. */}
       {!(access === "unconfirmed" && adventures === 0) && (

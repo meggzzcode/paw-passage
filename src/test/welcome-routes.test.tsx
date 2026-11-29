@@ -42,19 +42,20 @@ describe("/welcome and /restore-access", () => {
 
   it("/welcome works for a visitor with no code: form, code location, and a plain Sign in link", async () => {
     await page("welcome");
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/Welcome/);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
+      "Your next adventure awaits!",
+    );
     expect(screen.getByLabelText("Purchase code")).toBeInTheDocument();
     expect(screen.getByTestId("welcome-code-note").textContent).toBe(PURCHASE_CODE_NOTE);
-    const row = screen.getByTestId("welcome-returning");
-    expect(row.textContent).toBe("Already signed in before? Sign in");
-    expect(row.querySelector("a")).toHaveAttribute("href", "/restore-access");
+    expect(screen.getByRole("button", { name: "Open your Passport" })).toBeInTheDocument();
+    expect(screen.getByTestId("lost-code-help").textContent).toMatch(/Can't find your code\?/);
   });
 
-  it("/restore-access offers 'Just bought it? Start here' only to someone not signed in", async () => {
+  it("/restore-access offers 'New to the Adventure Passport?' only to someone not signed in", async () => {
     await page("restore-access");
     const row = screen.getByTestId("restore-new-buyer");
-    expect(row.textContent).toBe("Just bought it? Start here.");
-    expect(row.querySelector("a")).toHaveAttribute("href", "/welcome");
+    expect(row.textContent).toBe("New to the Adventure Passport? Explore what's included.");
+    expect(row.querySelector("a")).toHaveAttribute("href", "/unlock");
     cleanup();
     ent.state = { status: "entitled", premium: [], signedIn: true, csrf: "c", message: null };
     await page("restore-access");
@@ -64,7 +65,9 @@ describe("/welcome and /restore-access", () => {
   it("both pages use the same AccessForm, which is the only caller of submitAccessCode", () => {
     const welcome = readFileSync("src/components/site/WelcomePage.tsx", "utf8");
     const restore = readFileSync("src/routes/restore-access.tsx", "utf8");
-    expect(welcome).toContain('<AccessForm kind="activate" embedded />');
+    expect(welcome).toContain(
+      '<AccessForm kind="activate" embedded submitLabel="Open your Passport" />',
+    );
     expect(restore).toContain('<AccessForm kind="restore" embedded onState={setState} />');
     for (const t of [welcome, restore]) expect(t).not.toContain("submitAccessCode");
     expect(readFileSync("src/components/passport/AccessForms.tsx", "utf8")).toContain(
@@ -74,6 +77,7 @@ describe("/welcome and /restore-access", () => {
 
   it("/unlock tells the customer where the purchase code is", () => {
     const unlock = readFileSync("src/routes/unlock.tsx", "utf8");
-    expect(unlock.match(/PURCHASE_DELIVERY_LINE/g)!.length).toBeGreaterThanOrEqual(2); // import + the one sentence under the button
+    expect(unlock).toContain("Receive your purchase code");
+    expect(unlock).toContain("Your code arrives with your purchase details.");
   });
 });

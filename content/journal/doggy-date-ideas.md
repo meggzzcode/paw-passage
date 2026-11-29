@@ -11,7 +11,7 @@ secondaryQueries:
   - dog date day at home
 intent: Plan a special one-on-one outing or evening with a dog, not a date with another person.
 collection: doggy-date-club
-ctaLabel: Plan a doggy date
+ctaLabel: Find your first doggy date — free
 ctaContext: doggy-date
 related:
   - things-to-do-with-your-dog-this-weekend

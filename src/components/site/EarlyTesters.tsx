@@ -25,15 +25,15 @@ function Stars({ rating }: { rating: number }) {
   );
 }
 
-/** "5.0 from 10 reviews". Neutral wording: no "verified", no "purchasers". Null below the threshold. */
+/** "5.0 out of 5 from 10 early testers". Neutral wording: no "verified", no "purchasers". Null below the threshold. */
 export function RatingSummary({
   entries = TESTIMONIALS,
   min = RATING_SUMMARY_MIN,
-  shown,
+  shown: _shown,
 }: {
   entries?: readonly Testimonial[];
   min?: number;
-  /** How many of the reviews are on the page, so the summary never implies more are shown than are. */
+  /** Kept for callers; the summary states the total and never a "shown" count. */
   shown?: number;
 }) {
   const s = ratingSummary(entries, min);
@@ -42,8 +42,7 @@ export function RatingSummary({
     <p className="tm-summary" data-testid="rating-summary">
       <Stars rating={Math.round(s.average)} />
       <span>
-        <strong>{s.average.toFixed(1)}</strong> from {s.count} reviews
-        {typeof shown === "number" && shown < s.count ? `, ${shown} shown` : ""}
+        <strong>{s.average.toFixed(1)}</strong> out of 5 from {s.count} early testers
       </span>
     </p>
   );

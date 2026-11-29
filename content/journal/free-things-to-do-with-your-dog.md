@@ -11,7 +11,7 @@ secondaryQueries:
   - free dog enrichment ideas
 intent: Find genuinely no-cost activities and understand which "free" ideas can carry hidden costs.
 collection: adventures-without-spending
-ctaLabel: Find a no-spend adventure for your dog
+ctaLabel: Find your first no-spend adventure — free
 ctaContext: no-spend
 related:
   - things-to-do-with-your-dog-at-home

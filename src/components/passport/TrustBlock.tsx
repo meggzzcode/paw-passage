@@ -18,8 +18,8 @@ export function TrustBlock({
           {entitled ? "" : " No account is needed to use the free Passport."}
         </li>
         <li>
-          <strong>Download my data any time, free.</strong> It is a small file you can keep or move
-          to another device.
+          <strong>Back up my Passport any time, free.</strong> It is a small file you can keep or
+          move to another device.
         </li>
         <li>
           <strong>Photos never leave your device.</strong> Personalized keepsakes in the full

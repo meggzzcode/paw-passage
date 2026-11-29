@@ -180,6 +180,6 @@ describe("shortcut tiles", () => {
     render(<Shortcuts />);
     fireEvent.click(screen.getByRole("button", { name: /Surprise us/ }));
     expect(screen.getByRole("article", { name: "Mystery adventure" })).toBeInTheDocument();
-    expect(screen.getByText("Scratch or tap to reveal.")).toBeInTheDocument();
+    expect(screen.getByText("Reveal your adventure")).toBeInTheDocument();
   });
 });

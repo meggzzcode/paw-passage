@@ -1,17 +1,19 @@
-/* Site shell: header, navigation, menus and the phone sheet. ONE system, tokens only (--hd-*, --ed-*, --pp-*).
-   Every nav item (anchor or button) is .pp-navlink: same height, padding, radius, hover and active tint.
-   The only desktop switch is --hd-desk (64rem = 1024px): header nav, Account, quiet header links and the menu button/sheet all flip together.
+/* Site shell: header, navigation, menus, phone sheet and footer. ONE system, tokens only (--hd-*, --ed-*, --pp-*).
+   Every nav item (anchor or button, More and Account included) is .pp-navlink: same font, height, alignment and treatment, in ONE flex row
+   with ONE gap (--hd-nav-gap, 30px) between the item boxes, so the visible text-to-text gap is 30px at every adjacent pair.
+   The active item is a 2px underline bar and a hover tint of that bar: absolutely positioned, so nothing ever moves or resizes.
+   The only desktop switch is 64rem (1024px): header nav, Account, quiet header links and the menu button/sheet all flip together.
    Imported before editorial.css (see src/styles.css). Rules table: docs/DESIGN-SYSTEM.md. */
 
 :root {
-  --hd-row: 3.5rem; /* header row height (56px: a More/Account menu opens clear of the header rule) */
+  --hd-row: 4rem; /* header row height (64px desktop) */
   --hd-item-h: 2.75rem; /* 44px nav item height (touch target) */
-  --hd-item-px: 0.75rem; /* 12px inline padding inside every nav item */
-  --hd-item-gap: 0.25rem; /* gap between nav items: text-to-text = 2 x padding + gap = 28px at every pair */
-  --hd-menu-offset: 0.5rem; /* trigger bottom to dropdown top */
+  --hd-nav-gap: 1.875rem; /* 30px between EVERY pair of nav items, More included */
+  --hd-chev-gap: 0.375rem; /* 6px label to chevron */
+  --hd-menu-offset: 0.75rem; /* trigger bottom to dropdown top: clears the 64px header rule */
   --hd-menu-w: 13rem;
   --hd-account-w: 22rem;
-  --hd-col-gap: 0.5rem; /* logo | nav | actions */
+  --hd-col-gap: 1rem; /* logo | nav | actions */
   --hd-shadow: 0 10px 28px -18px color-mix(in oklab, var(--pp-ink) 45%, transparent);
 }
 
@@ -20,7 +22,7 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  background: color-mix(in srgb, var(--pp-paper) 94%, transparent);
+  background: color-mix(in srgb, var(--pp-paper) 96%, transparent);
   backdrop-filter: blur(6px);
   border-bottom: 1px solid var(--pp-hairline);
 }
@@ -36,11 +38,13 @@
   justify-self: start;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--s-2);
   min-height: var(--hd-item-h);
   font-family: var(--font-display);
   font-size: 1.15rem;
-  font-weight: 600; /* the logo is the one place Bricolage 600 is set at a display size outside headings */
+  font-weight: var(
+    --w-semibold
+  ); /* the logo is the one place Bricolage 600 is set at a display size outside headings */
   color: var(--pp-ink);
   text-decoration: none;
   white-space: nowrap;
@@ -51,7 +55,7 @@
 @media (max-width: 400px) {
   .pp-logo {
     font-size: 1rem;
-    gap: 0.4rem;
+    gap: var(--s-2);
   }
 }
 .pp-header-actions {
@@ -59,73 +63,76 @@
   justify-self: end;
   display: flex;
   align-items: center;
-  gap: var(--hd-item-gap);
+  gap: var(--hd-nav-gap);
   white-space: nowrap;
 }
 
-/* ---- One nav item class: anchors and buttons ---- */
-.pp-navlink {
+/* ---- One nav item class: anchors and buttons (More and Account are buttons with a chevron) ---- */
+.pp-navlink,
+.pp-restore-link,
+.pp-retry {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: var(--hd-chev-gap);
   box-sizing: border-box;
   min-height: var(--hd-item-h);
-  padding: 0 var(--hd-item-px);
+  margin: 0;
+  padding: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--ed-r-sm);
   background: transparent;
-  font: 500 0.95rem/1 var(--font-sans);
+  font: var(--w-medium) var(--t-nav) / 1 var(--font-sans);
   color: var(--pp-ink);
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
+}
+.pp-navlink svg {
+  flex: none;
+  display: block;
+}
+/* The bar sits on the bottom edge of the 44px box. Hover tints it, active shows it in cherry. Nothing resizes. */
+.pp-navlink::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.4rem;
+  height: 2px;
+  border-radius: 1px;
+  background: transparent;
   transition: background-color 0.12s;
 }
-.pp-navlink:hover,
-.pp-navlink[aria-expanded="true"] {
-  background: var(--ed-surface);
+.pp-navlink:hover::after,
+.pp-navlink[aria-expanded="true"]::after {
+  background: var(--ed-surface-3);
 }
-.pp-navlink.active,
-.pp-navlink[aria-current="page"] {
-  background: var(--ed-surface-2);
+.pp-navlink.active::after,
+.pp-navlink[aria-current="page"]::after {
+  background: var(--pp-red);
+}
+.pp-restore-link:hover,
+.pp-retry:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--ed-surface-3);
+  text-underline-offset: 0.3em;
 }
 .pp-navlink:focus-visible,
 .pp-more-link:focus-visible,
-.pp-menu-btn:focus-visible {
-  outline: 3px solid var(--pp-focus);
-  outline-offset: 2px;
+.pp-menu-btn:focus-visible,
+.pp-restore-link:focus-visible,
+.pp-retry:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
 }
-/* Quiet header text links (Sign in, My first adventure): same tint behaviour, compact padding so the row always fits. */
-.pp-restore-link,
-.pp-first-link,
-.pp-retry {
+/* Quiet header text links (Sign in) show from the desktop switch. */
+.pp-restore-link {
   display: none;
-  align-items: center;
-  box-sizing: border-box;
-  min-height: var(--hd-item-h);
-  padding: 0 0.5rem;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  font: 500 0.95rem/1 var(--font-sans);
-  color: var(--pp-ink);
-  white-space: nowrap;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.12s;
-}
-.pp-restore-link:hover,
-.pp-first-link:hover,
-.pp-retry:hover {
-  background: var(--ed-surface);
-}
-.pp-retry {
-  display: inline-flex;
 }
 .pp-header-actions .pp-header-cta {
   min-height: var(--hd-item-h);
 }
-/* Phones: the Get the Passport button lives in the menu, so the first screen has one clear action. */
+/* Phones: the purchase button lives in the menu, so the first screen has one clear action. */
 @media (max-width: 479px) {
   .pp-header-actions .pp-header-cta {
     display: none;
@@ -136,20 +143,19 @@
 .pp-nav {
   display: none;
   align-items: center;
-  gap: var(--hd-item-gap);
+  gap: var(--hd-nav-gap);
 }
 /* Loading skeleton: bars sized and spaced like real items, so nothing moves when access resolves. */
 .pp-nav-skeleton {
   display: inline-flex;
   align-items: center;
-  gap: var(--hd-item-gap);
+  gap: var(--hd-nav-gap);
   min-height: var(--hd-item-h);
 }
 .pp-nav-skeleton i {
   display: block;
   height: 0.8rem;
   width: 4.5rem;
-  margin-inline: var(--hd-item-px);
   border-radius: 999px;
   background: var(--pp-hairline);
 }
@@ -174,7 +180,7 @@
   height: var(--hd-item-h);
   flex-shrink: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--r-ctl);
   background: var(--ed-surface);
   color: var(--pp-ink);
   cursor: pointer;
@@ -196,7 +202,7 @@
   z-index: 50;
   min-width: var(--hd-menu-w);
   margin: 0;
-  padding: 0.375rem;
+  padding: var(--s-2);
   list-style: none;
   background: var(--pp-card);
   border: 1px solid var(--ed-rule);
@@ -214,10 +220,10 @@
   display: flex;
   align-items: center;
   min-height: var(--hd-item-h);
-  padding-inline: 0.75rem;
+  padding-inline: var(--s-3);
   border-radius: var(--ed-r-sm);
-  font-size: 0.95rem;
-  font-weight: 500;
+  font-size: var(--t-ui);
+  font-weight: var(--w-medium);
   color: var(--pp-ink);
   text-decoration: none;
 }
@@ -235,9 +241,9 @@
 }
 .pp-account-link small {
   color: var(--pp-muted);
-  font-size: 0.8125rem;
-  font-weight: 400;
-  line-height: 1.35;
+  font-size: var(--t-support);
+  font-weight: var(--w-regular);
+  line-height: var(--lh-ui);
 }
 .pp-account-link[data-danger="true"] {
   margin-top: 0.25rem;
@@ -252,11 +258,16 @@
 .pp-account-label {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--s-2);
 }
 
 /* ---- Phone sheet: a plain list under the header, capped to the form width, solid hairline dividers ---- */
 .pp-sheet {
+  max-height: calc(
+    100dvh - var(--hd-row)
+  ); /* never taller than the screen: scrolls inside, nothing is clipped */
+  overflow-y: auto;
+  overscroll-behavior: contain;
   border-top: 1px solid var(--pp-hairline);
   background: var(--pp-paper);
   box-shadow: 0 22px 40px -26px color-mix(in oklab, var(--pp-ink) 50%, transparent);
@@ -273,13 +284,13 @@
   display: flex;
   align-items: center;
   min-height: 3rem;
-  font: 500 1.0625rem/1.3 var(--font-sans);
+  font: var(--w-medium) var(--t-body) / 1.3 var(--font-sans);
   color: var(--pp-ink);
   text-decoration: none;
   border-bottom: 1px solid var(--ed-rule);
 }
 .pp-sheet a.pp-sheetlink-quiet {
-  font-size: 1rem;
+  font-size: var(--t-nav);
   color: var(--pp-muted);
 }
 .pp-sheet a.pp-sheetlink .pp-account-ico {
@@ -298,7 +309,7 @@
   min-height: var(--hd-item-h);
   display: flex;
   align-items: center;
-  font: 600 0.875rem/1.3 var(--font-sans);
+  font: var(--w-semibold) var(--t-support) / 1.3 var(--font-sans);
   color: var(--pp-muted);
   cursor: pointer;
   list-style: none;
@@ -344,7 +355,6 @@ html[data-acct] .pp-header .pp-restore-link {
   .pp-header-actions {
     grid-column: 3;
   }
-  .pp-first-link,
   .pp-restore-link {
     display: inline-flex;
   }
@@ -355,6 +365,122 @@ html[data-acct] .pp-header .pp-restore-link {
 }
 @media (max-width: 63.99rem) {
   .pp-account {
+    display: none;
+  }
+}
+
+/* ---- Footer: brand + four groups (Explore, Your Passport, Help, Legal), compact, no marketing copy ---- */
+.pp-footer {
+  background: var(--pp-ink);
+  color: var(--pp-paper);
+}
+.pp-footer .sf-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s-3);
+  padding-block: var(--s-6) var(--s-4);
+}
+.pp-footer .sf-brand-cell {
+  grid-column: 1 / -1;
+}
+.pp-footer .sf-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin: 0;
+  font: var(--w-semibold) 1.15rem / 1.2 var(--font-display);
+}
+.pp-footer .sf-h {
+  margin: 0 0 var(--s-1);
+  font: var(--w-semibold) var(--t-support) / var(--lh-ui) var(--font-sans);
+  color: var(--pp-ochre);
+}
+/* Phones: each group is a compact inline row of links under its heading. */
+.pp-footer nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pp-footer nav a,
+.pp-footer .cn-link {
+  display: flex;
+  align-items: center;
+  min-height: 2rem;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: var(--w-regular) var(--t-support) / var(--lh-ui) var(--font-sans);
+  color: inherit;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+}
+/* Phones: footer links are 44px touch targets (padding only; the type and spacing look the same). */
+@media (max-width: 47.99rem) {
+  .pp-footer nav a,
+  .pp-footer .cn-link {
+    min-height: var(--hd-item-h);
+  }
+}
+.pp-footer nav a:hover,
+.pp-footer .cn-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.pp-footer :where(a, button):focus-visible {
+  outline: var(--focus-ring);
+  outline-color: var(--pp-ochre);
+  outline-offset: var(--focus-offset);
+}
+.pp-footer .pp-footer-fine {
+  border-top: 1px solid rgb(247 240 225 / 0.2);
+  font-size: var(--t-fine);
+  line-height: var(--lh-support);
+}
+.pp-footer .sf-fine {
+  padding-block: var(--s-3);
+}
+.pp-footer .sf-fine p {
+  margin: 0;
+}
+.pp-footer .sf-fine a {
+  display: inline;
+  min-height: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+@media (min-width: 48rem) {
+  .pp-footer .sf-grid {
+    grid-template-columns: 1.2fr repeat(4, 1fr);
+    gap: var(--s-6) var(--s-8);
+    padding-block: var(--s-8) var(--s-6);
+  }
+  .pp-footer .sf-brand-cell {
+    grid-column: auto;
+  }
+  .pp-footer nav ul {
+    display: grid;
+  }
+}
+
+/* Phones: inline links in small print and help lines get a 44px hit area (padding offset by margin: the text does not move). */
+@media (max-width: 47.99rem) {
+  .pp-footer .sf-fine a,
+  [data-testid="lost-code-help"] a,
+  [data-testid="restore-new-buyer"] a {
+    display: inline-block;
+    padding-block: 0.8rem;
+    margin-block: -0.8rem;
+  }
+}
+
+/* The 1024-1151px header has no room for a fifth item beside the purchase button: "My first adventure" returns from 72rem. */
+@media (min-width: 64rem) and (max-width: 71.99rem) {
+  .pp-nav-first {
     display: none;
   }
 }

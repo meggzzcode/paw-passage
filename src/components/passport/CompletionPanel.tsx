@@ -5,7 +5,12 @@ import { BookOpen, CircleCheck, Compass, Gift, ChevronDown } from "lucide-react"
 import { AppLink } from "@/components/shell/AppLink";
 import { KeepsakeExampleFigure } from "./KeepsakeUnlock";
 import { KeepsakeGate } from "./KeepsakeGate";
-import { COMPLETION_HEADING, PASSPORT_INVITE, PASSPORT_PAYMENT } from "./purchase-copy";
+import {
+  COMPLETION_FULL_CTA,
+  COMPLETION_HEADING,
+  COMPLETION_PRIMARY_CTA,
+  PASSPORT_INVITE,
+} from "./purchase-copy";
 import { StampGrid } from "@/passport/art/stamps";
 import { stamps } from "@/passport/content";
 import { track } from "@/passport/events";
@@ -133,25 +138,20 @@ export function CompletionPanel({
           <div className="qr-next">
             <AppLink to="/passport" hash="memories" className="ed-btn ed-btn-primary">
               <BookOpen size={18} aria-hidden="true" />
-              See it in My Passport
+              {COMPLETION_PRIMARY_CTA}
             </AppLink>
           </div>
           <aside className="qr-invite" data-testid="purchase-invite" aria-label="The full Passport">
-            <p className="qr-invite-h">Want the full Passport?</p>
             <div className="qr-invite-row">
               <KeepsakeExampleFigure family={a.keepsake?.family} where="intro-complete" />
               <div className="qr-invite-copy">
                 <p>{PASSPORT_INVITE}</p>
-                <p className="pa-fine">
-                  Keepsakes like this, made from your own photo, are included in the full Passport.{" "}
-                  {PASSPORT_PAYMENT}
-                </p>
                 <AppLink
                   to="/unlock"
-                  className="ed-btn ed-btn-quiet"
+                  className="ed-btn ed-btn-secondary"
                   onClick={() => track("purchase_cta_clicked", { where: "intro-complete" })}
                 >
-                  See the full Passport
+                  {COMPLETION_FULL_CTA}
                 </AppLink>
               </div>
             </div>

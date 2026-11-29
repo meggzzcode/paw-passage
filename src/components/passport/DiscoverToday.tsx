@@ -20,7 +20,6 @@ import {
   visiblePlaces,
   visiblePrefs,
   dropChoice,
-  surpriseLabel,
   type PlaceOption,
   type PrefOption,
   type TodayState,
@@ -80,7 +79,7 @@ function NoMatch({
 /** The title and one calm line, the same on Home and on Discover. */
 export function TodayHead({ id }: { id?: string }) {
   return (
-    <header className="ed-head">
+    <header className="ed-head ed-scope-app">
       <h1 id={id} className="ed-h1">
         What shall we do today?
       </h1>
@@ -158,7 +157,7 @@ export function DiscoverToday({
       {prefs.length > 0 && (
         <fieldset className="ed-group" aria-labelledby="dt-fits-h">
           <legend className="ed-h2" id="dt-fits-h">
-            Anything that would help? <span className="ed-meta">Optional.</span>
+            Something that fits our day
           </legend>
           <div className="ed-chips">
             {prefs.map((p) => {
@@ -202,7 +201,7 @@ export function DiscoverToday({
               setSurprise((v) => !v);
             }}
           >
-            {surpriseLabel(state, placeTable, prefTable)}
+            Surprise us
           </button>
           <button type="button" className="ed-btn ed-btn-quiet" onClick={onSeeMore}>
             Browse all adventures

@@ -180,6 +180,7 @@ export function StampsAndMilestones(props: RewardsProps) {
   const open = (i: Item) => i.state !== "earned";
   return (
     <div className="pv8-stack">
+      <p className="pa-fine">Collect stamps and celebrate your adventure milestones.</p>
       <div>
         <h3 className="pv8-h3">Stamps</h3>
         <p className="pa-fine">
@@ -189,16 +190,12 @@ export function StampsAndMilestones(props: RewardsProps) {
         <Shelf items={stampItems.filter(open)} kind="stamp" label="Stamps still to collect" />
       </div>
       <div>
-        <h3 className="pv8-h3">Achievements</h3>
+        <h3 className="pv8-h3">Milestones</h3>
         <p className="pa-fine">
           {badgesEarned} of {badgeItems.length} reached.
         </p>
-        <Shelf
-          items={badgeItems.filter((b) => !open(b))}
-          kind="badge"
-          label="Earned achievements"
-        />
-        <Shelf items={badgeItems.filter(open)} kind="badge" label="Achievements to reach" />
+        <Shelf items={badgeItems.filter((b) => !open(b))} kind="badge" label="Earned milestones" />
+        <Shelf items={badgeItems.filter(open)} kind="badge" label="Milestones to reach" />
       </div>
     </div>
   );

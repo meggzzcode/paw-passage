@@ -19,7 +19,7 @@ describe("shell navigation", () => {
       "Journal",
       "Our Story",
     ]);
-    expect(unlockCta).toEqual({ to: "/unlock", label: "Get the Passport" });
+    expect(unlockCta).toEqual({ to: "/unlock", label: "Get your Adventure Passport" });
     expect(restoreLink).toEqual({ to: "/restore-access", label: "Sign in" });
   });
   it("paid nav: Discover, Collections, My Passport; the rest is secondary and has no upsell", () => {
@@ -34,7 +34,7 @@ describe("shell navigation", () => {
   });
   it("keeps Guides out of the primary nav but in the footer", () => {
     expect([...freeNav, ...paidNav].map((n) => n.label as string)).not.toContain("Guides");
-    expect(readFileSync("src/components/shell/SiteFooter.tsx", "utf8")).toContain("exploreMore");
+    expect(readFileSync("src/components/shell/SiteFooter.tsx", "utf8")).toContain('"/guides"');
     expect(guidesLink.to).toBe("/guides");
     expect(exploreMore.map((n) => n.to)).toContain("/guides");
   });
@@ -56,13 +56,13 @@ describe("homepage copy", () => {
       "A passport full of little adventures for you and your dog.",
     );
     expect(homePromo.lede).toBe(
-      "Find something fun to do together, whatever your day looks like. Earn a stamp for every adventure, and make keepsakes to remember them by.",
+      "From cozy days at home to outdoor outings, discover activities tailored to your dog and turn everyday moments into memories worth keeping.",
     );
-    expect(homePromo.ctaNote).toBe("Your first adventure is free.");
+    expect(homePromo.ctaNote).toBe("No account or payment needed to try.");
     expect(homePromo.commercial).toBe("One payment of $19.99. Yours to keep.");
-    expect(homePromo.primaryCta).toBe("Find your first adventure, free");
-    expect(homePromo.collectionsCta).toBe("Browse collections");
-    expect(homePromo.secondaryCta).toBe("See adventure previews");
+    expect(homePromo.primaryCta).toBe("Find your first adventure — free");
+    expect(homePromo.collectionsCta).toBe("Explore adventures");
+    expect(homePromo.secondaryCta).toBe("Get the full Passport — $19.99");
     expect(src).toContain("KEEP_LINE");
   });
   it("shows the price from the one offer constant, with no discount or unproven claim", () => {

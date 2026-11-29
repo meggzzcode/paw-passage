@@ -21,27 +21,28 @@ export const BRAND = {
     titleLead: "A passport full of",
     titleEm: "little adventures",
     titleTail: "for you and your dog.",
-    support: `Find something fun to do together, whatever your day looks like. Earn a stamp for every adventure, and make keepsakes to remember them by.`,
+    support:
+      "From cozy days at home to outdoor outings, discover activities tailored to your dog and turn everyday moments into memories worth keeping.",
     primaryCta: "Find your first adventure",
     /** The home page's one primary action (starts the quiz directly). Other pages keep `primaryCta`. */
-    primaryCtaFree: "Find your first adventure, free",
-    ctaNote: "Your first adventure is free.",
+    primaryCtaFree: "Find your first adventure — free",
+    ctaNote: "No account or payment needed to try.",
     /** One plain line saying what the product is (home hero). */
     productLine: "The Adventure Passport is a digital journal of things to do with your dog.",
   },
   /** The two options a visitor chooses between (home invitation and /unlock). The paid label adds the price in commercial.ts. */
   freeOption: "Your first adventure is free.",
   fullOptionName: "The full Adventure Passport",
-  testersHeading: "What people are saying",
+  testersHeading: "A little love from fellow dog lovers",
   discoverHeadline: "What shall we do today?",
   unlockHeadline: "The full Adventure Passport",
   /** The library claim lives in the supporting sentence under the unlock headline, so the headline stays two lines on a phone. */
   unlockLead: `${LIBRARY_CLAIM_WORDS} adventures to do together, with a stamp for every one.`,
   keepsakeHeadline: "Adventures for your dog. Keepsakes for you.",
   passportHeadline: "Collect adventures, not just things.",
-  ourStory: "A lifetime of little adventures.",
-  mysteryHeadline: "A little adventure awaits...",
-  journalHeadline: "Walks, fetch and everything in between.",
+  ourStory: "Helping dog owners make ordinary days more meaningful through shared adventures.",
+  mysteryHeadline: "Your adventure awaits.",
+  journalHeadline: "More than walks. More than fetch. More little adventures.",
   /** Rendered only while flags.gifting is true (it stays false until gifting is verified). */
   giftLine: "Give a lifetime of little adventures.",
 } as const;

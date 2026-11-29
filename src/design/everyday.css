@@ -33,43 +33,29 @@
   font-size: 1.3rem;
   color: var(--pp-ink);
 }
-.pp-tape {
-  position: absolute;
-  width: 5.5rem;
-  height: 1.6rem;
-  background: color-mix(in oklab, var(--pp-ochre) 75%, transparent);
-  top: -0.7rem;
-  left: 50%;
-  translate: -50% 0;
-  rotate: -4deg;
-}
 .pp-collage-note {
   margin-top: 0.75rem;
   font-size: 0.85rem;
   color: var(--pp-muted);
   text-align: center;
 }
-html .pp-h1 em {
-  background: var(--pp-ochre);
-  color: inherit;
-  border-radius: 0.3em;
-  padding: 0 0.12em;
-  font-style: normal;
-}
 
 /* ---- Site-wide Everyday Magic personality layer ----
    Applies the homepage look to every page through shared classes. Decorative only: never changes
    safety, eligibility or payment text, and never uses the handwritten face for it. */
 
-/* Kickers are little sticker pills (page-level; the shared .pp-eyebrow is a quiet overline, see passport.css). */
+/* Kickers are a quiet sentence-case line, never a pill or sticker (same look as .pp-eyebrow, see passport.css). */
 .pa-kicker {
-  display: inline-block;
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-  background: color-mix(in oklab, var(--pp-strawberry) 55%, var(--pp-card));
-  color: var(--pp-ink);
-  letter-spacing: 0.12em;
-  rotate: -1.5deg;
+  display: block;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--pp-muted);
+  font-size: var(--t-support);
+  font-weight: var(--w-medium);
+  letter-spacing: 0;
+  text-transform: none;
+  rotate: none;
   width: fit-content;
   max-width: 100%;
 }
@@ -84,57 +70,46 @@ main .rounded-md.border.bg-card {
   box-shadow: none;
 }
 
-/* Chips and tags are pills; text fields come from editorial.css (.ed-input and the legacy field selectors). */
+/* Chips and tags share the control radius; text fields come from editorial.css (.ed-input and the legacy field selectors). */
 .pa-chip,
 .pp-chip,
 .pa-tags > * {
-  border-radius: var(--r-pill);
+  border-radius: var(--r-ctl);
 }
 
-/* Text links: butter underline that fills on hover. */
+/* Text links: a plain underline in the text colour (no decorative highlight). */
 .pp-textlink,
 .pp-prose a,
 main article p a {
-  text-decoration: none;
-  background: linear-gradient(var(--pp-ochre), var(--pp-ochre)) 0 100% / 100% 0.35em no-repeat;
-  transition: background-size 0.18s;
   color: inherit;
-  font-weight: 600;
+  font-weight: var(--w-semibold);
+  text-decoration: underline;
+  text-decoration-color: var(--ed-input-line);
+  text-underline-offset: 0.25em;
 }
 .pp-textlink:hover,
 .pp-prose a:hover,
 main article p a:hover {
-  background-size: 100% 100%;
-}
-
-/* Dark bands get a hint of the butter accent. */
-.pp-band {
-  background: var(--pp-ink);
-}
-
-/* Footer: butter column headings. */
-.pp-footer nav > p {
-  color: var(--pp-ochre);
-  opacity: 1;
+  text-decoration-color: currentColor;
 }
 
 main a img,
 main figure img {
-  border-radius: 1.25rem;
+  border-radius: var(--ed-r);
 }
 
 /* Mystery and dark sample cards: warm ink with a butter edge instead of plain dark slabs. */
 .pa-mystery {
-  border: 2px solid var(--pp-ochre);
-  border-radius: 1.5rem;
-  box-shadow: 6px 6px 0 var(--pp-ochre);
+  border: 1px solid var(--pp-ochre);
+  border-radius: var(--ed-r);
+  box-shadow: none;
 }
 .pa-mystery .pa-kicker {
   background: var(--pp-ochre);
   color: var(--pp-ink);
 }
 .pa-scratch {
-  border-radius: 1.25rem;
+  border-radius: var(--ed-r);
 }
 
 /* ======================================================================================================
@@ -163,7 +138,7 @@ main figure img {
 .pp-polaroid {
   padding: 0.6rem 0.6rem 2.6rem;
 }
-.pp-polaroid span:not(.pp-tape) {
+.pp-polaroid span {
   bottom: 0.4rem;
   font-size: 1.35rem;
 }

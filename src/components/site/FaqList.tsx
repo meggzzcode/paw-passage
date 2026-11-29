@@ -19,32 +19,39 @@ const EXTERNAL: Record<string, { href: string; label: string }> = {
 /** The /faq page groups its questions under short headings. Anything not listed here lands in a final "More questions" group. */
 const GROUPS: { heading: string; ids: readonly string[] }[] = [
   {
-    heading: "Buying and price",
-    ids: ["what-you-buy", "subscription", "pay-again", "promo-code", "refund"],
-  },
-  {
-    heading: "Signing in and recovery",
-    ids: ["keep-access", "recover", "sync", "household", "no-app", "phone-use"],
-  },
-  { heading: "Your dog's data and privacy", ids: ["keep-photos", "photos-not-uploaded"] },
-  {
-    heading: "Adventures and keepsakes",
+    heading: "Buying your Passport",
     ids: [
+      "what-you-buy",
+      "subscription",
+      "pay-again",
+      "promo-code",
       "digital-not-book",
+      "no-app",
+      "spending",
+    ],
+  },
+  {
+    heading: "Finding adventures",
+    ids: [
       "try-first",
+      "choose-own",
       "puppies",
       "seniors",
       "limited-mobility",
       "quiet-dogs",
+      "multi-dog",
       "backyard",
       "car",
-      "spending",
-      "choose-own",
-      "multi-dog",
-      "keepsake-paid",
+      "phone-use",
     ],
   },
-  { heading: "Support", ids: ["contact"] },
+  {
+    heading: "Signing in and recovery",
+    ids: ["keep-access", "recover", "sync", "household"],
+  },
+  { heading: "Memories and keepsakes", ids: ["keepsake-paid", "keep-photos"] },
+  { heading: "Privacy", ids: ["photos-not-uploaded"] },
+  { heading: "Refunds and support", ids: ["refund", "contact"] },
 ];
 
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-");

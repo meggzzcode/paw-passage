@@ -19,6 +19,8 @@ export type ExampleImage = {
 
 export const BEFORE_LABEL = "Your photo";
 export const AFTER_LABEL = "Your keepsake";
+/** The first row (a 2 by 2 grid on desktop) loads eagerly so no tile is ever blank without scroll dwell. */
+const EAGER_ITEMS = 4;
 
 export function PhotoFilterExamples({
   images,
@@ -46,7 +48,7 @@ export function PhotoFilterExamples({
                     <img
                       src={e.before.src}
                       alt={e.before.alt}
-                      loading={i < 2 ? "eager" : "lazy"}
+                      loading={i < EAGER_ITEMS ? "eager" : "lazy"}
                       decoding="async"
                       width={e.before.width ?? 360}
                       height={e.before.height ?? 640}
@@ -63,7 +65,7 @@ export function PhotoFilterExamples({
                   <img
                     src={e.src}
                     alt={e.alt}
-                    loading={i < 2 ? "eager" : "lazy"}
+                    loading={i < EAGER_ITEMS ? "eager" : "lazy"}
                     decoding="async"
                     width={e.width ?? 540}
                     height={e.height ?? 960}

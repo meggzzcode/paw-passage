@@ -191,6 +191,69 @@ function PassportPage() {
         {!accessError && <SyncStatus />}
 
         <div className="pv8-chapters">
+          <PassportSection
+            id="bucket"
+            anchors={["saved"]}
+            title="Saved adventures"
+            summary={
+              saved.length > 0
+                ? `${savedIds.length} saved for later`
+                : "Adventures you'd like to try together"
+            }
+          >
+            {saved.length > 0 ? (
+              <ul className="pv8-plain">
+                {saved.slice(0, 6).map((a) => (
+                  <li key={a.id}>
+                    {!has(save.done, a.id) && isSavedMystery(a.id)
+                      ? "A mystery adventure, saved and not revealed yet"
+                      : a.title}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="pa-fine">
+                Nothing saved yet. Tap “Save for later” on an adventure to keep it here.
+              </p>
+            )}
+            <div className="pv11-links">
+              <AppLink
+                to="/collections"
+                search={{ tab: "favorites" } as never}
+                className="pv11-link"
+              >
+                <Bookmark size={18} aria-hidden="true" />
+                <span>{saved.length > 0 ? "See all saved adventures" : "Browse adventures"}</span>
+                <ChevronRight size={18} aria-hidden="true" />
+              </AppLink>
+            </div>
+          </PassportSection>
+
+          {entitled && (
+            <PassportSection
+              id="lists"
+              title="My lists"
+              summary={
+                listCount > 0
+                  ? `${listCount} ${listCount === 1 ? "list" : "lists"}`
+                  : "Adventures you'd love to try together"
+              }
+            >
+              <p className="pa-fine">
+                {listCount > 0
+                  ? "Your own lists of adventures to try together."
+                  : "Make your own lists of adventures you'd love to try together."}
+              </p>
+              <div className="pv11-links">
+                <AppLink to="/collections" search={{ tab: "mine" } as never} className="pv11-link">
+                  <FolderHeart size={18} aria-hidden="true" />
+                  <span>{listCount > 0 ? "Open my lists" : "Create a list"}</span>
+                  <ChevronRight size={18} aria-hidden="true" />
+                </AppLink>
+              </div>
+            </PassportSection>
+          )}
+
           {earned.count === 0 ? (
             <section id="memories" className="pv13-empty" data-testid="memories-empty">
               <h2 className="ed-h2">Memories</h2>
@@ -213,8 +276,8 @@ function PassportPage() {
           <PassportSection
             id="stamps-h"
             anchors={["stamps", "milestones"]}
-            title="Stamps and achievements"
-            summary={`${earned.stamps.length} of ${rewardTotal} stamps · ${achievementsReached} ${achievementsReached === 1 ? "achievement" : "achievements"}`}
+            title="Stamps and milestones"
+            summary={`${earned.stamps.length} of ${rewardTotal} stamps · ${achievementsReached} ${achievementsReached === 1 ? "milestone" : "milestones"}`}
           >
             <StampsAndMilestones
               earnedStamps={earned.stamps}
@@ -255,57 +318,12 @@ function PassportPage() {
             )}
           </PassportSection>
 
-          <PassportSection
-            id="bucket"
-            anchors={["saved"]}
-            title="Saved adventures"
-            summary={
-              saved.length > 0
-                ? `${savedIds.length} saved for later`
-                : "Adventures you'd like to try together"
-            }
-          >
-            {saved.length > 0 ? (
-              <ul className="pv8-plain">
-                {saved.slice(0, 6).map((a) => (
-                  <li key={a.id}>
-                    {!has(save.done, a.id) && isSavedMystery(a.id)
-                      ? "A mystery adventure, saved and not revealed yet"
-                      : a.title}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="pa-fine">
-                Nothing saved yet. Tap “Save for later” on an adventure to keep it here.
-              </p>
-            )}
-            <div className="pv11-links">
-              <AppLink
-                to="/collections"
-                search={{ tab: "favorites" } as never}
-                className="pv11-link"
-              >
-                <Bookmark size={18} aria-hidden="true" />
-                <span>{saved.length > 0 ? "See all saved adventures" : "Browse adventures"}</span>
-                <ChevronRight size={18} aria-hidden="true" />
-              </AppLink>
-              {entitled && (
-                <AppLink to="/collections" search={{ tab: "mine" } as never} className="pv11-link">
-                  <FolderHeart size={18} aria-hidden="true" />
-                  <span>My lists ({listCount})</span>
-                  <ChevronRight size={18} aria-hidden="true" />
-                </AppLink>
-              )}
-            </div>
-          </PassportSection>
-
           {showPlans && (
             <PassportSection
               id="plans"
               anchors={["upcoming"]}
               defaultOpen={view === "upcoming"}
-              title="Plans ahead"
+              title="Plans"
               summary={
                 livePlans.length > 0
                   ? `${livePlans.length} ${livePlans.length === 1 ? "adventure" : "adventures"} planned`
@@ -342,21 +360,21 @@ function PassportPage() {
             localRows={
               <>
                 <SettingRow
-                  title="Backup file"
+                  title="Back up my Passport"
                   note="A file with your profile, completed and saved adventures, memories and lists, to keep safe or move to another device."
                 >
                   <button type="button" className="pp-btn pp-btn-secondary" onClick={doExport}>
                     <Download size={18} aria-hidden="true" />
-                    Download my data
+                    Back up my Passport
                   </button>
                 </SettingRow>
                 <SettingRow
-                  title="Bring back a backup"
+                  title="Restore from backup"
                   note="Merges a file you downloaded earlier with what is already here. Signing in with your purchase code already brings back progress that synced."
                 >
                   <label className="pp-btn pp-btn-secondary">
                     <ArchiveRestore size={18} aria-hidden="true" />
-                    Restore from a backup
+                    Restore from backup
                     <input
                       type="file"
                       accept="application/json"

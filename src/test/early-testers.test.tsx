@@ -100,7 +100,9 @@ describe("rating summary threshold", () => {
     expect(render(<RatingSummary entries={many(9)} />).container.innerHTML).toBe("");
     cleanup();
     render(<RatingSummary entries={many(10)} />);
-    expect(screen.getByTestId("rating-summary").textContent).toContain("5.0 from 10 reviews");
+    expect(screen.getByTestId("rating-summary").textContent).toContain(
+      "5.0 out of 5 from 10 early testers",
+    );
     expect(document.body.textContent).not.toMatch(/verified|purchaser/i);
   });
   it("does not count unapproved or unrated entries", () => {

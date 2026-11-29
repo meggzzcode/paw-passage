@@ -38,7 +38,7 @@ export const limitedNav: readonly NavItem[] = [
   { to: "/journal", label: "Journal" },
 ];
 
-export const unlockCta = { to: "/unlock", label: "Get the Passport" } as const;
+export const unlockCta = { to: "/unlock", label: "Get your Adventure Passport" } as const;
 export const restoreLink = { to: "/restore-access", label: "Sign in" } as const;
 /** Secondary places for everyone (footer and phone menu): the main nav stays short. */
 export const exploreMore: readonly NavItem[] = [

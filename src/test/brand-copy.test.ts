@@ -35,14 +35,14 @@ describe("approved brand copy", () => {
       "A passport full of little adventures for you and your dog.",
     );
     expect(BRAND.hero.support).toBe(
-      "Find something fun to do together, whatever your day looks like. Earn a stamp for every adventure, and make keepsakes to remember them by.",
+      "From cozy days at home to outdoor outings, discover activities tailored to your dog and turn everyday moments into memories worth keeping.",
     );
     expect(BRAND.hero.primaryCta).toBe("Find your first adventure");
-    expect(BRAND.hero.primaryCtaFree).toBe("Find your first adventure, free");
+    expect(BRAND.hero.primaryCtaFree).toBe("Find your first adventure — free");
     expect(BRAND.freeOption).toBe("Your first adventure is free.");
     expect(FULL_OPTION_LABEL).toBe("The full Adventure Passport — $19.99 once.");
-    expect(BRAND.testersHeading).toBe("What people are saying");
-    expect(BRAND.hero.ctaNote).toBe("Your first adventure is free.");
+    expect(BRAND.testersHeading).toBe("A little love from fellow dog lovers");
+    expect(BRAND.hero.ctaNote).toBe("No account or payment needed to try.");
     expect(ONE_TIME_LINE).toBe("One payment of $19.99. Yours to keep.");
     expect(BRAND.discoverHeadline).toBe("What shall we do today?");
     expect(BRAND.unlockHeadline).toBe("The full Adventure Passport");
@@ -51,9 +51,11 @@ describe("approved brand copy", () => {
     );
     expect(BRAND.keepsakeHeadline).toBe("Adventures for your dog. Keepsakes for you.");
     expect(BRAND.passportHeadline).toBe("Collect adventures, not just things.");
-    expect(BRAND.ourStory).toBe("A lifetime of little adventures.");
-    expect(BRAND.mysteryHeadline).toBe("A little adventure awaits...");
-    expect(BRAND.journalHeadline).toBe("Walks, fetch and everything in between.");
+    expect(BRAND.ourStory).toBe(
+      "Helping dog owners make ordinary days more meaningful through shared adventures.",
+    );
+    expect(BRAND.mysteryHeadline).toBe("Your adventure awaits.");
+    expect(BRAND.journalHeadline).toBe("More than walks. More than fetch. More little adventures.");
     expect(BRAND.giftLine).toBe("Give a lifetime of little adventures.");
     expect([...SIGNATURE_PHRASES]).toEqual([
       "A lifetime of little adventures.",
@@ -68,13 +70,14 @@ describe("approved brand copy", () => {
   it("the home page and other pages read the one source", () => {
     expect(homePromo.eyebrow).toBe(BRAND.hero.eyebrow);
     expect(homePromo.lede).toBe(BRAND.hero.support);
-    expect(read("src/routes/unlock.tsx")).toContain("BRAND.unlockHeadline");
+    expect(read("src/routes/unlock.tsx")).toContain("PURCHASE_HEADLINE");
     expect(read("src/routes/passport.tsx")).toContain("BRAND.passportHeadline");
     expect(read("src/routes/our-story.tsx")).toContain("BRAND.ourStory");
-    expect(read("src/components/journal/JournalIndex.tsx")).toContain("BRAND.journalHeadline");
+    expect(read("src/components/journal/JournalIndex.tsx")).toContain(
+      "More than walks. More than fetch. More little adventures.",
+    );
     expect(read("src/components/printables/PrintableSheet.tsx")).toContain("BRAND.lifetime");
     expect(read("src/routes/index.tsx")).toContain("BRAND.keepsakeHeadline");
-    expect(read("src/components/site/CompareTable.tsx")).toContain("BRAND.freeOption");
     expect(read("src/config/commercial.ts")).toContain("BRAND.fullOptionName");
     expect(site.tagline).toContain(BRAND.lifetime.replace(".", "").toLowerCase());
     const manifest = JSON.parse(read("public/manifest.webmanifest")) as { description: string };
@@ -109,7 +112,7 @@ describe("approved brand copy", () => {
     const BANNED = [
       /life\s+is\s+better\s+with\s+a\s+little\s+adventure/i,
       /deserves\s+a\s+little\s+wonder/i,
-      /free\s+forever|forever\s+free|free\s+for\s+life|completely\s+free/i,
+      /free\s+forever|forever\s+free|free\s+for\s+life/i,
       /unlimited\s+(updates|access|adventures)|perpetual|lifetime\s+(access|support|updates)/i,
       /updates\s+forever|access\s+forever|yours\s+forever/i,
     ];

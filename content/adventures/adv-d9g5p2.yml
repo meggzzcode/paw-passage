@@ -4,7 +4,8 @@ avoidWeather: []
 sizes: []
 reservation:
   needed: false
-optionalSupplies: []
+optionalSupplies:
+  - A second toy
 substitutes:
   - No towels? Use old T-shirts or a thick blanket.
 transport: none
@@ -36,23 +37,22 @@ stepFree: true
 id: adv-d9g5p2
 title: The Dog's Time Capsule Dig
 clue: Something goes in today, something comes out, and your dog does the digging.
-reveal: You and your dog fill a small capsule with this year's treasures, bury it in a box of towels and let your dog dig it out. A note inside tells future you what this season was like.
-objective: Fill a paper-bag capsule with your dog's keepsakes, let them dig it out of a towel box and write a note for next year.
+reveal: You and your dog fill a small capsule with this year's treasures, bury it in a box of towels and let your dog dig it out. A note you keep tells future you what this season was like.
+objective: Hide a toy and a favorite cloth in a towel box, let your dog dig them out and write a note for next year.
 instructions:
-  - "Collect three items for the capsule: a toy your dog loves right now, a clean cloth they have napped on and a note from you about this year. Write the date, one thing your dog is into lately and one thing you love about them. Seal the note in a zip bag so it stays out of reach."
-  - Let your dog sniff each item (the note stays sealed in its zip bag) as you put the toy and cloth in a paper bag or a lidless cardboard sleeve. Roll the top over loosely so it can be opened by nose or paw, and tuck the sealed note bag in the middle of the cloth.
-  - Put a sturdy box on a rug in a quiet corner, with sides higher than your dog's chest, and fill it a third full with rolled clean towels. Bury the capsule a few inches below the surface with a corner peeking out.
-  - Bring your dog over. Say "dig" once. Nosing, pawing, pulling or ignoring are all fine, and you never press their head down. Bury it deeper for round two if they are still keen.
-  - When the capsule comes out, let them keep the toy. Open the bag together, take the sealed note out of reach, read it aloud once and add one new line for this moment.
-  - Seal the note and cloth in the bag and store it in a drawer. Dig it out together next year, with the same box, and compare.
+  - 'Gather the capsule: a toy your dog loves right now and a clean cloth they have napped on. Separately, write a note for next year with the date, one thing your dog is into lately and one thing you love about them. The note stays with you and never goes in the box.'
+  - Let your dog sniff the toy and cloth, then put both in a paper bag with no staples or tape. Roll the top over loosely so a nose or paw can open it.
+  - Set a sturdy box on a non-slip rug in a quiet corner, with sides higher than your dog's chest, and fill it a third full with rolled clean towels (no loops or fringe). Bury the capsule a few inches down with a corner peeking out.
+  - Bring your dog over and say "dig" once. Nosing, pawing, pulling or ignoring are all fine, and you never press their head down. When the toy is out, let them have a moment with it, then bury a second toy deeper in another corner of the box for round two. If paper or fabric starts coming apart in their mouth, swap it for the toy and take the bag away.
+  - When the toys are out, let them keep one. Read your note aloud once and add one new line for this moment.
+  - Put the note in an envelope in a drawer, out of reach, and wash the cloth. Next year, repeat the dig with the same box and compare.
 twist: The capsule is built with your dog sniffing every item, then dug out by them. The note inside is a letter to next year, not a game result.
 variations:
-  - "For a small dog or puppy: use a shallow tray and leave the capsule half-visible."
-  - "For a senior or limited-mobility dog: use a low tray and bury under one towel only."
-  - "For a big or lively dog: use a larger box and add a second layer of towels."
-  - "For a seated owner: set the box on a low table beside you and bury the capsule yourself."
-completion: Your dog has dug out the capsule and you have added a line to the note.
-photoIdea: Your dog with the capsule bag and the note beside the towel box.
+  - 'For a small dog or puppy: use a shallow tray and leave the capsule half-visible.'
+  - 'For a senior or limited-mobility dog: use a low tray and bury under one towel only.'
+  - 'For a seated owner: set the box on the floor in front of your chair and bury the capsule before your dog comes in.'
+completion: Your dog has dug out the toy and you have added a line to the note.
+photoIdea: Your dog with the toy beside the towel box after the dig.
 memoryPrompt: What did you put in the capsule, and how did your dog dig it out?
 minutesMin: 15
 minutesMax: 30
@@ -62,11 +62,10 @@ costMax: 0
 prep: light
 supplies:
   - A paper bag
-  - A zip bag for the note
   - A favorite toy
   - A clean cloth
-  - Paper and pen
   - A sturdy box and rolled towels
+  - Paper, a pen and an envelope
 requires:
   - cardboard-boxes
   - towels
@@ -87,9 +86,9 @@ personalities:
   - adventurous
 ownerMobility: seated
 safety:
-  - Use clean towels and fabric only, and remove anything your dog starts to chew or swallow.
+  - Use clean towels and paper only, with no staples or tape. Take away any bag or fabric your dog starts to chew or swallow.
   - Keep the box on a non-slip rug so it does not slide.
-  - Keep the paper note sealed in a zip bag and out of your dog's reach, so digging cannot shred or swallow it.
+  - Keep the note and the envelope out of the box and out of reach.
 activityTypes:
   - play-and-games
   - memory-making

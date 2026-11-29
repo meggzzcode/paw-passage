@@ -11,7 +11,6 @@ export function HeroCollage() {
           className="pp-polaroid"
           style={{ width: "52%", height: "76%", left: "2%", top: "3%", rotate: "-4deg" }}
         >
-          <span className="pp-tape" />
           <img src={picnicImg} alt="" width={1024} height={1280} />
           <span>sunday picnic</span>
         </figure>

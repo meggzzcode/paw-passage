@@ -136,7 +136,7 @@ export const PLACE_OPTIONS: PlaceOption[] = [
     icon: "trip",
     enabled: true,
     rule: all({ f: "transport", op: "eq", v: "car" }),
-    surprise: "Surprise us!",
+    surprise: "Surprise us",
   },
   {
     key: "anywhere",
@@ -144,7 +144,7 @@ export const PLACE_OPTIONS: PlaceOption[] = [
     icon: "explore",
     enabled: true,
     rule: { all: [] },
-    surprise: "Surprise us!",
+    surprise: "Surprise us",
   },
 ];
 
@@ -412,10 +412,10 @@ export function surpriseLabel(
   prefs: PrefOption[] = PREF_OPTIONS,
 ): string {
   const p = placeOf(s, places);
-  if (p && p.key !== "anywhere" && p.surprise !== "Surprise us!") return p.surprise;
+  if (p && p.key !== "anywhere" && p.surprise !== "Surprise us") return p.surprise;
   if (s.prefs.includes("quiet") && prefs.some((x) => x.key === "quiet" && x.enabled))
     return "Surprise us with something quiet";
-  return "Surprise us!";
+  return "Surprise us";
 }
 
 // ---------- Describing and relaxing today's own choices ----------

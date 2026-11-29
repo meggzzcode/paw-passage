@@ -89,7 +89,9 @@ describe("shell stylesheet contracts", () => {
   const shell = css("shell.css");
   it("has ONE desktop breakpoint (64rem) and no 900px switch anywhere in the shared files", () => {
     expect(shell).toMatch(/--hd-desk|min-width: 64rem/);
-    expect([...shell.matchAll(/min-width:\s*([\d.]+(?:px|rem))/g)].map((m) => m[1])).toEqual([
+    // the header and nav switch at 64rem only; the footer's own two-column layout starts at 48rem
+    const nav = shell.slice(0, shell.indexOf("/* ---- Footer"));
+    expect([...nav.matchAll(/min-width:\s*([\d.]+(?:px|rem))/g)].map((m) => m[1])).toEqual([
       "64rem",
     ]);
     for (const f of ["passport.css", "collections.css", "collections-v8.css", "editorial.css"])
@@ -97,20 +99,21 @@ describe("shell stylesheet contracts", () => {
         /\.pp-(nav|account|menu-btn|sheet|first-link|restore-link)[^{]*\{/,
       );
   });
-  it("nav items share height, padding and radius tokens, with tint hover and no underline", () => {
-    const rule = shell.slice(
-      shell.indexOf(".pp-navlink {"),
-      shell.indexOf("}", shell.indexOf(".pp-navlink {")),
-    );
+  it("nav items share one font, height and no padding (so the box gap is the text gap), with a bar for hover and active", () => {
+    const start = shell.indexOf(".pp-navlink,");
+    const rule = shell.slice(start, shell.indexOf("}", start));
     expect(rule).toMatch(/min-height:\s*var\(--hd-item-h\)/);
-    expect(rule).toMatch(/padding:\s*0 var\(--hd-item-px\)/);
-    expect(rule).toMatch(/border-radius:\s*999px/);
+    expect(rule).toMatch(/padding:\s*0;/);
+    expect(rule).toMatch(/font:\s*var\(--w-medium\) var\(--t-nav\)/);
     expect(rule).not.toMatch(/border-bottom/);
-    expect(shell).toMatch(/\.pp-navlink:hover[\s\S]*?var\(--ed-surface\)/);
-    expect(shell).toMatch(/\.pp-navlink\.active[\s\S]*?var\(--ed-surface-2\)/);
+    expect(shell).toMatch(/--hd-nav-gap:\s*1\.875rem/);
+    expect(shell).toMatch(/--hd-chev-gap:\s*0\.375rem/);
+    expect(shell).toMatch(/\.pp-navlink:hover::after[\s\S]*?var\(--ed-surface-3\)/);
+    expect(shell).toMatch(/\.pp-navlink\.active::after[\s\S]*?var\(--pp-red\)/);
+    expect(shell).toMatch(/\.pp-nav \{[^}]*gap:\s*var\(--hd-nav-gap\)/);
   });
-  it("the More menu opens under its own trigger, 0.5rem below it; Account is right-aligned", () => {
-    expect(shell).toMatch(/--hd-menu-offset:\s*0\.5rem/);
+  it("the More menu opens under its own trigger, 0.75rem below it, clear of the header rule; Account is right-aligned", () => {
+    expect(shell).toMatch(/--hd-menu-offset:\s*0\.75rem/);
     const list = shell.slice(shell.indexOf(".pp-more-list {"));
     expect(list.slice(0, list.indexOf("}"))).toMatch(
       /inset-inline-start:\s*0[\s\S]*top:\s*calc\(100% \+ var\(--hd-menu-offset\)\)/,

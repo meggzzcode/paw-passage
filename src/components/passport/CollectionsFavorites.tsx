@@ -43,11 +43,13 @@ function SavedFull() {
       </h2>
       {favs.length === 0 ? (
         <div className="ed-stack ed-measure">
-          <p>
-            Nothing saved yet. Tap “Save for later” on any adventure or preview and it will wait for
-            you here.
+          <p className="co-empty-h">
+            <strong>Save a little inspiration for later.</strong>
           </p>
-          <Button to="/discover">Find an adventure</Button>
+          <p>
+            See an adventure you'd love to try? Save it here and come back whenever you're ready.
+          </p>
+          <Button to="/discover">Explore adventures</Button>
         </div>
       ) : (
         <>

@@ -13,6 +13,7 @@ import { PassportNote } from "@/components/site/PassportNote";
 import { formatDate } from "@/components/site/ArticleActions";
 import "@/design/guide-article.css";
 import { coverFocus } from "@/components/journal/focus";
+import { JOURNAL_TRANSITIONS, JOURNAL_TRANSITION_FALLBACK } from "@/components/journal/transitions";
 import { timeText, costText } from "@/components/passport/labels";
 
 const PREVIEW_LIMIT = 3;
@@ -107,6 +108,7 @@ export function JournalArticleView({
         <div className="jn-section">
           <PassportNote
             primary
+            heading="Looking for more inspiration?"
             cta={{
               label: a.ctaLabel,
               href: discoverHref(a.ctaContext),
@@ -116,19 +118,21 @@ export function JournalArticleView({
               ...(collection
                 ? [
                     {
-                      label: `Browse the ${collection.title} collection`,
+                      label: `Explore ${collection.title}`,
                       to: `/collections/${collection.slug}`,
                       onClick: ev("journal_collection_click", { where: collection.slug }),
                     },
                   ]
                 : []),
               {
-                label: "See what the full Passport includes",
+                label: "Explore what's included",
                 to: "/unlock",
                 onClick: ev("purchase_cta_clicked", { where: "journal" }),
               },
             ]}
-          />
+          >
+            {JOURNAL_TRANSITIONS[a.slug] ?? JOURNAL_TRANSITION_FALLBACK}
+          </PassportNote>
         </div>
 
         {related.length > 0 && (

@@ -136,7 +136,7 @@ export const WHERE_OPTIONS: Opt<NonNullable<QuizAnswers["where"]>>[] = [
   { value: "anywhere", label: "Anywhere suitable" },
 ];
 export const TIME_OPTIONS: Opt<NonNullable<QuizAnswers["time"]>>[] = [
-  { value: "short", label: "Short (about 15 min)" },
+  { value: "short", label: "Up to 15 minutes" },
   { value: "medium", label: "Medium (about 30 min)" },
   { value: "longer", label: "Longer is fine" },
 ];

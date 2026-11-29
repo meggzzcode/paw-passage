@@ -35,27 +35,34 @@ const labels = () =>
 const header = () => document.querySelector("header")!;
 
 describe("navigation by access state", () => {
-  it("free: Home, Explore Adventures, Journal, Our Story, with Get the Passport and a quiet Sign in", async () => {
+  it("free: Home, Explore Adventures, Journal, Our Story, with Get your Adventure Passport and a quiet Sign in", async () => {
     await renderUi(<SiteHeader />);
     expect(labels()).toEqual(["Home", "Explore Adventures", "Journal", "Our Story"]);
-    expect(within(header()).getByRole("link", { name: "Get the Passport" })).toBeInTheDocument();
+    expect(
+      within(header()).getByRole("link", { name: "Get your Adventure Passport" }),
+    ).toBeInTheDocument();
     expect(within(header()).getByRole("link", { name: "Sign in" })).toHaveAttribute(
       "href",
       "/restore-access",
     );
   });
 
-  it("free with an intro adventure started: keeps the main nav and adds a quiet My first adventure link", async () => {
+  it("free with an intro adventure started: adds My first adventure as one more shared nav item", async () => {
     act(() => {
       setStarter("adv-aaa222");
       revealStarter();
     });
     await renderUi(<SiteHeader />);
-    expect(labels()).toEqual(["Home", "Explore Adventures", "Journal", "Our Story"]);
-    expect(within(header()).getByRole("link", { name: "My first adventure" })).toHaveAttribute(
-      "href",
-      "/discover",
-    );
+    expect(labels()).toEqual([
+      "Home",
+      "Explore Adventures",
+      "Journal",
+      "Our Story",
+      "My first adventure",
+    ]);
+    const mine = within(nav()).getByRole("link", { name: "My first adventure" });
+    expect(mine).toHaveAttribute("href", "/discover");
+    expect(mine.className).toMatch(/\bpp-navlink\b/);
   });
 
   it("paid: Discover, Collections, My Passport; no purchase action anywhere in the header or footer", async () => {
@@ -67,7 +74,7 @@ describe("navigation by access state", () => {
       </>,
     );
     expect(labels()).toEqual(["Discover", "Collections", "My Passport"]);
-    expect(screen.queryByRole("link", { name: "Get the Passport" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Get your Adventure Passport" })).toBeNull();
     expect(screen.queryByRole("link", { name: "Sign in" })).toBeNull();
     expect(screen.getByRole("button", { name: /More/ })).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Sign in" })).toBeNull();
@@ -98,14 +105,14 @@ describe("navigation by access state", () => {
     await renderUi(<SiteHeader />);
     expect(nav()).toHaveAttribute("aria-busy", "true");
     expect(labels()).toEqual([]);
-    expect(screen.queryByRole("link", { name: "Get the Passport" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Get your Adventure Passport" })).toBeNull();
   });
 
   it("error (flag set, could not reach the site): no purchase action, a retry", async () => {
     window.localStorage.setItem(ACCOUNT_FLAG, "1");
     ent.status = "offline";
     await renderUi(<SiteHeader />);
-    expect(screen.queryByRole("link", { name: "Get the Passport" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Get your Adventure Passport" })).toBeNull();
     expect(screen.getByRole("button", { name: "Retry access check" })).toBeInTheDocument();
   });
 });

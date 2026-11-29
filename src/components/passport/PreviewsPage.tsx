@@ -5,7 +5,6 @@ import { useEffect, useMemo, useState } from "react";
 import { AppLink } from "@/components/shell/AppLink";
 import { Container } from "@/components/shell/Container";
 import { KEEP_LINE, ONE_TIME_LINE } from "@/config/commercial";
-import { LIBRARY_CLAIM_MIN } from "@/config/brand";
 import { usePreviews } from "@/lib/usePreviews";
 import {
   filterPreviews,
@@ -18,7 +17,6 @@ import {
 import { useEntitlement } from "@/passport/useEntitlement";
 import { usePassport } from "@/passport/usePassport";
 import { hasProfile } from "./ProfileEditor";
-import { collections as allCollections } from "@/passport/content";
 import { PreviewCard } from "./PreviewCard";
 import { PreviewMatch } from "./PreviewMatch";
 import {
@@ -55,6 +53,9 @@ function Select({
 }
 
 const ANY: [string, string] = ["", "Any"];
+const PREVIEWS_TITLE = "A peek inside the Adventure Passport";
+const PREVIEWS_SUB =
+  "Explore a selection of adventures, find ideas you love and save a little inspiration for another day.";
 
 export function PreviewsPage() {
   const { ready, save, profile } = usePassport();
@@ -77,15 +78,6 @@ export function PreviewsPage() {
       else next[k] = v;
       return next;
     });
-
-  const total = data?.total ?? 0;
-  const collections = allCollections.length;
-  const intro =
-    status === "ready" && items.length > 0 && total > 0
-      ? `${items.length} selected previews from a larger collection of ${total >= LIBRARY_CLAIM_MIN ? total : `${LIBRARY_CLAIM_MIN}+`} adventures${
-          collections > 0 ? ` across ${collections} collections` : ""
-        }.`
-      : "A selection of previews from a larger collection of adventures.";
 
   // A customer already has every adventure: no teaser wall, just a straight way into the full library.
   if (entitlement === "entitled")
@@ -117,8 +109,9 @@ export function PreviewsPage() {
       <Container>
         <div className="ed-page ed-page-col ed-scope" data-testid="previews-none">
           <header className="ed-head">
-            <h1 className="ed-h1">Adventure previews</h1>
-            <p className="ed-lede" role="status">
+            <h1 className="ed-h1">{PREVIEWS_TITLE}</h1>
+            <p className="ed-lede">{PREVIEWS_SUB}</p>
+            <p className="ed-meta" role="status">
               {PREVIEWS_NONE_COPY}
             </p>
           </header>
@@ -136,13 +129,12 @@ export function PreviewsPage() {
 
   return (
     <Container>
-      <div className="pa-page pd-page ed-scope">
+      <div className="pa-page pd-page pv12-page ed-scope">
         <div className="ed-head">
-          <p className="ed-overline">Selected previews</p>
-          <h1 className="pa-h1 ed-h1">A peek at the full Passport</h1>
-          <p className="pa-sub ed-lede">
-            {intro} Each preview shows what to expect; the full instructions are part of the full
-            Passport. You can save previews for later without an account.
+          <h1 className="pa-h1 ed-h1">{PREVIEWS_TITLE}</h1>
+          <p className="pa-sub ed-lede">{PREVIEWS_SUB}</p>
+          <p className="ed-meta">
+            Full adventure instructions are included with the paid Passport.
           </p>
         </div>
         {status === "loading" && <PreviewsLoading />}

@@ -18,13 +18,13 @@ export const Route = createFileRoute("/refund-policy")({
 
 ## The 14-day money-back guarantee
 
-If the Passport is not for you, request a refund within 14 days of purchase and it is refunded to your original payment method through our checkout provider. This is the guarantee configured on the Gumroad product, and it is shown on the checkout page before you pay.
+We want you and your dog to love your Adventure Passport. If it's not quite right for you, contact us within 14 days of your purchase for a refund. We're here to help at [hello@pawsandpassage.com](mailto:hello@pawsandpassage.com).
 
-This does not affect any statutory rights you may have under consumer law, such as withdrawal rights in the EU and UK.
+Once refunded, access to the full Adventure Passport will end. Your statutory consumer rights are not affected.
 
 ## How to ask
 
-Email [hello@pawsandpassage.com](mailto:hello@pawsandpassage.com) or use the link on your Gumroad receipt, and tell us the email address you used to buy and the date of the purchase. Do not send your purchase code. The refund is issued through Gumroad, to your original payment method. Gumroad's own timing applies to when the money reaches you. You can also [contact us](/contact).
+Email [hello@pawsandpassage.com](mailto:hello@pawsandpassage.com) or use the link on your Gumroad receipt, and tell us the email address you used to buy and the date of the purchase. Do not send your purchase code. The refund is issued through Gumroad, our checkout provider, to your original payment method, and Gumroad's own timing applies to when the money reaches you. You can also [contact us](/contact).
 
 ## What happens to your access
 

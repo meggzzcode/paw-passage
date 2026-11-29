@@ -407,7 +407,7 @@ describe("account panel", () => {
       </>,
     );
     await waitFor(() => expect(screen.getByTestId("unlocked").textContent).toBe("true"));
-    fireEvent.click(screen.getByRole("button", { name: "Delete synced progress" }));
+    fireEvent.click(screen.getByRole("button", { name: "Delete my saved account data" }));
     expect(srv.s.deleted).toBe(false); // needs a second, explicit click
     fireEvent.click(screen.getByRole("button", { name: "Yes, delete synced progress" }));
     await waitFor(() => expect(srv.s.deleted).toBe(true));
@@ -523,7 +523,7 @@ describe("account panel", () => {
     flag();
     install(server());
     await renderUi(<AccountPanel />);
-    fireEvent.click(await screen.findByRole("button", { name: "Delete synced progress" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Delete my saved account data" }));
     srv.s.offline = true;
     fireEvent.click(screen.getByRole("button", { name: "Yes, delete synced progress" }));
     expect(await screen.findByText(/Couldn't delete it right now/)).toBeInTheDocument();

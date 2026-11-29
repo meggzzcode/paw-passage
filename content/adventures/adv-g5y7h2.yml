@@ -5,23 +5,22 @@ clue: Somewhere close by there is wildlife, and today you have the binoculars.
 reveal: Turn your own block into a safari. Write a short spotter checklist (cardboard binoculars optional) and let your dog's ears and nose tell you where to look.
 objective: Tick off at least five items on a spotter checklist on a short walk, guided by what your dog notices.
 instructions:
-  - "Write a checklist of eight sightings on any scrap of paper: a bird on a wire, a squirrel, a cat in a window, a bee on a flower, a snail or worm, a tree with a hole, something flapping in the wind, and paw prints in mud."
-  - "Optional: make binoculars from two cardboard tubes taped side by side. They are for you, not for your dog."
-  - Choose a loop near home of ten to twenty minutes, and keep your dog on their leash.
-  - Walk slowly. When your dog's ears prick or their nose lifts, stop and look the way they are looking first. Tick the checklist when you spot something.
-  - Keep a respectful distance from wildlife. Never let your dog chase, approach or eat anything. If they fix on something, let them watch for a few seconds and then move on calmly.
-  - Head home when you have five ticks or your dog signals they are done. Circle your favorite sighting on the list.
+  - 'Write a checklist of eight sightings on any scrap of paper: a bird on a wire, a squirrel, a cat in a window, a butterfly or beetle, a snail or worm, a tree with a hole, something flapping in the wind, and paw prints in mud.'
+  - 'Optional: make binoculars from two cardboard tubes taped side by side. They are for you, not for your dog.'
+  - Choose a familiar loop near home that takes ten to twenty minutes, keep your dog on a regular leash and stay off busy roads where you can.
+  - Walk slowly. When your dog's ears prick or their nose lifts, stop and look the way they are looking. Tick the checklist when you spot something.
+  - Keep your distance from wildlife and from flowers with insects. Never let your dog chase, approach or eat anything. If they fix on something, let them watch a few seconds, then move on calmly.
+  - Head home once you have five ticks, or sooner if your dog slows, lags or turns toward home. Circle your favorite sighting on the list.
 twist: "Your dog is the tracker: the moment their ears or nose lock on tells you where to look."
 variations:
-  - "Balcony or window safari: tick the checklist from one comfortable spot."
-  - "Yard safari: hunt for the checklist in your own yard."
-  - "For a nervous dog: go at a quiet hour and keep the loop short."
-  - "For a senior dog: take a bench safari and let the sightings come to you."
+  - 'Balcony or window safari: tick the checklist from one comfortable spot.'
+  - 'For a nervous dog: go at a quiet hour on a quiet street and turn back whenever they want to.'
+  - 'For a senior dog: take a bench safari and let the sightings come to you.'
 completion: Five or more items are ticked, or your dog signals that they are done.
 photoIdea: Your dog mid-look at something off camera, ears up, taken at a distance without calling them.
 memoryPrompt: What was the favorite sighting, and who spotted it first?
 minutesMin: 20
-minutesMax: 45
+minutesMax: 40
 activeMinutes: 20
 costMin: 0
 costMax: 0
@@ -71,9 +70,9 @@ noise: some
 food: false
 water: none
 safety:
-  - "Check the sidewalk with your hand: too hot for you is too hot for paws."
-  - Keep your dog on a leash, away from wildlife, and follow local leash rules.
-  - "Puppies: ask your vet before public outings."
+  - 'Check the sidewalk with your hand: too hot for you is too hot for paws.'
+  - Keep your dog on a leash, follow local leash rules and keep clear of wildlife.
+  - Bring water on warm days; puppies stay home until your vet clears public outings.
 activityTypes:
   - outdoor-exploration
   - scent-and-discovery

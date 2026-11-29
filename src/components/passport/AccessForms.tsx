@@ -49,14 +49,12 @@ export const SESSION_LENGTH_TEXT = "about 30 days";
 export const FAILURE_TEXT: Record<AccessFailure, string> = {
   invalid_format:
     "That doesn't look like a purchase code. It's a long run of letters, numbers and dashes. Copy it again from your receipt.",
-  invalid_code: "We couldn't match that code to a purchase. Check for typos or a missing part.",
-  refunded:
-    "This purchase was refunded, so it no longer unlocks the full Passport. Your free adventure and your progress on this device are unaffected.",
+  invalid_code: "We couldn't find a purchase matching that code. Check it and try again.",
+  refunded: "This purchase code is no longer active. Contact us if you think this is a mistake.",
   disputed:
     "This purchase is under a payment dispute, so access is paused for now. Contact us if you think that is a mistake.",
-  revoked:
-    "This code is no longer active, for example after a refund. Contact us if you think that is a mistake.",
-  unavailable: "Gumroad isn't answering right now. Try again in a minute; your purchase is safe.",
+  revoked: "This purchase code is no longer active. Contact us if you think this is a mistake.",
+  unavailable: "We couldn't check your purchase right now. Please try again in a minute.",
   rate_limited: "Too many tries just now. Please wait a minute and try again.",
   misconfigured: "Sign-in isn't available just yet. Please try again later.",
   network: "We couldn't reach the site. Check your connection and try again.",
@@ -67,10 +65,12 @@ export const FAILURE_TEXT: Record<AccessFailure, string> = {
 const NEEDS_CODE_HELP: readonly AccessFailure[] = ["invalid_format", "invalid_code"];
 
 /** One line on finding a lost code: the receipt email, or the checkout provider's own lookup. We never resend a code. */
-export function LostCodeHelp() {
+export function LostCodeHelp({
+  label = "Can't find your purchase code?",
+}: { label?: string } = {}) {
   return (
     <p className="ed-meta" data-testid="lost-code-help">
-      <strong>Can't find your code? </strong>
+      <strong>{label} </strong>
       It is in your Gumroad receipt email, or use{" "}
       <a href={LICENSE_LOOKUP_URL} target="_blank" rel="noopener noreferrer">
         Gumroad's license key lookup
@@ -84,12 +84,15 @@ export function AccessForm({
   kind,
   embedded = false,
   onState,
+  submitLabel,
 }: {
   kind: AccessKind;
   /** Lets the page around the form follow it: help hides after success, the recovery note shows after a failure. */
   onState?: (s: { done: boolean; error: AccessFailure | null }) => void;
   /** Inside a disclosure whose summary already says "Already have a code?": no second heading. */
   embedded?: boolean;
+  /** The primary button's words; "Sign in" unless the page says otherwise (the welcome page: "Open your Passport"). */
+  submitLabel?: string;
 }) {
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
@@ -155,8 +158,8 @@ export function AccessForm({
           {!embedded && (
             <p className="ed-meta">
               {restoring
-                ? "Enter your purchase code. No second purchase is needed."
-                : "Enter the purchase code from your receipt to open the full Passport on this device."}
+                ? "Enter your purchase code to pick up where you left off."
+                : "Enter your purchase code from your Gumroad purchase details."}
             </p>
           )}
           <label className="pa-field">
@@ -173,6 +176,7 @@ export function AccessForm({
               autoCapitalize="off"
               autoCorrect="off"
               spellCheck={false}
+              placeholder="Enter your purchase code"
               required
               aria-invalid={error === "invalid_code" || error === "invalid_format"}
               aria-describedby="access-status"
@@ -180,7 +184,7 @@ export function AccessForm({
           </label>
           <div className="pa-row">
             <button type="submit" className="pp-btn pp-btn-primary" disabled={busy}>
-              {busy ? "Checking…" : "Sign in"}
+              {busy ? "Checking…" : (submitLabel ?? "Sign in")}
             </button>
           </div>
         </>
@@ -453,7 +457,7 @@ export function AccountPanel({ localRows }: { localRows?: ReactNode }) {
           <>
             <SettingRow
               title="Synced progress"
-              note="The progress we keep for your purchase, as a file. It is separate from the file you get from Download my data."
+              note="The progress we keep for your purchase, as a file. It is separate from the file you get from Back up my Passport."
             >
               <button
                 type="button"
@@ -486,7 +490,7 @@ export function AccountPanel({ localRows }: { localRows?: ReactNode }) {
                   onClick={() => setAskDelete(true)}
                 >
                   <Trash2 size={18} aria-hidden="true" />
-                  Delete synced progress
+                  Delete my saved account data
                 </button>
               ) : (
                 <>

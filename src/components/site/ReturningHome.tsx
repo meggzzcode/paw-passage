@@ -19,7 +19,7 @@ export function ReturningHome() {
   useEffect(() => writeToday(today), [today]);
   return (
     <Container>
-      <div className="ed-page ed-page-col">
+      <div className="ed-page ed-page-col ed-scope-app">
         <TodayHead id="home-h1" />
         {ready ? (
           <DiscoverToday

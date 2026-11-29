@@ -86,10 +86,6 @@ main .hm-h2::after {
   border-radius: var(--ed-r-lg);
   background: var(--ed-surface-2);
 }
-/* The stamp screen is shorter than the others; its band matches the image so it reads as one card. */
-.hm-steps li:last-child .hm-shot {
-  background: #faf4d2;
-}
 .hm-shot img {
   display: block;
   width: 100%;
@@ -227,7 +223,7 @@ main .hm-h2::after {
 }
 main .bp-h1.bp-h1 {
   margin: 0;
-  font: var(--w-semibold) var(--t-hero) / var(--lh-hero) var(--font-display);
+  font: var(--w-semibold) var(--t-hero-purchase) / var(--lh-hero) var(--font-display);
   letter-spacing: var(--ls-hero);
   text-wrap: balance;
 }
@@ -427,4 +423,111 @@ main .bp-h1.bp-h1::after {
   background: transparent;
   padding: 0;
   max-width: var(--ed-form);
+}
+
+/* ---------- Purchase page (V14): offer card, benefits, delivery steps ---------- */
+.bp-price strong {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+.bp-points {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-support);
+  line-height: var(--lh-support);
+}
+.bp-points li {
+  position: relative;
+  padding-left: 1.25rem;
+}
+.bp-points li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.55em;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--pp-red);
+}
+.bp-guarantee {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  font-weight: var(--w-semibold);
+  font-size: var(--t-support);
+}
+.bp-guarantee span {
+  font-weight: var(--w-regular);
+  color: var(--pp-muted);
+}
+.bp-signin {
+  margin: 0;
+}
+.bp-benefits li {
+  display: grid;
+  gap: 0.15rem;
+}
+.bp-benefits li span {
+  color: var(--pp-muted);
+}
+.bp-steps {
+  display: grid;
+  gap: var(--sp-stack);
+  margin: 0 0 var(--sp-stack);
+  padding: 0;
+  list-style: none;
+  counter-reset: bp-step;
+}
+@media (min-width: 768px) {
+  .bp-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.bp-steps li {
+  display: grid;
+  gap: 0.2rem;
+  padding: var(--sp-stack);
+  border: 1px solid var(--ed-rule);
+  border-radius: var(--ed-r);
+  counter-increment: bp-step;
+}
+.bp-steps li::before {
+  content: counter(bp-step);
+  font: var(--w-semibold) var(--t-h3) / 1 var(--font-display);
+  color: var(--pp-red);
+}
+.bp-steps li span {
+  color: var(--pp-muted);
+}
+
+/* Home: what the full Passport includes (one quiet list above the keepsake examples) */
+.hm-value {
+  display: grid;
+  gap: 0.5rem 2rem;
+  margin: var(--sp-stack) 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 768px) {
+  .hm-value {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.hm-value li {
+  position: relative;
+  padding-left: 1.25rem;
+}
+.hm-value li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.6em;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--pp-red);
 }

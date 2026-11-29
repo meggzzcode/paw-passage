@@ -51,7 +51,8 @@ export function PreviewCard({ item }: { item: PreviewItem }) {
             ))}
           </p>
         )}
-        <div className="pa-actions">
+        <div className="pa-actions pv-foot">
+          <span className="ed-meta pv-access">Included in the full Passport</span>
           <button
             type="button"
             className="ed-btn ed-btn-secondary"

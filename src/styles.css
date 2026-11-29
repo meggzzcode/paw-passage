@@ -176,7 +176,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.005em;
     font-weight: 600;
   }
   /* A clear keyboard focus ring everywhere (low specificity: component rules with their own ring still win). */
@@ -195,7 +195,7 @@
     z-index: 100;
     padding: 0.6rem 1rem;
     min-height: 44px;
-    border-radius: 0.5rem;
+    border-radius: var(--r-ctl);
     background: var(--primary);
     color: var(--primary-foreground);
     font-weight: 600;
@@ -230,7 +230,7 @@
 /* Long-form article typography */
 @utility prose-article {
   font-size: var(--t-body);
-  line-height: 1.7;
+  line-height: 1.65;
   color: var(--foreground);
   & > * + * {
     margin-top: 1.15em;
@@ -242,7 +242,7 @@
     font-weight: 600;
   }
   & h3 {
-    font-size: var(--t-h3);
+    font-size: var(--t-h2-sub);
     line-height: var(--lh-h3);
     margin-top: 1.8em;
     font-weight: 600;
@@ -291,10 +291,10 @@
     font-weight: 600;
   }
   & blockquote {
-    border-left: 3px solid var(--terracotta);
+    border-left: 1px solid var(--terracotta);
     padding: 0.25em 0 0.25em 1.1em;
     font-family: var(--font-display);
-    font-size: 1.2rem;
+    font-size: var(--t-h2-sub);
     color: var(--muted-foreground);
   }
   & table {
@@ -471,7 +471,7 @@
   min-height: 7.5rem;
   overflow: hidden;
   padding: 1rem 1.1rem;
-  border-radius: var(--radius-xl);
+  border-radius: var(--ed-r);
   background: var(--sc-bg);
   color: var(--sc-fg);
   border: 1px solid var(--sc-line);

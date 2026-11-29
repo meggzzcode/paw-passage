@@ -138,32 +138,6 @@ a.pp-card:hover {
   }
 }
 
-/* Footer */
-.pp-footer {
-  margin-top: 0;
-  background: var(--pp-ink);
-  color: var(--pp-paper);
-}
-.pp-footer a {
-  color: inherit;
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  text-underline-offset: 3px;
-}
-.pp-footer a:hover {
-  text-decoration: underline;
-}
-.pp-footer-fine {
-  border-top: 1px solid rgb(247 240 225 / 0.2);
-  font-size: 0.8125rem;
-  line-height: 1.55;
-  opacity: 0.92;
-}
-.pp-footer :where(a, button):focus-visible {
-  outline-color: var(--pp-ochre);
-}
-
 /* Hero */
 .pp-hero {
   padding-block: 2rem 3rem;

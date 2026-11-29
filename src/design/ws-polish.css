@@ -2,24 +2,11 @@
    Loaded last so it can bring the remaining older-looking pieces (breadcrumbs, policy pages, status cards,
    adventure lists, disclosures, footer, 404) into the same soft, collected look as the home page. */
 
-/* ---- Breadcrumbs: the look is in editorial.css; these two keep the separator inline and the links centred ---- */
-main nav[aria-label="Breadcrumb"] li > span[aria-hidden] {
-  display: inline !important;
-}
-main nav[aria-label="Breadcrumb"] li > a {
-  display: inline-flex;
-  align-items: center;
-}
-
 /* ---- Friendly state cards: loading, empty, error and locked notes share one soft look ---- */
 .pa-card[role="status"],
 .pa-panel[role="status"],
 .ws-state {
-  background: var(--ed-surface);
-  border: 1px solid var(--ed-rule);
-  box-shadow: none;
-  border-radius: var(--ed-r);
-  position: relative;
+  position: relative; /* surface, border and radius: editorial.css */
 }
 .pa-card[role="status"]::before,
 .ws-state::before {
@@ -43,16 +30,10 @@ main nav[aria-label="Breadcrumb"] li > a {
   margin-inline: auto;
 }
 .ws-state h1 {
-  font-size: clamp(1.7rem, 6vw, 2.4rem);
-  line-height: 1.08;
   margin: 0;
 }
 .ws-state p {
   margin: 0;
-}
-.pp-home-error .pp-h1 {
-  font-size: clamp(1.7rem, 6vw, 2.4rem);
-  line-height: 1.08;
 }
 .pp-home-error,
 .pp-home-skeleton {
@@ -69,13 +50,13 @@ main nav[aria-label="Breadcrumb"] li > a {
 .pp-steps li {
   display: grid;
   grid-template-columns: auto 1fr;
-  column-gap: 0.9rem;
+  column-gap: var(--s-3);
   align-items: start;
-  padding: 1rem 1.1rem;
+  padding: var(--card-pad);
   background: var(--pp-card);
-  border: 1.5px solid var(--pp-hairline);
-  border-radius: 1.5rem;
-  box-shadow: var(--pp-shadow);
+  border: 1px solid var(--ed-rule);
+  border-radius: var(--ed-r);
+  box-shadow: none;
 }
 .pp-steps li::before {
   grid-row: 1 / span 2;
@@ -89,15 +70,11 @@ main nav[aria-label="Breadcrumb"] li > a {
 .pp-steps li:nth-child(3)::before {
   background: var(--pp-powder);
 }
-.pp-steps h3 {
-  font-weight: 600;
-  font-size: 1.2rem;
-}
 .pp-steps p {
-  margin: 0.15rem 0 0;
+  margin: var(--s-1) 0 0;
   opacity: 1;
   color: var(--pp-muted);
-  font-size: 0.97rem;
+  font-size: var(--t-support);
 }
 @media (min-width: 768px) {
   .pp-steps li {
@@ -157,7 +134,7 @@ main nav[aria-label="Breadcrumb"] li > a {
   border-radius: 50%;
   background: var(--pp-ochre);
   color: var(--pp-ink);
-  font: 700 0.95rem/1.85rem var(--font-display);
+  font: var(--w-semibold) var(--t-ui) / 1.85rem var(--font-display);
   text-align: center;
 }
 .pa-list-plain > li::marker,
@@ -172,7 +149,7 @@ main nav[aria-label="Breadcrumb"] li > a {
 .pa-fold,
 .pa-gtk {
   background: color-mix(in oklab, var(--pp-paper-2) 70%, var(--pp-card));
-  border-radius: 1.25rem;
+  border-radius: var(--ed-r);
 }
 .pa-fold summary,
 .pa-gtk summary {
@@ -189,7 +166,7 @@ main nav[aria-label="Breadcrumb"] li > a {
   content: "+";
   color: var(--pp-red);
   font-size: 1.3rem;
-  font-weight: 700;
+  font-weight: var(--w-semibold);
   line-height: 1;
 }
 .pa-fold[open] summary::after,

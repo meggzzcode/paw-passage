@@ -2,21 +2,20 @@ schema: 2
 id: adv-c2h7v4
 title: The Paw-trait Studio
 clue: Three tiny photo sets and an art director who has opinions.
-reveal: Your dog is the art director today. Build three tiny photo sets, each with a hidden scent surprise, then follow your dog as they scout them. Wherever they settle becomes the location for their make-believe magazine cover.
-objective: Let your dog scout three tiny sets, find the scent surprise hidden in each, take relaxed portraits where they settle and choose one for a magazine cover.
+reveal: Your dog is the art director today. Build three tiny photo sets, each with something interesting to sniff, then let your dog choose where to settle. Wherever they relax becomes the location for their make-believe magazine cover.
+objective: Let your dog explore three small sets, relax on the one they choose and photograph a cover shot from where you sit.
 instructions:
-  - "Build three small sets in soft indirect light, away from busy walkways: a bed or blanket by the window, a folded towel and cushion in a quiet corner, and a different rug or throw in a third spot. Tuck a different small scent surprise under a fold of each, too big to swallow and never food: a worn T-shirt of yours, a clean cloth that has dried in the sun, and your dog's own blanket. Turn the flash off and the shutter sound down."
-  - "Open the scouting: with a slack leash or no leash indoors, stand back and let your dog wander to the sets at their own pace, in any order. They can sniff and nose out the surprise at each for as long as they like and skip any set. Do not call them, point or place them."
-  - Watch where they choose to settle, or where they linger longest. That set is the location. If they ignore all three, the cover is a candid of whatever they do instead, and that counts.
-  - Sit or lie low at their eye level a couple of steps back and take photos over about ten minutes while they relax, sniff, stretch or watch the window. If they bring a favorite toy to the set, that is the cover prop, since the art director chooses the props too. A soft word is allowed if they enjoy it.
-  - Pick three frames where their eyes, ears or whiskers look most like them and choose one as the cover. Give it a magazine name, a silly headline and one line about the exclusive inside.
-  - Prop the cover up on your phone beside the chosen set and read the headline aloud once, quietly. Tidy the other two sets away and leave your dog to rest on the winning set with its surprise.
+  - 'Build three small sets in soft light, away from busy walkways: a bed or blanket by a window, a folded towel and cushion in a quiet corner, and a different rug or throw in a third spot. Turn the flash off and the shutter sound down.'
+  - 'Tuck something different under a fold of each set: a worn T-shirt of yours on the first, a sun-dried clean cloth on the second and a favorite toy on the third. Cloths are for sniffing only: pick them up once your dog is done, and take them away if chewing starts.'
+  - 'Open the scouting: stand back and let your dog wander to the sets in any order, or skip some. They can sniff each for as long as they like and keep the toy if they find it. After a short break, move the toy under a fold of a different set and let them scout again. Do not call, point or place them.'
+  - Watch where they settle or linger longest. That set is the location. If they ignore all three, the cover is a candid of whatever they do instead, and that counts.
+  - Sit or lie low a couple of steps back at their eye level and take photos for up to ten minutes while they relax, sniff or watch the window. Keep your voice soft and do not call them. If a toy ends up on the set, it is the cover prop.
+  - Pick three frames where their eyes, ears or whiskers look most like them and choose one as the cover. Give it a magazine name, a silly headline and one line about the exclusive inside. Prop it on your phone beside the chosen set, then tidy the other two away and join your dog on the chosen set for a quiet wrap-up, with a slow scratch or a short toy game if they invite it.
 twist: "The dog picks the set and the props. You only shoot moments they offer: no poses, no second takes."
 variations:
-  - "For a dog who will not stay still: photograph them while they nap, with the camera quiet."
-  - "No bright window: use a lamp with a soft shade instead of overhead light, and build all three sets in one room."
-  - "For a puppy: build only two sets, scout for a minute or two and try again another day."
-  - "For limited mobility: set all three sets within a few steps of your dog's bed and sit while they scout."
+  - 'No bright window: use a lamp with a soft shade instead of overhead light, and build all three sets in one room.'
+  - 'For a puppy: build only two sets, scout for a minute or two and try again another day.'
+  - 'For limited mobility: set all three sets within a few steps of your dog''s bed and sit while they scout.'
 completion: Your dog has scouted the sets, you have chosen a cover shot and given it a headline.
 photoIdea: "The cover itself: a candid portrait at your dog's eye level, on the set they chose."
 memoryPrompt: Which set did your dog choose, and what was the headline?
@@ -32,11 +31,13 @@ supplies:
   - Towel, cushion or throw
   - A worn T-shirt
   - A clean cloth
+  - A favorite toy
 optionalSupplies: []
 requires:
   - camera-phone
   - blanket
   - household-items
+  - toys
 substitutes:
   - No spare blanket? A folded towel or a clean sheet works.
 transport: none
@@ -71,8 +72,9 @@ noise: quiet
 food: false
 water: none
 safety:
-  - Never hold or pose your dog; take photos only while they are relaxed.
+  - Never hold or pose your dog; photograph only while they are relaxed.
   - Skip the flash, which can startle some dogs.
+  - 'Cloths are for sniffing only: take them back once your dog is done.'
 activityTypes:
   - photography
   - creative-projects

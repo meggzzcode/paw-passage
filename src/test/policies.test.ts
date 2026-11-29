@@ -33,9 +33,9 @@ describe("privacy policy matches the code", () => {
   it("points to buttons that exist for export and deletion", () => {
     const forms = readFileSync("src/components/passport/AccessForms.tsx", "utf8");
     expect(forms).toContain("Download synced progress");
-    expect(forms).toContain("Delete synced progress");
+    expect(forms).toContain("Delete my saved account data");
     expect(privacy).toMatch(/Download synced progress/);
-    expect(privacy).toMatch(/Delete synced progress/);
+    expect(privacy).toMatch(/Delete my saved account data/);
   });
   it("describes push and the service worker as off only while they are off", () => {
     expect(PWA_ENABLED).toBe(false);
@@ -48,10 +48,11 @@ describe("terms, refunds and contact stay honest", () => {
   it("states the 14-day money-back guarantee and no perpetual service", () => {
     expect(refund).toMatch(/14-day money-back guarantee/);
     expect(terms).toMatch(/14-day money-back guarantee/);
-    for (const t of [privacy, contact]) expect(t).not.toMatch(/\b\d+[- ]day(s)? (refund|money)/i);
+    // V14: the contact page points to "our 14-day refund policy" (approved wording); privacy does not restate the window.
+    expect(privacy).not.toMatch(/\b\d+[- ]day(s)? (refund|money)/i);
     for (const t of [terms, refund, privacy, contact])
       expect(t).not.toMatch(/forever|for life|unlimited updates|lifetime (access|updates)/i);
-    expect(refund).toMatch(/statutory rights you may have under consumer law/);
+    expect(refund).toMatch(/Your statutory consumer rights are not affected/);
     expect(terms).toMatch(/do not promise to add adventures/);
   });
   it("shows no price on policy pages (the price lives in one config)", () => {

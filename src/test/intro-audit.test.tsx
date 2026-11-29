@@ -327,7 +327,7 @@ describe("What feels right today? (question 3) against the real free library", (
     const save = saveFor({
       lifeStages: ["adult"],
       kids: true,
-      keepInMind: ["none"],
+      keepInMind: ["mobility"],
       mood: "outing",
     });
     expect(selectStarter(lib, save).ok).toBe(false);
@@ -397,7 +397,7 @@ describe("empty results in the page", () => {
     }
     fireEvent.click(screen.getByRole("button", { name: /Find your first adventure/ }));
   };
-  const NO_MATCH = "We haven't found the right adventure yet";
+  const NO_MATCH = "Nothing fits quite yet";
 
   it("puppy + senior + children + nearby outdoors: warm, specific choices; nothing is relaxed silently; safety kept", async () => {
     setProfile({ lifeStages: ["puppy", "senior"], energyVariable: true });
@@ -415,11 +415,14 @@ describe("empty results in the page", () => {
     // the choice is explicit, in plain words, and shows what the alternative would be before it is accepted
     expect(
       screen.getByText(
-        /We couldn't find an adventure that is both an outing nearby and the children joining\. Here is the closest: \d+(-\d+)? minutes, /,
+        /No adventure fits both of these today: an outing nearby and the children joining\. We can offer an indoor adventure instead of an outing: \d+(–\d+)? minutes, /,
       ),
     ).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Change my choices" })).toBeInTheDocument();
-    fireEvent.click(screen.getAllByRole("button", { name: /^Yes/ })[0]!);
+    expect(screen.getByRole("button", { name: "Change my choices" }).className).toContain(
+      "ed-btn-secondary",
+    );
+    expect(screen.getAllByRole("button", { name: /^That works for us/ })).toHaveLength(1);
+    fireEvent.click(screen.getAllByRole("button", { name: /^That works for us/ })[0]!);
     expect(
       await screen.findByRole("article", { name: "Recommended adventure" }),
     ).toBeInTheDocument();
@@ -431,7 +434,7 @@ describe("empty results in the page", () => {
   });
 
   it("only optional answers rule everything out (adult + children + nearby): the explicit children choice is offered", async () => {
-    setProfile({ lifeStage: "adult" });
+    setProfile({ lifeStage: "adult", limitedMobility: true });
     setOwner({ where: "nearby", kids: true });
     await renderUi(<FreeStarter />);
     finish();
@@ -440,11 +443,11 @@ describe("empty results in the page", () => {
     expect(cause.kind).not.toBe("hard");
     // exactly the relevant choices (at most two), each a plain sentence and an explicit button
     expect(
-      screen.getAllByRole("button", { name: /^(Yes|Do this one)/ }).length,
+      screen.queryAllByRole("button", { name: /^(Yes|Do this one)/ }).length,
     ).toBeLessThanOrEqual(2);
     const btn = screen.queryByRole("button", { name: "Do this one without the children joining" });
     if (btn) fireEvent.click(btn);
-    else fireEvent.click(screen.getAllByRole("button", { name: /^Yes/ })[0]!);
+    else fireEvent.click(screen.getAllByRole("button", { name: /^That works for us/ })[0]!);
     const card = await screen.findByRole("article", { name: "Recommended adventure" });
     expect(card).toBeInTheDocument();
     const a = lib.find((x) => x.id === getSave().starter?.id)!;

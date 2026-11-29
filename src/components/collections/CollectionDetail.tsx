@@ -68,14 +68,10 @@ function PublicCollection({ c }: { c: Collection }) {
   return (
     <>
       <p className="pa-fine" role="status">
+        Explore a selection of adventures from the full Passport.{" "}
         {total ? `${adventureWord(total)} in this collection. ` : ""}
-        {status === "ready" && items.length > 0
-          ? `${items.length} selected ${items.length === 1 ? "preview" : "previews"} below.`
-          : status === "loading"
-            ? "Loading previews..."
-            : status === "ready"
-              ? "No previews are published for this collection yet."
-              : PREVIEWS_ERROR_COPY}{" "}
+        {status === "loading" ? "Loading previews..." : ""}
+        {status === "unavailable" ? PREVIEWS_ERROR_COPY : ""}{" "}
         {status === "unavailable" && (
           <button type="button" className="pa-linkbtn" onClick={() => retry?.()}>
             Retry

@@ -344,7 +344,7 @@ describe("one scratch-or-tap reveal surface", () => {
   it("reveals on tap or keyboard from the single labeled surface, and announces it", () => {
     const onReveal = vi.fn();
     render(<MysteryCard a={A1} onReveal={onReveal} />);
-    const surface = screen.getByRole("button", { name: "Scratch or tap to reveal." });
+    const surface = screen.getByRole("button", { name: "Reveal your adventure" });
     expect(screen.queryByRole("button", { name: /reveal adventure/i })).toBeNull();
     fireEvent.click(surface);
     expect(onReveal).toHaveBeenCalledTimes(1);
@@ -352,7 +352,7 @@ describe("one scratch-or-tap reveal surface", () => {
   it("reveals by scratching across the surface", () => {
     const onReveal = vi.fn();
     render(<MysteryCard a={A1} onReveal={onReveal} />);
-    const s = screen.getByRole("button", { name: "Scratch or tap to reveal." });
+    const s = screen.getByRole("button", { name: "Reveal your adventure" });
     fireEvent.pointerDown(s, { clientX: 0, clientY: 0 });
     fireEvent.pointerMove(s, { clientX: 60, clientY: 0 });
     fireEvent.pointerMove(s, { clientX: 130, clientY: 10 });
@@ -362,11 +362,11 @@ describe("one scratch-or-tap reveal surface", () => {
   it("never asks again for an adventure already revealed", () => {
     const onReveal = vi.fn();
     const { unmount } = render(<MysteryCard a={A1} onReveal={onReveal} />);
-    fireEvent.click(screen.getByRole("button", { name: "Scratch or tap to reveal." }));
+    fireEvent.click(screen.getByRole("button", { name: "Reveal your adventure" }));
     unmount();
     const again = vi.fn();
     render(<MysteryCard a={A1} onReveal={again} />);
-    expect(screen.queryByRole("button", { name: "Scratch or tap to reveal." })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Reveal your adventure" })).toBeNull();
     expect(again).toHaveBeenCalledTimes(1);
     void within;
     void act;

@@ -400,7 +400,7 @@ export function Keepsake({
       <div className="kp-main">
         <section className="kp-step" aria-labelledby="kp-h-photo">
           <h3 id="kp-h-photo" className="kp-h">
-            1. Photo
+            Photo
           </h3>
           <p className="pa-fine">
             {isFilter
@@ -485,7 +485,7 @@ export function Keepsake({
 
         <section className="kp-step" aria-labelledby="kp-h-words">
           <h3 id="kp-h-words" className="kp-h">
-            2. Names and words
+            Names and words
           </h3>
           <label className="pa-field">
             <span>Dog's name</span>
@@ -517,7 +517,7 @@ export function Keepsake({
 
         <section className="kp-step" aria-labelledby="kp-h-out">
           <h3 id="kp-h-out" className="kp-h">
-            3. Format and save
+            Format and save
           </h3>
           <fieldset className="kp-sizes">
             <legend>Format</legend>

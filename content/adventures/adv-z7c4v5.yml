@@ -1,8 +1,6 @@
 schema: 2
 seasons: []
-avoidWeather:
-  - rain
-  - heat
+avoidWeather: []
 sizes: []
 reservation:
   needed: false
@@ -11,6 +9,8 @@ substitutes:
   - No slow-motion mode? Take a burst of photos.
 transport: none
 homes:
+  - apartment
+  - house-no-yard
   - house-with-yard
 crowd: none
 strangers: false
@@ -36,26 +36,24 @@ dogMobility: high
 stepFree: true
 id: adv-z7c4v5
 title: The Photo Finish Lane
-clue: A short strip of grass, two helpers and a slow-motion camera.
-reveal: Two people stand at opposite ends of a short strip in your fenced yard and call your dog back and forth. Your phone films it in slow motion, and the sharpest freeze-frame becomes the photo finish.
-objective: Set up a short sprint lane, let your dog run between two people and capture a photo-finish frame.
+clue: A short lane, a rolling toy and a slow-motion camera.
+reveal: Set a short lane in any safe space, roll your dog's favorite toy from one end to the other and film the chase in slow motion from a propped phone. The sharpest freeze-frame becomes the photo finish.
+objective: Set up a short lane, roll a toy down it and capture a photo-finish frame of your dog.
 instructions:
-  - Pick a fenced yard or a safe enclosed space with dry, non-slip grass or dirt. Mark a lane about 30 feet long using two towels as start and finish lines.
-  - Stand one person at each end, facing each other. A third person, or a phone propped on a chair, films in slow-motion mode from the side halfway along.
-  - Bring your dog to the start. Put a bowl of fresh water near the lane. Say their name and "ready" once, cheerful and low, then step back.
-  - The person at the far end calls once, then crouches. Your dog may run, trot or stroll. All speeds are valid.
-  - When your dog reaches the finish, the receiver gives praise and a toy. Then the other person calls them back for a second run.
-  - Do at most three or four runs and then stop. Look through the slow-motion clip together and pick your favorite freeze-frame.
-  - Write the winning run time on a sticky note and prop it on the finish-line towel for the final picture.
+  - 'Pick a safe lane: a fenced yard, an enclosed court, or the longest cleared room or hallway you have, with dry, non-slip ground (indoors, a runner or rug that cannot slide). Mark a start and a finish with two towels, about 20 to 30 feet apart outdoors or as long as the space allows indoors, clear of holes, stones and furniture.'
+  - Prop your phone on a chair or a stack of books at the side, halfway along, in slow-motion mode. Set a bowl of fresh water nearby.
+  - Stand at the start with your dog and their favorite toy. Show them the toy, then roll or toss it gently toward the finish line (low and slow indoors). Your dog may chase, trot, stroll or sniff, and all speeds are valid. Nobody has to come when called.
+  - When they reach the toy, let them have it for a moment, then walk to the finish yourself or roll a second toy back for another run. A helper can film or roll the toy if you have one.
+  - Do three or four runs at most and stop while your dog still wants more. Offer water between runs.
+  - Look through the slow-motion clip together, pick your favorite freeze-frame and write its headline on a sticky note.
 twist: The slow-motion clip turns your dog's ordinary run into a photo finish, and the winning frame is chosen by the family.
 variations:
-  - "For a small dog: shorten the lane to 15 feet."
-  - "For a shy dog: use only one caller and a short lane."
-  - "For a puppy: use a 10-foot lane and a very short run."
-  - "For an older dog: let them walk, with no running at all."
-completion: Your dog has run the lane at least once and you have chosen a photo-finish frame.
+  - 'For a shy dog: use a short lane in a quiet space with nobody else in the room.'
+  - 'For a puppy: use a 10-foot lane, a slow roll and one or two short runs.'
+  - 'For an older dog: skip the chase and walk the lane with the toy so your dog follows at their own pace.'
+completion: Your dog has chased the toy down the lane at least once and you have chosen a photo-finish frame.
 photoIdea: The winning slow-motion frame, with your dog mid-stride and ears flying.
-memoryPrompt: What did your dog look like at top speed, and who won the call-back?
+memoryPrompt: What did your dog look like at top speed, and what did they do with the toy?
 minutesMin: 15
 minutesMax: 30
 activeMinutes: 10
@@ -72,8 +70,8 @@ requires:
   - towels
   - toys
   - camera-phone
-setting: outdoor
-space: yard
+setting: either
+space: a-room
 places:
   - home
 lifeStages:
@@ -86,9 +84,9 @@ personalities:
   - adventurous
 ownerMobility: short-walk
 safety:
-  - Use dry, non-slip ground and check the temperature before any running.
-  - Keep it to a few short runs so your dog finishes wanting more.
-  - Keep fresh water available near the lane and offer it between runs.
+  - Use dry, non-slip ground and check the temperature before any running; indoors, aim for a trot.
+  - Children can film or cheer from the side; an adult rolls the toy and nobody chases the dog.
+  - Keep it to a few short runs so your dog finishes wanting more, with fresh water near the lane.
 activityTypes:
   - play-and-games
   - photography

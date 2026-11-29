@@ -766,8 +766,25 @@
   color: var(--pp-muted);
   font-size: 0.95rem;
 }
+/* Result cards use the card heading scale (20/18); only the first (our pick) is a step larger. */
 .dt-results .pa-card:not(.qr-adv) .pa-title {
+  font-size: var(--t-h3);
+  line-height: var(--lh-h3, 1.3);
+  letter-spacing: var(--ls-h3, var(--ls-h2));
+}
+.dt-results li:first-child > .pa-card:not(.qr-adv) .pa-title {
   font-size: var(--t-h2);
   line-height: var(--lh-h2);
   letter-spacing: var(--ls-h2);
+}
+/* Free first-adventure page: the page H1 is the display heading; the card title sits at section scale. */
+.fs-page .qr-adv .pa-title {
+  font-size: var(--t-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+}
+
+/* A secondary action under a statement sits at its natural width, not stretched across the stack. */
+.fs-page .ed-stack > .ed-btn-secondary {
+  justify-self: start;
 }

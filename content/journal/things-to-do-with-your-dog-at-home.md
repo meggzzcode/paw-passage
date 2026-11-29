@@ -11,7 +11,7 @@ secondaryQueries:
   - dog activities in a small space
 intent: Find simple, low-prep ideas to do with a dog without leaving the house, on an ordinary day.
 collection: home-sweet-home
-ctaLabel: Find a home adventure for your dog
+ctaLabel: Find your first home adventure — free
 ctaContext: at-home
 related:
   - rainy-day-dog-activities

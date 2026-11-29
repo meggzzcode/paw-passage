@@ -26,14 +26,14 @@ import { ConsentNotice } from "../components/site/ConsentNotice";
 function NotFoundComponent() {
   return (
     <div className="ed-notfound ed-scope">
-      <h1 className="ed-h1">We can't find that page</h1>
-      <p className="ed-lede">The link may have a typo, or the page may have moved.</p>
+      <h1 className="ed-h1">We couldn't find that page.</h1>
+      <p className="ed-lede">Let's get you back to your next adventure.</p>
       <p className="ed-notfound-actions">
-        <Link to="/" className="ed-btn ed-btn-primary">
-          Go home
-        </Link>
-        <Link to="/previews" className="ed-btn ed-btn-secondary">
+        <Link to="/previews" className="ed-btn ed-btn-primary">
           Explore adventures
+        </Link>
+        <Link to="/" className="ed-btn ed-btn-secondary">
+          Back to home
         </Link>
       </p>
     </div>

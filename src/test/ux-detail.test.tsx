@@ -73,7 +73,7 @@ describe("paid Discover", () => {
     ).toBeTruthy();
     for (const n of [
       "Find our adventure",
-      "Surprise us!",
+      "Surprise us",
       "Browse all adventures",
       "More preferences",
     ])
@@ -98,7 +98,7 @@ describe("paid Discover", () => {
   });
   it("Surprise us offers a mystery in place", () => {
     render(<Harness />);
-    fireEvent.click(screen.getByRole("button", { name: "Surprise us!" }));
+    fireEvent.click(screen.getByRole("button", { name: "Surprise us" }));
     expect(screen.getByLabelText("Mystery adventure")).toBeTruthy();
   });
   it("Find our adventure shows a small set; a result opens straight to the full card", () => {
@@ -162,12 +162,12 @@ describe("completion", () => {
     const panel = screen.getByTestId("completion");
     expect(within(panel).getAllByRole("img", { name: /keepsake/i }).length).toBe(1);
     expect(screen.queryByLabelText("About personalized keepsakes")).toBeNull();
-    expect(within(panel).getByText(/included in the full Passport/i)).toBeTruthy();
     expect(screen.getAllByTestId("purchase-invite")).toHaveLength(1);
     expect(panel.textContent).toContain(
-      "The full Adventure Passport: over a hundred adventures to do together.",
+      "That was just the beginning. Discover over 100 adventures, create your own lists and turn your favorite moments into personalized keepsakes.",
     );
-    expect(panel.textContent).toContain("One payment of $19.99. Yours to keep.");
+    expect(within(panel).getByRole("link", { name: "Explore the full Passport" })).toBeTruthy();
+    expect(within(panel).getByRole("link", { name: "See it in My Passport" })).toBeTruthy();
     expect(container.querySelector("input[type=file]")).toBeNull();
     const help = within(panel).getByText("Where is my progress kept?").closest("details")!;
     expect(help.open).toBe(false);
@@ -196,20 +196,18 @@ describe("completion", () => {
 describe("/unlock purchase clarity and entitled state", () => {
   it("free: two clear options, price once, no shipping, offer and checkout before the code form, honest disabled checkout", () => {
     render(<Unlock />);
-    expect(
-      screen.getByRole("columnheader", { name: "Your first adventure is free." }),
-    ).toBeTruthy();
-    expect(screen.getByRole("columnheader", { name: "The full Adventure Passport" })).toBeTruthy();
+    expect(screen.getByRole("columnheader", { name: "Free" })).toBeTruthy();
+    expect(screen.getByRole("columnheader", { name: "Full Passport" })).toBeTruthy();
     const t = document.body.textContent ?? "";
     expect(t).toMatch(/nothing is shipped/i);
-    expect(t).toMatch(/No subscription\. No renewals\./);
+    expect(t).toMatch(/One-time purchase\. No subscription\./);
     expect(t).not.toMatch(/forever|lifetime|unlimited updates/i);
     const btn = screen.getByRole("button", { name: "Checkout opens soon" });
     expect(btn).toBeDisabled();
     // A new purchaser sees the headline, price and primary action BEFORE the activation form.
     const code = screen.getByTestId("code-section");
     const h1 = screen.getByRole("heading", { level: 1 });
-    const price = screen.getAllByText(/One payment of \$19\.99\. Yours to keep\./)[0]!;
+    const price = screen.getAllByText("$19.99")[0]!;
     const follows = (a: Element, b: Element) =>
       !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
     expect(follows(h1, price)).toBe(true);
@@ -217,14 +215,13 @@ describe("/unlock purchase clarity and entitled state", () => {
     expect(follows(btn, code)).toBe(true);
     // The h1 and the supporting paragraph do not repeat each other.
     expect(h1.nextElementSibling?.textContent ?? "").not.toContain(h1.textContent ?? "");
-    // Existing customers: a real anchor near the top that opens the single form and focuses the input.
+    // Existing customers: the offer card links to the Sign in page (V14); inline activation stays as the one secondary form.
     const link = screen.getByRole("link", { name: "Already purchased? Sign in" });
-    expect(link.getAttribute("href")).toBe("#activate-code");
+    expect(link.getAttribute("href")).toBe("/restore-access");
     expect(code.id).toBe("activate-code");
     expect(follows(link, code)).toBe(true);
-    fireEvent.click(link);
+    fireEvent.click(screen.getByText("Enter your purchase code", { selector: "summary" }));
     expect(code.hasAttribute("open")).toBe(true);
-    expect(document.activeElement).toBe(screen.getByLabelText("Purchase code"));
     // one form, one code input
     expect(screen.getAllByLabelText("Purchase code")).toHaveLength(1);
     expect(screen.getAllByRole("form", { name: "Enter your purchase code" })).toHaveLength(1);

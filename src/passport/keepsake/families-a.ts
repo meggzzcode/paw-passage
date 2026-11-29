@@ -221,7 +221,7 @@ export const travelPostcard: FamilyDef = {
     });
     shadowed(
       ctx,
-      () => postmark(ctx, sx - 16, sy + sh * 0.66, 50, word(p, "mark", "ON THE ROAD"), WHITE),
+      () => postmark(ctx, sx - 52, sy + sh * 0.64, 54, word(p, "mark", "ON THE ROAD"), WHITE),
       8,
       0.5,
     );

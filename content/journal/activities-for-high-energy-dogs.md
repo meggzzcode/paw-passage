@@ -11,7 +11,7 @@ secondaryQueries:
   - games for energetic dogs
 intent: Find varied outlets, not just more running, for a dog with lots of drive and enthusiasm.
 collection: the-playful-pup
-ctaLabel: Find an adventure for an energetic dog
+ctaLabel: Find your first high-energy adventure — free
 ctaContext: high-energy
 related:
   - rainy-day-dog-activities

@@ -36,7 +36,7 @@ Your access is for personal use by you and your household, on your own devices. 
 
 ## Refunds and access
 
-The full Passport comes with a **14-day money-back guarantee**: request a refund within 14 days of purchase and it is refunded to your original payment method through our checkout provider. To ask, email hello@pawsandpassage.com or use the link on your Gumroad receipt. See our [refund policy](/refund-policy). This does not affect any statutory rights you may have under consumer law, such as withdrawal rights in the EU and UK. If a purchase is refunded or reversed by a payment dispute, access to the full Passport for that purchase is switched off. Your progress on your device is kept, and the free Passport keeps working.
+The full Passport comes with a **14-day money-back guarantee**. We want you and your dog to love your Adventure Passport. If it's not quite right for you, contact us within 14 days of your purchase for a refund. We're here to help at hello@pawsandpassage.com. Once refunded, access to the full Adventure Passport will end. Your statutory consumer rights are not affected. See our [refund policy](/refund-policy). If a purchase is reversed by a payment dispute, access is switched off in the same way. Your progress on your device is kept, and the free Passport keeps working.
 
 ## Tools and guides
 

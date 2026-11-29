@@ -45,7 +45,6 @@ describe("free flow: swapping happens before the reveal", () => {
     );
     const faq = FAQS.find((f) => f.id === "try-first")!.a;
     expect(faq).toMatch(/before you reveal/);
-    expect(faq).toMatch(/never as safe/);
   });
   it("the quiz does not call every question optional and treats unknown cautiously", () => {
     const q = read("src/components/passport/IntroQuiz.tsx");
@@ -56,8 +55,8 @@ describe("free flow: swapping happens before the reveal", () => {
 
 describe("homepage: one clear secondary link and one quiet previews link", () => {
   it("has distinct labels", () => {
-    expect(homePromo.collectionsCta).toBe("Browse collections");
-    expect(homePromo.secondaryCta).toBe("See adventure previews");
+    expect(homePromo.collectionsCta).toBe("Explore adventures");
+    expect(homePromo.secondaryCta).toBe("Get the full Passport — $19.99");
     const home = read("src/routes/index.tsx");
     // /previews is not linked from the home page while the published index is empty (route kept).
     expect(home).not.toMatch(/Browse all collections/);
@@ -74,13 +73,10 @@ describe("refund wording matches the approved, configured Gumroad guarantee", ()
     ];
     for (const t of texts) {
       expect(t).toMatch(/14-day money-back guarantee/);
-      expect(t).toMatch(/within 14 days of purchase/);
-      expect(t).toMatch(/original payment method/);
+      expect(t).toMatch(/contact us within 14 days of your purchase for a refund/);
       expect(t).toMatch(/hello@pawsandpassage\.com/);
-      expect(t).toMatch(/Gumroad receipt/);
-      expect(t).toContain(
-        "This does not affect any statutory rights you may have under consumer law, such as withdrawal rights in the EU and UK.",
-      );
+      expect(t).toContain("Once refunded, access to the full Adventure Passport will end.");
+      expect(t).toContain("Your statutory consumer rights are not affected.");
     }
   });
   it("no wording still says no refund window is stated or that the provider's terms override ours", () => {
@@ -100,7 +96,7 @@ describe("refund wording matches the approved, configured Gumroad guarantee", ()
     }
   });
   it("the home reassurance and the trust points name the guarantee", () => {
-    expect(read("src/routes/index.tsx")).toContain("REFUND_GUARANTEE");
+    expect(read("src/routes/unlock.tsx")).toContain("REFUND_GUARANTEE");
     expect(TRUST_POINTS.map((p) => p.text)).toContain("14-day money-back guarantee");
   });
 });

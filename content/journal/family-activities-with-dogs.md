@@ -11,7 +11,7 @@ secondaryQueries:
   - family dog games
 intent: Find shared games and outings that work for a household with children and a dog, with safety built in.
 collection: the-great-outdoors
-ctaLabel: Find a family adventure with your dog
+ctaLabel: Find your first family adventure — free
 ctaContext: family
 related:
   - things-to-do-with-your-dog-this-weekend
@@ -47,7 +47,7 @@ Choose calm, structured activities, keep an adult in charge the whole time and g
 
 ## Practical considerations
 
-Adults supervise every interaction between children and dogs, and an adult watches the dog as well as the child. AKC's guidance names stress signals like yawning, lip licking or changes in the eyes and ears. Step in when you see them. Keep fetch controlled and teach "drop it." Do not let children give treats to a dog who is barking, and keep food games calm. We do not ask for children's names or ages anywhere on this site.
+Adults supervise every interaction between children and dogs, and an adult watches the dog as well as the child. AKC's guidance names stress signals like yawning, lip licking or changes in the eyes and ears. Step in when you see them. Never leave a young child alone with a dog, even a familiar one, and show children to pet gently and leave a resting dog alone. Keep fetch controlled and teach "drop it." Do not let children give treats to a dog who is barking, and keep food games calm.
 
 ## Your dog, your pace
 

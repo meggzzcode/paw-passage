@@ -11,7 +11,7 @@ secondaryQueries:
   - what to do with my dog on Saturday
 intent: Choose a realistic plan for a free weekend that fits the dog, the weather and the owner's energy.
 collection: the-curious-explorer
-ctaLabel: Find a weekend adventure for your dog
+ctaLabel: Find your first weekend adventure — free
 ctaContext: weekend
 related:
   - doggy-date-ideas

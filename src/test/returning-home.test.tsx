@@ -66,7 +66,7 @@ describe("home page by access state", () => {
     await renderUi(<Home />);
     expect(screen.queryByRole("heading", { level: 1 })).toBeNull();
     expect(document.querySelector('[aria-busy="true"]')).not.toBeNull();
-    expect(document.body.textContent).not.toMatch(/\$\d|Get the Passport/);
+    expect(document.body.textContent).not.toMatch(/\$\d|Get your Adventure Passport/);
   });
 
   it("verification failed (offline or API error with the flag): a calm retry state, never the confirmed welcome", async () => {
@@ -88,9 +88,9 @@ describe("home page by access state", () => {
 
   it("states the product in one line and the steps say the first stamp is free, keepsakes are in the full Passport", async () => {
     await renderUi(<Home />);
-    expect(document.body.textContent).toMatch(/Find something fun to do together/);
-    expect(document.body.textContent).toMatch(/first adventure is free/);
-    expect(document.body.textContent).toMatch(/keepsakes made from your own photos/);
+    expect(document.body.textContent).toMatch(/personal digital adventure journal/);
+    expect(document.body.textContent).toMatch(/No account or payment needed to try/);
+    expect(document.body.textContent).toMatch(/personalized postcards, magazine covers/);
   });
 
   it("hides the visitor page from the first frame for a returning browser (data-acct) and leaves it alone otherwise", async () => {

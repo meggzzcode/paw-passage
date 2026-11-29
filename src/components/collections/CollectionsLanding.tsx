@@ -79,7 +79,7 @@ export function CollectionsLanding() {
             <h2 className="co-featured-title">
               <AppLink to={`/collections/${featured.slug}`}>{featured.title}</AppLink>
             </h2>
-            <p className="co-featured-tag">{featured.tagline}</p>
+            <p className="co-featured-tag">{featured.description}</p>
             <p className="ed-meta">
               <CountLine c={featured} stats={stats} dogName={dogName} />
             </p>
@@ -92,7 +92,7 @@ export function CollectionsLanding() {
 
       <section aria-labelledby="co-worlds-h" className="co-block">
         <h2 id="co-worlds-h" className="ed-h2">
-          Ways to wander
+          Explore by mood and occasion.
         </h2>
         <ul className="co-worlds">
           {WORLDS.map((w, i) => (
@@ -103,7 +103,7 @@ export function CollectionsLanding() {
 
       <section aria-labelledby="co-quick-h" className="co-block">
         <h2 id="co-quick-h" className="ed-h2">
-          Quick ways in
+          Find something that fits.
         </h2>
         <ul className="co-shortcuts">
           {SHORTCUT_COLLECTIONS.filter((s) => bySlug(s.slug)).map((s) => (

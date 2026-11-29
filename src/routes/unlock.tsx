@@ -6,7 +6,13 @@ import { AccessForm } from "@/components/passport/AccessForms";
 import { track } from "@/passport/events";
 import { hasAccountFlag } from "@/passport/premium-client";
 import { useEntitlement } from "@/passport/useEntitlement";
-import { PASSPORT_PAYMENT } from "@/components/passport/purchase-copy";
+import {
+  OFFER_POINTS,
+  OFFER_SUBLINE,
+  PURCHASE_CTA,
+  PURCHASE_HEADLINE,
+  PURCHASE_LEDE,
+} from "@/components/passport/purchase-copy";
 import { checkoutUrl } from "@/lib/passport-api";
 import { collections } from "@/passport/content";
 import { unlockLine, usePremiumSummary } from "@/lib/premium-summary";
@@ -16,10 +22,8 @@ import {
   flags,
   FULL_OPTION_LABEL,
   GIFT_CTA,
-  KEEP_LINE,
   libraryLine,
   price,
-  PURCHASE_DELIVERY_LINE,
   REFUND_GUARANTEE,
   REFUND_SUMMARY,
 } from "@/config/commercial";
@@ -31,7 +35,7 @@ import { pageHead } from "@/lib/seo";
 import "@/design/ux-detail.css";
 import "@/design/home-v9.css";
 import { FaqList } from "@/components/site/FaqList";
-import { FAQS, UNLOCK_FAQ_IDS } from "@/components/site/faq-content";
+import { PURCHASE_FAQ } from "@/components/site/faq-content";
 
 export const Route = createFileRoute("/unlock")({
   head: () =>
@@ -52,17 +56,23 @@ const noopSubscribe = () => () => {};
 
 const BENEFITS: readonly (readonly [string, string])[] = [
   [
-    "Something to do on any kind of day",
-    "Picks that fit your dog, your time and your budget: rainy afternoons, quick activities, no-spending days and quiet days with an older dog.",
+    "Adventures that fit your life",
+    "Find activities suited to your dog, your time and your plans.",
   ],
-  ["Mystery adventures", "A surprise, revealed when you are ready."],
-  ["Collections, not endless searching", "Adventures grouped by the kind of day you are having."],
+  ["A little surprise", "Discover something unexpected to enjoy together."],
   [
-    "Memories to keep",
-    "A stamp for every adventure, and keepsakes from your own photos: a postcard, magazine cover or trading card.",
+    "Inspiration for every day",
+    "From cozy afternoons to outdoor outings, find ideas for different occasions.",
   ],
-  ["Ideas to save", "Save adventures, build your own lists and add an outing to your calendar."],
+  ["Memories worth keeping", "Turn your favorite photos into beautiful personalized keepsakes."],
+  ["Make it yours", "Save favorite adventures and plan experiences to look forward to."],
 ];
+
+const DELIVERY_STEPS = [
+  ["Make your one-time payment", "Complete your purchase securely through Gumroad."],
+  ["Receive your purchase code", "Your code arrives with your purchase details."],
+  ["Open your Passport", "Enter your code and start exploring."],
+] as const;
 
 function Unlock() {
   const ent = useEntitlement();
@@ -174,11 +184,8 @@ function Unlock() {
   else
     top = (
       <header className="bp-hero">
-        <h1 className="bp-h1">{BRAND.unlockHeadline}</h1>
-        <p className="bp-lede">
-          {BRAND.unlockLead} Keepsakes from your own photos and lists of your own come with it. Your
-          first adventure is free, and it all opens in your browser, so there is nothing to install.
-        </p>
+        <h1 className="bp-h1">{PURCHASE_HEADLINE}</h1>
+        <p className="bp-lede">{PURCHASE_LEDE}</p>
       </header>
     );
 
@@ -197,27 +204,28 @@ function Unlock() {
             </div>
             <aside className="bp-offer" aria-labelledby="buy-h" data-testid="buy-panel">
               <h2 id="buy-h" className="ed-h2">
-                Get the Adventure Passport
+                {BRAND.fullOptionName}
               </h2>
-              <RatingSummary />
               <p className="bp-price">
-                <strong>{PASSPORT_PAYMENT}</strong> {KEEP_LINE}
+                <strong>{price}</strong> {OFFER_SUBLINE}
               </p>
+              <ul className="bp-points" aria-label="What is included">
+                {OFFER_POINTS.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
               {link ? (
-                <>
-                  <a
-                    className="ed-btn ed-btn-primary ed-btn-block"
-                    href={link}
-                    rel="noopener noreferrer"
-                    onClick={() => {
-                      track("purchase_cta_clicked", { where: "unlock" });
-                      track("checkout_handoff");
-                    }}
-                  >
-                    Continue to checkout
-                  </a>
-                  <p>{PURCHASE_DELIVERY_LINE}</p>
-                </>
+                <a
+                  className="ed-btn ed-btn-primary ed-btn-block"
+                  href={link}
+                  rel="noopener noreferrer"
+                  onClick={() => {
+                    track("purchase_cta_clicked", { where: "unlock" });
+                    track("checkout_handoff");
+                  }}
+                >
+                  {PURCHASE_CTA}
+                </a>
               ) : (
                 <>
                   <button
@@ -235,7 +243,10 @@ function Unlock() {
                   </p>
                 </>
               )}
-              <p data-testid="guarantee-line">{REFUND_GUARANTEE}.</p>
+              <p className="bp-guarantee" data-testid="guarantee-line">
+                {REFUND_GUARANTEE}
+                <span>Secure checkout with Gumroad</span>
+              </p>
               <details className="pa-fold ed-disclosure" data-testid="refund-terms">
                 <summary>Refund terms</summary>
                 <div className="pa-fold-body">
@@ -249,18 +260,11 @@ function Unlock() {
                   </AppLink>
                 </div>
               </details>
-              <ul className="ux-access-links bp-access" aria-label="Already purchased?">
-                <li>
-                  <a
-                    href={ACTIVATE_HASH}
-                    className="pa-linkbtn"
-                    data-testid="have-code-link"
-                    onClick={openCode}
-                  >
-                    Already purchased? Sign in
-                  </a>
-                </li>
-              </ul>
+              <p className="bp-signin">
+                <AppLink to="/restore-access" className="pa-linkbtn" data-testid="have-code-link">
+                  Already purchased? Sign in
+                </AppLink>
+              </p>
               {flags.gifting && link && (
                 <p className="ed-meta">
                   <a
@@ -289,11 +293,11 @@ function Unlock() {
                 <ul className="bp-benefits">
                   {BENEFITS.map(([h, t]) => (
                     <li key={h}>
-                      <strong>{h}.</strong> {t}
+                      <strong>{h}</strong>
+                      <span>{t}</span>
                     </li>
                   ))}
                 </ul>
-                <p className="ed-meta">{verified}</p>
               </section>
 
               <section aria-labelledby="examples-h" style={{ minWidth: 0 }}>
@@ -319,7 +323,7 @@ function Unlock() {
                 <CompareTable />
                 <p>
                   <AppLink to="/discover" className="ed-btn ed-btn-quiet">
-                    Find your first adventure, free
+                    {BRAND.hero.primaryCtaFree}
                   </AppLink>
                 </p>
               </section>
@@ -328,17 +332,16 @@ function Unlock() {
 
               <section aria-labelledby="delivery-h" data-testid="delivery">
                 <h2 className="bp-h2" id="delivery-h">
-                  After you buy
+                  How you'll get your Passport
                 </h2>
-                <p className="bp-fine">
-                  Digital and browser-based, so nothing is shipped. One purchase covers your
-                  household, with one shared profile for one dog or several. Lost your purchase
-                  code? Check your receipt, or{" "}
-                  <AppLink to="/contact" className="pa-linkbtn">
-                    contact support
-                  </AppLink>
-                  .
-                </p>
+                <ol className="bp-steps">
+                  {DELIVERY_STEPS.map(([h, t]) => (
+                    <li key={h}>
+                      <strong>{h}</strong>
+                      <span>{t}</span>
+                    </li>
+                  ))}
+                </ol>
               </section>
             </div>
           </div>
@@ -350,17 +353,13 @@ function Unlock() {
               <h2 id="faq-h" className="bp-h2">
                 Quick answers
               </h2>
-              <FaqList
-                items={FAQS.filter((f) => (UNLOCK_FAQ_IDS as readonly string[]).includes(f.id))}
-              />
+              <FaqList items={PURCHASE_FAQ} />
               <p>
                 <AppLink to="/faq" className="ed-btn ed-btn-quiet">
                   All questions and answers
                 </AppLink>
               </p>
             </section>
-
-            <p className="ed-meta">Every adventure is a gentle suggestion. Stop any time.</p>
           </>
         )}
       </div>

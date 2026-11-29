@@ -261,7 +261,7 @@ describe("today's choices: engine rules", () => {
     expect(surpriseLabel(T("home"), places, prefs)).toBe("Surprise us at home");
     expect(surpriseLabel(T("park"), places, prefs)).toBe("Surprise us outdoors");
     expect(surpriseLabel(T(null, "quiet"), places, prefs)).toBe("Surprise us with something quiet");
-    expect(surpriseLabel(EMPTY_TODAY, places, prefs)).toBe("Surprise us!");
+    expect(surpriseLabel(EMPTY_TODAY, places, prefs)).toBe("Surprise us");
   });
 
   it("labels the library cannot back are hidden (needs three matching cards); coffee is not offered", () => {
@@ -328,7 +328,7 @@ describe("DiscoverToday UI (free test library)", () => {
     const where = screen.getByRole("group", { name: "Where are we today?" });
     const tiles = within(where).getAllByRole("button");
     expect(tiles.length).toBeGreaterThanOrEqual(2);
-    expect(screen.getByRole("group", { name: "Anything that would help? Optional." })).toBeTruthy();
+    expect(screen.getByRole("group", { name: "Something that fits our day" })).toBeTruthy();
     fireEvent.click(within(where).getByRole("button", { name: /At home/ }));
     fireEvent.click(within(where).getByRole("button", { name: /Anywhere/ }));
     const pressed = tiles.filter((b) => b.getAttribute("aria-pressed") === "true");
@@ -356,10 +356,10 @@ describe("DiscoverToday UI (free test library)", () => {
     fireEvent.click(within(box).getByRole("button", { name: "Reset today's choices" }));
     expect(screen.queryByTestId("today-nomatch")).toBeNull();
   });
-  it("Surprise us wording follows the tile", () => {
+  it("Surprise us wording stays the same whatever the tile", () => {
     render(<Ui />);
-    expect(screen.getByRole("button", { name: "Surprise us!" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Surprise us" })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: /At home/ }));
-    expect(screen.getByRole("button", { name: "Surprise us at home" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Surprise us" })).toBeTruthy();
   });
 });

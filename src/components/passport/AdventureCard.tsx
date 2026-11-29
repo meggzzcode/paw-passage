@@ -24,6 +24,11 @@ import { StampGrid } from "@/passport/art/stamps";
 import { stamps as stampList } from "@/passport/content";
 import "@/design/qr-journey.css";
 import {
+  BEFORE_YOU_START_LABEL,
+  BREAK_SIGNS_LABEL,
+  FREE_ADVENTURE_PRIMARY_CTA,
+} from "./purchase-copy";
+import {
   PREP_LABELS,
   SUPPLY_LABELS,
   effortChips,
@@ -31,10 +36,7 @@ import {
   formatSetting,
   formatTime,
   glanceOf,
-  goodLabels,
-  needChips,
   suitabilityNotes,
-  tagChips,
 } from "./labels";
 
 function logistics(a: Adventure): string[] {
@@ -247,20 +249,6 @@ export function AdventureCard({
       window.scrollTo({ top: Math.max(0, y), behavior: "auto" });
     }
   }, [focusOnMount, scrollToCard]);
-  // Restrictions first (yard, people, dogs), then the reassuring labels. Wording is shared with previews.
-  const tags = (() => {
-    // The fact row above already says cost, setting and effort, so the tags never repeat them.
-    const stated = new Set<string>();
-    if (a.costMax === 0) stated.add("No additional spending");
-    if (a.setting === "indoor") stated.add("Indoor");
-    if (a.energy === "gentle") stated.add("Gentle");
-    const good = goodLabels(glanceOf(a), a.noise === "quiet").filter((t) => !stated.has(t));
-    const restrict = tagChips(a).filter(
-      (t) => !["Puppy-friendly", "Senior-friendly", "Quiet"].includes(t),
-    );
-    const travel = needChips(glanceOf(a)).filter((t) => t !== "Involves food or treats");
-    return [...new Set([...restrict, ...travel, ...good])].slice(0, 7);
-  })();
   // Suitability and preparation are always on the page: never inside a fold.
   const before = [...new Set([...a.safety, ...suitabilityNotes(a), ...logistics(a)])];
   const extras = [...a.variations, ...a.substitutes];
@@ -332,21 +320,10 @@ export function AdventureCard({
       <p className="pa-twist">{a.twist}</p>
       {a.reveal && <p className="ux-about">{a.reveal}</p>}
       <FactChips a={a} />
-      {tags.length > 0 && (
-        <div className="qr-fit">
-          <h3 className="pa-sec">A good fit for today</h3>
-          <ul className="pa-tags" aria-label="Good fit">
-            {tags.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-
       {before.length > 0 && (
         <section className="ux-before" aria-labelledby={`${a.id}-before`}>
           <h3 className="pa-sec" id={`${a.id}-before`}>
-            Before you start
+            {BEFORE_YOU_START_LABEL}
           </h3>
           <ul className="pa-list-plain" aria-label={`Safety and preparation for ${a.title}`}>
             {before.map((n) => (
@@ -386,9 +363,11 @@ export function AdventureCard({
         </ol>
       </section>
 
-      {extras.length > 0 && (
+      {/* Optional alternatives only: none renders nothing, one reads as a plain line, several sit in a light fold. */}
+      {extras.length === 1 && <p className="pa-fine">Optional: {extras[0]}</p>}
+      {extras.length > 1 && (
         <details className="pa-fold">
-          <summary>Easier ways and swaps</summary>
+          <summary>Optional: make it easier or change it up</summary>
           <div className="pa-fold-body">
             <ul className="pa-list-plain">
               {extras.map((v) => (
@@ -424,7 +403,7 @@ export function AdventureCard({
       <div className="qr-actions">
         {!done && (
           <button type="button" className="ed-btn ed-btn-primary" onClick={complete}>
-            Complete adventure
+            {FREE_ADVENTURE_PRIMARY_CTA}
           </button>
         )}
         <div className="qr-quiet">
@@ -442,12 +421,12 @@ export function AdventureCard({
         <p className="pd-status" role="status">
           {note || savedNote}
         </p>
-        <ScheduleAdventure a={a} />
+        {paid && <ScheduleAdventure a={a} />}
       </div>
 
       {/* Kept at the foot of the card: the essentials stay visible in "Before you start". */}
       <details className="pa-gtk">
-        <summary>Signs your dog needs a break</summary>
+        <summary>{BREAK_SIGNS_LABEL}</summary>
         <div className="pa-gtk-body">
           <DogSigns />
         </div>

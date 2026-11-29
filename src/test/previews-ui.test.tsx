@@ -95,29 +95,21 @@ afterEach(() => {
 });
 
 describe("previews page", () => {
-  it("says these are selected previews from a larger collection, with the verified totals", async () => {
+  it("carries the approved title, sub and one access note, without a redundant eyebrow", async () => {
     await renderUi(<PreviewsPage />);
     expect(
-      screen.getByRole("heading", { name: "A peek at the full Passport" }),
+      screen.getByRole("heading", { name: "A peek inside the Adventure Passport" }),
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        new RegExp(
-          `3 selected previews from a larger collection of 100\\+ adventures across ${allCollections.length} collections`,
-        ),
+        "Explore a selection of adventures, find ideas you love and save a little inspiration for another day.",
       ),
     ).toBeInTheDocument();
-    // free-pool cards are not part of the premium showcase
-    expect(screen.queryByText("Mystery adv-fre333")).toBeNull();
-  });
-
-  it("falls back to plain wording when the totals are unknown", async () => {
-    state.data = { items: [A], total: 0, collections: 0 };
-    await renderUi(<PreviewsPage />);
     expect(
-      screen.getByText(/A selection of previews from a larger collection/),
+      screen.getByText("Full adventure instructions are included with the paid Passport."),
     ).toBeInTheDocument();
-    expect(screen.queryByText(/larger collection of \d/)).toBeNull();
+    expect(screen.queryByText("Selected previews")).toBeNull();
+    expect(screen.getAllByText("Included in the full Passport").length).toBeGreaterThan(0);
   });
 
   it("says so plainly when the previews cannot be loaded", async () => {

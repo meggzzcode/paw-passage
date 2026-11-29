@@ -335,9 +335,8 @@ describe("welcome page", () => {
     expect(t).toMatch(/receipt email/i);
     expect(screen.getByTestId("welcome-steps")).toBeTruthy();
     expect(screen.getByLabelText("Purchase code")).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Sign in" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Open your Passport" })).toBeTruthy();
     expect(screen.getByTestId("lost-code-help").textContent).toMatch(/license key lookup/i);
-    expect(screen.getByRole("link", { name: "Contact support" })).toBeTruthy();
     expect(window.location.search).toBe("");
     expect(window.location.hash).toBe("");
   });
@@ -367,7 +366,6 @@ describe("trust and objections", () => {
     expect(t).not.toMatch(/testimonial|rated|\bstars?\b|customers love|thousands/i);
   });
   it("is reused on unlock and FAQ (the home page keeps only the quiet refund, restore and support links)", () => {
-    expect(readFileSync("src/routes/faq.tsx", "utf8")).toContain("<TrustStrip");
     // The focused purchase page states delivery, restore, support and refund terms itself (before the buy button).
     const unlock = readFileSync("src/routes/unlock.tsx", "utf8");
     expect(unlock).toContain("Refund terms");
@@ -377,12 +375,9 @@ describe("trust and objections", () => {
     const h = FAQS.find((f) => f.id === "household")!;
     expect(h.a).toMatch(/household/);
     const m = FAQS.find((f) => f.id === "multi-dog")!;
-    expect(m.a).toMatch(/one shared profile/);
-    expect(m.a).toMatch(/Luna and Milo/);
-    expect(m.a).toMatch(/suit every dog/);
-    expect(m.a).toMatch(/no separate profiles/);
-    const unlock = readFileSync("src/routes/unlock.tsx", "utf8");
-    expect(unlock.replace(/\s+/g, " ")).toMatch(/one shared profile/);
+    expect(m.a).toMatch(/shared profile for your dogs/);
+    expect(m.a).toMatch(/suit their needs/);
+    expect(m.a).not.toMatch(/most careful needs win/);
   });
   it("has no display ads inside the paid Passport", () => {
     for (const f of walk("src/components/passport")) {

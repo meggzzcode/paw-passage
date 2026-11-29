@@ -1,70 +1,83 @@
 // Free and full, side by side, as a real table. Only what the product does today. Library size uses the approved
 // brand claim (never a number written here). Stacks on narrow screens (CSS keeps the table semantics through roles).
 import { Check, Minus } from "lucide-react";
-import { BRAND, LIBRARY_CLAIM_WORDS } from "@/config/brand";
+import { LIBRARY_CLAIM_MIN } from "@/config/brand";
 import { price } from "@/config/commercial";
+import { collections } from "@/passport/content";
 import "@/design/purchase-strip.css";
 
-type Cell = { yes: boolean; text: string };
+/** "yes" = in the plan, "part" = a taste of it (free column), "no" = not included. */
+type Cell = { kind: "yes" | "part" | "no"; text: string };
+// Row by row, checked against the implementation (V14): the free column is the one quiz adventure plus selected previews and
+// examples; everything else is entitlement-gated. The collection count is the real number of collections.
 const ROWS: readonly { id: string; label: string; free: Cell; full: Cell }[] = [
   {
-    id: "intro",
-    label: "An adventure picked for your dog",
-    free: { yes: true, text: "One complete adventure, with an intro stamp" },
-    full: { yes: true, text: "Included, plus the whole library" },
+    id: "adventures",
+    label: "Adventures",
+    free: { kind: "part", text: "One complete adventure" },
+    full: { kind: "yes", text: `Over ${LIBRARY_CLAIM_MIN} adventures` },
   },
   {
-    id: "library",
-    label: "Adventure library",
-    free: { yes: false, text: "A few sample adventures to browse" },
-    full: { yes: true, text: `${LIBRARY_CLAIM_WORDS} adventures in curated collections` },
+    id: "picks",
+    label: "Personalized picks",
+    free: { kind: "part", text: "Your first adventure" },
+    full: { kind: "yes", text: "Anytime" },
   },
   {
-    id: "discovery",
-    label: "Picks for your dog",
-    free: { yes: false, text: "A short quiz picks your first adventure" },
-    full: {
-      yes: true,
-      text: "Picks for your dog, your day and your budget, plus mystery adventures",
-    },
+    id: "collections",
+    label: "Collections",
+    free: { kind: "part", text: "Selected previews" },
+    full: { kind: "yes", text: `All ${collections.length} collections` },
   },
   {
-    id: "lists",
-    label: "Saved adventures and your own lists",
-    free: { yes: false, text: "Bookmark previews on this device" },
-    full: { yes: true, text: "Save adventures for later and build your own lists" },
+    id: "saved",
+    label: "Saved adventures",
+    free: { kind: "part", text: "Preview bookmarks" },
+    full: { kind: "yes", text: "Full saving and personal lists" },
   },
   {
-    id: "stamps",
-    label: "Stamps to collect",
-    free: { yes: false, text: "Your intro stamp" },
-    full: { yes: true, text: "The full collection of stamps and achievements" },
+    id: "rewards",
+    label: "Collectible rewards",
+    free: { kind: "part", text: "First stamp" },
+    full: { kind: "yes", text: "All stamps and achievements" },
   },
   {
-    id: "keepsake",
-    label: "Keepsake from your own photo",
-    free: { yes: false, text: "Example style only" },
-    full: { yes: true, text: "Made on your device. The photo is never uploaded" },
+    id: "keepsakes",
+    label: "Photo keepsakes",
+    free: { kind: "part", text: "Finished examples" },
+    full: { kind: "yes", text: "Create your own" },
+  },
+  {
+    id: "planning",
+    label: "Adventure planning",
+    free: { kind: "no", text: "Not included" },
+    full: { kind: "yes", text: "Included" },
   },
   {
     id: "sync",
-    label: "Your progress on other devices",
-    free: { yes: false, text: "Stays on this device, with a backup file" },
-    full: { yes: true, text: "Your progress follows you once you sign in" },
+    label: "Cross-device progress",
+    free: { kind: "no", text: "Not included" },
+    full: { kind: "yes", text: "Included with sign-in" },
+  },
+  {
+    id: "price",
+    label: "Price",
+    free: { kind: "yes", text: "Free" },
+    full: { kind: "yes", text: `${price} once` },
   },
 ];
 
 function Mark({ cell }: { cell: Cell }) {
-  const Icon = cell.yes ? Check : Minus;
-  // The icon is decorative, so say in words whether it is part of this plan (skipped when the text already says so).
-  const said = /^(not )?included/i.test(cell.text);
+  // The icon is decorative; "Not included" and "Included" already say it in words, so only a taste needs no prefix.
+  const Icon = cell.kind === "yes" ? Check : cell.kind === "no" ? Minus : null;
   return (
     <span className="ct-cell">
-      <Icon className="ct-ico" size={18} aria-hidden="true" />
-      <span>
-        {!said && <span className="sr-only">{cell.yes ? "Included: " : "Not included: "}</span>}
-        {cell.text}
-      </span>
+      {Icon ? (
+        <Icon className="ct-ico" size={18} aria-hidden="true" />
+      ) : (
+        <span className="ct-ico" aria-hidden="true" />
+      )}
+      <span>{cell.text}</span>
     </span>
   );
 }
@@ -82,8 +95,8 @@ export function CompareTable() {
           <span role="columnheader" className="ct-feature">
             What you get
           </span>
-          <span role="columnheader">{BRAND.freeOption}</span>
-          <span role="columnheader">{BRAND.fullOptionName}</span>
+          <span role="columnheader">Free</span>
+          <span role="columnheader">Full Passport</span>
         </div>
       </div>
       <div role="rowgroup">
@@ -92,7 +105,11 @@ export function CompareTable() {
             <span role="rowheader" className="ct-feature">
               {r.label}
             </span>
-            <span role="cell" data-label="Free" className={r.free.yes ? "ct-yes" : "ct-no"}>
+            <span
+              role="cell"
+              data-label="Free"
+              className={r.free.kind === "no" ? "ct-no" : "ct-yes"}
+            >
               <Mark cell={r.free} />
             </span>
             <span role="cell" data-label="Full" className="ct-yes">

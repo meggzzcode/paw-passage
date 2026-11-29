@@ -10,7 +10,7 @@ export const Route = createFileRoute("/discover")({
     pageHead({
       title: "Find an adventure for your dog",
       description:
-        "What shall we do today? Tell us about your dog and find an adventure that fits your day. Your first adventure is free, with no account needed.",
+        "Tell us a little about your dog and the kind of day you're having, and find a fun adventure to enjoy together. Your first adventure is completely free, with no account needed.",
       path: "/discover",
       noindex: !!(match.search.ctx || match.search.mode),
     }),

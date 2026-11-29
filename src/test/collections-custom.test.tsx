@@ -136,7 +136,7 @@ describe("shared completion", () => {
     await renderUi(<CuratedCollections />);
     expect(document.getElementById("all-collections")).toBeNull();
     expect(screen.queryByRole("heading", { name: /Good places to start|Suited to/ })).toBeNull();
-    expect(screen.getAllByRole("link", { name: /^Rainy day$/i }).length).toBe(1); // the shortcut only
+    expect(screen.getAllByRole("link", { name: /^Rainy days$/i }).length).toBe(1); // the shortcut only
     fireEvent.click(
       screen.getByRole("button", {
         name: `Browse all ${contentMock.collections.length} collections`,
@@ -184,6 +184,6 @@ describe("saved", () => {
 
   it("has an empty state", async () => {
     await renderUi(<FavoriteCollections />);
-    expect(screen.getByText(/Nothing saved yet/)).toBeInTheDocument();
+    expect(screen.getByText(/Save a little inspiration for later/)).toBeInTheDocument();
   });
 });

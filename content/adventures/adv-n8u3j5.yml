@@ -3,32 +3,31 @@ id: adv-n8u3j5
 title: The Living Room Campout
 clue: No tent poles and no mosquitoes, just a night away that never leaves the house.
 reveal: "Pitch a camp in your living room: a low blanket shelter, a pretend campfire and a ticket for your dog's campsite. You are a few steps from the kitchen, but the evening feels like somewhere else."
-objective: Build a low open camp, let your dog choose their campsite and spend an evening there together.
+objective: Build two campsites, let your dog choose the pitch and spend an evening there together.
 instructions:
-  - Pick the camp spot and clear the floor. Move cables, candles and heaters well away and put down a non-slip mat or rug.
-  - "Build a low, open camp: drape a blanket over two chairs or a sofa arm so one whole side stays open and your dog can walk in and out."
-  - Put your dog's bed or favorite blanket inside and let them choose where in the camp to settle. That is their pitch. Paper tickets for the campsite are optional.
-  - "Make a campfire without a flame: a ring of cushions with a battery lantern or battery tealight in the middle."
+  - Choose the camp spot and clear the floor. Move cables and heaters well away and put down a non-slip mat or rug.
+  - 'Build a low, open camp: drape a blanket over two chairs or a sofa arm and tuck the edges under cushions so it cannot slide. Keep one whole side open so your dog can walk in and out.'
+  - 'Start with a short firewood hunt: while your dog is in another room, tuck two of their toys low around the room, one half visible. Let them in to find them at their own pace and keep what they find.'
+  - 'Set two campsites: their bed inside the camp, and a blanket and cushion in the open a few steps away. Let your dog choose which pitch is theirs, then follow their choice: put the lantern at that pitch (out of reach, cover closed, ring of cushions around it) and settle beside them. Paper campsite tickets are optional.'
   - Dim the lights and settle in for fifteen to twenty minutes. Tell the campfire story of the day in a soft voice, or play a quiet nature soundtrack at low volume.
-  - "Lights out: say goodnight and note the campsite name and who fell asleep first."
+  - 'Lights out: say goodnight, put the lantern away, and note the campsite name and who fell asleep first.'
 twist: Your dog chooses the campsite. There is no gear to buy, only a place that feels like somewhere else.
 variations:
-  - "Very low camp: a single blanket over a sofa arm so a stiff dog can step in easily."
-  - "For a noise-sensitive or nervous dog: skip the soundtrack and sit quietly near the camp."
-  - "For a lively dog: start with a short hunt for toy firewood around the room before the camp."
-  - "Rainy-afternoon version: hold the campout by daylight at a window."
+  - 'Very low camp: a single blanket over a sofa arm so a stiff dog can step in easily.'
+  - 'For a noise-sensitive or nervous dog: skip the soundtrack and sit quietly near the camp.'
 completion: Your dog has spent a few calm minutes at the campsite they chose.
 photoIdea: Your dog settled in the camp with the lantern glow, taken without a flash.
 memoryPrompt: Where did your dog pitch camp, and who fell asleep first?
-minutesMin: 60
-minutesMax: 120
+minutesMin: 30
+minutesMax: 50
 activeMinutes: 20
 costMin: 0
 costMax: 0
 prep: light
 supplies:
   - Blankets and cushions
-  - A battery lantern or battery tealight
+  - A battery lantern
+  - Two of your dog's toys
 optionalSupplies:
   - A device for a nature soundtrack
   - Paper and a pen for campsite tickets
@@ -36,8 +35,9 @@ requires:
   - blanket
   - household-items
   - paper-and-pens
+  - toys
 substitutes:
-  - No lantern? A phone flashlight under a cushion gives the glow.
+  - No lantern? A phone flashlight propped behind the cushion ring, out of reach, gives the glow.
   - No spare chairs? Drape the blanket over the sofa arm.
 transport: none
 reservation:
@@ -72,7 +72,7 @@ food: false
 water: none
 safety:
   - Keep one side of the camp open, and never cover your dog with blankets.
-  - Battery lights only, and keep the camp away from heaters and cables.
+  - Battery lights only, kept out of reach with the cover closed; keep the camp away from heaters and cables.
 activityTypes:
   - relaxation
   - celebrations

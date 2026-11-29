@@ -1,33 +1,73 @@
 // One source for the questions buyers ask. Used by /faq (all of them) and /unlock (a summary).
 // Rules: say only what the product does today. Nothing here promises a feature that is not built, quotes a number we
 // have not verified, or makes a medical or behavior claim. Price comes from the single offer constant.
+import { LIBRARY_CLAIM_MIN } from "@/config/brand";
+import { collections } from "@/passport/content";
 import {
   flags,
   price,
   pricing,
-  CONSUMER_RIGHTS_LINE,
   GIFT_HELP_URL,
   KEEP_LINE,
   ONE_TIME_LINE,
-  REFUND_CONTACT_LINE,
   REFUND_GUARANTEE,
-  REFUND_REQUEST_LINE,
+  REFUND_POLICY_LINES,
 } from "@/config/commercial";
 
 export type Faq = { id: string; q: string; a: string; group: "buying" | "dogs" | "privacy" };
+
+/** The six home questions (exact approved wording; the full list is on /faq). */
+export const HOME_FAQ: readonly Faq[] = [
+  {
+    id: "what-you-buy",
+    group: "buying",
+    q: "What do I get?",
+    a: `The full Adventure Passport includes over ${LIBRARY_CLAIM_MIN} adventures, ${collections.length} themed collections, personal adventure lists, collectible rewards, memories and personalized photo keepsakes.`,
+  },
+  {
+    id: "subscription",
+    group: "buying",
+    q: "Is it a subscription?",
+    a: `No. The full Adventure Passport costs ${price} once, with no recurring payments.`,
+  },
+  {
+    id: "digital-not-book",
+    group: "buying",
+    q: "Is it a physical product?",
+    a: "No. It's a digital Adventure Passport you can open in your phone, tablet or computer's browser.",
+  },
+  {
+    id: "try-first",
+    group: "buying",
+    q: "Can I try it for free?",
+    a: "Yes. Try one complete personalized adventure without creating an account or making a payment.",
+  },
+  {
+    id: "puppies",
+    group: "dogs",
+    q: "Is it suitable for my dog?",
+    a: "Adventures are matched to your dog's needs and the kind of day you're having, with options for different ages, energy levels and circumstances.",
+  },
+  {
+    id: "photos-not-uploaded",
+    group: "privacy",
+    q: "Are my photos private?",
+    a: "Yes. Keepsakes are created directly on your device. We don't upload or store your photos.",
+  },
+];
 
 const BASE_FAQS: readonly Faq[] = [
   {
     id: "what-you-buy",
     group: "buying",
     q: "What exactly do I get when I buy?",
-    a: `${price}, paid once, unlocks the full Adventure Passport library: every adventure in every collection, picks matched to your dog, and keepsakes made from your own photos. Your free first adventure and your passport pages stay free either way.`,
+    a: `The full Adventure Passport includes over ${LIBRARY_CLAIM_MIN} adventures, ${collections.length} themed collections, personal adventure lists, collectible rewards, memories and personalized photo keepsakes. It costs ${price}, paid once.`,
   },
   {
     id: "subscription",
     group: "buying",
     q: "Is this a subscription?",
-    a: `No. It is a ${pricing}. ${ONE_TIME_LINE} ${KEEP_LINE} There is no trial that turns into a charge and nothing to cancel.`,
+    a: `No. Pay ${price} once for the full Adventure Passport, with no recurring payments. There is no trial that turns into a charge and nothing to cancel.`,
   },
   {
     id: "pay-again",
@@ -45,31 +85,31 @@ const BASE_FAQS: readonly Faq[] = [
     id: "digital-not-book",
     group: "buying",
     q: "Is it a book or something that ships to me?",
-    a: "No. It is a digital product that you use on your phone, tablet or computer. Nothing is mailed. If you want something on paper, a keepsake you make with the full Passport can be saved as an image and printed at home or at a print shop.",
+    a: "No. Open the Passport in your phone, tablet or computer's browser. Nothing is mailed. A keepsake you make can be saved as an image and printed at home or at a print shop.",
   },
   {
     id: "no-app",
     group: "buying",
     q: "Do I have to download an app?",
-    a: "No. It works in your web browser. Open the site, and your passport is there.",
+    a: "No. Open the Passport in your phone, tablet or computer's browser.",
   },
   {
     id: "try-first",
     group: "buying",
     q: "Can I try before I buy?",
-    a: 'Yes. Answer a few questions about your dog and we pick one complete adventure for them, free, with no account and no card. You can also browse selected previews from the larger collection. The free adventure gives you a stamp and shows the matching keepsake style as an example; making your own personalized keepsake is part of the full Passport. If the first pick is not right, ask for another before you reveal: the first adventure you reveal is your free one. Questions about your dog keep the pick suitable, and an answer you skip or mark "Not sure" is treated cautiously, never as safe. You do not have to finish the free adventure before you buy, and you can buy at any time.',
+    a: "Yes. Get one complete personalized adventure without an account or payment. If the first pick is not right, ask for another before you reveal it: the first adventure you reveal is your free one. You can also browse selected previews from the full Passport.",
   },
   {
     id: "puppies",
     group: "dogs",
     q: "Is it suitable for puppies?",
-    a: "There is a collection built for a puppy's first chapter, and the picks respect life stage: an adventure that does not suit a puppy is not offered to one. Every adventure is a gentle suggestion, short sessions are fine, and your dog can stop at any time.",
+    a: "Yes. There is a collection for a puppy's first chapter, and adventures that do not suit a puppy are not offered to one. Short sessions are fine.",
   },
   {
     id: "seniors",
     group: "dogs",
     q: "Is it suitable for senior dogs?",
-    a: "Yes. There is a collection for the golden years, and when you tell us your dog is older or slower we only offer adventures that suit that. Many adventures are gentle and low effort. If your dog has a health concern, your vet is the right person to ask what is comfortable.",
+    a: "There are gentle activities for older dogs, matched to their needs and energy. If your dog has a health concern, your vet is the right person to ask what is comfortable.",
   },
   {
     id: "limited-mobility",
@@ -123,7 +163,7 @@ const BASE_FAQS: readonly Faq[] = [
     id: "multi-dog",
     group: "dogs",
     q: "What if I have more than one dog?",
-    a: "You keep one shared profile for all your dogs. Type their names together, such as Luna and Milo, and choose activities that suit every dog, because the most careful needs win. There are no separate profiles, no switching and no extra charge. Not every activity suits several dogs: food, toy and group games can bring out guarding, so do those one dog at a time if that is safer.",
+    a: "Yes. Create a shared profile for your dogs, with their names together such as Luna and Milo, and find activities that suit their needs. Not every activity suits several dogs: food, toy and group games can bring out guarding, so do those one dog at a time if that is safer.",
   },
   {
     id: "recover",
@@ -141,7 +181,7 @@ const BASE_FAQS: readonly Faq[] = [
     id: "sync",
     group: "buying",
     q: "Does my progress sync between devices?",
-    a: "With the full Passport, your progress can follow you to your other devices once you restore access there. Free progress is stored on your own device, and you can back up your data to a file any time.",
+    a: "Yes. Sign in with your purchase code to recover access and any progress saved to your account. Free progress is stored on your own device, and you can back up your data to a file any time.",
   },
   {
     id: "keepsake-paid",
@@ -159,13 +199,13 @@ const BASE_FAQS: readonly Faq[] = [
     id: "photos-not-uploaded",
     group: "privacy",
     q: "Are my photos uploaded anywhere?",
-    a: "No. Photos are used only in your browser to draw your keepsake (in the full Passport) and they never leave your device. They are not uploaded, not stored by us and not included in analytics.",
+    a: "No. Keepsakes are created directly on your device. We don't upload or store your photos, and they never leave your device.",
   },
   {
     id: "refund",
     group: "buying",
     q: "What is the refund policy?",
-    a: `${REFUND_GUARANTEE}. ${REFUND_REQUEST_LINE} ${REFUND_CONTACT_LINE} ${CONSUMER_RIGHTS_LINE} Full access then switches off within about a day, the free Passport stays, and your progress stays yours. If you were charged and cannot unlock, try signing in first, then contact us. The refund policy page has the details.`,
+    a: `${REFUND_GUARANTEE}. ${REFUND_POLICY_LINES.join(" ")} If you were charged and cannot sign in, try your purchase code first, then contact us. The refund policy page has the details.`,
   },
   {
     id: "contact",
@@ -202,3 +242,43 @@ export const UNLOCK_FAQ_IDS = [
   "promo-code",
   "refund",
 ] as const;
+
+/** The six purchase-page questions (V14). The full list stays on /faq. */
+export const PURCHASE_FAQ: readonly Faq[] = [
+  {
+    id: "buy-included",
+    group: "buying",
+    q: "What is included?",
+    a: `The full Adventure Passport includes over ${LIBRARY_CLAIM_MIN} adventures, ${collections.length} themed collections, personal adventure lists, collectible rewards, memories and personalized photo keepsakes. It is digital and opens in your browser, so nothing is shipped.`,
+  },
+  {
+    id: "buy-one-time",
+    group: "buying",
+    q: "Is this a one-time payment?",
+    a: `Yes. Pay ${price} once, with no subscription and no recurring payments.`,
+  },
+  {
+    id: "buy-expenses",
+    group: "buying",
+    q: "Are there additional adventure expenses?",
+    a: "Not necessarily. Each adventure shows its cost range before you start, and many cost nothing extra. Some use things you already have at home, and a few suggest an outing, a treat or a small supply, marked so you can choose.",
+  },
+  {
+    id: "buy-try",
+    group: "buying",
+    q: "Can I try it before buying?",
+    a: "Yes. Get one complete personalized adventure without an account or payment, and browse selected previews from the full Passport.",
+  },
+  {
+    id: "buy-device",
+    group: "buying",
+    q: "Can I use it on another device?",
+    a: "Yes. Sign in with your purchase code to recover access and any progress saved to your account.",
+  },
+  {
+    id: "buy-refund",
+    group: "buying",
+    q: "What if it's not right for me?",
+    a: `${REFUND_GUARANTEE}. ${REFUND_POLICY_LINES[0]} ${REFUND_POLICY_LINES[2]}`,
+  },
+];

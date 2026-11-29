@@ -51,9 +51,9 @@ describe("anonymous home page, final structure", () => {
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     const primary = screen.getAllByRole("link", { name: BRAND.hero.primaryCtaFree });
     expect(primary[0]!.getAttribute("href")).toBe("/discover");
-    expect(container.textContent).toContain("One payment of $19.99. Yours to keep.");
-    expect(container.textContent).toContain("No subscription. No renewals.");
-    const paid = screen.getAllByRole("link", { name: "Get the full Adventure Passport — $19.99" });
+    expect(container.textContent).toContain("No account or payment needed to try.");
+    expect(container.textContent).toContain("costs $19.99 once, with no recurring payments");
+    const paid = screen.getAllByRole("link", { name: "Get the full Passport — $19.99" });
     expect(paid[0]!.getAttribute("href")).toBe("/unlock");
     expect(paid[0]!.className).toContain("ed-btn-quiet");
     expect(primary[0]!.className).toContain("ed-btn-primary");
@@ -61,8 +61,10 @@ describe("anonymous home page, final structure", () => {
   it("shows the approved testimonials with a neutral rating summary, nothing labelled verified", () => {
     render(<Home />);
     expect(screen.getByTestId("early-testers")).toBeTruthy();
-    expect(screen.getByTestId("rating-summary").textContent).toContain("5.0 from 10 reviews");
-    expect(document.body.textContent).not.toMatch(/early testers|verified|names changed/i);
+    expect(screen.getByTestId("rating-summary").textContent).toContain(
+      "5.0 out of 5 from 10 early testers",
+    );
+    expect(document.body.textContent).not.toMatch(/verified|names changed/i);
   });
   it("uses none of the retired plan language", () => {
     render(<Home />);
@@ -78,11 +80,14 @@ describe("final copy pass (V9)", () => {
     expect(home).toContain("Discover");
     expect(home).toContain("Experience");
     expect(home).toContain("Collect");
-    expect(home).toContain("digital adventure journal for you and your dog");
-    expect(home).toMatch(/Rainy afternoons, ordinary walks, quick activities/);
-    expect(home).toMatch(/older dog/);
+    expect(home).toContain("HOME_EXPLAIN");
+    const cfg = readFileSync("src/config/commercial.ts", "utf8");
+    expect(cfg).toContain("personal digital adventure journal");
+    expect(cfg).toMatch(
+      /Rainy afternoons, spontaneous outings, playful moments or quiet days at home/,
+    );
   });
   it("the paid option is clearly available as a secondary action", () => {
-    expect(home).toContain("Get the full Adventure Passport");
+    expect(home).toContain("homePromo.secondaryCta");
   });
 });

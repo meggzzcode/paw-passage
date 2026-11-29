@@ -11,7 +11,7 @@ secondaryQueries:
   - puppy first year experiences
 intent: Plan memorable first-year experiences that are age-appropriate and low pressure, without rushing socialization.
 collection: puppys-first-chapter
-ctaLabel: Find a puppy adventure
+ctaLabel: Find your first puppy adventure — free
 ctaContext: puppy
 related:
   - family-activities-with-dogs

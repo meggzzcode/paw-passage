@@ -5,33 +5,31 @@ clue: You live here, but today you are on vacation.
 reveal: Act like visitors in your own neighborhood. Choose three sights a tourist would photograph, visit them at your dog's pace and send home a postcard from the trip. Your dog is the local guide.
 objective: Visit three sights near home like tourists and write a postcard about the trip.
 instructions:
-  - "Pick three places a tourist would photograph: a mural, a fountain, a shop front, an old tree, a bench with a view. Choose a corner of town you know less well if you like, but keep all three within a short, comfortable walk and check that none needs steep curbs or stairs."
-  - "Jot the three stops on a card. A tourist name for your dog is optional, such as Signora Biscuit, but names only: no costume."
-  - "Walk to the first stop like a visitor: slow down, look up and read the signs. Let your dog sniff for as long as they like."
+  - Pick three places a tourist would photograph, each with something for a nose too, such as a mural with a tree pit beside it, a fountain with a grassy edge or a bench with a view. Keep all three within a short, comfortable walk and check that none needs steep curbs or stairs.
+  - 'Jot the three stops on a card. A tourist name for your dog is optional, such as Signora Biscuit, but names only: no costume.'
+  - 'Walk to the first stop like a visitor: slow down, look up and read the signs. At each stop let your dog sniff for a couple of minutes before you photograph anything, and move on when they lose interest.'
   - At each stop take one tourist photo and write down what a visitor would notice that you never have.
   - Skip a stop if it is crowded, loud or your dog is tired. Two stops out of three still counts.
   - Back home or on a bench, write the postcard. Name the Top Sight, which is the stop where your dog sniffed longest.
 twist: "You are the visitors and your dog is the local expert: the stop they sniff longest is crowned Top Sight of the trip."
 variations:
-  - "Gentle: choose three sights on one block."
-  - "From home: tour three views from your balcony or front window."
-  - "On a road trip: run the same game at a rest stop or in a town you pass through."
+  - 'Gentle: choose three sights on one block.'
+  - 'From home: tour three views from your balcony or front window.'
 completion: You have visited two or three stops and written the postcard.
 photoIdea: A tourist photo at the Top Sight with your dog in the frame, relaxed and not posed.
 memoryPrompt: Which of the three sights surprised you most?
-minutesMin: 45
-minutesMax: 120
+minutesMin: 35
+minutesMax: 60
 activeMinutes: 30
 costMin: 0
-costMax: 10
+costMax: 0
 prep: light
 supplies:
   - Phone for photos
   - Card or postcard
   - A pen
   - Leash and bags
-optionalSupplies:
-  - A real postcard and stamp
+optionalSupplies: []
 requires:
   - camera-phone
   - paper-and-pens
@@ -72,9 +70,9 @@ noise: some
 food: false
 water: none
 safety:
-  - "Check the sidewalk with your hand: too hot for you is too hot for paws."
-  - Keep your dog on a leash and follow local leash rules.
-  - "Puppies: ask your vet before public outings."
+  - 'Check the sidewalk with your hand: too hot for you is too hot for paws.'
+  - Keep your dog on a leash, follow local leash rules and keep clear of wildlife.
+  - Bring water on warm days; puppies stay home until your vet clears public outings.
 activityTypes:
   - outdoor-exploration
   - travel

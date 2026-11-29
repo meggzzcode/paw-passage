@@ -2,33 +2,32 @@ schema: 2
 id: adv-u6r3k8
 title: The Listening Post
 clue: Somewhere quiet outside, a very small station is about to open, and the only instrument is a pair of ears.
-reveal: Sit still in a calm outdoor spot and let your dog be the instrument. Every time their ears or head turn toward a sound, you mark a dot on a little compass card. Three short sittings later, the post files its report.
-objective: Sit in one quiet outdoor spot for three short watches, mark where your dog's attention goes on a compass card and read the report aloud.
+reveal: Sit still in a calm outdoor spot and let your dog be the instrument. Three short watches mark where their ears turn, three sniff patrols trace where their nose goes, and you draw it all as a tiny field map to keep.
+objective: Sit in one quiet outdoor spot for three watches and patrols, draw a field map of what your dog heard and sniffed and read the report aloud.
 instructions:
-  - "Pick a quiet, calm spot you can reach easily: a porch, a yard chair, a bench or a doorstep. Choose a time with no traffic rush, no mowers and no visitors. Bring a seat for you and a mat or blanket for your dog."
-  - "On a card or scrap of paper draw a plus sign, then write the four directions at its ends, or pick four landmarks such as the tree, the gate, the house and the sky. This is the compass card."
-  - "Settle in and let your dog choose where to lie, sit or stand, with the leash or fence keeping things safe. Say nothing and ask nothing of them. The first watch lasts about three minutes."
-  - "Each time your dog's ears prick, or their head turns toward something, make a small dot on the compass card in that direction. You are only noticing: do not point, call or react."
-  - "Take a short breather and watch again, twice more. Your dog may nap through a watch or stare at a leaf, and an empty card is a valid report."
-  - "Read the report aloud in a calm voice: where most of the dots landed and what the post concluded. Then stop the post, and let your dog stay where they are or go in whenever they like."
-twist: "Your dog is the instrument and you are only the clerk: the post's report is written entirely by what they notice."
+  - 'Pick a quiet, calm spot you can reach easily: a porch, yard chair, bench or doorstep, at a time with no traffic rush, mowers or visitors. Bring a seat for you and a mat or blanket for your dog. Before your dog comes out, tuck a favorite toy low and half visible a few steps away, such as behind a plant pot or the bench leg.'
+  - 'Draw a small map on a card: a box for your seat in the middle and four landmarks around it, such as the tree, the gate, the house and the sky. This is the field map.'
+  - 'Before each watch, everyone guesses which landmark will get the most dots. Then watch one, about two minutes: let your dog choose where to lie, sit or stand, with the leash or fence keeping things safe. Say nothing and ask nothing of them. Each time their ears prick or their head turns toward something, put a dot on the map toward that landmark, and jot a word for any sound you hear yourself.'
+  - 'Patrol one, about two minutes: stand up and let your dog sniff around the spot on a loose leash, going where their nose goes within a few steps of the seat. Draw a squiggle on the map for where they went and circle the place they stayed longest.'
+  - 'Repeat watch and patrol twice more, and let the last patrol lead wherever the nose goes, toy included: if they find it, they keep it. Your dog may nap through a watch or stare at a leaf, and an empty map is a valid report. With a second person, one of you draws the dots and the other the squiggles.'
+  - 'Read the report aloud in a calm voice: where most of the dots landed, whose guess was closest, which sounds the dots missed and where the nose found the most. Name the post''s favorite find, then close the post. Your dog can stay where they are or go in whenever they like.'
+twist: 'Your dog is the instrument and you are only the mapmaker: the field map is drawn entirely from what they notice.'
 variations:
-  - "Very gentle: one two-minute watch from a doorstep or open door, then go in."
-  - "For a seated owner: sit in the shade of your own porch or yard seat and keep the whole post within a few steps of the door."
-  - "For a puppy: only after your vet says outdoor contact is okay. Until then, hold the post at an open window, and keep unvaccinated puppies off ground other dogs have used (a clean blanket in your arms or your own enclosed space is enough)."
-  - "For a senior dog: stop whenever they like, pick a shaded spot with water nearby, and avoid wet or slippery ground."
-completion: "Three short watches are logged on the compass card, the report is read aloud and your dog has chosen when the post is closed."
-photoIdea: A calm portrait of your dog at their listening spot, taken from your seat while their ears are relaxed, with the compass card in a corner of the frame.
-memoryPrompt: Where did most of the dots land, and what was your dog listening to?
-minutesMin: 10
+  - 'For a puppy: only after your vet says outdoor contact is okay. Until then, hold the watches at an open window and skip the patrols, and keep unvaccinated puppies off ground other dogs have used.'
+  - 'For a senior dog: stop whenever they like, pick a shaded spot with water nearby, keep patrols to a couple of steps and avoid wet or slippery ground.'
+completion: Three watches and patrols are logged on the field map, the report is read aloud and your dog has chosen when the post is closed.
+photoIdea: A calm portrait of your dog at their listening spot, taken from your seat while their ears are relaxed, with the field map in a corner of the frame.
+memoryPrompt: Where did most of the dots land, and what did your dog sniff longest?
+minutesMin: 15
 minutesMax: 20
-activeMinutes: 10
+activeMinutes: 15
 costMin: 0
 costMax: 0
 prep: none
 supplies:
   - A seat for you
   - A mat or blanket for your dog
+  - A favorite toy
   - Paper and a pen
   - Leash
 optionalSupplies:
@@ -38,6 +37,7 @@ requires:
   - blanket
   - paper-and-pens
   - leash-and-harness
+  - toys
 substitutes:
   - No mat? A folded towel or a jacket in the shade works.
   - No bench or yard? Sit on your doorstep or at an open doorway.
@@ -77,9 +77,9 @@ noise: quiet
 food: false
 water: none
 safety:
-  - "Choose a calm spot with no crowds, loud machines or other dogs, and end the post if anything startles your dog."
-  - "Use a leash or your own fenced space, check weather and ground, offer shade and water, and skip slippery surfaces."
-  - "Ask your vet before taking a puppy outdoors. Unvaccinated puppies stay off ground that other dogs have used."
+  - Choose a calm spot with no crowds, loud machines or other dogs, and end the post if anything startles your dog.
+  - Use a leash or your own fenced space, check weather and ground, offer shade and water, and skip slippery surfaces.
+  - Ask your vet before taking a puppy outdoors. Unvaccinated puppies stay off ground that other dogs have used.
 activityTypes:
   - relaxation
   - outdoor-exploration

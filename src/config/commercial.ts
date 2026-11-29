@@ -49,27 +49,25 @@ export const GIFT_CTA = "Gift the Adventure Passport";
 
 /** The approved, configured Gumroad guarantee (owner-confirmed 2026-11-28). The Gumroad product setting must say the same. */
 export const REFUND_GUARANTEE = "14-day money-back guarantee";
-export const REFUND_REQUEST_LINE =
-  "Request it within 14 days of purchase and it is refunded to your original payment method through our checkout provider, Gumroad.";
-export const REFUND_CONTACT_LINE = `To ask, email ${site.contactEmail || "hello@pawsandpassage.com"} or use the link on your Gumroad receipt. Never send your purchase code.`;
+export const SUPPORT_EMAIL = site.contactEmail || "hello@pawsandpassage.com";
+/** The approved refund wording (V14), identical on home, /unlock, /faq, /refund-policy, /terms, /contact and docs/GUMROAD-SETUP.md. */
+export const REFUND_POLICY_LINES: readonly string[] = [
+  "We want you and your dog to love your Adventure Passport. If it's not quite right for you, contact us within 14 days of your purchase for a refund.",
+  `We're here to help at ${SUPPORT_EMAIL}.`,
+  "Once refunded, access to the full Adventure Passport will end.",
+  "Your statutory consumer rights are not affected.",
+];
 /** The consumer-rights statement shown wherever the guarantee is. */
-export const CONSUMER_RIGHTS_LINE =
-  "This does not affect any statutory rights you may have under consumer law, such as withdrawal rights in the EU and UK.";
+export const CONSUMER_RIGHTS_LINE = REFUND_POLICY_LINES[3]!;
 
 /**
  * The refund terms in one place, shown next to the buy button BEFORE payment. They summarize src/routes/refund-policy.tsx
  * and state exactly the guarantee configured on the Gumroad product. A test keeps this in step with the policy page.
  */
-export const REFUND_SUMMARY: readonly string[] = [
-  `${REFUND_GUARANTEE}. ${REFUND_REQUEST_LINE}`,
-  REFUND_CONTACT_LINE,
-  CONSUMER_RIGHTS_LINE,
-  "After a refund, full access ends within about a day. Your free Passport and your progress stay with you.",
-];
+export const REFUND_SUMMARY: readonly string[] = [`${REFUND_GUARANTEE}.`, ...REFUND_POLICY_LINES];
 
 /** Where the purchase code is, and what to do with it. Used on /welcome, /unlock and mirrored in docs/GUMROAD-SETUP.md. */
-export const PURCHASE_CODE_NOTE =
-  "Your purchase code is in your Gumroad receipt email and on the Gumroad content page. Keep it somewhere safe: you will use it to sign in on any device.";
+export const PURCHASE_CODE_NOTE = "Keep your code safe for signing in on other devices.";
 
 /** The one delivery sentence next to the buy button (Gumroad is named here once). */
 export const PURCHASE_DELIVERY_LINE =
@@ -100,15 +98,32 @@ export const homePromo = {
   commercial: ONE_TIME_LINE,
   primaryCta: BRAND.hero.primaryCtaFree,
   /** The one clear secondary action under "A few places to start": opens the collections. */
-  collectionsCta: "Browse collections",
+  collectionsCta: "Explore adventures",
   /** The quiet link beside it: selected public previews (cards without the steps). */
-  secondaryCta: "See adventure previews",
+  secondaryCta: `Get the full Passport — ${price}`,
   demo: {
     eyebrow: "See it in action",
     title: "How it works, in five steps",
     intro: "Real screens from the free adventure, shown with a sample dog.",
   },
 } as const;
+
+/** Home page copy (V14, exact wording). */
+export const HOME_EXPLAIN =
+  "The Adventure Passport is your personal digital adventure journal, filled with activities to enjoy with your dog, experiences to discover and memories to make along the way.";
+export const HOME_WORLDS_SUB =
+  "Rainy afternoons, spontaneous outings, playful moments or quiet days at home. Find adventures that suit your dog and your day.";
+export const HOME_KEEPSAKE_SUB =
+  "Give your favorite moments a little something extra. Turn your own dog's photos into personalized postcards, magazine covers, collectible cards and more.";
+/** World tile descriptions on the home page, keyed by world id (the collections page keeps its own blurbs). */
+export const HOME_WORLD_BLURBS: Readonly<Record<string, string>> = {
+  cozy: "Make staying in a little more special.",
+  dates: "Enjoy a special outing together.",
+  outdoors: "Find new ways to explore the world around you.",
+  play: "Games, challenges and moments of playful fun.",
+  chapters: "From puppyhood to the golden years.",
+  getaway: "Make the most of days away together.",
+};
 
 /** Honest wording for the library size. `total`/`collections` must come from the previews API, never from here. */
 export const LIBRARY_FALLBACK = "A much larger library of adventures, for every kind of dog.";

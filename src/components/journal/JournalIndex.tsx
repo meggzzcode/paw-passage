@@ -1,12 +1,14 @@
 import "@/design/journal.css";
-import { BRAND } from "@/config/brand";
 import { AppLink } from "@/components/shell/AppLink";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { formatDate } from "@/components/site/ArticleActions";
 import { coverFocus } from "@/components/journal/focus";
-import { JOURNAL_NAME, JOURNAL_TAGLINE, articlePath } from "@/lib/journal";
+import { JOURNAL_NAME, articlePath } from "@/lib/journal";
 import type { JournalArticle } from "@/lib/journal-schema";
 import { collections } from "@/passport/content";
+
+const JOURNAL_H1 = "More than walks. More than fetch. More little adventures.";
+const JOURNAL_SUB = "Fresh ideas, everyday inspiration and more ways to enjoy life with your dog.";
 
 export function JournalIndex({ articles }: { articles: JournalArticle[] }) {
   const collectionTitle = (slug: string) => collections.find((c) => c.slug === slug)?.title;
@@ -16,8 +18,8 @@ export function JournalIndex({ articles }: { articles: JournalArticle[] }) {
     <div className="container-page jn-wrap pg">
       <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: JOURNAL_NAME }]} />
       <header className="jn-head">
-        <h1 className="ed-h1">{BRAND.journalHeadline}</h1>
-        <p className="ed-lede">{JOURNAL_TAGLINE}</p>
+        <h1 className="ed-h1">{JOURNAL_H1}</h1>
+        <p className="ed-lede">{JOURNAL_SUB}</p>
       </header>
       <ul className="jn-grid jn-index" aria-label="Articles">
         {articles.map((a) => {

@@ -11,7 +11,7 @@ secondaryQueries:
   - rainy day dog games
 intent: Find ideas and practical routines for a day when rain, cold or wind changes the usual outing.
 collection: rainy-day-club
-ctaLabel: Find a rainy day adventure for your dog
+ctaLabel: Find your first rainy day adventure — free
 ctaContext: rainy-day
 related:
   - things-to-do-with-your-dog-at-home

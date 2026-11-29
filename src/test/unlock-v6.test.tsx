@@ -51,7 +51,7 @@ describe("/unlock: refund terms and the full demonstration adventure", () => {
     expect(terms.querySelector('a[href="/refund-policy"]')).toBeTruthy();
     // Same card as the checkout button, so the terms are on the page before anyone pays.
     const buy = [...container.querySelectorAll("a")].find((a) =>
-      /Continue to checkout/.test(a.textContent ?? ""),
+      /Get your Adventure Passport/.test(a.textContent ?? ""),
     )!;
     expect(terms.closest("aside")).toBe(buy.closest("aside"));
   });
@@ -63,17 +63,16 @@ describe("/unlock: refund terms and the full demonstration adventure", () => {
     expect(policy).toMatch(/Your progress is yours/);
     const all = REFUND_SUMMARY.join(" ");
     expect(all).toMatch(/14-day money-back guarantee/);
-    expect(all).toMatch(/within 14 days of purchase/);
-    expect(all).toMatch(/statutory rights/);
+    expect(all).toMatch(/within 14 days of your purchase/);
+    expect(all).toMatch(/statutory consumer rights/);
     expect(all).not.toMatch(/\bwins\b|no questions/i);
-    expect(all).toMatch(/within about a day/);
-    expect(all).toMatch(/progress stay with you/);
+    expect(all).toMatch(/access to the full Adventure Passport will end/);
     const { container } = await renderUnlock(false);
-    expect(container.querySelector('[data-testid="guarantee-line"]')!.textContent).toBe(
-      "14-day money-back guarantee.",
+    expect(container.querySelector('[data-testid="guarantee-line"]')!.textContent).toContain(
+      "14-day money-back guarantee",
     );
-    expect(container.textContent).toContain("One payment of $19.99. Yours to keep.");
-    expect(container.textContent).toContain("No subscription. No renewals.");
+    expect(container.textContent).toContain("$19.99");
+    expect(container.textContent).toContain("One-time purchase. No subscription.");
   });
   it("is one focused purchase page: benefits, one comparison, one primary action, no demo adventure", async () => {
     const { container } = await renderUnlock(false);
@@ -81,7 +80,7 @@ describe("/unlock: refund terms and the full demonstration adventure", () => {
     expect(container.querySelector('[data-testid="benefits"]')).toBeTruthy();
     expect(container.querySelectorAll('[data-testid="compare"]').length).toBe(1);
     expect(container.querySelectorAll('[data-testid="code-section"]').length).toBe(1);
-    expect(container.textContent).toMatch(/Your progress follows you/);
+    expect(container.textContent).toMatch(/Included with sign-in/);
     expect(container.textContent).not.toMatch(/\b(tier|membership)\b/i);
     const primary = container
       .querySelector('[data-testid="buy-panel"]')!
@@ -191,14 +190,19 @@ describe("keepsake claims: free means examples only", () => {
     expect(k.a).toMatch(/part of the full Passport/);
     expect(k.a).toMatch(/examples/);
     expect(FAQS.find((f) => f.id === "keep-photos")!.q).toBe("Can I keep the photos I create?");
-    expect(FAQS.find((f) => f.id === "photos-not-uploaded")!.a).toMatch(/never leave your device/);
+    expect(FAQS.find((f) => f.id === "photos-not-uploaded")!.a).toMatch(
+      /don't upload or store your photos/,
+    );
   });
   it("the unlock page lists the matching style as an example for free and creation for paid", () => {
     const u = readFileSync("src/routes/unlock.tsx", "utf8").replace(/\s+/g, " ");
     const t = readFileSync("src/components/site/CompareTable.tsx", "utf8").replace(/\s+/g, " ");
-    expect(t).toMatch(/A few sample adventures to browse/);
-    expect(t).toMatch(/Example style only/);
-    expect(u).toMatch(/keepsakes from your own photos/);
+    expect(t).toMatch(/Selected previews/);
+    expect(t).toMatch(/Finished examples/);
+    expect(readFileSync("src/components/passport/purchase-copy.ts", "utf8")).toMatch(
+      /Personalized photo keepsakes/,
+    );
+    expect(u).toMatch(/OFFER_POINTS/);
   });
   it("the demo stepper says making your own is part of the full Passport", async () => {
     const { DEMO_STEPS } = await import("@/config/commercial");
@@ -211,9 +215,9 @@ describe("keepsake claims: free means examples only", () => {
 describe("multi-dog and disclaimer", () => {
   it("the FAQ covers multiple dogs: one shared profile, names together, suit every dog", () => {
     const m = FAQS.find((f) => f.id === "multi-dog")!;
-    expect(m.a).toMatch(/one shared profile/);
+    expect(m.a).toMatch(/shared profile for your dogs/);
     expect(m.a).toMatch(/Luna and Milo/);
-    expect(m.a).toMatch(/every dog/);
+    expect(m.a).toMatch(/suit their needs/);
     expect(m.a).toMatch(/guarding/);
   });
   it("the disclaimer has the enrichment line and no absolute safety promise", () => {

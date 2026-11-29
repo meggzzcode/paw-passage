@@ -354,12 +354,6 @@ export function AdventureCard({
             ))}
             <li>{PREP_LABELS[a.prep]}</li>
           </ul>
-          <details className="pa-gtk">
-            <summary>Signs your dog needs a break</summary>
-            <div className="pa-gtk-body">
-              <DogSigns />
-            </div>
-          </details>
         </section>
       )}
 
@@ -450,6 +444,14 @@ export function AdventureCard({
         </p>
         <ScheduleAdventure a={a} />
       </div>
+
+      {/* Kept at the foot of the card: the essentials stay visible in "Before you start". */}
+      <details className="pa-gtk">
+        <summary>Signs your dog needs a break</summary>
+        <div className="pa-gtk-body">
+          <DogSigns />
+        </div>
+      </details>
 
       {done && <CompletionPanel a={a} dogName={dogName} focus={justDone} />}
     </article>

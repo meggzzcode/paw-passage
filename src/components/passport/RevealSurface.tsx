@@ -1,6 +1,5 @@
 // The one reveal gesture for a mystery adventure: a single surface you can scratch (drag across it) or simply tap.
 // Keyboard users press Enter or Space on it. There is no second button, mode or pop-up. A reveal is announced politely.
-import { BRAND } from "@/config/brand";
 import { useRef, useState } from "react";
 import { RevealFoil } from "@/components/passport/RevealFoil";
 
@@ -95,7 +94,7 @@ export function RevealSurface({
   return (
     <button
       type="button"
-      className="pa-scratch"
+      className="ed-btn ed-btn-primary pa-scratch"
       style={{ ["--scratch" as string]: progress }}
       onClick={() => {
         if (swallowClick.current) {
@@ -131,9 +130,6 @@ export function RevealSurface({
       }}
     >
       <RevealFoil drag={drag} />
-      <span className="pa-scratch-hand font-hand-note" aria-hidden="true">
-        {BRAND.mysteryHeadline}
-      </span>
       <span className="pa-scratch-text">{REVEAL_LABEL}</span>
     </button>
   );

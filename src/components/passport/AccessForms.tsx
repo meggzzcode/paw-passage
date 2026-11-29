@@ -66,35 +66,17 @@ export const FAILURE_TEXT: Record<AccessFailure, string> = {
 /** Failures where finding the code again is the useful next step. */
 const NEEDS_CODE_HELP: readonly AccessFailure[] = ["invalid_format", "invalid_code"];
 
-/** Where to find a lost code. Points to the checkout provider's own lookup and the receipt email; promises no resend from us. */
-export function LostCodeHelp({
-  bare = false,
-  short = false,
-}: { bare?: boolean; short?: boolean } = {}) {
-  if (short)
-    return (
-      <p className="ed-meta" data-testid="lost-code-help-short">
-        <strong>Can't find your code? </strong>
-        It is the license key in your Gumroad receipt email (check spam), or use{" "}
-        <a href={LICENSE_LOOKUP_URL} target="_blank" rel="noopener noreferrer">
-          Gumroad's license key lookup
-        </a>{" "}
-        (opens in a new tab). We can't see or resend it.
-      </p>
-    );
+/** One line on finding a lost code: the receipt email, or the checkout provider's own lookup. We never resend a code. */
+export function LostCodeHelp() {
   return (
-    <div className="ed-meta" data-testid="lost-code-help">
-      <p>
-        {!bare && <strong>Can't find your code? </strong>}
-        It is the license key in the receipt email from our checkout provider (Gumroad), so search
-        your inbox and spam folder for that receipt. You can also look it up with{" "}
-        <a href={LICENSE_LOOKUP_URL} target="_blank" rel="noopener noreferrer">
-          Gumroad's license key lookup
-        </a>{" "}
-        (opens in a new tab). We can't see or resend your code ourselves. Keep it somewhere safe,
-        and never send it to anyone by email.
-      </p>
-    </div>
+    <p className="ed-meta" data-testid="lost-code-help">
+      <strong>Can't find your code? </strong>
+      It is in your Gumroad receipt email, or use{" "}
+      <a href={LICENSE_LOOKUP_URL} target="_blank" rel="noopener noreferrer">
+        Gumroad's license key lookup
+      </a>{" "}
+      (opens in a new tab).
+    </p>
   );
 }
 
@@ -170,7 +152,7 @@ export function AccessForm({
       {!done && (
         <>
           {!embedded && <h2 className="pa-h">{restoring ? "Sign in" : "Already have a code?"}</h2>}
-          {!(embedded && !restoring) && (
+          {!embedded && (
             <p className="ed-meta">
               {restoring
                 ? "Enter your purchase code. No second purchase is needed."
@@ -212,7 +194,7 @@ export function AccessForm({
           </div>
         )}
       </div>
-      {error && NEEDS_CODE_HELP.includes(error) && <LostCodeHelp short />}
+      {error && NEEDS_CODE_HELP.includes(error) && <LostCodeHelp />}
       {done && (
         <p className="ed-meta">
           This device stays signed in for {SESSION_LENGTH_TEXT}, or until you sign out of it. After
@@ -228,12 +210,6 @@ export function AccessForm({
       )}
       {done && <SharedDeviceChoice />}
       {done && <InstallPrompt where="purchase" />}
-      {!done && (
-        <p className="ed-meta">
-          Your code is only sent to confirm your purchase. It is never added to a web address or
-          saved in this browser.
-        </p>
-      )}
     </form>
   );
 }

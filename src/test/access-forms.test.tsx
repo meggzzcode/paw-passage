@@ -85,7 +85,7 @@ describe("access forms", () => {
       reply(403, { ok: false, error: "invalid_code", reason: "invalid_code" }),
     );
     await submit("activate");
-    const help = await screen.findByTestId("lost-code-help-short");
+    const help = await screen.findByTestId("lost-code-help");
     const link = within(help).getByRole("link", { name: /license key lookup/i });
     expect(link).toHaveAttribute("href", "https://gumroad.com/license-key-lookup");
     expect(link.getAttribute("href")).not.toContain(CODE);

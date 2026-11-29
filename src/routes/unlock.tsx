@@ -250,13 +250,6 @@ function Unlock() {
                   </AppLink>
                 </div>
               </details>
-              <p className="bp-reassure">
-                Your photos stay on your device. Questions?{" "}
-                <AppLink to="/contact" className="bp-link">
-                  Contact support
-                </AppLink>
-                .
-              </p>
               <ul className="ux-access-links bp-access" aria-label="Already purchased?">
                 <li>
                   <a

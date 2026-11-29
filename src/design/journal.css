@@ -45,8 +45,7 @@
   }
 }
 .jn-card {
-  background: var(--pp-card);
-  border: 1px solid var(--ed-rule);
+  background: var(--ed-surface);
   border-radius: var(--ed-r);
   overflow: hidden;
   height: 100%;
@@ -60,18 +59,26 @@
   aspect-ratio: 16 / 9;
   object-fit: cover;
 }
-/* An article without approved photography: a typographic cover that holds the same 16:9 slot as a photo. */
+/* An article without approved photography: an editorial typographic cover in the same 16:9 slot as a photo.
+   Series name small at the top, the collection name large at the bottom, a hairline between. Palette tokens only. */
 .jn-cover {
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   padding: var(--sp-stack);
-  background: var(--ed-tint);
-  text-align: center;
+  background: var(--ed-surface-2);
+  color: var(--pp-ink);
+}
+.jn-cover small {
+  font-size: var(--t-support);
+  line-height: var(--lh-support);
+  color: var(--pp-muted);
+  padding-bottom: var(--sp-chip);
+  border-bottom: 1px solid var(--ed-rule);
 }
 .jn-cover span {
   font: var(--w-semibold) var(--t-h2) / var(--lh-h2) var(--font-display);
   letter-spacing: var(--ls-h2);
-  color: var(--pp-ink);
   text-wrap: balance;
 }
 .jn-card-body {

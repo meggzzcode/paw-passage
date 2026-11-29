@@ -1,7 +1,16 @@
 // One of the visitor's lists: rename, add/remove/reorder adventures (a list you build), edit filters (an auto-updating list),
 // reveal a random one, delete. Confirmations appear in one banner at the top of the screen.
 import { useEffect, useId, useRef, useState } from "react";
-import { ChevronDown, ChevronLeft, ChevronUp, Pencil, Plus, Trash2 } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  ChevronDown,
+  ChevronLeft,
+  ChevronUp,
+  Pencil,
+  Plus,
+  Trash2,
+} from "lucide-react";
 import type { Adventure } from "@/passport/schema";
 import { describeFilters, pickSurprise } from "@/passport/engine";
 import {
@@ -371,32 +380,35 @@ function HandpickedMembers({
               <>
                 <button
                   type="button"
-                  className="pp-btn pp-btn-ghost"
+                  className="lst-icon-btn"
+                  title="Move up"
                   disabled={i === 0}
                   onClick={() => move(i, -1)}
                 >
-                  Move up
-                  <span className="sr-only"> {a?.title ?? "this adventure"}</span>
+                  <ArrowUp size={18} aria-hidden="true" />
+                  <span className="sr-only">Move up {a?.title ?? "this adventure"}</span>
                 </button>
                 <button
                   type="button"
-                  className="pp-btn pp-btn-ghost"
+                  className="lst-icon-btn"
+                  title="Move down"
                   disabled={i === c.ids.length - 1}
                   onClick={() => move(i, 1)}
                 >
-                  Move down
-                  <span className="sr-only"> {a?.title ?? "this adventure"}</span>
+                  <ArrowDown size={18} aria-hidden="true" />
+                  <span className="sr-only">Move down {a?.title ?? "this adventure"}</span>
                 </button>
                 <button
                   type="button"
-                  className="pp-btn pp-btn-ghost lst-danger"
+                  className="lst-icon-btn lst-danger"
+                  title="Remove from list"
                   onClick={() => {
                     removeFromCustomCollection(c.id, id);
                     notify(`Removed ${a ? `“${a.title}”` : "the adventure"} from this list.`);
                   }}
                 >
-                  Remove
-                  <span className="sr-only"> {a?.title ?? "this adventure"}</span>
+                  <Trash2 size={18} aria-hidden="true" />
+                  <span className="sr-only">Remove {a?.title ?? "this adventure"}</span>
                 </button>
               </>
             );

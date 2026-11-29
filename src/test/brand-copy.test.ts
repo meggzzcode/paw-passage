@@ -70,7 +70,6 @@ describe("approved brand copy", () => {
     expect(read("src/routes/passport.tsx")).toContain("BRAND.passportHeadline");
     expect(read("src/routes/our-story.tsx")).toContain("BRAND.ourStory");
     expect(read("src/components/journal/JournalIndex.tsx")).toContain("BRAND.journalHeadline");
-    expect(read("src/components/shell/SiteFooter.tsx")).toContain("BRAND.lifetime");
     expect(read("src/components/printables/PrintableSheet.tsx")).toContain("BRAND.lifetime");
     expect(read("src/routes/index.tsx")).toContain("BRAND.keepsakeHeadline");
     expect(read("src/components/site/CompareTable.tsx")).toContain("BRAND.freeOption");

@@ -358,3 +358,31 @@
   white-space: nowrap;
   line-height: 1.2;
 }
+
+/* Row controls: three 44px icon buttons (names stay in the accessible label) instead of text links. */
+.lst-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--pp-ink);
+  cursor: pointer;
+}
+.lst-icon-btn:hover:not(:disabled) {
+  background: var(--ed-surface);
+}
+.lst-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.lst-icon-btn:focus-visible {
+  outline: 3px solid var(--pp-focus);
+  outline-offset: 2px;
+}
+.lst-icon-btn.lst-danger {
+  color: var(--pp-red-hover);
+}

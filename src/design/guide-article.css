@@ -20,6 +20,16 @@
   text-decoration: none;
 }
 
+/* Checklist items: the box hangs to the left so a wrapped line aligns with the text, not the box. */
+.prose-article li.task-item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-legend);
+}
+.prose-article li.task-item > input {
+  flex: none;
+}
+
 /* Product pick card: the card surface, one primary pill, a quiet secondary link. */
 .prose-article aside.pick-card {
   margin-block: var(--sp-group);

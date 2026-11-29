@@ -58,6 +58,17 @@ function Checklist({ p }: { p: Printable }) {
   );
 }
 
+// Long words get a soft hyphen so narrow phone cells break between syllables, never mid-syllable.
+const SOFT: Record<string, string> = {
+  Something: "Some\u00ADthing",
+  something: "some\u00ADthing",
+  interesting: "inter\u00ADesting",
+  furniture: "fur\u00ADniture",
+  favourite: "fa\u00ADvourite",
+  favorite: "fa\u00ADvorite",
+};
+const softHyphen = (t: string) => t.replace(/[A-Za-z]{8,}/g, (w) => SOFT[w] ?? w);
+
 function Bingo({ p }: { p: Printable }) {
   const cells = [...(p.cells ?? [])];
   cells.splice(12, 0, p.freeSquare ?? "Free");
@@ -70,7 +81,7 @@ function Bingo({ p }: { p: Printable }) {
           className={n === 12 ? "pr-cell pr-cell-free" : "pr-cell"}
         >
           {n === 12 && <span className="pr-free">Free</span>}
-          <span>{c}</span>
+          <span>{softHyphen(c)}</span>
         </div>
       ))}
     </div>
@@ -154,7 +165,7 @@ function Certificate() {
       <p className="pr-cert-line">This certifies that</p>
       {field("dog", "Dog's name", dog, setDog, "Your dog's name")}
       <p className="pr-cert-line">has bravely and happily completed</p>
-      {field("what", "Adventure", what, setWhat, "A little adventure")}
+      {field("what", "Adventure", what, setWhat, "A new adventure")}
       <p className="pr-cert-line">with</p>
       {field("owner", "With", owner, setOwner, "Your name")}
       {field("date", "Date", date, setDate, "Date")}

@@ -23,7 +23,6 @@ import { Container } from "@/components/shell/Container";
 import { getSave, revealStarter, setProfile, setStarter } from "@/passport/local-store";
 import { has } from "@/passport/progress";
 import {
-  PREVIEWS_PATH,
   hasAnother,
   isRevealed,
   noMatchCause,
@@ -128,9 +127,9 @@ function Recommendation({
           <img src={journeyPhoto(a)} alt="" width={640} height={200} decoding="async" />
           <GiftBadge />
         </div>
-        <p className="pa-kicker">
+        <h2 className="pa-kicker">
           {who ? `Your free first adventure for ${who}` : "Your free first adventure"}
-        </p>
+        </h2>
         <p className="qr-gift-line">
           {who
             ? `Picked for ${who}. Here is what to expect.`
@@ -143,11 +142,6 @@ function Recommendation({
             {widenedNote}
           </p>
         )}
-        {needsConfirm ? (
-          <ConfirmBeforeReveal a={a} onAnother={another ? onAnother : onChange} another={another} />
-        ) : (
-          <RevealSurface adventureId={a.id} onReveal={onAccept} />
-        )}
         {notes.length > 0 && (
           <div className="qr-good" role="group" aria-label="Good to know before you reveal">
             <p className="qr-good-k">Good to know</p>
@@ -158,33 +152,28 @@ function Recommendation({
             </ul>
           </div>
         )}
-        {why && (
+        {why && !widenedNote && (
           <p className="pd-why">
             <strong>Why this one:</strong> {why}.
           </p>
         )}
-        <div className="pa-actions qr-gift-actions">
-          {another ? (
+        {hasManyDogs(dogName) && <p className="pa-fine">{MULTI_DOG_NOTE}</p>}
+        {needsConfirm ? (
+          <ConfirmBeforeReveal a={a} onAnother={another ? onAnother : onChange} another={another} />
+        ) : (
+          <RevealSurface adventureId={a.id} onReveal={onAccept} />
+        )}
+        <div className="qr-gift-actions">
+          {another && (
             <button type="button" className="ed-btn ed-btn-quiet" onClick={onAnother}>
               Show me another
             </button>
-          ) : (
-            <p className="pa-fine" role="status">
-              Our pick for today.
-            </p>
           )}
+          <button type="button" className="ed-btn ed-btn-quiet" onClick={onChange}>
+            Edit preferences
+          </button>
         </div>
-        {another && (
-          <p className="pa-fine">
-            Not quite right? Choose another before you reveal. The first adventure you reveal is
-            your free one.
-          </p>
-        )}
-        {hasManyDogs(dogName) && <p className="pa-fine">{MULTI_DOG_NOTE}</p>}
       </article>
-      <button type="button" className="ed-btn ed-btn-quiet" onClick={onChange}>
-        Edit preferences
-      </button>
     </>
   );
 }
@@ -220,76 +209,41 @@ const WANTED: Record<RelaxKey, (o: OwnerPrefs) => string | null> = {
 const joinWords = (xs: string[]): string =>
   xs.length < 3 ? xs.join(" and ") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
 const minutesOf = (a: Adventure): string =>
-  a.minutesMin === a.minutesMax ? `${a.minutesMax} min` : `${a.minutesMin}-${a.minutesMax} min`;
+  a.minutesMin === a.minutesMax
+    ? `${a.minutesMax} minutes`
+    : `${a.minutesMin}-${a.minutesMax} minutes`;
 const costOf = (a: Adventure): string =>
   a.costMax === 0 ? "free" : a.costMin === a.costMax ? `$${a.costMax}` : `up to $${a.costMax}`;
+const placeOf = (a: Adventure): string =>
+  a.setting === "indoor" ? "indoors" : a.setting === "outdoor" ? "outdoors" : "indoors or out";
+/** "25-45 minutes, free, indoors": what an alternative actually is, in plain words. */
+const describe = (a: Adventure): string => `${minutesOf(a)}, ${costOf(a)}, ${placeOf(a)}`;
 
-/** "Nothing fits both 15 minutes and no spending today." from the answers still in play. */
+/** "We couldn't find one that fits both 15 minutes and no spending." from the answers still in play. */
 function gapSentence(o: OwnerPrefs, keys: readonly RelaxKey[]): string {
   const wanted = keys.map((k) => WANTED[k](o)).filter((x): x is string => !!x);
-  if (!wanted.length) return "Nothing fits your choices today.";
-  return wanted.length === 1
-    ? `Nothing fits ${wanted[0]} today.`
-    : `Nothing fits ${wanted.length === 2 ? "both" : "all of"} ${joinWords(wanted)} today.`;
+  if (!wanted.length) return "We couldn't find an adventure that fits your choices.";
+  if (wanted.length === 1) return `We couldn't find an adventure that fits ${wanted[0]}.`;
+  const both = wanted.length === 2 ? "both " : "";
+  return `We couldn't find an adventure that is ${both}${joinWords(wanted)}.`;
 }
 
-/** The question and button for setting one optional answer aside, with the real difference shown. Never a safety rule. */
-function offerFor(
-  k: RelaxKey,
-  o: OwnerPrefs,
-  alt: Adventure | undefined,
-  all: readonly RelaxKey[],
-): { ask: string; button: string } {
-  const gap = gapSentence(o, all);
-  const how = alt ? ` (${minutesOf(alt)}, ${costOf(alt)})` : "";
+/** The button for setting one optional answer aside (when two are offered they need telling apart). Never a safety rule. */
+function offerLabel(k: RelaxKey, o: OwnerPrefs): string {
   switch (k) {
     case "time":
-      return {
-        ask: `${gap} Would a longer adventure${how} instead of ${o.time === "medium" ? "30" : "15"} minutes work?`,
-        button: "Yes, a longer one is fine",
-      };
+      return "Yes, a longer one is fine";
     case "spend":
-      return {
-        ask: `${gap} Would an adventure that costs something${how} work instead of ${o.spend === "none" ? "free" : "under $10"}?`,
-        button: "Yes, a small spend is okay",
-      };
+      return "Yes, a small spend is okay";
     case "where":
-      return {
-        ask:
-          o.where === "home"
-            ? `${gap} Would an adventure beyond home${how} work too?`
-            : `${gap} Would an indoor adventure${how} work instead of an outing?`,
-        button: o.where === "home" ? "Yes, beyond home is fine" : "Yes, try something indoors",
-      };
+      return o.where === "home" ? "Yes, beyond home is fine" : "Yes, try something indoors";
     case "kids":
-      return {
-        ask: `${gap} Would an adventure that does not plan around the children${how} work for this one?`,
-        button: "Do this one without the children joining",
-      };
+      return "Do this one without the children joining";
   }
 }
 
-/** How a pick differs from what the visitor asked for, as plain phrases ("25-45 min, longer than 15 minutes"). */
-function differences(o: OwnerPrefs, keys: readonly RelaxKey[], a: Adventure): string[] {
-  return keys.map((k) => {
-    switch (k) {
-      case "time": {
-        const n = o.time === "medium" ? 30 : 15;
-        return a.minutesMax > n ? `${minutesOf(a)}, longer than ${n} minutes` : minutesOf(a);
-      }
-      case "spend":
-        return a.costMax === 0 ? "free" : `${costOf(a)}`;
-      case "where":
-        return o.where === "home" ? "not only at home" : "not an outing";
-      case "kids":
-        return "not planned around the children";
-    }
-  });
-}
-
-/** Plain-words reminder shown with the recommendation, naming how it differs from what the visitor asked for. */
-const changedNote = (o: OwnerPrefs, keys: readonly RelaxKey[], a: Adventure): string =>
-  `As you agreed, this one is ${joinWords(differences(o, keys, a))}.`;
+/** Plain-words label shown with a pick that is not exactly what the visitor asked for. */
+const changedNote = (a: Adventure): string => `Our pick: ${describe(a)} (closest match).`;
 
 export function FreeStarter({ ctx }: { ctx?: CtxKey | undefined } = {}) {
   const { ready, save } = usePassport();
@@ -439,12 +393,14 @@ export function FreeStarter({ ctx }: { ctx?: CtxKey | undefined } = {}) {
           focusOnMount={justRevealed}
           entering={justRevealed}
         />
-        <p className="pa-fine">
-          <button type="button" className="pa-linkbtn" onClick={editPrefs}>
+        <div className="ed-stack">
+          <button type="button" className="ed-btn ed-btn-quiet" onClick={editPrefs}>
             Edit preferences
-          </button>{" "}
-          Your adventure stays the same; this only updates what we remember.
-        </p>
+          </button>
+          <p className="ed-meta">
+            Your adventure stays the same; this only updates what we remember.
+          </p>
+        </div>
       </>
     );
   } else if (inQuiz) {
@@ -484,7 +440,7 @@ export function FreeStarter({ ctx }: { ctx?: CtxKey | undefined } = {}) {
       const pick = selectStarter(library, save, new Set(), { relax: relaxed });
       return pick.ok && pick.adventure.id === adventure.id ? pick.why[0] : undefined;
     })();
-    const widenedNote = relaxed.length ? changedNote(save.owner.data, relaxed, adventure) : null;
+    const widenedNote = relaxed.length ? changedNote(adventure) : null;
     body = (
       <Recommendation
         a={adventure}
@@ -519,18 +475,21 @@ export function FreeStarter({ ctx }: { ctx?: CtxKey | undefined } = {}) {
           {none.kind === "single" &&
             keys.slice(0, 2).map((k, i) => {
               const alt = selectStarter(library, save, new Set(), { relax: [...relaxed, k] });
-              const offer = offerFor(k, o, alt.ok ? alt.adventure : undefined, pending);
+              const closest = alt.ok ? describe(alt.adventure) : null;
               return (
                 <div key={k} className="ed-ask">
                   <p>
-                    {i === 0 ? offer.ask : offer.ask.replace(`${gapSentence(o, pending)} `, "")}
+                    {i === 0 ? `${gapSentence(o, pending)} ` : "Or: "}
+                    {closest
+                      ? `${i === 0 ? `Here is the closest: ${closest}` : closest}. Would that work?`
+                      : "Would you be happy to be flexible on this one?"}
                   </p>
                   <button
                     type="button"
                     className={i === 0 ? "ed-btn ed-btn-primary" : "ed-btn ed-btn-secondary"}
                     onClick={() => again([...relaxed, k])}
                   >
-                    {offer.button}
+                    {keys.length === 1 ? "Yes, show me" : offerLabel(k, o)}
                   </button>
                 </div>
               );
@@ -543,7 +502,7 @@ export function FreeStarter({ ctx }: { ctx?: CtxKey | undefined } = {}) {
                   <p>
                     {gapSentence(o, pending)}
                     {alt.ok
-                      ? ` The closest we have is one that is ${joinWords(differences(o, keys, alt.adventure))}. Would that work?`
+                      ? ` Here is the closest: ${describe(alt.adventure)}. Would that work?`
                       : " Would you be happy to be flexible on a few of them?"}
                   </p>
                   <button
@@ -553,7 +512,7 @@ export function FreeStarter({ ctx }: { ctx?: CtxKey | undefined } = {}) {
                   >
                     {keys.includes("kids")
                       ? "Yes, even without the children joining"
-                      : "Yes, show me that one"}
+                      : "Yes, show me"}
                   </button>
                 </div>
               );
@@ -575,8 +534,8 @@ export function FreeStarter({ ctx }: { ctx?: CtxKey | undefined } = {}) {
         {none.kind === "hard" && (
           <p className="pa-fine">
             You can also{" "}
-            <AppLink to={PREVIEWS_PATH} className="pa-linkbtn">
-              browse previews
+            <AppLink to="/collections" className="pa-linkbtn">
+              browse collections
             </AppLink>{" "}
             or{" "}
             <AppLink

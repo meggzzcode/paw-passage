@@ -111,6 +111,29 @@ export function PreviewsPage() {
       </Container>
     );
 
+  // Nothing published yet: a calm page that points to what is open today, not a promise about a peek.
+  if (status === "ready" && items.length === 0)
+    return (
+      <Container>
+        <div className="ed-page ed-page-col ed-scope" data-testid="previews-none">
+          <header className="ed-head">
+            <h1 className="ed-h1">Adventure previews</h1>
+            <p className="ed-lede" role="status">
+              {PREVIEWS_NONE_COPY}
+            </p>
+          </header>
+          <div className="dt-row">
+            <AppLink to="/discover" className="ed-btn ed-btn-primary">
+              Find your first adventure
+            </AppLink>
+            <AppLink to="/collections" className="ed-btn ed-btn-quiet">
+              Browse collections
+            </AppLink>
+          </div>
+        </div>
+      </Container>
+    );
+
   return (
     <Container>
       <div className="pa-page pd-page ed-scope">
@@ -136,17 +159,6 @@ export function PreviewsPage() {
               </AppLink>
             </div>
           </PreviewsError>
-        )}
-
-        {status === "ready" && items.length === 0 && (
-          <div className="pa-card" role="status" data-testid="previews-none">
-            <p>{PREVIEWS_NONE_COPY}</p>
-            <div className="pa-row">
-              <AppLink to="/discover" className="pp-btn pp-btn-secondary">
-                Find your first adventure
-              </AppLink>
-            </div>
-          </div>
         )}
 
         {status === "ready" && items.length > 0 && (

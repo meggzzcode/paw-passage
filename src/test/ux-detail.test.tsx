@@ -178,9 +178,7 @@ describe("completion", () => {
     render(<AdventureCard a={A} />);
     fireEvent.click(screen.getByRole("button", { name: "Complete adventure" }));
     const panel = screen.getByTestId("completion");
-    expect(
-      within(panel).getByRole("heading", { name: "Another little memory made." }),
-    ).toBeTruthy();
+    expect(within(panel).getByRole("heading", { name: "Another little memory made." })).toBeTruthy();
     expect(within(panel).getByRole("button", { name: "Create a keepsake" })).toBeTruthy();
     expect(screen.queryByTestId("purchase-invite")).toBeNull();
     expect(panel.textContent).not.toMatch(/\$19\.99|Passport\./);

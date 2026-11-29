@@ -333,8 +333,6 @@ describe("welcome page", () => {
     await renderUi(<WelcomePage />);
     const t = document.body.textContent ?? "";
     expect(t).toMatch(/receipt email/i);
-    expect(t).toMatch(/spam/i);
-    expect(t).toMatch(/nothing more to pay/i);
     expect(screen.getByTestId("welcome-steps")).toBeTruthy();
     expect(screen.getByLabelText("Purchase code")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Sign in" })).toBeTruthy();

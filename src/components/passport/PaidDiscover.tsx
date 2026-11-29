@@ -8,6 +8,7 @@ import { useDiscoverData } from "./discover-data";
 import { SMALL_SET, findToday, surpriseToday, type TodayState } from "@/passport/context";
 import type { PlaceOption, PrefOption } from "@/passport/context";
 import { track } from "@/passport/events";
+import { GENTLE_START_NOTE } from "@/passport/engine";
 import { holdQuestion } from "@/passport/hold";
 import { HoldQuestion } from "./HoldQuestion";
 
@@ -58,6 +59,9 @@ export function TodayMatches({
   const list = [...shown, ...pinned].sort(
     (x, y) => pos.get(x.adventure.id)! - pos.get(y.adventure.id)!,
   );
+  // The same "starting gentle" note on every card is noise: say it once above the list.
+  const gentle = list.some((x) => x.why.includes(GENTLE_START_NOTE));
+  const whyOf = (why: string[]) => why.filter((w) => w !== GENTLE_START_NOTE);
   return (
     <section
       className="dt-results ed-scope ed-stack"
@@ -67,6 +71,7 @@ export function TodayMatches({
       <h2 className="ed-h2" id="dt-results-h">
         {r.repeats ? "Ones you have loved before" : "Here are a few ideas"}
       </h2>
+      {gentle && <p className="pa-fine">{GENTLE_START_NOTE}.</p>}
       {r.repeats && (
         <p className="pa-fine">
           You have done everything new that fits today, so here they are again.
@@ -78,13 +83,19 @@ export function TodayMatches({
           return (
             <li key={a.id}>
               {keep.has(a.id) ? (
-                <AdventureCard a={a} dogName={dog.name} why={x.why} focusOnMount scrollToCard />
+                <AdventureCard
+                  a={a}
+                  dogName={dog.name}
+                  why={whyOf(x.why)}
+                  focusOnMount
+                  scrollToCard
+                />
               ) : (
                 <article className="pa-card" aria-label={a.title}>
                   <h3 className="pa-title">{a.title}</h3>
                   <p className="pa-twist">{a.twist}</p>
                   <FactChips a={a} />
-                  {x.why.length > 0 && <p className="pd-why">{x.why.join(". ")}.</p>}
+                  {whyOf(x.why).length > 0 && <p className="pd-why">{whyOf(x.why).join(". ")}.</p>}
                   {holdQuestion(a, dog) ? (
                     <HoldQuestion
                       a={a}

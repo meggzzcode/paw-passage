@@ -363,7 +363,7 @@ export function AdventureCard({
         </section>
       )}
 
-      <section aria-labelledby={`${a.id}-need`}>
+      <section className="qr-need" aria-labelledby={`${a.id}-need`}>
         <h3 className="pa-sec" id={`${a.id}-need`}>
           What you'll need
         </h3>

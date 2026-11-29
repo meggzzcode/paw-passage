@@ -21,15 +21,14 @@ import { EarlyTesters } from "@/components/site/EarlyTesters";
 import { useNavMode } from "@/components/shell/useNavMode";
 import {
   homePromo,
-  KEEP_LINE,
   libraryLine,
   ONE_TIME_LINE,
+  KEEP_LINE,
   price,
   REFUND_GUARANTEE,
 } from "@/config/commercial";
 import { unlockLine, usePremiumSummary } from "@/lib/premium-summary";
 import { track } from "@/passport/events";
-import { PREVIEWS_PATH } from "@/passport/starter";
 import { WORLDS } from "@/passport/worlds";
 import "@/design/home-v9.css";
 
@@ -132,9 +131,7 @@ function SalesHome() {
                   Get the full Adventure Passport — {price}
                 </AppLink>
               </div>
-              <p className="ed-meta hm-offer">
-                {homePromo.ctaNote} {ONE_TIME_LINE} {KEEP_LINE}
-              </p>
+              <p className="ed-meta">{homePromo.ctaNote}</p>
             </div>
             <div>
               <HeroCollage />
@@ -213,12 +210,6 @@ function SalesHome() {
             <AppLink to="/collections" className="ed-btn ed-btn-quiet">
               {homePromo.collectionsCta}
             </AppLink>
-            <AppLink to={PREVIEWS_PATH} className="ed-btn ed-btn-quiet">
-              {homePromo.secondaryCta}
-            </AppLink>
-          </p>
-          <p className="ed-meta">
-            Previews show a few selected adventure cards, without the steps.
           </p>
         </Container>
       </section>
@@ -260,23 +251,8 @@ function SalesHome() {
               Get the full Adventure Passport — {price}
             </AppLink>
           </div>
-          <p className="ed-meta hm-offer">
-            The full Passport adds the whole library, personalized picks, mystery adventures,
-            keepsakes and your own lists.
-          </p>
           <p className="ed-meta hm-reassure">
-            Your photos stay on your device. {REFUND_GUARANTEE}.
-          </p>
-          <p className="hm-links">
-            <AppLink to="/refund-policy" className="ed-btn ed-btn-quiet">
-              Refund terms
-            </AppLink>
-            <AppLink to="/restore-access" className="ed-btn ed-btn-quiet">
-              Restore access with your purchase code
-            </AppLink>
-            <AppLink to="/contact" className="ed-btn ed-btn-quiet">
-              Contact support
-            </AppLink>
+            {ONE_TIME_LINE} {KEEP_LINE} {REFUND_GUARANTEE}.
           </p>
         </Container>
       </section>

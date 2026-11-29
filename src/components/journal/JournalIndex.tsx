@@ -10,6 +10,8 @@ import { collections } from "@/passport/content";
 
 export function JournalIndex({ articles }: { articles: JournalArticle[] }) {
   const collectionTitle = (slug: string) => collections.find((c) => c.slug === slug)?.title;
+  // Cards show a date only when the articles genuinely differ; a shared date is noise.
+  const showDate = new Set(articles.map((a) => a.datePublished)).size > 1;
   return (
     <div className="container-page jn-wrap pg">
       <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: JOURNAL_NAME }]} />
@@ -36,6 +38,7 @@ export function JournalIndex({ articles }: { articles: JournalArticle[] }) {
                   />
                 ) : (
                   <div className="jn-cover" aria-hidden="true">
+                    <small>{JOURNAL_NAME}</small>
                     <span>{kicker ?? JOURNAL_NAME}</span>
                   </div>
                 )}
@@ -45,9 +48,11 @@ export function JournalIndex({ articles }: { articles: JournalArticle[] }) {
                     <AppLink to={articlePath(a.slug)}>{a.title}</AppLink>
                   </h2>
                   <p>{a.description}</p>
-                  <p className="ed-meta">
-                    <time dateTime={a.datePublished}>{formatDate(a.datePublished)}</time>
-                  </p>
+                  {showDate && (
+                    <p className="ed-meta">
+                      <time dateTime={a.datePublished}>{formatDate(a.datePublished)}</time>
+                    </p>
+                  )}
                 </div>
               </article>
             </li>

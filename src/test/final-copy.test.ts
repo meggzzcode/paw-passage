@@ -43,9 +43,6 @@ describe("free flow: swapping happens before the reveal", () => {
     expect(read("src/components/passport/DiscoverPage.tsx")).not.toMatch(
       /as often as you like|every question is optional/,
     );
-    expect(read("src/components/passport/FreeStarter.tsx")).toMatch(
-      /Choose another before you reveal/,
-    );
     const faq = FAQS.find((f) => f.id === "try-first")!.a;
     expect(faq).toMatch(/before you reveal/);
     expect(faq).toMatch(/never as safe/);
@@ -62,7 +59,7 @@ describe("homepage: one clear secondary link and one quiet previews link", () =>
     expect(homePromo.collectionsCta).toBe("Browse collections");
     expect(homePromo.secondaryCta).toBe("See adventure previews");
     const home = read("src/routes/index.tsx");
-    expect(home).toMatch(/without the steps/);
+    // /previews is not linked from the home page while the published index is empty (route kept).
     expect(home).not.toMatch(/Browse all collections/);
   });
 });

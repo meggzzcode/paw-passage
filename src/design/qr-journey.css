@@ -244,21 +244,6 @@
 .pa-mystery.qr-gift .pa-clue {
   font-size: 1.2rem;
 }
-.qr-gift .pa-scratch {
-  width: 100%;
-  aspect-ratio: auto;
-  min-height: 9.5rem;
-  rotate: -1deg;
-  padding: 1rem;
-  border: 2px dashed color-mix(in oklab, var(--pp-ink) 45%, transparent);
-  justify-content: center;
-}
-.qr-gift .pa-scratch-hand {
-  font-size: 1.6rem;
-}
-.qr-gift .pa-scratch-text {
-  font-size: 1.3rem;
-}
 .qr-good-k {
   margin: 0 0 0.35rem;
   font-size: 0.78rem;
@@ -267,23 +252,9 @@
   color: var(--pp-ochre);
   font-weight: 700;
 }
-.qr-gift .qr-gift-actions {
-  display: flex;
-  justify-content: center;
-}
-.qr-gift .qr-gift-actions .pp-btn-ghost {
-  color: var(--pp-paper);
-  border-color: rgb(247 240 225 / 0.5);
-  min-height: 2.75rem;
-}
 .qr-gift .pa-fine {
   color: var(--pp-paper);
   opacity: 0.85;
-}
-@media (prefers-reduced-motion: reduce) {
-  .qr-gift .pa-scratch {
-    rotate: 0deg;
-  }
 }
 
 /* ---------- In-place reveal: the gift turns into the adventure, same spot, a short fade ---------- */
@@ -465,6 +436,16 @@
 .qr-adv .pa-list-plain {
   gap: var(--sp-chip);
 }
+/* "What you'll need" is a short list: two columns where there is room, so it does not stand as tall as the steps. */
+.qr-adv .qr-need .pa-list-plain {
+  display: block;
+  columns: 2 13rem;
+  column-gap: var(--sp-group);
+}
+.qr-adv .qr-need .pa-list-plain li {
+  break-inside: avoid;
+  padding-bottom: var(--sp-chip);
+}
 .qr-adv .pa-list-plain li::marker {
   color: var(--pp-muted);
 }
@@ -488,7 +469,7 @@
   list-style: none;
   padding: 0;
   counter-reset: qr-step;
-  gap: var(--sp-stack);
+  gap: var(--sp-group);
   font-size: var(--t-body);
   line-height: var(--lh-body);
   max-width: var(--ed-read);
@@ -498,6 +479,7 @@
   position: relative;
   padding-left: 2.5rem;
   margin: 0;
+  text-wrap: pretty;
 }
 .qr-adv .pa-steps.ux-steps li::before {
   content: counter(qr-step);
@@ -606,8 +588,12 @@
 }
 .qr-done-head {
   display: grid;
-  justify-items: start;
+  justify-items: center;
+  text-align: center;
   gap: var(--sp-head);
+}
+.qr-done-head .qr-done-line {
+  margin-inline: auto;
 }
 .qr-done .qr-stamp-hero ul {
   rotate: -5deg;
@@ -643,15 +629,21 @@
 .qr-next .ed-btn-primary {
   min-width: min(100%, 16rem);
 }
+/* The quiet "Want the full Passport?" block: below a hairline, no box, no second primary. */
 .qr-invite {
   display: grid;
-  grid-template-columns: minmax(0, 7rem) minmax(0, 1fr);
   gap: var(--sp-stack);
-  align-items: center;
-  padding-top: var(--sp-stack);
+  margin-top: var(--sp-group);
+  padding-top: var(--sp-group);
   border-top: 1px solid var(--ed-rule);
   max-width: var(--ed-form);
   width: 100%;
+}
+.qr-invite-row {
+  display: grid;
+  grid-template-columns: minmax(0, 6rem) minmax(0, 1fr);
+  gap: var(--sp-stack);
+  align-items: start;
 }
 .qr-invite .kp-unlock-fig {
   margin: 0;
@@ -676,17 +668,12 @@
 .qr-invite-copy p {
   margin: 0;
 }
-.qr-invite-h {
-  font-weight: var(--w-semibold);
+.qr-invite-copy .ed-btn-quiet {
+  margin-inline-start: -0.5rem;
 }
-@media (max-width: 30rem) {
-  .qr-invite {
-    grid-template-columns: 1fr;
-    justify-items: start;
-  }
-  .qr-invite .kp-unlock-fig {
-    justify-items: start;
-  }
+.qr-invite-h {
+  margin: 0;
+  font-weight: var(--w-semibold);
 }
 .qr-done .pa-fold {
   max-width: var(--ed-form);

@@ -9,7 +9,7 @@ export function HeroCollage() {
       <div className="pp-collage" aria-hidden="true">
         <figure
           className="pp-polaroid"
-          style={{ width: "58%", height: "78%", left: "4%", top: "4%", rotate: "-5deg" }}
+          style={{ width: "52%", height: "76%", left: "2%", top: "3%", rotate: "-4deg" }}
         >
           <span className="pp-tape" />
           <img src={picnicImg} alt="" width={1024} height={1280} />
@@ -25,9 +25,9 @@ export function HeroCollage() {
         <figure
           className="pp-polaroid"
           style={{
-            width: "42%",
+            width: "40%",
             height: "44%",
-            right: "6%",
+            right: "3%",
             bottom: "0%",
             rotate: "-3deg",
           }}
@@ -35,15 +35,6 @@ export function HeroCollage() {
           <img src={puppyImg} alt="" width={1024} height={1024} loading="lazy" />
           <span>first puddle!</span>
         </figure>
-        <div className="pp-sticker">
-          Little
-          <br />
-          moments.
-          <br />
-          Big
-          <br />
-          memories.
-        </div>
       </div>
       <p className="pp-collage-note">
         Illustrative images only. They are not photos of real dogs, people or completed adventures.

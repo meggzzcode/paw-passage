@@ -148,7 +148,7 @@ function GuidePage() {
           {g.gear && g.gear.length > 0 && <GearPicks picks={g.gear} excludeIds={inBody} />}
           {g.faqs.length > 0 && (
             <section className="mt-16">
-              <h2 className="text-3xl">Questions people ask</h2>
+              <h2 className="ed-h2">Questions people ask</h2>
               <div className="mt-6 divide-y divide-border border-y border-border print:hidden">
                 {g.faqs.map((f) => (
                   <details key={f.q} className="ix-fold group py-2">
@@ -176,14 +176,17 @@ function GuidePage() {
           )}
           {(tools.length > 0 || related.length > 0) && (
             <section className="no-print mt-16 rounded-xl border border-border bg-card p-6 lg:hidden">
-              <h2 className="font-display text-2xl">What next?</h2>
+              <h2 className="ed-h2">What next?</h2>
               {tools.length > 0 && (
                 <>
                   <p className="mt-3 text-sm font-medium">Free tools for this</p>
-                  <ul className="mt-2 space-y-1.5 text-sm">
+                  <ul className="mt-1">
                     {tools.map((t) => (
                       <li key={t}>
-                        <Link to={toolLabels[t].to} className="text-primary underline">
+                        <Link
+                          to={toolLabels[t].to}
+                          className="inline-flex min-h-11 items-center text-primary underline"
+                        >
                           {toolLabels[t].label}
                         </Link>
                       </li>
@@ -194,13 +197,13 @@ function GuidePage() {
               {related.length > 0 && (
                 <>
                   <p className="mt-4 text-sm font-medium">Keep reading</p>
-                  <ul className="mt-2 space-y-1.5 text-sm">
+                  <ul className="mt-1">
                     {related.map((r) => (
                       <li key={r!.slug}>
                         <Link
                           to="/guides/$slug"
                           params={{ slug: r!.slug }}
-                          className="text-primary underline"
+                          className="inline-flex min-h-11 items-center text-primary underline"
                         >
                           {r!.title}
                         </Link>
@@ -221,7 +224,7 @@ function GuidePage() {
             <PassportNote />
           </div>
           <section className="mt-16 rounded-xl bg-muted p-6 text-sm">
-            <h2 className="font-display text-xl">Sources and how we researched this</h2>
+            <h2 className="ed-h3">Sources and how we researched this</h2>
             <SourcesList sources={g.sources} />
           </section>
           {g.relatedProducts && g.relatedProducts.length > 0 && (
@@ -236,7 +239,10 @@ function GuidePage() {
               <ul className="mt-3 space-y-2 text-sm">
                 {tools.map((t) => (
                   <li key={t}>
-                    <Link to={toolLabels[t].to} className="text-primary underline">
+                    <Link
+                      to={toolLabels[t].to}
+                      className="inline-flex min-h-11 items-center text-primary underline"
+                    >
                       {toolLabels[t].label}
                     </Link>
                   </li>
@@ -248,7 +254,7 @@ function GuidePage() {
       </div>
       {related.length > 0 && (
         <section className="container-page mt-20 max-lg:hidden print:hidden">
-          <h2 className="text-3xl">Keep reading</h2>
+          <h2 className="ed-h2">Keep reading</h2>
           <div className="mt-6 grid gap-8 md:grid-cols-3">
             {related.map((r) => (
               <GuideCard key={r!.slug} guide={r!} />

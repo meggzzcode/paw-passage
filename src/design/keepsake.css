@@ -443,3 +443,16 @@
     padding-inline: 2rem;
   }
 }
+
+/* "Make a keepsake" section under the completion panel: its own heading, one hairline above, one surface. */
+.kp-make {
+  display: grid;
+  gap: var(--sp-stack);
+  width: 100%;
+  padding-top: var(--sp-group);
+  border-top: 1px solid var(--ed-rule);
+  scroll-margin-top: 4.5rem;
+}
+.kp-make > h3:focus {
+  outline: none;
+}

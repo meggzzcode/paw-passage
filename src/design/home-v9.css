@@ -29,10 +29,6 @@
   gap: var(--sp-chip);
   margin-top: var(--sp-group);
 }
-.hm-offer {
-  margin: var(--sp-stack) 0 0;
-  max-width: 34rem;
-}
 @media (max-width: 520px) {
   .hm-actions .ed-btn {
     width: 100%;
@@ -266,7 +262,8 @@ main .bp-h1.bp-h1::after {
   gap: var(--sp-stack);
   padding: var(--sp-group);
   border-radius: var(--ed-r-lg);
-  background: var(--ed-tint);
+  background: var(--ed-surface);
+  border: 0;
 }
 .bp-price {
   margin: 0;
@@ -276,12 +273,6 @@ main .bp-h1.bp-h1::after {
   display: block;
   font: var(--w-semibold) var(--t-h2) / var(--lh-h2) var(--font-display);
   letter-spacing: var(--ls-h2);
-}
-.bp-reassure {
-  margin: 0;
-  font-size: var(--t-support);
-  line-height: var(--lh-support);
-  color: var(--pp-ink);
 }
 .bp-offer .pa-fold {
   margin: 0;
@@ -379,11 +370,6 @@ main .bp-h1.bp-h1::after {
 .bp-link:hover {
   background: none;
   text-decoration-color: currentColor;
-}
-.bp-offer[data-testid="buy-panel"] {
-  background: var(--ed-tint);
-  border: 0;
-  border-radius: var(--ed-r-lg);
 }
 .bp .kx-item {
   background: transparent;

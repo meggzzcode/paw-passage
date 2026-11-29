@@ -9,8 +9,10 @@
   --page-gutter: 1.25rem; /* 20px on phones */
   --page-gutter-lg: 2rem; /* 32px from 768px */
   --ed-page: 68rem; /* content width inside the container at desktop (72rem minus two 2rem gutters) */
-  --ed-col: 44rem; /* working column for task screens (Discover, quiz, restore) */
   --ed-form: 40rem; /* forms and simple controls never stretch past this */
+  --ed-col: var(
+    --ed-form
+  ); /* working column for task screens: the same measure as its controls, so cards and the controls under them share edges */
   --ed-read: 65ch; /* reading measure for running text */
 
   /* ---- Colour surfaces (palette tokens live in passport.css) ---- */
@@ -27,7 +29,11 @@
   --r-pill: 999px; /* buttons, chips, nav items */
 
   /* ---- Type scale: families, sizes, leading, tracking, weights ---- */
-  --t-hero: clamp(2rem, 1.55rem + 1.8vw, 2.5rem); /* home and purchase hero ONLY */
+  --t-hero: clamp(
+    2rem,
+    1.55rem + 1.8vw,
+    2.5rem
+  ); /* home and purchase hero ONLY, capped at 2.5rem */
   --t-h1: clamp(1.5rem, 1.35rem + 0.6vw, 1.75rem); /* every product and info page title */
   --t-mkt-h2: clamp(
     1.5rem,
@@ -73,6 +79,13 @@
   --focus-offset: 2px;
 }
 
+/* Narrowest phones: the hero steps down to 1.375rem so the purchase headline wraps to three lines or fewer at 320px. */
+@media (max-width: 22rem) {
+  :root {
+    --t-hero: 1.375rem;
+  }
+}
+
 /* ---- Layout ---- */
 .pp-container,
 .container-page {
@@ -96,9 +109,24 @@
 .ed-measure {
   max-width: var(--ed-form);
 }
-/* The working column is left-aligned to the container, so titles share the logo's left edge. */
-.ed-page-col {
+/* Two layouts, one rule. A SINGLE-TASK screen (quiz, invitation, instructions, Discover, My lists, sign-in, keepsake editor)
+   is a working column: 40rem, left-aligned on phones and CENTRED in the container from 48rem, so it never hangs off one side
+   of a wide screen. An OVERVIEW screen (Collections, Passport, Journal, Guides, FAQ) fills the 72rem container and aligns
+   with the header logo. .pa-page and .ed-page-col are the working column; .ed-page (alone) and the overview opt-outs below are not. */
+.ed-page-col,
+.pa-page {
   max-width: var(--ed-col);
+  margin-inline: 0;
+}
+@media (min-width: 48rem) {
+  .ed-page-col,
+  .pa-page {
+    margin-inline: auto;
+  }
+}
+.pa-page.co-page,
+.pa-page.pv12-page {
+  max-width: var(--ed-page);
   margin-inline: 0;
 }
 .ed-read {
@@ -120,7 +148,7 @@
 
 /* ---- Type scale. Display (hero) sizes belong to marketing moments only. ----
    An H1 is the same on every product and info page, with or without a class. */
-main h1,
+main h1:not(.pp-h1):not(.bp-h1),
 main .ed-h1,
 .ed-h1 {
   font: var(--w-semibold) var(--t-h1) / var(--lh-h1) var(--font-display);
@@ -129,7 +157,8 @@ main .ed-h1,
   text-wrap: balance;
 }
 main h1.pp-h1,
-.pp-h1 {
+.pp-h1,
+main h1.bp-h1 {
   font: var(--w-semibold) var(--t-hero) / var(--lh-hero) var(--font-display);
   letter-spacing: var(--ls-hero);
 }
@@ -771,4 +800,86 @@ main :where(input, select, textarea):focus-visible {
 body {
   font-size: var(--t-body);
   line-height: var(--lh-body);
+}
+
+/* ---- Product H1 reaches marketing landing pages too; only the home and purchase heroes use --t-hero ---- */
+main .pp-landing h1.pp-h1 {
+  font: var(--w-semibold) var(--t-h1) / var(--lh-h1) var(--font-display);
+  letter-spacing: var(--ls-h1);
+}
+/* Title to the line under it: one token, whichever supporting-line class the page uses. */
+main h1:not(.pp-h1):not(.bp-h1) + :is(p, .ed-lede, .pa-sub, .jn-lead) {
+  margin-top: var(--sp-head);
+}
+/* In a page grid the row gap would add to that margin, so a title and its supporting line cancel the gap and use the token. */
+.pa-page {
+  --pg-gap: 1.25rem; /* mirrors the row gap in adventure.css */
+}
+.pa-page.co-page,
+.pa-page.pv12-page {
+  --pg-gap: 1.75rem; /* mirrors collections-v8.css and passport-v11.css */
+}
+.ed-page {
+  --pg-gap: var(--sp-group);
+}
+:is(.pa-page, .ed-page) > h1:not(.pp-h1):not(.bp-h1):has(+ :is(p, .ed-lede, .pa-sub)) {
+  margin-bottom: calc(-1 * var(--pg-gap));
+}
+
+/* ---- Breadcrumb: one quiet text trail on every page (no pill, no fill), separator spaced by the chip token ---- */
+main nav[aria-label="Breadcrumb"] ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  max-width: 100%;
+  gap: 0 var(--sp-chip);
+  padding: 0;
+  background: none;
+  border-radius: 0;
+}
+main nav[aria-label="Breadcrumb"] li {
+  flex: 0 1 auto !important;
+  gap: var(--sp-chip);
+}
+main nav[aria-label="Breadcrumb"] li > span[aria-hidden] {
+  margin: 0;
+  color: var(--pp-muted);
+  opacity: 1;
+}
+main nav[aria-label="Breadcrumb"] li > a {
+  justify-content: flex-start;
+  min-width: 0;
+  padding-inline: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--ed-rule);
+  text-underline-offset: 0.25em;
+}
+main nav[aria-label="Breadcrumb"] li > a:hover {
+  text-decoration-color: currentColor;
+}
+main nav[aria-label="Breadcrumb"] li > [aria-current="page"] {
+  max-width: 16rem;
+  font-weight: var(--w-medium);
+}
+
+/* ---- Cards and panels: one hairline, one radius, no offset shadow (the legacy base was 2px dark + shadow) ---- */
+.pa-panel,
+.pa-card {
+  border: 1px solid var(--ed-rule);
+  border-radius: var(--ed-r);
+  box-shadow: none;
+}
+
+/* ---- State cards, notes and callouts: hairline and tint, never dashed or heavy ---- */
+.pa-card[role="status"],
+.pa-panel[role="status"],
+.ws-state {
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-rule);
+  border-radius: var(--ed-r);
+}
+.pd-why {
+  border-left: 0;
+  border-radius: var(--ed-r-sm);
+  background: var(--ed-surface);
 }

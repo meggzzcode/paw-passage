@@ -476,8 +476,14 @@ export const seasonalFrame: FamilyDef = {
 
 // ====================================================================== event-ticket
 
+/** Story is a full-width ticket with larger type: a small stub reads as a caption on a phone screen. */
+function ticketScale(p: Prep): number {
+  return p.story ? 1.5 : 1;
+}
+
 function ticketSize(p: Prep): { w: number; h: number } {
-  return p.spec.size === "square" ? { w: 540, h: 188 } : { w: 580, h: 196 };
+  const f = ticketScale(p);
+  return p.spec.size === "square" ? { w: 540, h: 188 } : { w: 580 * f, h: 196 * f };
 }
 
 function awning(ctx: Ctx, t: ThemeConfig): void {
@@ -539,16 +545,17 @@ export const eventTicket: FamilyDef = {
     finish(ctx, s, k.deep, 0.22);
 
     const tk = ticketSize(p);
-    const stubX = tk.w - 172;
-    const mw = stubX - 52;
+    const f = ticketScale(p);
+    const stubX = tk.w - 172 * f;
+    const mw = stubX - 52 * f;
     const ink = inkOn(c.card, t);
     const mute = readable(c.card, c.accent, c.ink, softOn(c.card, t));
     // every ticket line shrinks first, then wraps; the ticket grows a little for each extra line
     const evSt: TextStyle = {
       w: mw,
       lines: 1,
-      size: 26,
-      min: 22,
+      size: 26 * f,
+      min: 22 * f,
       wrap: 2,
       font: sansBold,
       color: mute,
@@ -556,8 +563,8 @@ export const eventTicket: FamilyDef = {
     const nameSt: TextStyle = {
       w: mw,
       lines: 1,
-      size: sq ? 54 : 58,
-      min: 34,
+      size: (sq ? 54 : 58) * f,
+      min: 34 * f,
       wrap: 2,
       font: displayFont(800),
       color: ink,
@@ -566,8 +573,8 @@ export const eventTicket: FamilyDef = {
     const headSt: TextStyle = {
       w: mw,
       lines: 1,
-      size: 34,
-      min: 30,
+      size: 34 * f,
+      min: 30 * f,
       wrap: 2,
       font: sansFont,
       color: ink,
@@ -575,8 +582,8 @@ export const eventTicket: FamilyDef = {
     const dateSt: TextStyle = {
       w: mw,
       lines: 1,
-      size: 28,
-      min: 24,
+      size: 28 * f,
+      min: 24 * f,
       wrap: 2,
       font: sansBold,
       color: mute,
@@ -599,7 +606,7 @@ export const eventTicket: FamilyDef = {
     const ty = by - 34 - tk.h;
 
     // handwriting above the ticket
-    const noteW = 760;
+    const noteW = p.story ? 900 : 760;
     const rows: Row[] = [
       {
         // priority: ticket, then the note, then the handwritten subhead (only when nothing else competes)
@@ -607,7 +614,7 @@ export const eventTicket: FamilyDef = {
         style: {
           w: noteW,
           lines: 1,
-          size: 58,
+          size: p.story ? 66 : 58,
           min: 44,
           font: handFont,
           color: k.a,
@@ -618,7 +625,7 @@ export const eventTicket: FamilyDef = {
       {
         text: p.memory,
         gap: 6,
-        style: noteStyle(ctx, p.memory, noteW, 2, WHITE, "left", 46),
+        style: noteStyle(ctx, p.memory, noteW, 2, WHITE, "left", p.story ? 54 : 46),
       },
     ];
     const noteBottom = ty - 26;
@@ -660,27 +667,27 @@ export const eventTicket: FamilyDef = {
     ctx.stroke();
     ctx.restore();
 
-    const mx = tx + 32;
-    let y = ty + 16;
+    const mx = tx + 32 * f;
+    let y = ty + 16 * f;
     y = draw(ctx, evText, mx, y, evSt);
     y = draw(ctx, nameText, mx, y - 2, nameSt);
     y = draw(ctx, p.head, mx, y, headSt);
     if (dateText) draw(ctx, dateText, mx, y + 2, dateSt);
     // the tear-off end
-    const sx = tx + stubX + 22;
-    const sw = tk.w - stubX - 44;
+    const sx = tx + stubX + 22 * f;
+    const sw = tk.w - stubX - 44 * f;
     const onAcc = inkOn(c.accent, t);
-    draw(ctx, word(p, "admit", "ADMIT ONE").replace(/-/g, " "), sx + sw / 2, ty + 26, {
+    draw(ctx, word(p, "admit", "ADMIT ONE").replace(/-/g, " "), sx + sw / 2, ty + 26 * f, {
       w: sw,
       lines: 3,
-      size: 26,
-      min: 18,
+      size: 26 * f,
+      min: 18 * f,
       font: displayFont(800),
       color: onAcc,
       align: "center",
       lh: 1.08,
     });
-    barcode(ctx, sx + 6, ty + tk.h - 62, sw - 12, 36, p.name + p.head, onAcc);
+    barcode(ctx, sx + 6, ty + tk.h - 62 * f, sw - 12, 36 * f, p.name + p.head, onAcc);
     ctx.restore();
 
     brandMark(ctx, W - 56, by, "right");
@@ -1296,8 +1303,8 @@ export const poster: FamilyDef = {
         style: {
           w: 920,
           lines: 1,
-          size: 44,
-          min: 34,
+          size: p.story ? 44 : 44,
+          min: p.story ? 34 : 34,
           wrap: 2,
           font: displayFont(700),
           color: WHITE,

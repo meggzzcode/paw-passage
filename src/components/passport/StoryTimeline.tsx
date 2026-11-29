@@ -6,7 +6,6 @@ import type { Adventure } from "@/passport/schema";
 import { setMemory } from "@/passport/local-store";
 import { members } from "@/passport/progress";
 import { usePassport } from "@/passport/usePassport";
-import { Button } from "@/components/shell/Button";
 import { KeepsakeGate } from "./KeepsakeGate";
 import { useKeepsakeEntitled } from "@/passport/useKeepsakeEntitled";
 import { useAdventureLibrary } from "./collections-shared";
@@ -142,18 +141,6 @@ export function StoryTimeline() {
     .sort((x, y) => y.at - x.at);
   return (
     <>
-      {ids.length === 0 && (
-        <div className="pv11-empty" data-testid="memories-empty">
-          <p className="pv11-empty-title">Your first memory is one adventure away</p>
-          <p className="ed-meta">
-            Pick an adventure, do it together, then tap “Complete adventure” and it lands here with
-            the date and a line about the day.
-          </p>
-          <Button to="/discover" variant="secondary">
-            Find your first adventure
-          </Button>
-        </div>
-      )}
       {known.length > 0 && (
         <ol className="pv12-memories">
           {known.map(({ a, at }) => (
@@ -180,10 +167,6 @@ export function StoryTimeline() {
           </ol>
         </>
       )}
-      <p className="ed-meta">
-        Memories are text only, and no photos are saved. With the full Passport you can make a
-        keepsake from a photo you choose, as often as you like.
-      </p>
     </>
   );
 }

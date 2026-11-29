@@ -7,19 +7,6 @@
 }
 
 /* Collected memories: plain, warm, tactile cards. */
-.pv11-empty {
-  display: grid;
-  gap: 0.6rem;
-  justify-items: start;
-  padding: 1.1rem;
-  border: 2px dashed var(--pp-line);
-  border-radius: var(--pp-radius);
-  background: color-mix(in oklab, var(--pp-ochre) 10%, var(--pp-card));
-}
-.pv11-empty-title {
-  margin: 0;
-  font: 700 1.1rem/1.2 var(--font-display);
-}
 
 /* Rewards: earned is full colour and lifted; everything else is visibly quieter. */
 .pv8-page .pv8-tile-state {
@@ -299,10 +286,6 @@
   border: 0;
   background: var(--ed-surface);
 }
-.pv12-page .pv11-empty {
-  border: 0;
-  background: var(--ed-surface);
-}
 
 /* Account area: familiar settings rows, understated. */
 .pv12-group {
@@ -390,4 +373,14 @@
 }
 .pv12-done p {
   font-weight: var(--w-medium);
+}
+
+/* Passport with no adventures yet: one plain block, no accordion; the cover already carries the single primary action. */
+.pv13-empty {
+  display: grid;
+  gap: var(--sp-head);
+  padding: var(--sp-group) 0;
+}
+.pv13-empty > * {
+  margin: 0;
 }

@@ -48,18 +48,20 @@ function GuidesPage() {
         </p>
       </header>
       {start.length > 0 && (
-        <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span className="ed-meta font-medium">Start here:</span>
-          {start.map((s) => (
-            <Link
-              key={s.slug}
-              to="/guides/$slug"
-              params={{ slug: s.slug }}
-              className="ed-btn ed-btn-quiet"
-            >
-              {s.label}
-            </Link>
-          ))}
+        <div className="mt-8">
+          <p className="ed-meta font-medium">Start here</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {start.map((s) => (
+              <Link
+                key={s.slug}
+                to="/guides/$slug"
+                params={{ slug: s.slug }}
+                className="ed-btn ed-btn-secondary ed-btn-sm"
+              >
+                {s.label}
+              </Link>
+            ))}
+          </div>
         </div>
       )}
       <div role="group" aria-label="Filter guides by type" className="mt-6 flex flex-wrap gap-2">

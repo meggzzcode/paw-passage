@@ -585,27 +585,28 @@ export const tradingCard: FamilyDef = {
     });
 
     // bottom: soft scrim, then type pill, line and note
-    const bottom = Math.min(s.y + s.h - 34, H - 312);
+    const bottom = Math.min(s.y + s.h - 34, H - (p.story ? 345 : 312));
     const st = new Stack();
+    const pillH = p.story ? 68 : 58;
     st.add(
-      58,
+      pillH,
       (y) => {
         const label = `${word(p, "type", "EXPLORER")}  •  ${cased(p, p.head)}`;
         const fit = fitText(ctx, label, {
           maxWidth: iw - 56,
           maxLines: 1,
-          size: 34,
-          minSize: 34,
+          size: p.story ? 40 : 34,
+          minSize: p.story ? 38 : 34,
           font: fontOf("sans", 700),
         });
         ctx.font = fontOf("sans", 700)(fit.size);
         const tw = ctx.measureText(fit.lines[0] ?? "").width;
         const pw = Math.min(iw, tw + 56);
-        fillRound(ctx, ix, y, pw, 58, 29, rgba(c.accent, 0.92));
+        fillRound(ctx, ix, y, pw, pillH, pillH / 2, rgba(c.accent, 0.92));
         ctx.fillStyle = pickInk(c.accent);
         ctx.textAlign = "left";
         ctx.textBaseline = "alphabetic";
-        ctx.fillText(fit.lines[0] ?? "", ix + 28, y + 40);
+        ctx.fillText(fit.lines[0] ?? "", ix + 28, y + pillH / 2 + fit.size * 0.35);
       },
       { gap: 12 },
     );
@@ -613,14 +614,23 @@ export const tradingCard: FamilyDef = {
       ctx,
       p.sub,
       ix,
-      { w: iw, lines: 1, size: 44, min: 36, key: t.display, weight: 700, color: WHITE, lh: 1.1 },
+      {
+        w: iw,
+        lines: p.story ? 2 : 1,
+        size: p.story ? 64 : 44,
+        min: p.story ? 48 : 36,
+        key: t.display,
+        weight: 700,
+        color: WHITE,
+        lh: 1.1,
+      },
       { gap: 8, drop: 2 },
     );
     st.hand(
       ctx,
       p.memory,
       ix,
-      { w: iw, lines: 2, size: 46, color: SOFT_WHITE, lh: 1.08 },
+      { w: iw, lines: 2, size: p.story ? 52 : 46, color: SOFT_WHITE, lh: 1.08 },
       { gap: 10, drop: 1 },
     );
     st.add(
@@ -629,7 +639,7 @@ export const tradingCard: FamilyDef = {
         brand(ctx, ix + iw, y + 30, "right", "rgba(255,255,255,0.8)", 24);
         if (p.date)
           tracked(ctx, p.date, ix, y + 30, {
-            size: 34,
+            size: p.story ? 38 : 34,
             key: "sans",
             weight: 600,
             color: SOFT_WHITE,
@@ -639,7 +649,7 @@ export const tradingCard: FamilyDef = {
       },
       { gap: 14 },
     );
-    const maxH = Math.round(s.h * 0.17);
+    const maxH = Math.round(s.h * (p.story ? 0.25 : 0.17));
     const h = st.height(maxH);
     ctx.save();
     roundRectPath(ctx, s.x, s.y, s.w, s.h, 32);
@@ -776,7 +786,7 @@ export const certificate: FamilyDef = {
       {
         w,
         lines: 1,
-        size: 38,
+        size: z.story ? 46 : 38,
         min: 34,
         key: "serif",
         italic: true,
@@ -791,7 +801,7 @@ export const certificate: FamilyDef = {
       (y) => {
         if (p.date)
           tracked(ctx, p.date, cx, y + 32, {
-            size: 34,
+            size: z.story ? 40 : 34,
             key: "sans",
             weight: 600,
             color: SOFT_WHITE,

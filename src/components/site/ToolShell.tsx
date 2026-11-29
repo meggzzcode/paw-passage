@@ -19,15 +19,17 @@ export function ToolShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="container-page pt-10">
-      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: crumb ?? title }]} />
-      <header className="mt-6 max-w-3xl">
-        <p className="eyebrow">{eyebrow}</p>
-        <h1 className="mt-2 text-4xl md:text-5xl">{title}</h1>
-        <p className="mt-3 text-muted-foreground">{intro}</p>
-        {note && <p className="mt-3 text-sm text-foreground">{note}</p>}
-      </header>
-      <div className="mt-10">{children}</div>
+    <div className="container-page pg">
+      <div className="ed-page ed-page-col">
+        <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: crumb ?? title }]} />
+        <header className="ed-head">
+          <p className="ed-overline">{eyebrow}</p>
+          <h1 className="ed-h1">{title}</h1>
+          <p className="ed-lede">{intro}</p>
+          {note && <p className="ed-meta">{note}</p>}
+        </header>
+        <div className="ed-group">{children}</div>
+      </div>
     </div>
   );
 }

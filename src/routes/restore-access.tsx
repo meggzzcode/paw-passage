@@ -31,9 +31,7 @@ function RestoreAccess() {
       <div className="pa-page ed-page-col ed-scope pv12-restore">
         <h1 className="ed-h1">{done ? "You're signed in" : "Sign in to your Passport"}</h1>
         {!done && (
-          <p className="ed-lede">
-            You only need this on a new device, or when a sign-in expires, about every 30 days.
-          </p>
+          <p className="ed-lede">Enter your purchase code. No second purchase is needed.</p>
         )}
         <AccessForm kind="restore" embedded onState={setState} />
         {error && (
@@ -44,22 +42,11 @@ function RestoreAccess() {
         )}
         {!done && (
           <>
-            {!error && (
-              <details className="ed-disclosure">
-                <summary>Can't find your code?</summary>
-                <LostCodeHelp bare />
-              </details>
-            )}
+            {!error && <LostCodeHelp />}
             <p className="ed-meta">
-              Have a backup file instead? Open My Passport, then Account and privacy, then Restore
-              from a backup. Still stuck? <AppLink to="/contact">Contact support</AppLink> with the
-              email you bought with (never your code).
+              Still stuck? <AppLink to="/contact">Contact support</AppLink> with the email you
+              bought with (never your code).
             </p>
-            {!ent.signedIn && (
-              <p className="ed-meta">
-                Haven't bought it? <AppLink to="/unlock">See the Passport</AppLink>.
-              </p>
-            )}
             {!ent.signedIn && (
               <p className="ed-meta" data-testid="restore-new-buyer">
                 Just bought it? <AppLink to="/welcome">Start here</AppLink>.

@@ -191,18 +191,24 @@ function PassportPage() {
         {!accessError && <SyncStatus />}
 
         <div className="pv8-chapters">
-          <PassportSection
-            id="memories"
-            defaultOpen
-            title="Memories"
-            summary={
-              earned.count > 0
-                ? `${earned.count} ${earned.count === 1 ? "adventure" : "adventures"} completed`
-                : "Your story starts with the first adventure"
-            }
-          >
-            <StoryTimeline />
-          </PassportSection>
+          {earned.count === 0 ? (
+            <section id="memories" className="pv13-empty" data-testid="memories-empty">
+              <h2 className="ed-h2">Memories</h2>
+              <p className="ed-meta">
+                Your first memory is one adventure away. Finish an adventure and it lands here with
+                the date and a line about the day.
+              </p>
+            </section>
+          ) : (
+            <PassportSection
+              id="memories"
+              defaultOpen
+              title="Memories"
+              summary={`${earned.count} ${earned.count === 1 ? "adventure" : "adventures"} completed`}
+            >
+              <StoryTimeline />
+            </PassportSection>
+          )}
 
           <PassportSection
             id="stamps-h"

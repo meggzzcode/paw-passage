@@ -30,9 +30,19 @@ export function CompletionPanel({
   const [showKeepsake, setShowKeepsake] = useState(false);
   const [memorySaved, setMemorySaved] = useState(false);
   const h = useRef<HTMLHeadingElement>(null);
+  const kh = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     if (focus) h.current?.focus();
   }, [focus]);
+  // Opening the maker brings its own heading into view (smooth unless the visitor prefers less motion) and moves focus there.
+  useEffect(() => {
+    if (!showKeepsake) return;
+    const el = kh.current;
+    if (!el) return;
+    const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    el.scrollIntoView?.({ behavior: calm ? "auto" : "smooth", block: "start" });
+    el.focus({ preventScroll: true });
+  }, [showKeepsake]);
   const names = a.stamps
     .map((s) => stamps.find((x) => x.slug === s)?.title ?? "")
     .filter(Boolean)
@@ -99,7 +109,14 @@ export function CompletionPanel({
               className={showKeepsake ? "pv11-flip" : undefined}
             />
           </button>
-          {showKeepsake && <KeepsakeGate adventure={a} dogName={dogName} memory={memory} />}
+          {showKeepsake && (
+            <section className="kp-make" aria-labelledby={`${a.id}-kp-h`}>
+              <h3 className="ed-h2" id={`${a.id}-kp-h`} tabIndex={-1} ref={kh}>
+                Make a keepsake
+              </h3>
+              <KeepsakeGate adventure={a} dogName={dogName} memory={memory} />
+            </section>
+          )}
           <nav className="ed-links" aria-label="What next">
             <AppLink to="/passport" hash="memories">
               <BookOpen size={16} aria-hidden="true" />
@@ -119,23 +136,26 @@ export function CompletionPanel({
               See it in My Passport
             </AppLink>
           </div>
-          <div className="qr-invite" data-testid="purchase-invite">
-            <KeepsakeExampleFigure family={a.keepsake?.family} where="intro-complete" />
-            <div className="qr-invite-copy">
-              <p>
-                Making a keepsake like this from your own photo is included in the full Passport.
-              </p>
-              <p className="qr-invite-h">{PASSPORT_INVITE}</p>
-              <p className="pa-fine">{PASSPORT_PAYMENT}</p>
-              <AppLink
-                to="/unlock"
-                className="ed-btn ed-btn-secondary"
-                onClick={() => track("purchase_cta_clicked", { where: "intro-complete" })}
-              >
-                See the full Passport
-              </AppLink>
+          <aside className="qr-invite" data-testid="purchase-invite" aria-label="The full Passport">
+            <p className="qr-invite-h">Want the full Passport?</p>
+            <div className="qr-invite-row">
+              <KeepsakeExampleFigure family={a.keepsake?.family} where="intro-complete" />
+              <div className="qr-invite-copy">
+                <p>{PASSPORT_INVITE}</p>
+                <p className="pa-fine">
+                  Keepsakes like this, made from your own photo, are included in the full Passport.{" "}
+                  {PASSPORT_PAYMENT}
+                </p>
+                <AppLink
+                  to="/unlock"
+                  className="ed-btn ed-btn-quiet"
+                  onClick={() => track("purchase_cta_clicked", { where: "intro-complete" })}
+                >
+                  See the full Passport
+                </AppLink>
+              </div>
             </div>
-          </div>
+          </aside>
           <details className="pa-fold">
             <summary>Where is my progress kept?</summary>
             <div className="pa-fold-body">

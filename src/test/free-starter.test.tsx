@@ -236,7 +236,12 @@ describe("free Discover: the introductory flow", () => {
     expect(t.textContent).toMatch(/Free/);
     expect(t.textContent).toMatch(/Indoors/);
     expect(t.textContent).toMatch(/effort|Dog:/);
-    expect(within(card).queryByRole("heading")).toBeNull();
+    // the one heading is the invitation line, never the adventure title
+    expect(
+      within(card)
+        .getAllByRole("heading")
+        .map((h) => h.textContent),
+    ).toEqual([expect.stringMatching(/^Your free first adventure/)]);
     expect(screen.queryByText("How it goes")).toBeNull();
     expect(screen.queryByText("Continue")).toBeNull(); // an instruction line
     expect(screen.queryByText("A twist")).toBeNull();
@@ -268,9 +273,8 @@ describe("free Discover: the introductory flow", () => {
       seen.push(shownTitle());
     }
     expect(new Set(seen).size).toBe(3);
-    // the last remaining fit: the button is gone, a friendly line says so, and the pick is kept
+    // the last remaining fit: the button is gone and the pick is kept
     expect(screen.queryByRole("button", { name: "Show me another" })).toBeNull();
-    expect(screen.getByText(/Our pick for today/)).toBeInTheDocument();
     expect(screen.queryByText(/That was every free fit/)).toBeNull();
     expect(getSave().starter?.id).toBe(seen[2]);
     expect(screen.getByRole("button", { name: "Scratch or tap to reveal." })).toBeInTheDocument();
@@ -335,9 +339,7 @@ describe("free Discover: the introductory flow", () => {
     await screen.findByText("How it goes");
     fireEvent.click(screen.getByRole("button", { name: "Complete adventure" }));
     await screen.findByRole("heading", { name: "Another little memory made." });
-    expect(
-      screen.getByRole("heading", { name: "Another little memory made." }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Another little memory made." })).toBeInTheDocument();
     // Exactly one keepsake example and no second keepsake explainer or toggle.
     expect(screen.getAllByAltText(/keepsake/i)).toHaveLength(1);
     expect(screen.queryAllByLabelText("About personalized keepsakes")).toHaveLength(0);
@@ -346,7 +348,9 @@ describe("free Discover: the introductory flow", () => {
     // One purchase invitation with the approved lines, no upload control and no file input.
     expect(screen.getAllByTestId("purchase-invite")).toHaveLength(1);
     expect(screen.getByText(/over a hundred adventures to do together/)).toBeInTheDocument();
-    expect(screen.getByText(`One payment of ${offer.price}. Yours to keep.`)).toBeInTheDocument();
+    expect(
+      screen.getByText(new RegExp(`One payment of \\${offer.price}. Yours to keep.`)),
+    ).toBeInTheDocument();
     expect(document.querySelector("input[type=file]")).toBeNull();
   });
 
@@ -368,9 +372,9 @@ describe("free Discover: the introductory flow", () => {
       screen.queryByText(/No free adventure fits yet|Widen where|Nothing free fits all/),
     ).toBeNull();
     expect(screen.getByRole("link", { name: "see the full Passport" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "browse previews" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "browse collections" })).toHaveAttribute(
       "href",
-      "/previews",
+      "/collections",
     );
     expect(getSave().starter).toBeUndefined();
     expect(screen.queryByRole("article")).toBeNull();

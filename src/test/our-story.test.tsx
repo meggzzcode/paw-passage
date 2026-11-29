@@ -35,9 +35,9 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe("Our Story", () => {
-  it("starts with a friendly empty state", async () => {
+  it("renders no rows before anything is completed (the Passport page shows the plain empty state)", async () => {
     await renderUi(<StoryTimeline />);
-    expect(screen.getByText(/Pick an adventure, do it together/)).toBeInTheDocument();
+    expect(screen.queryAllByRole("listitem")).toHaveLength(0);
   });
 
   it("counts each completed adventure once, even when collections overlap", async () => {
@@ -82,7 +82,6 @@ describe("Our Story", () => {
     fireEvent.click(within(li).getByRole("button", { name: /Create a keepsake/ }));
     expect(await screen.findByTestId("keepsake")).toHaveTextContent(`${A2.title}|Cozy`);
     expect(JSON.stringify(getSave())).not.toMatch(/data:image|blob:/);
-    expect(screen.getByText(/no photos are saved/)).toBeInTheDocument();
   });
 
   it("shows a free visitor the keepsake style, not the editor", async () => {

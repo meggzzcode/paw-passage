@@ -69,11 +69,11 @@ export const REFUND_SUMMARY: readonly string[] = [
 
 /** Where the purchase code is, and what to do with it. Used on /welcome, /unlock and mirrored in docs/GUMROAD-SETUP.md. */
 export const PURCHASE_CODE_NOTE =
-  "Your purchase code is on your Gumroad receipt and on the Gumroad content page. Copy it and keep it somewhere safe (a note or password manager); you will use it to sign in on any device.";
+  "Your purchase code is in your Gumroad receipt email and on the Gumroad content page. Keep it somewhere safe: you will use it to sign in on any device.";
 
 /** The one delivery sentence next to the buy button (Gumroad is named here once). */
 export const PURCHASE_DELIVERY_LINE =
-  "You pay once on Gumroad and get a purchase code on your receipt. Paste it here to open the full Passport on any device.";
+  "Your Gumroad receipt has the purchase code that opens it on any device.";
 
 /**
  * How many selected previews the homepage shows, and how they are chosen: the API serves only adventures flagged

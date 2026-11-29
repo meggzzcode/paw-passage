@@ -43,13 +43,23 @@
   line-height: 1.65;
 }
 .pg-doc .prose-article h2 {
-  font: 600 1.25rem / 1.3 var(--font-display);
-  letter-spacing: -0.01em;
-  margin: 2.25rem 0 0.6rem;
+  font: var(--w-semibold) var(--t-h2) / var(--lh-h2) var(--font-display);
+  letter-spacing: var(--ls-h2);
+  margin: var(--sp-group) 0 var(--sp-head);
 }
 .pg-doc .prose-article h3 {
-  font: 600 1.0625rem / 1.35 var(--font-sans);
-  margin: 1.5rem 0 0.4rem;
+  font: var(--w-semibold) var(--t-h3) / var(--lh-h3) var(--font-sans);
+  margin: var(--sp-stack) 0 var(--sp-head);
+}
+.pg-photo {
+  margin: var(--sp-group) 0 0;
+}
+.pg-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--ed-r);
 }
 .pg-doc .prose-article h2::after,
 .pg-doc .prose-article h3::after {
@@ -117,32 +127,12 @@
   text-transform: none;
   color: var(--pp-muted);
 }
-.pg .jn-head h1 {
-  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.4rem);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
 .pg .jn-lead {
   font-size: 1.0625rem;
-}
-.pg .jn-card {
-  border: 0;
-  box-shadow: none;
-  background: var(--ed-surface);
-  border-radius: var(--ed-r-lg);
 }
 .pg .jn-card img {
   border-bottom: 0;
   border-radius: 0;
-}
-.pg .jn-card h2 {
-  font: 600 1.125rem / 1.3 var(--font-display);
-}
-.pg .jn-article h1 {
-  font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.4rem);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
 }
 .pg .jn-article h1::after {
   content: none;
@@ -157,14 +147,6 @@
   font-size: 1.0625rem;
   line-height: 1.7;
 }
-.pg .jn-prose h2 {
-  font: 600 1.375rem / 1.25 var(--font-display);
-  letter-spacing: -0.01em;
-  margin-top: 2.25rem;
-}
-.pg .jn-prose h3 {
-  font: 600 1.125rem / 1.3 var(--font-display);
-}
 .pg .jn-prose h2::after,
 .pg .jn-prose h3::after {
   content: none;
@@ -176,10 +158,6 @@
 }
 .pg .jn-prose a:hover {
   text-decoration-color: currentColor;
-}
-.pg .jn-section h2 {
-  font: 600 1.25rem / 1.3 var(--font-display);
-  letter-spacing: -0.01em;
 }
 .pg .jn-cta {
   border: 0;
@@ -232,8 +210,7 @@
 .pg .pp-textlink {
   background: none;
 }
-.pg h1::after,
-.pg .jn-head h1::after {
+.pg h1::after {
   content: none;
   display: none;
 }

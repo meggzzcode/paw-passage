@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { BRAND } from "@/config/brand";
 import { site } from "@/config/site";
 import { hasApprovedAffiliates } from "@/lib/launch";
 import { AnalyticsChoicesButton } from "../site/ConsentNotice";
@@ -37,7 +36,6 @@ export function SiteFooter() {
           <p className="sf-brand">
             <LogoMark size={30} /> {site.name}
           </p>
-          <p className="sf-tag">{BRAND.lifetime}</p>
         </div>
         <nav aria-label="Explore">
           <p className="sf-h">Explore</p>

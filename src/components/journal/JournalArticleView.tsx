@@ -148,7 +148,6 @@ export function JournalArticleView({
                         </AppLink>
                       </h3>
                       <p>{r.description}</p>
-                      <p className="ed-meta">{fmtDate(r.datePublished)}</p>
                     </div>
                   </article>
                 </li>

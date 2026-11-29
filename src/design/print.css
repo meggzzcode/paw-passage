@@ -10,6 +10,10 @@
   gap: 0.6rem 1rem;
   margin-bottom: 1rem;
 }
+.pr-toolbar .pa-linkbtn,
+.pr-page .pa-fine .pa-linkbtn {
+  padding-inline: 0;
+}
 .pr-toolbar .pa-fine {
   flex-basis: 100%;
   margin: 0;
@@ -128,7 +132,23 @@
   background: #fff;
   border: 2px solid var(--pr-line);
   border-radius: 4px;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: auto;
+}
+@media (max-width: 479px) {
+  .pr-sheet {
+    padding: 0.75rem;
+  }
+  .pr-bingo {
+    gap: 0.2rem;
+  }
+  .pr-cell {
+    padding: 0.15rem;
+    border-width: 1px;
+    font-size: 0.64rem;
+    line-height: 1.1;
+  }
 }
 @media (min-width: 480px) {
   .pr-cell {

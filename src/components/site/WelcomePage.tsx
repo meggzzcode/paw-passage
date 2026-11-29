@@ -79,28 +79,20 @@ export function WelcomePage() {
       <div className="pa-page ed-page-col ed-scope pv12-restore">
         <h1 className="ed-h1">Welcome to the Adventure Passport</h1>
         <p className="ed-lede">
-          If you have just bought it, thank you. Enter your purchase code below to open the full
-          Passport on this device.
+          Thank you. Your purchase code opens the full Passport on this device.
         </p>
         <p className="ed-meta ed-read" data-testid="welcome-code-note">
           {PURCHASE_CODE_NOTE}
         </p>
         {signIn}
-        <details className="ed-disclosure" data-testid="welcome-steps">
-          <summary>Can't find your code?</summary>
-          <LostCodeHelp bare />
-        </details>
+        <div data-testid="welcome-steps">
+          <LostCodeHelp />
+        </div>
         <p className="ed-meta">
-          You only buy once. On a new phone or computer, sign in with the same code; there is
-          nothing more to pay. Questions? <AppLink to="/contact">Contact support</AppLink>.
+          Questions? <AppLink to="/contact">Contact support</AppLink>.
         </p>
         <p className="ed-meta" data-testid="welcome-returning">
           Already signed in before? <AppLink to="/restore-access">Sign in</AppLink>
-        </p>
-        <p>
-          <AppLink to="/unlock" className="ed-btn ed-btn-quiet">
-            Not bought yet? See what is included
-          </AppLink>
         </p>
       </div>
     );

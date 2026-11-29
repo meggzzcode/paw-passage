@@ -48,6 +48,11 @@ function RestoreAccess() {
             Haven't bought it? <AppLink to="/unlock">See the Passport</AppLink>.
           </p>
         )}
+        {!ent.signedIn && (
+          <p className="ed-meta" data-testid="restore-new-buyer">
+            Just bought it? <AppLink to="/welcome">Start here</AppLink>.
+          </p>
+        )}
       </div>
     </Container>
   );

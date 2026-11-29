@@ -32,8 +32,8 @@ LEGAL REVIEW: limitation of liability, governing law/venue (none stated), consum
 ### Refund policy
 
 Checked: against `REFUND_SUMMARY` (a test keeps them aligned) and the entitlement re-check (24h, only when the Passport is used).
-Changed: says explicitly the page sets no refund period and the window lives on the checkout listing; refund is issued through Gumroad; re-check is "at most once a day, when you use the Passport"; saved keepsake images stay yours; chargeback warning.
-Owner decisions (BLOCKER before launch): the refund period is the owner's choice and must be set on the Gumroad product (Gumroad refund policy setting). Nothing here invents one. Decide who processes refund requests and how fast.
+Changed (2026-11-28): now states the owner-approved, Gumroad-configured 14-day money-back guarantee, how to ask (hello@pawsandpassage.com or the Gumroad receipt) and the consumer-rights line; earlier text that the page set no refund period was removed; refund is issued through Gumroad; re-check is "at most once a day, when you use the Passport"; saved keepsake images stay yours; chargeback warning.
+Owner decision (done 2026-11-28): the 14-day money-back guarantee is set on the Gumroad product; keep site and Gumroad identical. Decide who processes refund requests and how fast.
 LEGAL REVIEW: consumer-law rights to refunds/withdrawal for digital goods by region; whether Gumroad is the merchant of record (not asserted anywhere).
 
 ### Contact

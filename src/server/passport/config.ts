@@ -24,6 +24,9 @@ export const premiumStoreName = (ctx: DeployContext) => `premium-${storeEnv(ctx)
 export const MIN_SECRET_LENGTH = 32;
 export const SESSION_DAYS = 30;
 export const REVERIFY_MS = 24 * 60 * 60 * 1000;
+/** A re-check answering "invalid" revokes only after this many in a row, spanning at least INVALID_REVOKE_SPAN_MS (a wrong product id must not lock customers out at once). */
+export const INVALID_REVOKE_COUNT = 3;
+export const INVALID_REVOKE_SPAN_MS = 3 * 24 * 60 * 60 * 1000;
 export const MAX_BODY_BYTES = 64 * 1024;
 
 /** Netlify contexts that only ever serve synthetic preview content (never the production stores, see storeEnv). */

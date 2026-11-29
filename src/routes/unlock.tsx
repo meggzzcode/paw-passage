@@ -19,6 +19,8 @@ import {
   KEEP_LINE,
   libraryLine,
   price,
+  PURCHASE_CODE_NOTE,
+  REFUND_GUARANTEE,
   REFUND_SUMMARY,
 } from "@/config/commercial";
 import { CompareTable } from "@/components/site/CompareTable";
@@ -202,6 +204,9 @@ function Unlock() {
               <p className="bp-price">
                 <strong>{PASSPORT_PAYMENT}</strong> {KEEP_LINE}
               </p>
+              <p className="ed-meta" data-testid="guarantee-line">
+                {REFUND_GUARANTEE}.
+              </p>
               <details className="pa-fold ed-disclosure" data-testid="refund-terms">
                 <summary>Refund terms, before you pay</summary>
                 <div className="pa-fold-body">
@@ -229,9 +234,8 @@ function Unlock() {
                     Continue to checkout
                   </a>
                   <p className="ed-meta">
-                    You pay once, securely, on Gumroad. Your purchase code is in your Gumroad
-                    receipt email and on the page behind its "View content" button. Come back here
-                    and paste it to open the full Passport. No subscription.
+                    You pay once, securely, on Gumroad. {PURCHASE_CODE_NOTE} Then come back here and
+                    paste it to open the full Passport.
                   </p>
                 </>
               ) : (
@@ -347,11 +351,10 @@ function Unlock() {
                 <p className="ed-meta bp-fine">
                   Digital and browser-based, so nothing is shipped. One purchase covers your
                   household on your own devices, with one shared profile for one dog or several (for
-                  example, Luna and Milo). After you pay, our checkout provider emails you a receipt
-                  with your purchase code (the license key). Enter it in the box below and the full
-                  Passport opens on this device. On a new device, sign in with the same code. If you
-                  have a promo code, that is a discount you enter at the checkout, not here. Lost
-                  your code? Check your receipt email, or use the{" "}
+                  example, Luna and Milo). {PURCHASE_CODE_NOTE} Enter it in the box below (or on the
+                  welcome page) and the full Passport opens on this device. On a new device, sign in
+                  with the same code. If you have a promo code, that is a discount you enter at the
+                  checkout, not here. Lost your code? Check your receipt email, or use the{" "}
                   <a
                     href="https://gumroad.com/license-key-lookup"
                     className="pa-linkbtn"

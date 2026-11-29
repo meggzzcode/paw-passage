@@ -2,7 +2,13 @@
 // Security rules enforced here: the browser never names a customer (the id comes from the signed cookie only), raw
 // license codes are never logged or returned, every response is no-store, state changes need same-origin plus a CSRF header.
 import { migrate, validateSave, type Save } from "../../passport/progress";
-import { MAX_BODY_BYTES, MIN_SECRET_LENGTH, REVERIFY_MS } from "./config";
+import {
+  INVALID_REVOKE_COUNT,
+  INVALID_REVOKE_SPAN_MS,
+  MAX_BODY_BYTES,
+  MIN_SECRET_LENGTH,
+  REVERIFY_MS,
+} from "./config";
 import { MATCH_MAX_BODY_BYTES, matchProfile, validateMatchBody } from "./match";
 import { PREVIEW_INDEX_KEY, parsePreviewIndex } from "./previews";
 import { buildSyntheticPreviewIndex, SYNTHETIC_HEADER } from "./synthetic-previews";
@@ -354,14 +360,24 @@ export function createApi(deps: ApiDeps) {
     if (!code) return rec;
     const v = await deps.provider.verify(code);
     if (v.status === "unavailable") return rec;
-    // An unknown key on a RE-check is never grounds to revoke: Gumroad answers "does not exist" for a wrong product id too,
-    // so a configuration slip would lock every customer out within a day. Only an explicit refund, dispute or disabled key revokes.
+    // "invalid" on a RE-check: Gumroad answers the same for a wrong product id as for an unknown key, so one answer never
+    // revokes. Count consecutive answers (valid resets, unavailable changes nothing) and revoke after
+    // INVALID_REVOKE_COUNT of them spanning INVALID_REVOKE_SPAN_MS. The log line carries no code.
     if (v.status === "invalid") {
-      log("entitlement_recheck_invalid", {});
-      return rec;
+      const out = await store.recordInvalidRecheck(rec.id, {
+        minGapMs: REVERIFY_MS,
+        needCount: INVALID_REVOKE_COUNT,
+        needSpanMs: INVALID_REVOKE_SPAN_MS,
+      });
+      const cur = out?.rec ?? rec;
+      log("entitlement_recheck_invalid", { count: cur.entitlement.invalidChecks ?? 0 });
+      if (out?.changed && cur.entitlement.status !== "active")
+        log("entitlement_revoked", { reason: "invalid" });
+      return cur;
     }
-    const status: EntitlementStatus = v.status === "valid" ? "active" : v.status;
-    if (status !== "active") log("entitlement_revoked", { reason: status });
+    if (v.status === "valid") return (await store.recordValidRecheck(rec.id))?.rec ?? rec;
+    const status: EntitlementStatus = v.status;
+    log("entitlement_revoked", { reason: status });
     const out = await store.setEntitlement(rec.id, { status, lastVerifiedAt: now() });
     return out?.rec ?? rec;
   }

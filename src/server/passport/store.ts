@@ -15,6 +15,13 @@ export type Entitlement = {
   lastVerifiedAt: number;
   /** AES-GCM sealed license code, needed only to re-verify with the provider. Never returned or logged. */
   codeSealed?: string;
+  /**
+   * Consecutive "invalid" answers on the daily re-check (optional: older records simply lack it). A wrong product id looks
+   * like "invalid" for everyone, so a single answer never revokes; see recordInvalidRecheck. Reset by "valid".
+   */
+  invalidChecks?: number;
+  /** When the current run of consecutive "invalid" answers began. Only meaningful while invalidChecks > 0. */
+  firstInvalidAt?: number;
 };
 export type CustomerRecord = { v: 1; id: string; save: Save; entitlement: Entitlement };
 
@@ -130,6 +137,47 @@ export class CustomerStore {
       entitlement: { ...rec.entitlement, ...patch },
     }));
     // Refund, dispute or revoke: push devices, notification preferences and plans go with the entitlement.
+    if (out && out.rec.entitlement.status !== "active") await this.kv.delete(notifKey(id));
+    return out;
+  }
+
+  /** "valid" re-check: stamps the check time and clears any run of "invalid" answers. */
+  async recordValidRecheck(id: string) {
+    return this.mutate(id, (rec) => {
+      const { invalidChecks: _c, firstInvalidAt: _f, ...rest } = rec.entitlement;
+      return { ...rec, entitlement: { ...rest, status: "active", lastVerifiedAt: this.now() } };
+    });
+  }
+
+  /**
+   * An "invalid" answer on the daily re-check. Counts one more consecutive invalid and stamps the check time (so the
+   * re-check stays at most once a day). Revokes only once `needCount` consecutive answers have spanned `needSpanMs`
+   * since the first. Concurrency: the decision is made on the freshest record; a record already checked within
+   * `minGapMs` is left alone, so two simultaneous requests count once. Nothing but entitlement is touched.
+   */
+  async recordInvalidRecheck(
+    id: string,
+    rule: { minGapMs: number; needCount: number; needSpanMs: number },
+  ) {
+    const out = await this.mutate(id, (rec) => {
+      const ent = rec.entitlement;
+      const t = this.now();
+      if (ent.status !== "active" || t - ent.lastVerifiedAt < rule.minGapMs) return null;
+      const prior = ent.invalidChecks ?? 0;
+      const first = prior > 0 ? (ent.firstInvalidAt ?? t) : t;
+      const count = prior + 1;
+      const revoke = count >= rule.needCount && t - first >= rule.needSpanMs;
+      return {
+        ...rec,
+        entitlement: {
+          ...ent,
+          status: revoke ? "revoked" : "active",
+          lastVerifiedAt: t,
+          invalidChecks: count,
+          firstInvalidAt: first,
+        },
+      };
+    });
     if (out && out.rec.entitlement.status !== "active") await this.kv.delete(notifKey(id));
     return out;
   }

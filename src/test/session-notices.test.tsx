@@ -8,7 +8,14 @@ import {
   EXPIRED_NOTICE_EMPTY,
   SessionNotices,
 } from "@/components/shell/SessionNotices";
-import { LAPSED_FLAG, clearEntitlement } from "@/passport/premium-client";
+import {
+  LAPSED_FLAG,
+  RETRY_CLEARED_TEXT,
+  RETRY_SIGNED_OUT_TEXT,
+  clearEntitlement,
+  setSignOutPending,
+} from "@/passport/premium-client";
+import { act, waitFor } from "@testing-library/react";
 import { completeAdventure, _resetForTests } from "@/passport/local-store";
 import { getSyncController } from "@/passport/useSync";
 
@@ -100,4 +107,36 @@ describe("session notices", () => {
       "/passport#shared-h",
     );
   });
+
+  it.each([
+    ["signout", RETRY_SIGNED_OUT_TEXT],
+    ["clear", RETRY_CLEARED_TEXT],
+  ] as const)(
+    "a Retry that finally works confirms briefly as a status (%s), then goes quiet after 6s",
+    async (kind, text) => {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      try {
+        vi.stubGlobal(
+          "fetch",
+          vi.fn(async () => new Response(JSON.stringify({ ok: true, authenticated: false }))),
+        );
+        setSignOutPending(kind);
+        await renderUi(<SessionNotices />);
+        fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+        const ok = await screen.findByTestId("signout-retry-ok");
+        expect(ok).toHaveAttribute("role", "status");
+        expect(ok.textContent).toBe(text);
+        expect(screen.queryByRole("button")).toBeNull(); // no extra controls
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(6500);
+        });
+        await waitFor(() => expect(screen.queryByTestId("signout-retry-ok")).toBeNull(), {
+          timeout: 3000,
+        });
+      } finally {
+        vi.useRealTimers();
+        vi.unstubAllGlobals();
+      }
+    },
+  );
 });

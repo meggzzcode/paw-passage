@@ -55,19 +55,25 @@ describe("/unlock: refund terms and the full demonstration adventure", () => {
     )!;
     expect(terms.compareDocumentPosition(buy) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
-  it("the refund summary matches the policy page", () => {
+  it("the refund summary matches the policy page, and the offer card states the guarantee", async () => {
     const policy = readFileSync("src/routes/refund-policy.tsx", "utf8");
-    expect(policy).toMatch(/provider's terms for your purchase apply/);
+    expect(policy).toMatch(/14-day money-back guarantee/);
     expect(policy).not.toMatch(/\bwins\b/);
     expect(policy).toMatch(/up to about a day/);
     expect(policy).toMatch(/Your progress is yours/);
     const all = REFUND_SUMMARY.join(" ");
-    expect(all).toMatch(/checkout page/);
-    expect(all).toMatch(/provider's terms for the transaction apply/);
-    expect(all).not.toMatch(/\bwins\b/);
+    expect(all).toMatch(/14-day money-back guarantee/);
+    expect(all).toMatch(/within 14 days of purchase/);
+    expect(all).toMatch(/statutory rights/);
+    expect(all).not.toMatch(/\bwins\b|no questions/i);
     expect(all).toMatch(/within about a day/);
     expect(all).toMatch(/progress stays yours/);
-    expect(all).not.toMatch(/\b\d+[- ]day|money.back guarantee|no questions/i);
+    const { container } = await renderUnlock(false);
+    expect(container.querySelector('[data-testid="guarantee-line"]')!.textContent).toBe(
+      "14-day money-back guarantee.",
+    );
+    expect(container.textContent).toContain("One payment of $19.99. Yours to keep.");
+    expect(container.textContent).toContain("No subscription. No renewals.");
   });
   it("is one focused purchase page: benefits, one comparison, one primary action, no demo adventure", async () => {
     const { container } = await renderUnlock(false);

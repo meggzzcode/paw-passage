@@ -45,13 +45,13 @@ describe("privacy policy matches the code", () => {
 });
 
 describe("terms, refunds and contact stay honest", () => {
-  it("never states a refund period, a guarantee or perpetual service", () => {
-    for (const t of [terms, refund, privacy, contact]) {
-      expect(t).not.toMatch(/\b\d+[- ]day(s)? (refund|money)/i);
-      expect(t).not.toMatch(/money.back guarantee|no questions asked/i);
+  it("states the 14-day money-back guarantee and no perpetual service", () => {
+    expect(refund).toMatch(/14-day money-back guarantee/);
+    expect(terms).toMatch(/14-day money-back guarantee/);
+    for (const t of [privacy, contact]) expect(t).not.toMatch(/\b\d+[- ]day(s)? (refund|money)/i);
+    for (const t of [terms, refund, privacy, contact])
       expect(t).not.toMatch(/forever|for life|unlimited updates|lifetime (access|updates)/i);
-    }
-    expect(refund).toMatch(/does not set a refund period/);
+    expect(refund).toMatch(/statutory rights you may have under consumer law/);
     expect(terms).toMatch(/do not promise to add adventures/);
   });
   it("shows no price on policy pages (the price lives in one config)", () => {

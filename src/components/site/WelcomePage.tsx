@@ -5,7 +5,7 @@ import { useState } from "react";
 import { AccessForm, LostCodeHelp } from "@/components/passport/AccessForms";
 import { collections as allCollections } from "@/passport/content";
 import { AppLink } from "@/components/shell/AppLink";
-import { flags } from "@/config/commercial";
+import { PURCHASE_CODE_NOTE, flags } from "@/config/commercial";
 import { InstallCard } from "@/components/site/InstallCard";
 import { useInstallEligible } from "@/components/site/useInstallEligibility";
 import { hasProfile } from "@/components/passport/ProfileEditor";
@@ -79,13 +79,16 @@ export function WelcomePage() {
       <div className="pa-page ed-page-col ed-scope">
         <h1 className="ed-h1">Welcome to the Adventure Passport</h1>
         <p className="ed-lede">
-          If you have just bought it, thank you. Your purchase code is the license key on the
-          Gumroad page you just saw and in your Gumroad receipt email. Paste it below to open the
-          full Passport on this device.
+          If you have just bought it, thank you. Paste your purchase code below to open the full
+          Passport on this device.
         </p>
+        <p data-testid="welcome-code-note">{PURCHASE_CODE_NOTE}</p>
         <ol className="co-plain" data-testid="welcome-steps">
-          <li>Open the receipt email from Gumroad (check your spam folder if it is not there).</li>
-          <li>Copy the license key from it.</li>
+          <li>
+            Find the code (the license key) on your Gumroad receipt, in the receipt email (check
+            spam if it is not there) or on the Gumroad content page.
+          </li>
+          <li>Copy it and keep it somewhere safe.</li>
           <li>Paste it below and press Sign in.</li>
         </ol>
         {signIn}
@@ -97,6 +100,12 @@ export function WelcomePage() {
             Contact support
           </AppLink>
           .
+        </p>
+        <p className="pa-fine" data-testid="welcome-returning">
+          Already signed in before?{" "}
+          <AppLink to="/restore-access" className="pa-linkbtn">
+            Sign in
+          </AppLink>
         </p>
         <p className="pp-cta-row">
           <AppLink to="/unlock" className="ed-btn ed-btn-quiet">

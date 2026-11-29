@@ -248,7 +248,7 @@ Unwanted referrals: the earlier plan said to add `gumroad.com` to GA4 unwanted r
 
 Campaign identifier scheme (non-personal; also the rule for any UTM we ever put on a Gumroad link): `utm_source` = the channel (`journal`, `pinterest`, `newsletter`, `search-test`), `utm_medium` = the placement (`article`, `pin`, `email`, `button`), `utm_campaign` = a short slug of the article, pin batch or campaign (`rainy-day-dog-activities`). Lowercase `a-z 0-9 _ -`, at most 40 characters, the same rule `src/lib/campaign.ts` applies. Never a name, email, license key, dog or profile data, order id or customer id.
 
-Cheapest test plan with real transactions (owner or Cowork, LAST phase, group 5; needs the owner's approval for each paid test and a refund afterwards; the refund period is Gumroad's and the owner's own policy, and nothing here invents one):
+Cheapest test plan with real transactions (owner or Cowork, LAST phase, group 5; needs the owner's approval for each paid test and a refund afterwards; the refund period is the approved 14-day money-back guarantee set on Gumroad):
 
 1. In Gumroad, create three UTM links to the product page (source `journal`, `pinterest`, `newsletter`; medium and campaign per the scheme). Do not change the site yet.
 2. Buy through each link once from a clean browser profile, using the owner's own card (three sales), then refund them in Gumroad.

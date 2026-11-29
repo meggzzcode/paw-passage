@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import { FAQS } from "@/components/site/faq-content";
-import { DEMO_STEPS, REFUND_SUMMARY, homePromo } from "@/config/commercial";
+import { DEMO_STEPS, REFUND_SUMMARY, TRUST_POINTS, homePromo } from "@/config/commercial";
 import { unlockLine } from "@/lib/premium-summary";
 
 const read = (f: string) => readFileSync(f, "utf8").replace(/\s+/g, " ");
@@ -67,8 +67,8 @@ describe("homepage: one clear secondary link and one quiet previews link", () =>
   });
 });
 
-describe("refund wording is professional and states no period", () => {
-  it("the provider's terms govern the transaction everywhere", () => {
+describe("refund wording matches the approved, configured Gumroad guarantee", () => {
+  it("every customer-facing statement says the 14-day money-back guarantee and the consumer-rights line", () => {
     const texts = [
       read("src/routes/refund-policy.tsx"),
       read("src/routes/terms.tsx"),
@@ -76,10 +76,35 @@ describe("refund wording is professional and states no period", () => {
       REFUND_SUMMARY.join(" "),
     ];
     for (const t of texts) {
-      expect(t).toMatch(/provider's terms/);
-      expect(t).not.toMatch(/\bwins\b/);
-      expect(t).not.toMatch(/\b\d+[- ]day|money.back guarantee/i);
+      expect(t).toMatch(/14-day money-back guarantee/);
+      expect(t).toMatch(/within 14 days of purchase/);
+      expect(t).toMatch(/original payment method/);
+      expect(t).toMatch(/hello@pawsandpassage\.com/);
+      expect(t).toMatch(/Gumroad receipt/);
+      expect(t).toContain(
+        "This does not affect any statutory rights you may have under consumer law, such as withdrawal rights in the EU and UK.",
+      );
     }
+  });
+  it("no wording still says no refund window is stated or that the provider's terms override ours", () => {
+    const texts = [
+      read("src/routes/refund-policy.tsx"),
+      read("src/routes/terms.tsx"),
+      read("src/config/commercial.ts"),
+      read("src/components/site/faq-content.ts"),
+      read("src/routes/unlock.tsx"),
+      read("src/routes/index.tsx"),
+    ];
+    for (const t of texts) {
+      expect(t).not.toMatch(
+        /does not set a refund period|do not state a refund window|provider's terms/i,
+      );
+      expect(t).not.toMatch(/\bwins\b|\b(30|60|90)[- ]day/i);
+    }
+  });
+  it("the home reassurance and the trust points name the guarantee", () => {
+    expect(read("src/routes/index.tsx")).toContain("14-day money-back guarantee");
+    expect(TRUST_POINTS.map((p) => p.text)).toContain("14-day money-back guarantee");
   });
 });
 

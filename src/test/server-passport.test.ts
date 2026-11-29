@@ -465,13 +465,115 @@ describe("premium delivery and revocation", () => {
     expect(customerKeys(h)).toHaveLength(1);
   });
 
-  it("a later 'invalid' re-check never revokes (a wrong product id must not lock customers out)", async () => {
-    const h = setup();
-    const a = await activate(h);
-    h.provider.setStatus(GOOD, "invalid");
-    h.clock.t += 25 * 3_600_000;
-    expect((await call(h, "GET", "/api/premium/adventures", { cookie: a.cookie! })).status).toBe(
-      200,
+  describe("a re-check answering 'invalid' (wrong product id protection)", () => {
+    const DAY = 24 * 3_600_000;
+    const premiumStatus = async (h: Harness, cookie: string) =>
+      (await call(h, "GET", "/api/premium/adventures", { cookie })).status;
+    const entitlement = async (h: Harness) => {
+      const k = customerKeys(h)[0]!;
+      return ((await h.customers.get(k))!.value as { entitlement: Record<string, unknown> })
+        .entitlement;
+    };
+
+    it("one or two invalid answers keep access, and a valid answer resets the count", async () => {
+      const events: [string, unknown][] = [];
+      const h = setup({ log: (e, f) => void events.push([e, f]) });
+      const a = await activate(h);
+      h.provider.setStatus(GOOD, "invalid");
+      h.clock.t += DAY + 1000;
+      expect(await premiumStatus(h, a.cookie!)).toBe(200);
+      h.clock.t += DAY + 1000;
+      expect(await premiumStatus(h, a.cookie!)).toBe(200);
+      expect((await entitlement(h))["invalidChecks"]).toBe(2);
+      h.provider.setStatus(GOOD, "valid");
+      h.clock.t += DAY + 1000;
+      expect(await premiumStatus(h, a.cookie!)).toBe(200);
+      const ent = await entitlement(h);
+      expect(ent["invalidChecks"]).toBeUndefined();
+      expect(ent["status"]).toBe("active");
+      // After the reset it takes a whole new run of three to revoke.
+      h.provider.setStatus(GOOD, "invalid");
+      for (let i = 0; i < 2; i++) {
+        h.clock.t += DAY + 1000;
+        expect(await premiumStatus(h, a.cookie!)).toBe(200);
+      }
+      const logged = events.filter(([e]) => e === "entitlement_recheck_invalid");
+      expect(logged).toHaveLength(4);
+      expect(JSON.stringify(events)).not.toContain(GOOD);
+    });
+
+    it("revokes after 3 consecutive invalid answers spanning at least 3 days, keeping every record", async () => {
+      const h = setup();
+      const a = await activate(h, GOOD, withDone("adv-aaaaa1"));
+      h.provider.setStatus(GOOD, "invalid");
+      // Day 1 and day 2: counted, still active. Three answers in 2 days is NOT enough.
+      for (let i = 0; i < 3; i++) {
+        h.clock.t += DAY + 1000;
+        expect(await premiumStatus(h, a.cookie!)).toBe(200);
+      }
+      expect((await entitlement(h))["invalidChecks"]).toBe(3);
+      // The fourth answer (>= 3 days after the first) revokes.
+      h.clock.t += DAY + 1000;
+      const r = await call(h, "GET", "/api/premium/adventures", { cookie: a.cookie! });
+      expect(r.status).toBe(403);
+      expect((await entitlement(h))["status"]).toBe("revoked");
+      // Nothing was deleted: the customer and their progress are intact.
+      expect(customerKeys(h)).toHaveLength(1);
+      const prog = await call(h, "GET", "/api/progress", { cookie: a.cookie! });
+      expect(members(prog.json["save"].done)).toEqual(["adv-aaaaa1"]);
+    });
+
+    it("a re-check is at most once a day: repeated requests count once", async () => {
+      const h = setup();
+      const a = await activate(h);
+      h.provider.setStatus(GOOD, "invalid");
+      h.clock.t += DAY + 1000;
+      for (let i = 0; i < 5; i++) await premiumStatus(h, a.cookie!);
+      expect((await entitlement(h))["invalidChecks"]).toBe(1);
+    });
+
+    it("unavailable between invalid answers neither counts nor resets", async () => {
+      const h = setup();
+      const a = await activate(h);
+      h.provider.setStatus(GOOD, "invalid");
+      h.clock.t += DAY + 1000;
+      await premiumStatus(h, a.cookie!);
+      h.provider.setStatus(GOOD, "unavailable");
+      for (let i = 0; i < 4; i++) {
+        h.clock.t += DAY + 1000;
+        expect(await premiumStatus(h, a.cookie!)).toBe(200);
+      }
+      expect((await entitlement(h))["invalidChecks"]).toBe(1);
+      h.provider.setStatus(GOOD, "invalid");
+      h.clock.t += DAY + 1000;
+      await premiumStatus(h, a.cookie!);
+      expect((await entitlement(h))["invalidChecks"]).toBe(2);
+    });
+
+    it("a legitimate customer keeps access through a long outage", async () => {
+      const h = setup();
+      const a = await activate(h);
+      h.provider.setStatus(GOOD, "unavailable");
+      for (let i = 0; i < 10; i++) {
+        h.clock.t += DAY + 1000;
+        expect(await premiumStatus(h, a.cookie!)).toBe(200);
+      }
+      expect((await entitlement(h))["status"]).toBe("active");
+    });
+
+    it.each(["refunded", "disputed", "revoked"] as const)(
+      "%s still revokes immediately, even after an earlier invalid answer",
+      async (st) => {
+        const h = setup();
+        const a = await activate(h);
+        h.provider.setStatus(GOOD, "invalid");
+        h.clock.t += DAY + 1000;
+        await premiumStatus(h, a.cookie!);
+        h.provider.setStatus(GOOD, st);
+        h.clock.t += DAY + 1000;
+        expect(await premiumStatus(h, a.cookie!)).toBe(403);
+        expect((await entitlement(h))["status"]).toBe(st);
+      },
     );
   });
 

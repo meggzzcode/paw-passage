@@ -13,16 +13,18 @@ export const Route = createFileRoute("/refund-policy")({
   component: () => (
     <InfoPage
       title="Refund policy"
-      updated="2026-11-26"
-      body={`The full Adventure Passport is a one-time purchase, sold through our checkout provider, Gumroad. This page explains how a refund works. It does not set a refund period of its own.
+      updated="2026-11-28"
+      body={`The full Adventure Passport is a one-time purchase, sold through our checkout provider, Gumroad, with a **14-day money-back guarantee**.
 
-## Refund terms at checkout
+## The 14-day money-back guarantee
 
-Any refund terms that apply to your purchase, including how long you have to ask, are shown on the checkout page before you pay. They are set by our checkout provider and govern the transaction. This page describes our process; if it differs from the provider's terms, the provider's terms for your purchase apply. We do not state a refund window here because it is set on the checkout listing, not on this site.
+If the Passport is not for you, request a refund within 14 days of purchase and it is refunded to your original payment method through our checkout provider. This is the guarantee configured on the Gumroad product, and it is shown on the checkout page before you pay.
+
+This does not affect any statutory rights you may have under consumer law, such as withdrawal rights in the EU and UK.
 
 ## How to ask
 
-[Contact us](/contact) and tell us the email address you used to buy and the date of the purchase. Do not send your license key. A refund is issued through Gumroad, to the way you paid. Gumroad's own terms and timing apply to when the money reaches you.
+Email [hello@pawsandpassage.com](mailto:hello@pawsandpassage.com) or use the link on your Gumroad receipt, and tell us the email address you used to buy and the date of the purchase. Do not send your license key. The refund is issued through Gumroad, to your original payment method. Gumroad's own timing applies to when the money reaches you. You can also [contact us](/contact).
 
 ## What happens to your access
 

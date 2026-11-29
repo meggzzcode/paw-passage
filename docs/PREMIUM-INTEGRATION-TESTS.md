@@ -126,3 +126,7 @@ Steps (each prints PASS or FAIL; exit code 1 if any fail; wait a minute before r
 10. Cleanup: deletes the throwaway account; the old session stops working.
 
 The script prints counts only, never content and never the key. It writes one throwaway marker into the preview store and deletes the account at the end.
+
+## Re-check "invalid" counter (2026-11-28)
+
+`src/test/server-passport.test.ts` > "a re-check answering 'invalid'": one or two `invalid` re-checks keep access and a `valid` answer resets the count; three consecutive `invalid` answers spanning at least 3 days revoke (progress and the customer record kept); `unavailable` between them neither counts nor resets; a long outage keeps a legitimate customer; refunded, disputed and revoked still revoke immediately; repeated requests inside 24 hours count once.

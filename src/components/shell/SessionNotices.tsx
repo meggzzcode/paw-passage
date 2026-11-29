@@ -4,6 +4,9 @@ import { AlertTriangle, KeyRound } from "lucide-react";
 import {
   dismissLapsedNotice,
   hasLapsedSession,
+  RETRY_CLEARED_TEXT,
+  RETRY_CONFIRM_MS,
+  RETRY_SIGNED_OUT_TEXT,
   retrySignOut,
   signOutPending,
   subscribeLapsed,
@@ -50,6 +53,13 @@ export function SessionNotices() {
   const lapsed = useSyncExternalStore(subscribeLapsed, hasLapsedSession, () => false);
   const pending = useSyncExternalStore(subscribeSignOutPending, signOutPending, () => null);
   const [retrying, setRetrying] = useState(false);
+  /** Brief confirmation after Retry completes a sign-out (the failure notice is gone by then). */
+  const [retryOk, setRetryOk] = useState("");
+  useEffect(() => {
+    if (!retryOk) return;
+    const t = setTimeout(() => setRetryOk(""), RETRY_CONFIRM_MS);
+    return () => clearTimeout(t);
+  }, [retryOk]);
 
   if (!mounted) return null;
   // A sign-out the server did not record: shown on every page except My Passport (its account panel carries the same Retry).
@@ -65,13 +75,26 @@ export function SessionNotices() {
               className="pp-btn pp-btn-secondary"
               disabled={retrying}
               onClick={async () => {
+                const cleared = pending === "clear";
                 setRetrying(true);
-                await retrySignOut();
+                const ok = await retrySignOut();
                 setRetrying(false);
+                if (ok) setRetryOk(cleared ? RETRY_CLEARED_TEXT : RETRY_SIGNED_OUT_TEXT);
               }}
             >
               {retrying ? "Trying…" : "Retry"}
             </button>
+          </div>
+        </Container>
+      </div>
+    );
+  }
+  if (retryOk && pathname !== "/passport") {
+    return (
+      <div className="pp-notice no-print" role="status" data-testid="signout-retry-ok">
+        <Container>
+          <div className="pp-notice-row">
+            <p>{retryOk}</p>
           </div>
         </Container>
       </div>

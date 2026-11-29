@@ -114,7 +114,7 @@ describe("faq", () => {
   });
   it("never promises unverified features or uses internal status wording", () => {
     const all = FAQS.map((f) => f.a).join(" ");
-    expect(all).not.toMatch(/verified at launch|unverified|guarantee/i);
+    expect(all).not.toMatch(/verified at launch|unverified/i);
     expect(all).toContain(offer.price);
   });
   it("the unlock summary uses only real questions", () => {
@@ -142,7 +142,7 @@ describe("no fabricated claims on the new commercial pages", () => {
     "src/components/site/keepsake-examples.ts",
   ];
   const BANNED =
-    /bestsell|thousands|\brated\b|ratings?\b|limited time|only \d+ left|hurry|act now|testimonial|\breviews?\b|#1\b|money-back guarantee|\b150\b|% off|was \$/i;
+    /bestsell|thousands|\brated\b|ratings?\b|limited time|only \d+ left|hurry|act now|testimonial|\breviews?\b|#1\b|\b150\b|% off|was \$/i;
   it("contains no bestselling, thousands, rated, limited-time or similar words", () => {
     for (const f of files) expect(readFileSync(f, "utf8"), f).not.toMatch(BANNED);
   });

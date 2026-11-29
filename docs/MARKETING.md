@@ -59,7 +59,7 @@ Two direct competitors were read in full. Their claims are their own marketing, 
 - Price: heavy discounting language, a sale price shown higher than the regular price, a countdown at zero, and a "sold out" flag on the same page. Shipping text contradicts itself.
 - Gift: labeled "Perfect Gift!".
 - Social proof: claims a 4.8 rating from 153 reviews and large audience numbers. Some visible reviews mention slow shipping and an unanswered return. Treated as unverified.
-- Objections: cost (most activities free or cheap), disability fit, shipping time, a 60-day money-back guarantee.
+- Objections: cost (most activities free or cheap), disability fit, shipping time, the 14-day money-back guarantee (the approved Gumroad setting; claim nothing longer).
 - Imagery: bright, playful, GIFs of rules, page photos, stickers.
 
 ### Baymard research (product listings, product images)

@@ -387,6 +387,9 @@ describe("Sign out and clear this device", () => {
     );
     fireEvent.click(screen.getByRole("button", { name: "Retry" }));
     expect(await screen.findByText(CLEARED_TEXT)).toBeInTheDocument();
+    expect(screen.getByTestId("signout-retry-ok").textContent).toBe(
+      "This device is signed out and cleared.",
+    );
     expect(screen.queryByRole("button", { name: "Retry" })).toBeNull();
     void s;
   });

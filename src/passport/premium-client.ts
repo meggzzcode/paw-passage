@@ -32,6 +32,10 @@ export const LAPSED_FLAG = "pp.acct.lapsed.v1";
  */
 export const SIGNOUT_PENDING_FLAG = "pp.acct.signout-pending.v1";
 export const SIGNOUT_FAILED_TEXT = "We couldn't fully sign you out on the server. Try again.";
+/** Confirmation shown for a few seconds when Retry finally completes a sign-out (plain sign-out, and the clear flow). */
+export const RETRY_SIGNED_OUT_TEXT = "You are signed out. Your progress stays on this device.";
+export const RETRY_CLEARED_TEXT = "This device is signed out and cleared.";
+export const RETRY_CONFIRM_MS = 6000;
 export const REVOKED_MESSAGE =
   "Your full Passport access is no longer active, so premium adventures are hidden. Your progress is still saved and nothing was deleted.";
 export const OFFLINE_MESSAGE = "Having a little trouble opening your Passport. Let's try again.";

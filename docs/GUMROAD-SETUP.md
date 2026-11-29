@@ -7,10 +7,10 @@ Plain-language steps to put the $19.99 Adventure Passport on Gumroad and connect
 1. Create the product on Gumroad (section 3), publish it, copy its public link and its **product id**.
 2. In Netlify (section 5) set `GUMROAD_PRODUCT_ID`, `SESSION_SECRET`, `PP_DATA_KEY` for **Production only**.
 3. In Pages CMS "Business settings" (or `content/settings.yml`) paste the public link into **checkoutUrl**. Saving it builds the site once. That single build also picks up the Netlify variables.
-4. Run the test plan (section 7) and the launch gate (`node scripts/launch-gate.mjs --env`).
+4. Run the test plan (section 7: the no-charge Gumroad seller test first) and the launch gate (`node scripts/launch-gate.mjs --env`).
 5. Switch the Gumroad product live.
 
-How a customer experiences it: Pay on Gumroad once. Gumroad shows the content page ("View content") and emails a receipt; both show a **license key**. The customer opens `/welcome` (a link on the Gumroad content page and in the receipt), pastes the key, and the full Passport opens. On a new device they sign in with the same key. No second payment, no subscription, no account on our side beyond the key.
+How a customer experiences it: Pay on Gumroad once. Gumroad shows the receipt page, offers the content page ("View content") and emails a receipt; all of them show a **license key** (confirm this in the seller test, section 7). The customer opens `https://www.pawsandpassage.com/welcome` (a button on the content page and an address in the receipt message), pastes the key, and the full Passport opens. We do NOT rely on any Gumroad redirect after purchase. On a new device they sign in with the same key. No second payment, no subscription, no account on our side beyond the key.
 
 ## 1. What is confirmed and what is not
 
@@ -35,9 +35,9 @@ Sources were read on 2026-11-28. "Gumroad source" means the open-source reposito
 | Where the customer finds the key          | CONFIRMED                                     | In the receipt email, on the product's download/content page, and on the product page when Gumroad recognises them (signed in at checkout). Lookup: gumroad.com/license-key-lookup, where they enter the purchase email or PayPal invoice id and Gumroad emails the receipt with the key (help 76).                                                                              |
 | Activation limits                         | CONFIRMED                                     | Entirely up to the seller; Gumroad performs no extra checking. `increment_uses_count=false` leaves the counter alone (help 76). The site never limits devices (see 3.5).                                                                                                                                                                                                         |
 | Merchant of record, tax                   | CONFIRMED                                     | "Gumroad now acts as the Merchant of Record for all sales ... automatically handle all sales tax collection and remittance worldwide" (help 121-sales-tax-on-gumroad). Fees: 10% + $0.50 per direct sale plus card processing (help 66).                                                                                                                                         |
-| Refund rules                              | CONFIRMED                                     | Seller sets the policy; Gumroad may still refund within 90 days to prevent chargebacks; EU 14-day and Brazil 7-day withdrawal rights are honoured even under "no refunds" (help 51, 335).                                                                                                                                                                                        |
+| Refund rules                              | CONFIRMED                                     | Seller sets the policy; Gumroad may still refund within 90 days to prevent chargebacks; EU 14-day and Brazil 7-day withdrawal rights are honoured even under "no refunds" (help 51, 335). OWNER-CONFIRMED 2026-11-28: the product has an approved, configured 14-day money-back guarantee, and every customer-facing statement on the site says exactly that.                    |
 | Test purchase                             | CONFIRMED (what it is) / UNVERIFIED (licence) | Buying your own product while logged in charges nothing; a 100% discount code also works; test sales do not appear in the Audience dashboard (help 62-testing-a-purchase). Whether a test or $0 purchase receives a license key is not stated: the key response example shows `price: 0`, and the code makes no exception, but TEST IT (step 1).                                 |
-| Redirect to a URL after purchase          | UNVERIFIED, probably not available            | Not found in the help center or the product editor source. Do not rely on it. The plan below uses a button on the content page and the receipt message instead.                                                                                                                                                                                                                  |
+| Redirect to a URL after purchase          | UNVERIFIED, probably not available            | Not found in the help center or the product editor source. Do not rely on it: the plan uses a button on the content page, the receipt message, and the delivery note on `/unlock` and `/welcome`, all of which tell the customer where the code is.                                                                                                                              |
 | Product with only a license and no files  | UNVERIFIED                                    | Help 60 says cover images can be added "after adding a product file or license", which suggests a license block alone is enough. If Gumroad refuses to publish without a file, attach a one-page PDF that says "Open your Passport at https://pawsandpassage.com/welcome".                                                                                                       |
 | License key in a link (`__license_key__`) | CONFIRMED to exist, deliberately NOT USED     | Help 149 lets a content button carry the key. We never put keys in URLs (they land in browser history, server logs and analytics), so `/welcome` takes no key in its address.                                                                                                                                                                                                    |
 | Gift purchases                            | UNVERIFIED (flag `gifting` stays off)         | Not part of this launch.                                                                                                                                                                                                                                                                                                                                                         |
@@ -70,15 +70,15 @@ Create a **Digital product** named **Paws & Passage Adventure Passport**.
 2. **License key:** open the **Content** tab, click **Insert, License key**. Leave "multi-seat licenses" OFF. This is what makes Gumroad create a unique key for every sale.
 3. **Content page** (what the buyer sees after "View content"): the license key block, then a short text and a button. Paste:
 
-   > Thank you! Your purchase code (license key) is above. To open your Adventure Passport: go to **pawsandpassage.com/welcome**, paste the code and press Sign in. On a new phone or computer, sign in again with the same code. There is nothing more to pay. Need help? hello@pawsandpassage.com
+   > Thank you! Your purchase code is on your Gumroad receipt and on the Gumroad content page. Copy it and keep it somewhere safe (a note or password manager); you will use it to sign in on any device. To open your Adventure Passport: go to **www.pawsandpassage.com/welcome**, paste the code and press Sign in. On a new phone or computer, use Sign in (www.pawsandpassage.com/restore-access) with the same code. There is nothing more to pay. Need help? hello@pawsandpassage.com
 
-   Add a button **Open your Passport** linking to `https://pawsandpassage.com/welcome` (plain address, no key in it).
+   Add a button **Open your Passport** linking to `https://www.pawsandpassage.com/welcome` (plain address, no key in it; it is the `siteUrl` in `content/settings.yml` plus `/welcome`).
 
 4. **Receipt tab** (Gumroad limits: button text 26 characters, receipt message 500 characters):
    - View-content button text: `Get your code`
-   - Receipt message (under 500 characters):
+   - Receipt message (419 characters; Gumroad's limit is 500):
 
-   > Your purchase code (license key) is on the page behind the button above. Then open pawsandpassage.com/welcome, paste the code and press Sign in. Keep this email: on a new device, sign in again with the same code, no second payment. Lost it? Search your inbox for this receipt, or use gumroad.com/license-key-lookup. Questions: hello@pawsandpassage.com
+   > Your purchase code is on your Gumroad receipt and on the Gumroad content page. Copy it and keep it somewhere safe (a note or password manager); you will use it to sign in on any device. Then open www.pawsandpassage.com/welcome, paste the code and press Sign in. Lost it? Search your inbox for this receipt, or use gumroad.com/license-key-lookup. Refunds: 14-day money-back guarantee. Questions: hello@pawsandpassage.com
 
 5. **Activations:** do not limit how many times a key can be used. Gumroad performs no limiting of its own and our site never counts uses (`increment_uses_count=false`), so a customer can sign in on their phone, tablet and laptop. Tradeoff: someone could share a code; the cost of a shared code is small, and a refund or chargeback switches that one code off. If sharing ever becomes a real problem, tell the developer before changing anything.
 6. **Thumbnail and cover:** upload the 1280x720 cover and a square thumbnail from `marketing/` (use approved photos only; no mock-ups of screens that do not exist). Cover first, no video first (help 60).
@@ -86,11 +86,11 @@ Create a **Digital product** named **Paws & Passage Adventure Passport**.
 
    > A personalized digital adventure journal for you and your dog: something fun to do together on any kind of day, and lovely ways to remember it. Pay once, $19.99, no subscription. You get the full library of adventures and collections, mystery reveals, your own lists, and keepsakes made from your own photos (your photos stay on your device).
    >
-   > How it works: after you pay, Gumroad shows you a purchase code (license key) and emails it in your receipt. Open pawsandpassage.com/welcome, paste the code, and your full Passport opens in your browser. Nothing is shipped, nothing to download. Use it on all your own devices with the same code.
+   > How it works: after you pay, Gumroad shows you a purchase code (license key) and emails it in your receipt. Open www.pawsandpassage.com/welcome, paste the code, and your full Passport opens in your browser. Your purchase code is on your Gumroad receipt and on the Gumroad content page; keep it somewhere safe (a note or password manager). Nothing is shipped, nothing to download. Use it on all your own devices with the same code.
    >
    > Your first adventure is free on our site without a code. Questions: hello@pawsandpassage.com
 
-8. **Refund policy:** turn on "Specify a refund policy" and choose a period you are happy with (owner decision, for example 30 days). Our site deliberately names no number (`/refund-policy`, `/terms`, `REFUND_SUMMARY` in `src/config/commercial.ts`: "the checkout provider's terms govern ... shown on the checkout page"), so any period is consistent. Gumroad shows it on the product page and includes it in card disputes (help 335). Whatever you pick, Gumroad still honours EU 14-day and Brazil 7-day withdrawal (help 51); do not promise otherwise anywhere.
+8. **Refund policy (set, owner-confirmed 2026-11-28):** "Specify a refund policy" is ON with a **14-day money-back guarantee**. Keep it exactly that: the site says "14-day money-back guarantee", "request within 14 days of purchase, refunded to the original payment method through our checkout provider", and "This does not affect any statutory rights you may have under consumer law, such as withdrawal rights in the EU and UK." (`REFUND_SUMMARY` in `src/config/commercial.ts`, `/refund-policy`, `/terms`, the FAQ, `/unlock`). If you ever change the period on Gumroad, the site wording and its pinned tests (`src/test/final-copy.test.ts`) must change in the same release. Gumroad still honours EU 14-day and Brazil 7-day withdrawal (help 51).
 9. **Taxes / VAT:** nothing to configure. Gumroad is merchant of record and collects and remits tax (help 121). Gumroad may add tax at checkout for some buyers, so their total can be above $19.99 (the site always says $19.99 and "the price is shown at checkout").
 10. **Support email:** set the same address as `contactEmail` in `content/settings.yml` (hello@pawsandpassage.com) in your Gumroad profile/settings so receipts show it.
 11. **Payouts and identity (owner only, nobody else can do these):** complete Gumroad's identity and tax details and connect your bank or PayPal under Settings, Payments. Until then you cannot be paid out and Gumroad may hold funds. The owner (not us) is the Gumroad account holder.
@@ -102,9 +102,9 @@ Copy the **product id**: it is shown in the License key block on the Content tab
 
 ## 4. Customer journey (what a buyer sees)
 
-1. **Before buying** (`/unlock`): price, "one-time, no subscription", refund terms, and, next to the button: "You pay once, securely, on Gumroad. Your purchase code is in your Gumroad receipt email and on the page behind its 'View content' button. Come back here and paste it to open the full Passport."
+1. **Before buying** (`/unlock`): price, "One payment of $19.99. Yours to keep. No subscription. No renewals.", the 14-day money-back guarantee, and, next to the button: "You pay once, securely, on Gumroad. Your purchase code is on your Gumroad receipt and on the Gumroad content page. Copy it and keep it somewhere safe (a note or password manager); you will use it to sign in on any device. Then come back here and paste it to open the full Passport."
 2. **On Gumroad:** pays; sees the content page with the code and the Open your Passport button; gets the receipt email with the code and the same instructions.
-3. **`/welcome`** for someone without a code yet: three short steps, the sign-in box right there, help for a lost code (receipt email, spam folder, Gumroad's license lookup, which emails the receipt to the purchase email; we cannot see or resend codes), a support link, and "On a new device sign in with the same code, nothing more to pay".
+3. **`/welcome`** (first purchase; returning customers use **Sign in**, `/restore-access`; the two pages cross-link and share one form and one code path): it states where the code is (the sentence above), then three short steps, the sign-in box right there, help for a lost code (receipt email, spam folder, Gumroad's license lookup, which emails the receipt to the purchase email; we cannot see or resend codes), a support link, and "On a new device sign in with the same code, nothing more to pay".
 4. **After signing in:** the same page turns into the welcome with one next step.
 5. **If something is wrong:** invalid code (typo or wrong), refunded, payment dispute, withdrawn, or "Gumroad is not answering right now, try again in a minute; your purchase is safe" (nothing is ever revoked because Gumroad was unreachable).
 
@@ -134,38 +134,42 @@ Paste the key when asked (hidden). It prints only `status`, the HTTP code and ye
 
 `status: invalid` for a key you just received almost always means the product id is wrong (Gumroad answers the same way for both).
 
-## 7. Test plan (10 steps, before going live)
+## 7. Test plan (before going live)
 
-You cannot test chargebacks. Everything else can be tried without paying yourself (Gumroad warns that paying your own product can get an account suspended, help 62).
+Rules: use Gumroad's official no-charge **seller test** first. No self-purchases, no discount codes, no temporary price changes (Gumroad warns that paying your own product can get an account suspended, help 62). Any genuine, independent purchase later verifies the real $19.99 product and the whole journey. You cannot test chargebacks.
 
-1. **Create a license-bearing test sale.** In Gumroad create a discount code of 100% for the product (Checkout, Discounts). Keep the product unpublished/draft if Gumroad allows previewing it, otherwise publish it for this test only. While logged in as the seller, make a test purchase, or buy with a second email using the 100% code. Check the receipt email AND the content page show a license key. If NO key appears for free/test purchases, note it: then step 2 to 4 need a real paid sale (ask a trusted person to buy with a code that leaves about $1, never your own card).
-2. **Check the key shape:** it should look like four groups of eight letters/numbers.
-3. **Run the check script** (section 6) with that key: expect `status: valid`, refunded no, disabled no.
-4. **Run it with a wrong key** (change one character): expect `invalid`. This proves the product id is right when step 3 was valid.
-5. **Check the buy button:** after `checkoutUrl` is set, open `/unlock` on a phone; the button opens the Gumroad product page; the page shows $19.99 and your refund policy.
-6. **Sign in on the live site** (or a production-context deploy you control) at `/welcome` with the key: it opens the full Passport. Check on a second device with the same key.
-7. **Lowercase and spaces:** paste the key in lower case with spaces around it; it should still work.
-8. **Refund:** on a real paid test sale (step 1 note), refund it fully in the Gumroad Sales dashboard. Run the script again: expect `revoked` (Gumroad disables the key itself). On the site, the signed-in device loses access the next time it is used after 24 hours (the server re-checks at most once a day). Test sales are not shown in the dashboard, so they cannot be refunded; use a real sale.
-9. **Gumroad outage behaviour** is covered by automated tests (`src/test/gumroad-provider.test.ts`); nothing for you to do.
-10. **Chargeback:** cannot be tested. It is covered by field-mapping tests (`chargebacked`, `disputed`, `dispute_won`). Watch the first disputes in the Gumroad dashboard.
+### 7a. Seller test (no charge), exact checks
 
-Clean up: delete the 100% discount code and any test-purchase leftovers. Never share a real customer's code with anyone, including us.
+1. Run Gumroad's seller test purchase of the product (help 62-testing-a-purchase), using your own seller account as Gumroad describes. Nothing is charged.
+2. **Before visiting our site at all**, check that the license key (purchase code) is visible in all three places: the Gumroad **receipt page** shown after the test, the **receipt email**, and the **content page** ("View content"). Note each as yes/no.
+3. **If a no-charge test does not produce a key** (Gumroad does not say it will): STOP and report. Do not work around it with a discount code, a self-purchase or a temporary price change. The key checks then wait for the first genuine independent purchase (7b).
+4. Check the key shape: four groups of eight letters and numbers.
+5. Run the check script (section 6) with the key: `GUMROAD_PRODUCT_ID=<product id> node scripts/verify-gumroad.mjs`. Expect `status: valid`, refunded no, disabled no. Then run it with a wrong key (change one character): expect `invalid`. A valid result proves the product id is right; this matters because a wrong id would revoke customers after about three days (R1).
+6. Sign in on a preview or production-safe path you control (for example a production-context deploy before launch, with the real `GUMROAD_PRODUCT_ID`): `/welcome` with the key opens the full Passport; try lower case with spaces around it; sign in on a second device; confirm "Already signed in before? Sign in" and "Just bought it? Start here" link the two pages. Previews use the fake provider and cannot test a real key.
+7. Check the content page button and the receipt message lead to `https://www.pawsandpassage.com/welcome`, and that both repeat where the code is.
+8. Check `/unlock` on a phone: the button opens the Gumroad product page showing $19.99 and the 14-day money-back guarantee.
+
+### 7b. First genuine independent purchase (real $19.99 product)
+
+Not yours: a trusted person or the first real customer. Verify the full journey: pay, receipt page, receipt email and content page all show the code, `/welcome` sign-in, a second device, and (if refunded) `revoked` from the script, with the site dropping access at the first use after 24 hours (the re-check runs at most once a day). A full refund makes Gumroad disable the key itself.
+
+Gumroad outage behaviour and the invalid-answer rule (R1) are covered by automated tests (`src/test/gumroad-provider.test.ts`, `src/test/server-passport.test.ts`). Chargebacks cannot be tested; field-mapping tests cover `chargebacked`, `disputed`, `dispute_won`. Never share a real customer's code with anyone, including us.
 
 ## 8. Go-live gate
 
 All must be true:
 
-- [ ] Product published at $19.99, one-time, license key block present, refund policy set.
-- [ ] Content page and receipt message pasted (section 3); the text names pawsandpassage.com/welcome and the support email.
+- [ ] Product published at $19.99, one-time, license key block present, 14-day money-back guarantee set.
+- [ ] Content page and receipt message pasted (section 3); the text names www.pawsandpassage.com/welcome, says where the code is and names the support email.
 - [ ] `GUMROAD_PRODUCT_ID`, `SESSION_SECRET`, `PP_DATA_KEY` set in Production only; `PP_ALLOW_TEST_PROVIDER` and `VITE_CHECKOUT_URL` absent.
 - [ ] `checkoutUrl` pasted into settings and deployed; `node scripts/launch-gate.mjs --env` (with the production values loaded in your shell) passes.
-- [ ] Steps 3, 4, 6 and 8 of the test plan done and noted in `docs/LAUNCH-CHECKLIST.md` rows 8 to 11.
+- [ ] The seller test (7a) done, with the code seen on the receipt page, the receipt email and the content page before visiting our site, and `scripts/verify-gumroad.mjs` returning valid with the production `GUMROAD_PRODUCT_ID` (the product id is verified BEFORE launch, see R1); noted in `docs/LAUNCH-CHECKLIST.md` rows 8 to 11.
 - [ ] Gumroad payout and identity details complete; a support inbox you read daily.
 - [ ] `node scripts/check-leaks.mjs dist` clean on the launch build.
 
 ## 9. Risks to know
 
-- **R1 wrong product id.** Every customer would be told their code does not match, and the daily re-check treats "invalid" as revoked, so a changed or mistyped `GUMROAD_PRODUCT_ID` can lock existing customers out within a day. Never change it after launch; fix by restoring the old value. (Recommended hardening for a developer: do not revoke on "invalid" during the daily re-check.)
+- **R1 wrong product id.** Gumroad answers "invalid" for a wrong product id exactly as for a wrong key, so a wrong `GUMROAD_PRODUCT_ID` makes every sign-in fail. The daily re-check is protected against a single slip: each customer record keeps a small counter of consecutive "invalid" answers (`invalidChecks`, `firstInvalidAt`). "Unavailable" and a "valid" answer do not count (valid resets it); re-checks happen at most once every 24 hours; access is revoked only after **3 consecutive "invalid" re-checks spanning at least 3 days**, logged as `entitlement_recheck_invalid` (a count, never a code). So a wrong id would revoke existing customers after about 3 days, not never: verify the id before launch with `scripts/verify-gumroad.mjs` and the launch gate, and never change it afterwards. Fix a bad id by restoring the old value within those days; a customer revoked by it signs in again with the same code. Refunded, disputed and revoked answers still revoke at once; no customer data is deleted by a revoke.
 - **R2 Gumroad changes.** The adapter depends on the response shape in section 1. Re-check at 90 days. An unexpected shape produces "unavailable" (nobody is granted or revoked).
 - **R3 refund vs disable.** Gumroad disables the key on a full refund, so the site shows "access has been withdrawn" rather than "refunded". A seller can also disable a key by hand, which looks the same.
 - **R4 partial refunds** keep access. A key that is shared works for everyone who has it until you disable it in Gumroad.

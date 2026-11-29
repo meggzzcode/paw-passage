@@ -13,7 +13,7 @@ export const Route = createFileRoute("/terms")({
   component: () => (
     <InfoPage
       title="Terms of use"
-      updated="2026-11-26"
+      updated="2026-11-28"
       body={`By using Paws & Passage you agree to these terms.
 
 ## Gentle suggestions, not advice
@@ -36,7 +36,7 @@ Your access is for personal use by you and your household, on your own devices. 
 
 ## Refunds and access
 
-See our [refund policy](/refund-policy), which describes our process. Our checkout provider's terms govern the transaction itself; if they differ from our policy page, the provider's terms for your purchase apply. If a purchase is refunded or reversed by a payment dispute, access to the full Passport for that purchase is switched off. Your progress on your device is kept, and the free Passport keeps working.
+The full Passport comes with a **14-day money-back guarantee**: request a refund within 14 days of purchase and it is refunded to your original payment method through our checkout provider. To ask, email hello@pawsandpassage.com or use the link on your Gumroad receipt. See our [refund policy](/refund-policy). This does not affect any statutory rights you may have under consumer law, such as withdrawal rights in the EU and UK. If a purchase is refunded or reversed by a payment dispute, access to the full Passport for that purchase is switched off. Your progress on your device is kept, and the free Passport keeps working.
 
 ## Tools and guides
 

@@ -262,13 +262,16 @@ function SalesHome() {
               .
             </li>
             <li>
+              14-day money-back guarantee:{" "}
+              <AppLink to="/refund-policy" className="pp-textlink">
+                read the refund terms
+              </AppLink>
+              .
+            </li>
+            <li>
               Questions?{" "}
               <AppLink to="/contact" className="pp-textlink">
                 Contact support
-              </AppLink>{" "}
-              or read the{" "}
-              <AppLink to="/refund-policy" className="pp-textlink">
-                refund terms
               </AppLink>
               .
             </li>

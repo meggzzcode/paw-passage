@@ -17,6 +17,9 @@ import {
   clearEntitlement,
   entitlementGranted,
   refreshCsrf,
+  RETRY_CLEARED_TEXT,
+  RETRY_CONFIRM_MS,
+  RETRY_SIGNED_OUT_TEXT,
   retrySignOut,
   setSignOutPending,
   signOutPending,
@@ -241,6 +244,13 @@ export function AccountPanel() {
   const pending = useSyncExternalStore(subscribeSignOutPending, signOutPending, () => null);
   const [csrfHint, setCsrfHint] = useState("");
   const [retrying, setRetrying] = useState(false);
+  /** Brief confirmation after a Retry succeeds (role=status); gone after RETRY_CONFIRM_MS. */
+  const [retryOk, setRetryOk] = useState("");
+  useEffect(() => {
+    if (!retryOk) return;
+    const t = setTimeout(() => setRetryOk(""), RETRY_CONFIRM_MS);
+    return () => clearTimeout(t);
+  }, [retryOk]);
   const failed = pending ? { cleared: pending === "clear" } : null;
   /** Asks the server to end this device's session; a stale CSRF token gets one fresh-token retry. */
   async function endServerSession(first: string) {
@@ -262,11 +272,16 @@ export function AccountPanel() {
       disabled={retrying}
       onClick={async () => {
         if (!pending) return;
-        const done = pending === "clear" ? CLEARED_TEXT : SIGNED_OUT_TEXT;
+        const cleared = pending === "clear";
+        const done = cleared ? CLEARED_TEXT : SIGNED_OUT_TEXT;
         setRetrying(true);
         const ok = await retrySignOut(csrfHint || ent.csrf);
         setRetrying(false);
-        if (ok) setOutMsg(done); // only with the server's confirmation is this device signed out
+        if (ok) {
+          // only with the server's confirmation is this device signed out
+          setOutMsg(done);
+          setRetryOk(cleared ? RETRY_CLEARED_TEXT : RETRY_SIGNED_OUT_TEXT);
+        }
       }}
     >
       {retrying ? "Trying…" : "Retry"}
@@ -288,11 +303,18 @@ export function AccountPanel() {
             {retryButton}
           </SettingRow>
         ) : (
-          <SettingRow title={outMsg}>
-            <AppLink to="/restore-access" className="pp-btn pp-btn-secondary">
-              Sign in
-            </AppLink>
-          </SettingRow>
+          <>
+            {retryOk && (
+              <p role="status" className="ed-meta" data-testid="signout-retry-ok">
+                {retryOk}
+              </p>
+            )}
+            <SettingRow title={outMsg}>
+              <AppLink to="/restore-access" className="pp-btn pp-btn-secondary">
+                Sign in
+              </AppLink>
+            </SettingRow>
+          </>
         )}
       </SettingGroup>
     );

@@ -5,9 +5,13 @@ import {
   flags,
   price,
   pricing,
+  CONSUMER_RIGHTS_LINE,
   GIFT_HELP_URL,
   KEEP_LINE,
   ONE_TIME_LINE,
+  REFUND_CONTACT_LINE,
+  REFUND_GUARANTEE,
+  REFUND_REQUEST_LINE,
 } from "@/config/commercial";
 
 export type Faq = { id: string; q: string; a: string; group: "buying" | "dogs" | "privacy" };
@@ -161,7 +165,7 @@ const BASE_FAQS: readonly Faq[] = [
     id: "refund",
     group: "buying",
     q: "What is the refund policy?",
-    a: "Our checkout provider's terms govern the transaction and are shown on the checkout page before you pay. Our refund policy page describes our process; if the two differ, the provider's terms for your purchase apply. To ask, contact us with the email you bought with and the date; the refund goes through our checkout provider, to the way you paid. Full access then switches off within about a day, the free Passport stays, and your progress stays yours. If you were charged and cannot unlock, try signing in first, then contact us. The refund policy page has the details.",
+    a: `${REFUND_GUARANTEE}. ${REFUND_REQUEST_LINE} ${REFUND_CONTACT_LINE} ${CONSUMER_RIGHTS_LINE} Full access then switches off within about a day, the free Passport stays, and your progress stays yours. If you were charged and cannot unlock, try signing in first, then contact us. The refund policy page has the details.`,
   },
   {
     id: "contact",

@@ -499,6 +499,10 @@ describe("account panel", () => {
     expect(
       await screen.findByText(/Signed out of this device\. Your progress is still here/),
     ).toBeInTheDocument();
+    // A brief confirmation, as a status, in the same area.
+    const ok = screen.getByTestId("signout-retry-ok");
+    expect(ok).toHaveAttribute("role", "status");
+    expect(ok.textContent).toBe("You are signed out. Your progress stays on this device.");
     expect(screen.queryByRole("button", { name: "Retry" })).toBeNull();
     expect(srv.s.signedOut).toBe(true);
     expect(getEntitlement()).toMatchObject({ status: "free", signedIn: false, csrf: "" });

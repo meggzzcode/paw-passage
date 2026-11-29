@@ -5,7 +5,7 @@
 // Rules: nothing here is premium text, and nothing here names a premium adventure. Counts are never written down:
 // they come from the previews API (published total and collections) or from the server's match aggregates, and
 // when those are unavailable the wording below says so plainly instead of inventing a number.
-import { offer } from "./site";
+import { offer, site } from "./site";
 import { BRAND, LIBRARY_CLAIM_MIN } from "./brand";
 
 /** The price. Defined once, in `offer` in src/config/site.ts (it must equal the checkout listing). */
@@ -49,16 +49,29 @@ export const GIFT_HELP_URL =
 /** Secondary action label on /unlock, shown only when `flags.gifting` is true. */
 export const GIFT_CTA = "Gift the Adventure Passport";
 
+/** The approved, configured Gumroad guarantee (owner-confirmed 2026-11-28). The Gumroad product setting must say the same. */
+export const REFUND_GUARANTEE = "14-day money-back guarantee";
+export const REFUND_REQUEST_LINE =
+  "Request it within 14 days of purchase and it is refunded to your original payment method through our checkout provider, Gumroad.";
+export const REFUND_CONTACT_LINE = `To ask, email ${site.contactEmail || "hello@pawsandpassage.com"} or use the link on your Gumroad receipt. Never send your purchase code.`;
+/** The consumer-rights statement shown wherever the guarantee is. */
+export const CONSUMER_RIGHTS_LINE =
+  "This does not affect any statutory rights you may have under consumer law, such as withdrawal rights in the EU and UK.";
+
 /**
- * The refund terms in one place, shown next to the buy button BEFORE payment. It summarizes src/routes/refund-policy.tsx
- * and promises nothing it does not say: no refund window is stated here because the checkout page shows the terms that
- * apply to the purchase (the provider's terms govern the transaction if they differ). A test keeps this in step with the policy page.
+ * The refund terms in one place, shown next to the buy button BEFORE payment. They summarize src/routes/refund-policy.tsx
+ * and state exactly the guarantee configured on the Gumroad product. A test keeps this in step with the policy page.
  */
 export const REFUND_SUMMARY: readonly string[] = [
-  "The checkout provider's terms govern your purchase and are shown on the checkout page before you pay. Our policy page describes our process; if the two differ, the provider's terms for the transaction apply.",
-  "To ask for a refund, contact us with the email you bought with and the date. It is issued through our checkout provider, to the way you paid.",
+  `${REFUND_GUARANTEE}. ${REFUND_REQUEST_LINE}`,
+  REFUND_CONTACT_LINE,
+  CONSUMER_RIGHTS_LINE,
   "When a purchase is refunded, full access is switched off, within about a day. The free Passport stays, and your progress stays yours.",
 ];
+
+/** Where the purchase code is, and what to do with it. Used on /welcome, /unlock and mirrored in docs/GUMROAD-SETUP.md. */
+export const PURCHASE_CODE_NOTE =
+  "Your purchase code is on your Gumroad receipt and on the Gumroad content page. Copy it and keep it somewhere safe (a note or password manager); you will use it to sign in on any device.";
 
 /**
  * How many selected previews the homepage shows, and how they are chosen: the API serves only adventures flagged
@@ -216,6 +229,7 @@ export const DEMO_STEPS: readonly DemoStep[] = [
 export const TRUST_POINTS: readonly { id: string; text: string }[] = [
   { id: "digital", text: "Digital: nothing ships, and you use it in your browser" },
   { id: "one-time", text: `One payment of ${price}, no subscription. Yours to keep.` },
+  { id: "guarantee", text: "14-day money-back guarantee" },
   { id: "no-extra", text: "Many adventures cost nothing extra to do" },
   { id: "dogs", text: "Picks adapt to your dog and to you" },
   { id: "photos", text: "Photos stay on your device, always" },

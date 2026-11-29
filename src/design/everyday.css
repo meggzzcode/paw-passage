@@ -86,24 +86,6 @@
     animation: none;
   }
 }
-/* Pill buttons with a soft lift instead of hard offset shadows. */
-html .pp-btn {
-  border-radius: 999px;
-  border-color: transparent;
-  box-shadow: none;
-}
-html .pp-btn-secondary,
-html .pp-btn-ghost {
-  border-color: var(--pp-hairline);
-}
-html .pp-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--pp-shadow);
-}
-html .pp-btn:active {
-  transform: none;
-  box-shadow: none;
-}
 html .pp-h1 em {
   background: var(--pp-ochre);
   color: inherit;
@@ -116,36 +98,7 @@ html .pp-h1 em {
    Applies the homepage look to every page through shared classes. Decorative only: never changes
    safety, eligibility or payment text, and never uses the handwritten face for it. */
 
-/* Page titles: display face plus a butter "highlighter" swash under every main heading. */
-main h1,
-.pa-h1,
-.pp-h1 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-main h1:not(.pp-h1)::after,
-.pa-h1::after {
-  content: "";
-  display: block;
-  width: 4.5rem;
-  height: 0.55rem;
-  margin-top: 0.55rem;
-  background: var(--pp-ochre);
-  border-radius: 999px;
-  rotate: -2deg;
-}
-main h2,
-.pp-h2,
-.pa-h {
-  font-family: var(--font-display);
-  font-weight: 650;
-  letter-spacing: -0.015em;
-}
-
-/* Eyebrows and kickers become little sticker pills. */
-.pp-eyebrow,
+/* Kickers are little sticker pills (page-level; the shared .pp-eyebrow is a quiet overline, see passport.css). */
 .pa-kicker {
   display: inline-block;
   padding: 0.3rem 0.75rem;
@@ -157,81 +110,22 @@ main h2,
   width: fit-content;
   max-width: 100%;
 }
-.pp-band .pp-eyebrow {
-  background: var(--pp-ochre);
-  color: var(--pp-ink);
-}
-
-/* Cards: softer outline, rounder corners, gentle lift; linked cards tilt a touch on hover. */
-.pp-card,
-.pa-card,
-.pa-panel {
-  border: 1.5px solid var(--pp-hairline);
-  border-radius: 1.5rem;
-  box-shadow:
-    0 1px 0 var(--pp-hairline),
-    var(--pp-shadow);
-}
-a.pp-card,
-a.pa-card {
-  transition:
-    transform 0.18s ease,
-    box-shadow 0.18s ease;
-}
-a.pp-card:hover,
-a.pa-card:hover {
-  transform: translateY(-4px) rotate(-0.6deg);
-}
-.pp-grid > a.pp-card:nth-child(even):hover {
-  transform: translateY(-4px) rotate(0.6deg);
-}
-@media (prefers-reduced-motion: reduce) {
-  a.pp-card:hover,
-  a.pa-card:hover,
-  .pp-grid > a.pp-card:nth-child(even):hover {
-    transform: none;
-  }
-}
-
-/* Rotate soft pastel tops across card grids so lists feel collected, not uniform. */
-.pp-grid > .pp-card {
-  border-top: 0.45rem solid var(--pp-sage);
-}
-.pp-grid > .pp-card:nth-child(4n + 2) {
-  border-top-color: var(--pp-strawberry);
-}
-.pp-grid > .pp-card:nth-child(4n + 3) {
-  border-top-color: var(--pp-powder);
-}
-.pp-grid > .pp-card:nth-child(4n + 4) {
-  border-top-color: var(--pp-ochre);
-}
 
 /* Tailwind-built cards on guide, gear and info pages pick up the same rounder, softer feel. */
 main .rounded-lg.border,
 main .rounded-xl.border,
 main .rounded-2xl.border,
 main .rounded-md.border.bg-card {
-  border-radius: 1.5rem;
-  border-color: var(--pp-hairline);
-  box-shadow: var(--pp-shadow);
+  border-radius: var(--ed-r);
+  border-color: var(--ed-rule);
+  box-shadow: none;
 }
 
-/* Chips, tags and form controls go pill-shaped. */
+/* Chips and tags are pills; text fields come from editorial.css (.ed-input and the legacy field selectors). */
 .pa-chip,
 .pp-chip,
 .pa-tags > * {
-  border-radius: 999px;
-}
-main :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select) {
-  border-radius: 999px;
-}
-main textarea {
-  border-radius: 1.1rem;
-}
-main :where(input, select, textarea):focus-visible {
-  outline: 3px solid color-mix(in oklab, var(--pp-red) 45%, transparent);
-  outline-offset: 2px;
+  border-radius: var(--r-pill);
 }
 
 /* Text links: butter underline that fills on hover. */
@@ -248,20 +142,6 @@ main article p a {
 .pp-prose a:hover,
 main article p a:hover {
   background-size: 100% 100%;
-}
-
-/* Header: lighter rule, pill hover on nav links. */
-.pp-header {
-  border-bottom: 1.5px solid var(--pp-hairline);
-}
-.pp-nav a {
-  border-radius: 999px;
-  padding-inline: 0.75rem;
-  transition: background-color 0.15s;
-}
-.pp-nav a:hover,
-.pp-nav a[aria-current="page"] {
-  background: color-mix(in oklab, var(--pp-ochre) 70%, transparent);
 }
 
 /* Dark bands get a hint of the butter accent. */
@@ -317,13 +197,6 @@ main figure img {
    ====================================================================================================== */
 
 /* Hero: concept headline scale (the longer owner headline simply wraps), tagline line, hand-lettered notes */
-html .pp-h1 {
-  font-size: clamp(3rem, 8vw, 6.2rem);
-  line-height: 0.95;
-  letter-spacing: -0.035em;
-  font-weight: 700;
-}
-
 @media (min-width: 900px) {
   .pp-hero-grid {
     grid-template-columns: 1.05fr 1fr;
@@ -389,7 +262,7 @@ html .pp-h1 {
 .pp-facts dt {
   font-family: var(--font-display);
   font-size: clamp(2rem, 6vw, 3rem);
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.04em;
   color: var(--pp-red);
   line-height: 1;
@@ -732,52 +605,6 @@ html .pp-h1 {
 }
 
 /* Offer: ink panel with a butter price ticket */
-[aria-labelledby="included-h"] .co-compare {
-  background: var(--pp-ink);
-  color: var(--pp-paper);
-  border-radius: 2.5rem;
-  padding: clamp(1.5rem, 5vw, 3.5rem);
-  gap: 2rem;
-}
-[aria-labelledby="included-h"] .co-compare > .pp-card {
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  color: inherit;
-  padding: 0;
-}
-[aria-labelledby="included-h"] .co-compare > .pp-card h3 {
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-}
-[aria-labelledby="included-h"] .co-compare > .pp-card:last-child {
-  background: var(--pp-ochre);
-  color: var(--accent-foreground);
-  border-radius: 1.75rem;
-  padding: 2rem;
-  display: grid;
-  gap: 1rem;
-  align-content: start;
-}
-[aria-labelledby="included-h"] .co-compare .pp-fine,
-[aria-labelledby="included-h"] .co-compare p,
-[aria-labelledby="included-h"] .co-compare li {
-  color: inherit;
-}
-[aria-labelledby="included-h"] .co-compare .pp-price-line strong {
-  font-size: clamp(3.5rem, 10vw, 5rem);
-  font-weight: 800;
-  letter-spacing: -0.06em;
-  line-height: 1;
-}
-[aria-labelledby="included-h"] .co-compare .pp-plainlist-dots li {
-  padding: 0.5rem 0;
-  border-bottom: 1px solid color-mix(in oklab, currentColor 14%, transparent);
-}
-[aria-labelledby="included-h"] .co-compare > .pp-card:last-child .pp-btn-primary {
-  background: var(--pp-red);
-  color: var(--pp-on-red);
-  justify-self: stretch;
-}
 
 /* FAQ: paper rounded rows, separated by a comfortable gap */
 .pp-faq {

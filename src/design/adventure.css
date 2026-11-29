@@ -1,10 +1,12 @@
 /* Adventure, passport and keepsake screens. Uses the tokens from passport.css. */
 .pa-page {
-  padding-block: 1.5rem 3rem;
+  padding-block: var(--sp-page-top) var(--sp-page-bottom);
   display: grid;
   gap: 1.25rem;
-  max-width: 46rem;
-  margin-inline: auto;
+  max-width: var(
+    --ed-col
+  ); /* the one working column, left-aligned to the container (shared system) */
+  margin-inline: 0;
 }
 .pa-h1 {
   font-family: var(--font-display);
@@ -123,18 +125,6 @@
   font-size: 1.05rem;
   line-height: 1.45;
 }
-.pa-twist-k {
-  display: block;
-  font-size: 0.74rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-weight: 700;
-  color: var(--pp-ochre-text);
-  margin-bottom: 0.15rem;
-}
-.pa-need {
-  margin: 0;
-}
 .pa-facts,
 .pa-tags {
   display: flex;
@@ -205,11 +195,6 @@
   display: grid;
   gap: 0.3rem;
 }
-.pa-safety-line {
-  margin: 0;
-  font-size: 0.85rem;
-  color: var(--pp-muted);
-}
 /* "More" actions disclosure */
 .pa-more {
   position: relative;
@@ -256,12 +241,6 @@
 .pa-safety p {
   margin: 0;
   color: var(--pp-muted);
-}
-.pa-details summary {
-  cursor: pointer;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
 }
 .pa-actions,
 .pa-row {
@@ -335,27 +314,6 @@
   min-width: 44px;
   padding: 0 0.3rem;
 }
-.pa-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 0.8rem;
-}
-.pa-listbtn {
-  width: 100%;
-  text-align: left;
-  display: grid;
-  gap: 0.4rem;
-  background: var(--pp-card);
-  border: 2px solid var(--pp-line);
-  border-radius: var(--pp-radius);
-  padding: 0.9rem;
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
-  min-height: 44px;
-}
 .pa-grid {
   list-style: none;
   padding: 0;
@@ -363,34 +321,6 @@
   display: grid;
   gap: 1rem;
   grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-}
-.pa-accent-poppy {
-  border-top: 8px solid var(--pp-red);
-}
-.pa-accent-ochre {
-  border-top: 8px solid var(--pp-ochre);
-}
-.pa-accent-sage {
-  border-top: 8px solid var(--pp-pine);
-}
-.pa-accent-ink {
-  border-top: 8px solid var(--pp-ink);
-}
-.pa-accent-sky {
-  border-top: 8px solid #3e7ea6;
-}
-.pa-accent-plum {
-  border-top: 8px solid #6b3b6f;
-}
-.pa-keepsake {
-  display: grid;
-  gap: 0.8rem;
-}
-.pa-keepsake-out img {
-  max-width: 100%;
-  height: auto;
-  border: 2px solid var(--pp-line);
-  border-radius: var(--pp-radius);
 }
 .pa-page :where(a, button, input, textarea, summary):focus-visible {
   outline: 3px solid var(--pp-focus);
@@ -439,19 +369,6 @@
     animation: none !important;
     transition: none !important;
   }
-}
-
-.pa-price {
-  margin: 0;
-  font-size: 1rem;
-}
-.pa-price strong {
-  font-family: var(--font-display);
-  font-size: 2rem;
-  margin-right: 0.3rem;
-}
-.pa-cols {
-  columns: 2 14rem;
 }
 
 /* Public previews: collectible mystery tiles, filters, grid. */

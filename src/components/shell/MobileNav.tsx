@@ -19,7 +19,7 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
   const links = primaryLinks(mode, introStarted);
   return (
     <nav ref={ref} id="mobile-nav" aria-label="Mobile" className="pp-sheet">
-      <div className="pp-container flex flex-col py-2">
+      <div className="pp-container pp-sheet-in">
         {mode === "loading" && (
           <p className="pa-fine py-3" role="status">
             Checking your access...
@@ -43,19 +43,21 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
                 {n.label}
               </AppLink>
             ))}
-            <p className="pp-sheet-k">Account</p>
-            {accountMenu.map((n) => (
-              <AppLink
-                key={n.label}
-                {...linkProps(n)}
-                className="pp-sheetlink pp-sheetlink-quiet"
-                data-danger={n.danger ? "true" : undefined}
-                onClick={onClose}
-              >
-                <AccountIcon kind={n.icon} />
-                {n.label}
-              </AppLink>
-            ))}
+            <details className="pp-sheet-acct">
+              <summary className="pp-sheet-k">Account</summary>
+              {accountMenu.map((n) => (
+                <AppLink
+                  key={n.label}
+                  {...linkProps(n)}
+                  className="pp-sheetlink pp-sheetlink-quiet"
+                  data-danger={n.danger ? "true" : undefined}
+                  onClick={onClose}
+                >
+                  <AccountIcon kind={n.icon} />
+                  {n.label}
+                </AppLink>
+              ))}
+            </details>
           </>
         )}
         {mode === "error" && (
@@ -63,7 +65,7 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
             <p className="pa-fine" role="status">
               We couldn't confirm your access. Your progress is safe on this device.
             </p>
-            <button type="button" className="pp-btn pp-btn-secondary" onClick={retry}>
+            <button type="button" className="ed-btn ed-btn-secondary" onClick={retry}>
               Retry access check
             </button>
           </div>
@@ -71,7 +73,7 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
         {mode === "free" && (
           <>
             <div className="py-4">
-              <Button to={unlockCta.to} className="w-full">
+              <Button to={unlockCta.to} className="ed-btn-block">
                 {unlockCta.label}
               </Button>
             </div>

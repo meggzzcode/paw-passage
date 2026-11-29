@@ -22,21 +22,6 @@
 .ux-done figure {
   margin: 0.75rem 0;
 }
-.ux-invite {
-  margin-top: var(--space-3, 0.75rem);
-}
-.ux-invite p {
-  margin: 0 0 0.5rem;
-}
-.ux-today .pa-actions,
-.ux-quick {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.ux-quick .pp-btn {
-  min-height: 44px;
-}
 .ux-more > summary {
   min-height: 44px;
   display: flex;
@@ -52,19 +37,11 @@
   margin: var(--space-3, 0.75rem) 0;
   scroll-margin-top: 5rem;
 }
-.ux-price {
-  font-size: 1.125rem;
-  margin: 0.25rem 0 0.75rem;
-}
 .ux-code > summary {
   min-height: 44px;
   display: flex;
   align-items: center;
   cursor: pointer;
-}
-.ux-options {
-  display: grid;
-  gap: 0.75rem;
 }
 .ux-more > summary,
 .ux-code > summary {

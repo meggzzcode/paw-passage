@@ -478,15 +478,6 @@
   max-width: min(150px, 100%) !important;
   rotate: 2deg;
 }
-.qr-done .ux-invite {
-  background: var(--pp-card);
-  border-radius: 1.1rem;
-  padding: 1rem;
-  border: 2px solid var(--pp-line);
-}
-.qr-done .ux-invite .pp-btn {
-  min-height: 2.75rem;
-}
 @media (min-width: 700px) {
   .ux-done.qr-done {
     margin-inline: -1.1rem;

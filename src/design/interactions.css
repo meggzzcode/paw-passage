@@ -196,60 +196,6 @@
   padding: 0;
 }
 
-/* Account menu: open button reads as pressed, destructive item is visibly different, focus is always visible. */
-.pp-more-btn[aria-expanded="true"] {
-  background: var(--pp-paper-2);
-}
-.pp-more-btn:focus-visible,
-.pp-more-link:focus-visible {
-  outline: 3px solid var(--pp-focus, currentColor);
-  outline-offset: -3px;
-}
-.pp-account-link[data-danger="true"] {
-  border-top: 1.5px solid var(--pp-hairline);
-  margin-top: 0.25rem;
-  color: var(--pp-red);
-}
-.pp-account-link[data-danger="true"] > span {
-  font-weight: 700;
-}
-.pp-account-link[data-danger="true"] small {
-  color: var(--pp-muted);
-}
-.pp-sheetlink[data-danger="true"] {
-  color: var(--pp-red);
-  font-weight: 700;
-}
-
-/* ---- V11 account menus: icons, destructive item red in the phone sheet too, clearer sign-in link ---- */
-.pp-account-ico {
-  flex: none;
-}
-.pp-account-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-.pp-sheet a.pp-sheetlink .pp-account-ico {
-  margin-right: 0.6rem;
-  color: var(--pp-muted);
-}
-.pp-sheet a.pp-sheetlink[data-danger="true"],
-.pp-sheet a.pp-sheetlink-quiet[data-danger="true"] {
-  color: var(--pp-red);
-  font-weight: 700;
-}
-.pp-sheet a.pp-sheetlink[data-danger="true"] .pp-account-ico {
-  color: var(--pp-red);
-}
-.pp-restore-link {
-  font-size: 0.95rem;
-  color: var(--pp-ink);
-  font-weight: 500;
-}
-.pp-sheet a.pp-sheetlink-quiet {
-  color: var(--pp-ink);
-}
 /* Footer: the Analytics choices button sits on the dark footer; the page red is too dim there. */
 .pp-footer .cn-link {
   color: var(--pp-ochre);
@@ -316,8 +262,4 @@
     display: grid;
     gap: 0.75rem;
   }
-}
-.pp-account-list {
-  width: 22rem;
-  max-width: calc(100vw - 2rem);
 }

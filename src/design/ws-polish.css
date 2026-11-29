@@ -51,7 +51,7 @@ main nav[aria-label="Breadcrumb"] li > [aria-current="page"] {
   font-family: var(--font-display);
   font-size: 1.3rem;
   line-height: 1.2;
-  font-weight: 650;
+  font-weight: 600;
   margin-top: 1.9em;
   padding-top: 1.1rem;
   border-top: 1.5px dashed var(--pp-hairline);
@@ -64,13 +64,13 @@ main nav[aria-label="Breadcrumb"] li > [aria-current="page"] {
 .ws-paper .prose-article h3 {
   font-family: var(--font-display);
   font-size: 1.08rem;
-  font-weight: 650;
+  font-weight: 600;
 }
 .ws-paper .prose-article ul > li::marker {
   color: var(--pp-red);
 }
 .ws-paper .prose-article strong {
-  font-weight: 650;
+  font-weight: 600;
 }
 .ws-paper .prose-article a:not(.pp-btn) {
   text-decoration: none;
@@ -190,10 +190,6 @@ main nav[aria-label="Breadcrumb"] li > [aria-current="page"] {
 .pp-home-skeleton .pp-fine {
   text-align: center;
 }
-.pp-retry {
-  white-space: nowrap;
-  font-size: 0.8125rem;
-}
 
 /* ---- Header and footer ---- */
 @media (max-width: 767px) {
@@ -205,9 +201,6 @@ main nav[aria-label="Breadcrumb"] li > [aria-current="page"] {
   .pp-footer > .pp-container.grid > div:first-child {
     grid-column: 1 / -1;
   }
-}
-.pp-sheet {
-  box-shadow: 0 22px 40px -26px oklch(0.27 0.015 40 / 0.5);
 }
 
 /* ---- Home: steps become little cards, offer card gets its ticket ---- */
@@ -238,7 +231,7 @@ main nav[aria-label="Breadcrumb"] li > [aria-current="page"] {
   background: var(--pp-powder);
 }
 .pp-steps h3 {
-  font-weight: 650;
+  font-weight: 600;
   font-size: 1.2rem;
 }
 .pp-steps p {
@@ -256,19 +249,10 @@ main nav[aria-label="Breadcrumb"] li > [aria-current="page"] {
     margin-bottom: 0.6rem;
   }
 }
-.pp-invite .co-compare > .pp-card:last-child {
-  background: color-mix(in oklab, var(--pp-ochre) 55%, var(--pp-card));
-  border-color: color-mix(in oklab, var(--pp-ochre) 80%, var(--pp-ink));
-}
 .pp-invite .pp-price-line strong {
   font-size: 2.4rem;
   letter-spacing: -0.04em;
   line-height: 1;
-}
-.pp-invite .co-compare > .pp-card:last-child .pp-btn-secondary {
-  background: var(--pp-red);
-  color: var(--pp-on-red);
-  border-color: transparent;
 }
 
 /* ---- Intro quiz: even tiles, no orphan, calmer explainer below ---- */
@@ -327,8 +311,7 @@ main nav[aria-label="Breadcrumb"] li > [aria-current="page"] {
   text-align: center;
 }
 .pa-list-plain > li::marker,
-.co-plain > li::marker,
-.pa-list > li::marker {
+.co-plain > li::marker {
   color: var(--pp-red);
 }
 .pa-sec {
@@ -374,13 +357,6 @@ main nav[aria-label="Breadcrumb"] li > [aria-current="page"] {
   border: 2px solid color-mix(in oklab, var(--pp-ochre) 75%, var(--pp-ink));
   border-radius: 1.75rem;
 }
-[data-testid="buy-panel"] .ux-price strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: clamp(1.45rem, 5vw, 1.8rem);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
 [data-testid="buy-panel"] .pp-btn-primary {
   width: 100%;
   justify-content: center;
@@ -409,7 +385,7 @@ main nav[aria-label="Breadcrumb"] li > [aria-current="page"] {
   background: var(--pp-sage);
   color: var(--pp-ink);
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 .pa-panel .pp-faq {
   gap: 0.5rem;
@@ -501,7 +477,4 @@ details.pa-card:not([open]) {
   [aria-labelledby="keepsake-h"] .pp-examples-row img {
     height: 11rem;
   }
-}
-.ux-options > .pa-card {
-  align-content: start;
 }

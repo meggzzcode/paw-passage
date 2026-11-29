@@ -3,71 +3,6 @@
   display: grid;
   gap: 1.1rem;
 }
-.pv8-cover {
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  gap: 0.6rem;
-  padding: 1.6rem 1.25rem 1.4rem;
-  border-radius: var(--pp-radius);
-  background:
-    radial-gradient(
-      circle at 88% 12%,
-      color-mix(in oklab, var(--pp-ochre) 35%, transparent),
-      transparent 40%
-    ),
-    color-mix(in oklab, var(--pp-pine) 88%, black);
-  color: var(--pp-on-red);
-  box-shadow: var(--pp-shadow);
-  outline: 2px dashed color-mix(in oklab, var(--pp-on-red) 45%, transparent);
-  outline-offset: -0.55rem;
-}
-.pv8-cover-kicker {
-  margin: 0;
-  font: 700 1.25rem/1.1 var(--font-hand);
-  color: var(--pp-ochre);
-}
-.pv8-cover-h1 {
-  margin: 0;
-  font: 800 clamp(1.5rem, 6vw, 2.2rem) / 1.1 var(--font-display);
-}
-.pv8-cover-progress,
-.pv8-cover-facts {
-  margin: 0;
-  font-weight: 600;
-}
-.pv8-cover-facts {
-  font-size: 0.9rem;
-  opacity: 0.9;
-}
-.pv8-cover-stamps {
-  list-style: none;
-  display: flex;
-  gap: 0.4rem;
-  margin: 0.2rem 0;
-  padding: 0;
-}
-.pv8-cover-stamps li {
-  margin: 0;
-}
-.pv8-cover-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.9rem;
-  margin-top: 0.4rem;
-}
-.pv8-cover-error p {
-  margin: 0 0 0.4rem;
-}
-.pv8-cover-link {
-  color: var(--pp-on-red);
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 .pv8-chapters {
   display: grid;
   gap: 0.7rem;
@@ -178,8 +113,3 @@
 }
 
 /* The reassurance line sits on the dark green cover: keep it readable (it was dark-on-dark). */
-.pv8-cover .pv8-cover-safe,
-.pv8-cover-error .pa-fine {
-  color: var(--pp-on-red, #fff);
-  opacity: 0.92;
-}

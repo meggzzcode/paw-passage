@@ -1,45 +1,116 @@
-/* Editorial primitives: the one design direction for paid product screens (see docs/DESIGN-DIRECTION.md).
-   Imported LAST in styles.css so it wins over the older per-page layers. Use these classes instead of inventing page styles.
-   Tokens only (--pp-*). No animation beyond a 120ms colour change. */
+/* The shared design system: tokens, layout, type scale, surfaces, buttons, chips, tiles and inputs for every screen.
+   Loaded LAST of the shared files (src/styles.css); route-level files may add page rules but must not restate these.
+   Rules table with real values: docs/DESIGN-SYSTEM.md. Direction: docs/DESIGN-DIRECTION.md.
+   No animation beyond a 120ms colour change. Weights: 400, 500, 600 only (the logo is the one exception, see shell.css). */
 
 :root {
-  --ed-page: 68rem; /* page container */
+  /* ---- Layout: ONE page container, ONE working column, ONE reading measure ---- */
+  --page-max: 72rem; /* container width incl. gutters; header logo and page content share its left edge */
+  --page-gutter: 1.25rem; /* 20px on phones */
+  --page-gutter-lg: 2rem; /* 32px from 768px */
+  --ed-page: 68rem; /* content width inside the container at desktop (72rem minus two 2rem gutters) */
+  --ed-col: 44rem; /* working column for task screens (Discover, quiz, restore) */
   --ed-form: 40rem; /* forms and simple controls never stretch past this */
-  --ed-read: 65ch; /* reading measure */
+  --ed-read: 65ch; /* reading measure for running text */
+
+  /* ---- Colour surfaces (palette tokens live in passport.css) ---- */
   --ed-surface: color-mix(in oklab, var(--pp-ink) 4.5%, var(--pp-paper));
   --ed-surface-2: color-mix(in oklab, var(--pp-ink) 8%, var(--pp-paper));
+  --ed-surface-3: color-mix(in oklab, var(--pp-ink) 13%, var(--pp-paper));
   --ed-tint: color-mix(in oklab, var(--pp-red) 13%, var(--pp-card));
   --ed-rule: color-mix(in oklab, var(--pp-ink) 11%, transparent);
-  --ed-r-sm: 0.6rem;
-  --ed-r: 1rem;
-  --ed-r-lg: 1.25rem;
+
+  /* ---- Radii: three, plus the lg surface ---- */
+  --ed-r-sm: 0.6rem; /* inputs, menu rows */
+  --ed-r: 1rem; /* cards, surfaces, menus, tiles. --pp-radius is the same value */
+  --ed-r-lg: 1.25rem; /* hero panels only */
+  --r-pill: 999px; /* buttons, chips, nav items */
+
+  /* ---- Type scale: families, sizes, leading, tracking, weights ---- */
+  --t-hero: clamp(2rem, 1.55rem + 1.8vw, 2.5rem); /* home and purchase hero ONLY */
+  --t-h1: clamp(1.5rem, 1.35rem + 0.6vw, 1.75rem); /* every product and info page title */
+  --t-mkt-h2: clamp(
+    1.5rem,
+    1.25rem + 1vw,
+    1.875rem
+  ); /* marketing section heading (home, purchase) */
+  --t-h2: 1.25rem; /* section heading */
+  --t-h3: 1rem; /* card or item heading */
+  --t-body: 1rem;
+  --t-support: 0.9375rem; /* meta, captions, helper lines */
+  --t-fine: 0.8125rem; /* legal, footnotes */
+  --lh-hero: 1.1;
+  --lh-h1: 1.15;
+  --lh-h2: 1.25;
+  --lh-h3: 1.35;
+  --lh-body: 1.55;
+  --lh-support: 1.5;
+  --ls-hero: -0.02em;
+  --ls-h1: -0.015em;
+  --ls-h2: -0.01em;
+  --w-regular: 400;
+  --w-medium: 500;
+  --w-semibold: 600;
+
+  /* ---- Spacing between related elements (rem). One ladder; do not invent per-item margins ---- */
+  --sp-head: 0.35rem; /* title to lede */
+  --sp-legend: 0.6rem; /* legend or label to its controls */
+  --sp-chip: 0.5rem; /* between chips and between buttons in a row */
+  --sp-stack: 1rem; /* between related blocks */
+  --sp-group: 1.75rem; /* between groups on a screen */
+  --sp-page-top: 1.25rem; /* header to page title */
+  --sp-page-bottom: 3rem;
+  --sp-section: 3rem; /* marketing section padding, phone */
+  --sp-section-lg: 4.5rem; /* marketing section padding, 768px and up */
+
+  /* ---- Controls ---- */
+  --c-h: 2.75rem; /* 44px minimum for every control */
+  --c-h-primary: 3rem; /* 48px primary button */
+  --ed-input-line: color-mix(in oklab, var(--pp-ink) 24%, transparent);
+  --ed-input-bg: color-mix(in oklab, var(--pp-ink) 2.5%, var(--pp-card));
+  --ed-input-h: 3rem;
+  --focus-ring: 3px solid var(--pp-focus);
+  --focus-offset: 2px;
 }
 
 /* ---- Layout ---- */
+.pp-container,
+.container-page {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+@media (min-width: 48rem) {
+  .pp-container,
+  .container-page {
+    padding-inline: var(--page-gutter-lg);
+  }
+}
 .ed-page {
   max-width: var(--ed-page);
-  margin-inline: auto;
   display: grid;
-  gap: 1.75rem;
-  padding-block: 1.25rem 3rem;
+  gap: var(--sp-group);
+  padding-block: var(--sp-page-top) var(--sp-page-bottom);
 }
 .ed-measure {
   max-width: var(--ed-form);
 }
-/* A single centred working column for task screens (Discover, quiz). */
+/* The working column is left-aligned to the container, so titles share the logo's left edge. */
 .ed-page-col {
-  max-width: 44rem;
+  max-width: var(--ed-col);
+  margin-inline: 0;
 }
 .ed-read {
   max-width: var(--ed-read);
 }
 .ed-stack {
   display: grid;
-  gap: 1rem;
+  gap: var(--sp-stack);
 }
 .ed-stack-lg {
   display: grid;
-  gap: 1.75rem;
+  gap: var(--sp-group);
 }
 .ed-rule {
   border: 0;
@@ -47,42 +118,56 @@
   margin: 0;
 }
 
-/* ---- Type scale (paid screens). Display sizes belong to marketing moments only. ---- */
-main .ed-h1 {
-  font: 600 clamp(1.4rem, 1.15rem + 1vw, 1.75rem) / 1.2 var(--font-display);
-  letter-spacing: -0.015em;
+/* ---- Type scale. Display (hero) sizes belong to marketing moments only. ----
+   An H1 is the same on every product and info page, with or without a class. */
+main h1,
+main .ed-h1,
+.ed-h1 {
+  font: var(--w-semibold) var(--t-h1) / var(--lh-h1) var(--font-display);
+  letter-spacing: var(--ls-h1);
   margin: 0;
   text-wrap: balance;
 }
-main .ed-h1.ed-h1::after {
-  content: none;
-  display: none;
+main h1.pp-h1,
+.pp-h1 {
+  font: var(--w-semibold) var(--t-hero) / var(--lh-hero) var(--font-display);
+  letter-spacing: var(--ls-hero);
 }
-main .ed-h2 {
-  font: 600 1.125rem / 1.3 var(--font-display);
-  letter-spacing: -0.01em;
+main h2,
+main .ed-h2,
+.ed-h2 {
+  font: var(--w-semibold) var(--t-h2) / var(--lh-h2) var(--font-display);
+  letter-spacing: var(--ls-h2);
   margin: 0;
 }
-main .ed-h3 {
-  font: 600 1rem / 1.35 var(--font-sans);
+main h3,
+main .ed-h3,
+.ed-h3 {
+  font: var(--w-semibold) var(--t-h3) / var(--lh-h3) var(--font-sans);
+  letter-spacing: 0;
   margin: 0;
+}
+.pp-h2 {
+  font: var(--w-semibold) var(--t-mkt-h2) / var(--lh-h2) var(--font-display);
+  letter-spacing: var(--ls-h2);
+  text-wrap: balance;
 }
 .ed-lede {
-  margin: 0.35rem 0 0;
+  margin: var(--sp-head) 0 0;
   max-width: var(--ed-read);
-  font-size: 1rem;
-  line-height: 1.5;
+  font-size: var(--t-body);
+  line-height: var(--lh-support);
   color: var(--pp-muted);
 }
 .ed-meta {
-  font-size: 0.875rem;
-  line-height: 1.45;
+  font-size: var(--t-support);
+  line-height: var(--lh-support);
   color: var(--pp-muted);
 }
 /* A quiet sentence-case line above a heading. Not a pill, not uppercase. */
 .ed-overline {
   margin: 0 0 0.25rem;
-  font-size: 0.9rem;
+  font-size: var(--t-support);
   color: var(--pp-muted);
   background: none;
   padding: 0;
@@ -125,55 +210,68 @@ main .ed-h3 {
   clear: both;
 }
 
-/* ---- Buttons: one dominant, the rest quiet ---- */
-.ed-btn {
+/* ---- Buttons: one dominant, the rest quiet. .pp-btn* is the legacy spelling of the same classes (123 call sites). ---- */
+.ed-btn,
+.pp-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 2.75rem;
+  min-height: var(--c-h);
   padding: 0.6rem 1.1rem;
   border: 0;
-  border-radius: 999px;
-  font: 600 1rem / 1.2 var(--font-sans);
+  border-radius: var(--r-pill);
+  font: var(--w-semibold) var(--t-body) / 1.2 var(--font-sans);
   text-decoration: none;
   cursor: pointer;
   box-shadow: none;
   transition: background-color 0.12s;
 }
-.ed-btn:hover {
-  transform: none;
+.ed-btn:focus-visible,
+.pp-btn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
 }
-.ed-btn:focus-visible {
-  outline: 3px solid var(--pp-focus);
-  outline-offset: 2px;
-}
-.ed-btn-primary {
+.ed-btn-primary,
+.pp-btn-primary {
   background: var(--pp-red);
   color: var(--pp-on-red);
-  min-height: 3rem;
+  min-height: var(--c-h-primary);
   padding-inline: 1.6rem;
 }
-.ed-btn-primary:hover {
+.ed-btn-primary:hover,
+.pp-btn-primary:hover {
   background: var(--pp-red-hover);
 }
-.ed-btn-secondary {
+.ed-btn-secondary,
+.pp-btn-secondary {
   background: var(--ed-surface-2);
   color: var(--pp-ink);
 }
-.ed-btn-secondary:hover {
-  background: color-mix(in oklab, var(--pp-ink) 13%, var(--pp-paper));
+.ed-btn-secondary:hover,
+.pp-btn-secondary:hover {
+  background: var(--ed-surface-3);
 }
-.ed-btn-quiet {
+.ed-btn-quiet,
+.pp-btn-ghost {
   background: transparent;
-  color: var(--pp-ink);
+  color: inherit;
   padding-inline: 0.5rem;
   text-decoration: underline;
   text-decoration-color: var(--ed-rule);
   text-underline-offset: 0.25em;
 }
-.ed-btn-quiet:hover {
+.ed-btn-quiet:hover,
+.pp-btn-ghost:hover {
   text-decoration-color: currentColor;
+}
+/* Compact (header, dense rows): still 44px tall. A primary stays the 44px minimum, never below it. */
+.ed-btn-sm,
+.pp-btn-sm {
+  min-height: var(--c-h);
+  padding-block: 0.5rem;
+  padding-inline: 0.9rem;
+  font-size: 0.9375rem;
 }
 .ed-btn-block {
   width: 100%;
@@ -192,7 +290,7 @@ main .ed-h3 {
   min-height: 2.75rem;
   padding: 0.3rem 0.85rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: var(--ed-surface);
   color: var(--pp-ink);
   font: 500 0.9rem / 1.2 var(--font-sans);
@@ -204,8 +302,8 @@ main .ed-h3 {
   background: var(--ed-surface-2);
 }
 .ed-chip:focus-visible {
-  outline: 3px solid var(--pp-focus);
-  outline-offset: 2px;
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
 }
 .ed-chip svg {
   color: var(--pp-muted);
@@ -259,8 +357,8 @@ main .ed-h3 {
   box-shadow: none;
 }
 .ed-tile:focus-visible {
-  outline: 3px solid var(--pp-focus);
-  outline-offset: 2px;
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
 }
 .ed-tile img {
   position: absolute;
@@ -323,7 +421,7 @@ main .ed-h3 {
   min-height: 2.75rem;
   padding: 0.3rem 0.85rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: var(--ed-surface);
   color: var(--pp-ink);
   font: 500 0.9rem / 1.2 var(--font-sans);
@@ -351,30 +449,6 @@ main .ed-h3 {
   font: 600 0.95rem / 1.3 var(--font-sans);
   margin-bottom: 0.4rem;
 }
-.ed-scope .pp-btn {
-  border: 0;
-  box-shadow: none;
-  border-radius: 999px;
-  transform: none;
-}
-.ed-scope .pp-btn:hover {
-  transform: none;
-  box-shadow: none;
-}
-.ed-scope .pp-btn-secondary {
-  background: var(--ed-surface-2);
-}
-.ed-scope .pp-btn-ghost {
-  background: transparent;
-  border: 0;
-  text-decoration: underline;
-  text-decoration-color: var(--ed-rule);
-  text-underline-offset: 0.25em;
-}
-.ed-scope .pp-btn-primary {
-  background: var(--pp-red);
-}
-
 /* ---- Disclosure: a tinted heading row that looks clickable. Put .ed-disclosure on a details element; the turning chevron comes from interactions.css (down closed, up open). ---- */
 .ed-disclosure > summary {
   list-style: none;
@@ -396,8 +470,8 @@ main .ed-h3 {
   background: var(--ed-surface-2);
 }
 .ed-disclosure > summary:focus-visible {
-  outline: 3px solid var(--pp-focus);
-  outline-offset: 2px;
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
 }
 
 /* ---- Text actions row ---- */
@@ -453,11 +527,7 @@ main .ed-h3 {
   justify-self: start;
 }
 
-/* ---- Text fields: ONE treatment (hairline, 11px radius, tint, 3px focus ring) for code, list-name and keepsake inputs ---- */
-:root {
-  --ed-input-line: color-mix(in oklab, var(--pp-ink) 24%, transparent);
-  --ed-input-bg: color-mix(in oklab, var(--pp-ink) 2.5%, var(--pp-card));
-}
+/* ---- Text fields: ONE treatment (hairline, --ed-r-sm radius, tint, 3px focus ring) for code, list-name and keepsake inputs ---- */
 .ed-input,
 .pa-card .pa-field input[type="text"],
 .pa-card .pa-field input[type="search"],
@@ -470,10 +540,10 @@ main .ed-h3 {
 .lst-screen input[type="search"] {
   border: 1px solid var(--ed-input-line);
   box-shadow: none;
-  border-radius: 0.7rem;
+  border-radius: var(--ed-r-sm);
   background: var(--ed-input-bg);
   color: var(--pp-ink);
-  min-height: 3rem;
+  min-height: var(--ed-input-h);
 }
 .ed-input:focus-visible,
 .pa-card .pa-field input:focus-visible,
@@ -483,8 +553,8 @@ main .ed-h3 {
 .lst-main input:focus-visible,
 .lst-rename input:focus-visible,
 .lst-screen input:focus-visible {
-  outline: 3px solid var(--pp-focus);
-  outline-offset: 2px;
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
   border-color: var(--pp-ink);
 }
 
@@ -495,7 +565,7 @@ progress.co-progress {
   display: block;
   height: 0.55rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   overflow: hidden;
   background: var(--ed-surface-2);
   color: var(--pp-pine);
@@ -503,15 +573,15 @@ progress.co-progress {
 }
 progress.co-progress::-webkit-progress-bar {
   background: var(--ed-surface-2);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
 }
 progress.co-progress::-webkit-progress-value {
   background: var(--pp-pine);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
 }
 progress.co-progress::-moz-progress-bar {
   background: var(--pp-pine);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
 }
 
 /* ---- Rows: a hairline list with an optional action on the right (printables, simple indexes) ---- */
@@ -548,36 +618,6 @@ progress.co-progress::-moz-progress-bar {
 }
 .ed-rows p {
   margin: 0.2rem 0 0;
-}
-
-/* ---- Free-journey header: one constant nav, no wrapped labels, a quiet link to the first adventure ---- */
-.pp-nav a.pp-navlink,
-.pp-nav .pp-navlink {
-  white-space: nowrap;
-}
-.pp-nav {
-  gap: 0.25rem;
-}
-.pp-nav a.pp-navlink[aria-current="page"],
-.pp-nav a.pp-navlink.active {
-  background: transparent;
-}
-.pp-nav a.pp-navlink:hover {
-  background: var(--ed-surface);
-}
-.pp-header-actions .pp-first-link {
-  min-height: 2.75rem;
-  display: none;
-  align-items: center;
-  padding-inline: 0.5rem;
-  white-space: nowrap;
-  font-weight: 500;
-  color: var(--pp-ink);
-}
-@media (min-width: 900px) {
-  .pp-header-actions .pp-first-link {
-    display: inline-flex;
-  }
 }
 
 /* ---- Quieter free-journey surfaces: hairline cards, no dashes, readable notes ---- */
@@ -620,11 +660,11 @@ progress.co-progress::-moz-progress-bar {
   margin: 0;
 }
 
-/* Paid home hero: product screen, so a refined title (no pill, no highlighter). */
+/* Paid home title: a product screen, so the product H1 (--t-h1), no pill, no highlighter. The supporting line is page content. */
 .ed-home-h1 {
   margin: 0;
-  font: 600 clamp(2rem, 1.5rem + 2vw, 2.75rem) / 1.1 var(--font-display);
-  letter-spacing: -0.02em;
+  font: var(--w-semibold) var(--t-h1) / var(--lh-h1) var(--font-display);
+  letter-spacing: var(--ls-h1);
   text-wrap: balance;
 }
 .ed-home-h1 em {
@@ -704,10 +744,6 @@ progress.co-progress::-moz-progress-bar {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-main h1.ed-home-h1::after {
-  content: none;
-  display: none;
-}
 details.bp-code.is-done > summary {
   display: none !important;
 }
@@ -717,15 +753,15 @@ details.bp-code.is-done > summary {
 .pa-field textarea,
 .pd-select {
   border: 1px solid var(--ed-input-line);
-  border-radius: 0.7rem;
+  border-radius: var(--ed-r-sm);
   box-shadow: none;
   background: var(--ed-input-bg);
 }
 .pa-field input:not([type="checkbox"]):not([type="file"]):not([type="range"]):focus-visible,
 .pa-field textarea:focus-visible,
 .pd-select:focus-visible {
-  outline: 3px solid var(--pp-focus);
-  outline-offset: 2px;
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
   border-color: var(--pp-ink);
 }
 .pd-popover {
@@ -734,8 +770,23 @@ details.bp-code.is-done > summary {
   background: var(--ed-surface);
   box-shadow: none;
 }
-.pp-more-list {
-  border: 1px solid var(--ed-rule);
-  border-radius: var(--ed-r);
-  box-shadow: 0 10px 28px -18px color-mix(in oklab, var(--pp-ink) 45%, transparent);
+
+/* Any other field inside main: the same radius and focus ring as the controls above (zero specificity: component rules win). */
+main
+  :where(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not(
+        [type="hidden"]
+      ),
+    select,
+    textarea
+  ) {
+  border-radius: var(--ed-r-sm);
+}
+main :where(input, select, textarea):focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+body {
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
 }

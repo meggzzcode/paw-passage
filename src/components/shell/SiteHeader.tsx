@@ -39,7 +39,7 @@ function MoreMenu() {
     <div className="pp-more" ref={ref}>
       <button
         type="button"
-        className="pp-navlink pp-more-btn"
+        className="pp-navlink"
         aria-expanded={open}
         aria-controls="more-nav"
         onClick={() => setOpen((v) => !v)}
@@ -94,7 +94,7 @@ function AccountMenu() {
       <button
         ref={btnRef}
         type="button"
-        className="pp-navlink pp-more-btn"
+        className="pp-navlink"
         aria-expanded={open}
         aria-controls="account-nav"
         onClick={() => setOpen((v) => !v)}

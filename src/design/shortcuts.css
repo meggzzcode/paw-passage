@@ -66,7 +66,7 @@
   border-radius: 50%;
   background: var(--pp-ochre);
   color: #2e2420;
-  font-weight: 800;
+  font-weight: 600;
   font-size: 0.95rem;
 }
 .sc-label {
@@ -115,12 +115,6 @@
   background: var(--pp-paper-2);
   border-left: 4px solid var(--pp-ochre);
   border-radius: 3px;
-}
-.it-details summary {
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  cursor: pointer;
 }
 
 /* Editorial hairline tiles (this file loads after editorial.css, so the final look lives here). */

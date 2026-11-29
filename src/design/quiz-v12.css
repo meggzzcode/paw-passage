@@ -292,7 +292,6 @@
   color: var(--pp-ink);
   margin: 0;
 }
-.pa-mystery.qr-gift .pa-chips-row li,
 .pa-mystery.qr-gift .pa-meta li,
 .pa-mystery.qr-gift .pa-tags li {
   background: var(--ed-surface-2);

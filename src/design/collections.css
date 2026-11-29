@@ -1,19 +1,4 @@
 /* Collections, My Passport, Our Story and access screens. Builds on the tokens in passport.css and the pa-* classes in adventure.css. */
-.pp-restore-link {
-  display: none;
-  align-items: center;
-  min-height: 44px;
-  padding-inline: 0.4rem;
-  font-size: 0.85rem;
-  color: var(--pp-muted);
-  text-decoration: underline;
-}
-@media (min-width: 900px) {
-  .pp-restore-link {
-    display: inline-flex;
-  }
-}
-
 .co-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -31,9 +16,6 @@
 .co-stack {
   display: grid;
   gap: 1rem;
-}
-.co-gap {
-  margin-top: 0.8rem;
 }
 .co-plain {
   list-style: disc;
@@ -78,18 +60,6 @@
   height: 0.8rem;
   accent-color: var(--pp-pine);
 }
-.co-templates {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 0.6rem;
-  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-}
-.co-templates .pa-listbtn:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
 .co-inline {
   display: flex;
   flex-wrap: wrap;
@@ -113,31 +83,6 @@
   background: var(--pp-paper);
   color: var(--pp-ink);
   width: 100%;
-}
-.co-timeline {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 1rem;
-  border-left: 3px dotted var(--pp-line);
-  padding-left: 0.9rem;
-}
-.co-memory {
-  margin: 0;
-  padding: 0.5rem 0.8rem;
-  border-left: 4px solid var(--pp-ochre);
-  background: var(--pp-paper-2);
-  font-style: italic;
-}
-.co-compare {
-  display: grid;
-  gap: 1rem;
-}
-@media (min-width: 720px) {
-  .co-compare {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 .co-error {
   color: var(--pp-red);

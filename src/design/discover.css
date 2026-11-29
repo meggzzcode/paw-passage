@@ -1,7 +1,4 @@
 /* Discover screens (tabs, cards, filters, onboarding). Uses the tokens from passport.css. Import after adventure.css. */
-.pd-page {
-  max-width: 52rem;
-}
 .pd-tabs {
   display: flex;
   gap: 0.25rem;
@@ -48,17 +45,6 @@
   outline: 3px solid var(--pp-focus);
   outline-offset: 2px;
 }
-.pd-banner {
-  display: grid;
-  gap: 0.6rem;
-  background: var(--pp-paper-2);
-  border: 1.5px dashed var(--pp-line);
-  border-radius: var(--pp-radius);
-  padding: 0.8rem 1rem;
-}
-.pd-banner p {
-  margin: 0;
-}
 .pd-list {
   list-style: none;
   padding: 0;
@@ -99,23 +85,6 @@
   border-left: 4px solid var(--pp-ochre);
   background: var(--pp-paper-2);
 }
-.pd-facts {
-  margin: 0;
-  padding-left: 1.1rem;
-  display: grid;
-  gap: 0.15rem;
-  font-size: 0.93rem;
-  color: var(--pp-muted);
-}
-.pd-toggle {
-  justify-self: start;
-}
-.pd-details {
-  display: grid;
-  gap: 0.7rem;
-  border-top: 1.5px solid var(--pp-hairline);
-  padding-top: 0.8rem;
-}
 .pd-status {
   margin: 0;
   min-height: 1.2em;
@@ -128,10 +97,6 @@
   border: 2px dashed var(--pp-pine);
   border-radius: var(--pp-radius);
   background: color-mix(in srgb, var(--pp-pine) 8%, transparent);
-}
-.pd-keepsake {
-  display: grid;
-  gap: 0.8rem;
 }
 .pd-addto {
   position: relative;
@@ -158,14 +123,6 @@
 .pd-more {
   display: grid;
   gap: 1rem;
-}
-.pd-expansions {
-  display: grid;
-  gap: 0.8rem;
-  justify-items: start;
-}
-.pd-expansions > .pd-editor {
-  justify-self: stretch;
 }
 .pd-filters .pa-chip {
   font-size: 0.95rem;

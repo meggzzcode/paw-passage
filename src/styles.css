@@ -15,6 +15,8 @@
 @import "./design/passport-v11.css";
 @import "./design/ws-polish.css";
 @import "./design/interactions.css";
+@import "./design/shell.css";
+/* editorial.css is the shared system and loads LAST of the shared files (tokens, type, buttons, layout). */
 @import "./design/editorial.css";
 @import "./design/quiz-v12.css";
 @import "./design/pages-v12.css";
@@ -174,14 +176,13 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.03em;
-    font-weight: 700;
+    letter-spacing: -0.01em;
+    font-weight: 600;
   }
   /* A clear keyboard focus ring everywhere (low specificity: component rules with their own ring still win). */
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
     outline: 3px solid var(--terracotta-button);
-    outline-offset: 3px;
-    border-radius: 3px;
+    outline-offset: 2px;
   }
   main:focus {
     outline: none;
@@ -217,43 +218,34 @@
 @utility bg-scrim {
   background-image: var(--gradient-scrim);
 }
-@utility container-page {
-  width: 100%;
-  max-width: 76rem;
-  margin-inline: auto;
-  padding-inline: 1.25rem;
-  @media (min-width: 768px) {
-    padding-inline: 2rem;
-  }
-}
+/* .container-page is the same container as .pp-container: defined once in design/editorial.css. */
+/* Quiet overline above a heading: sentence case, muted. Same look as .pp-eyebrow and .ed-overline. */
 @utility eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--terracotta-text);
+  font-size: var(--t-support);
+  font-weight: 500;
+  color: var(--pp-muted);
 }
 
 /* Long-form article typography */
 @utility prose-article {
-  font-size: 1.0625rem;
-  line-height: 1.75;
+  font-size: var(--t-body);
+  line-height: 1.7;
   color: var(--foreground);
   & > * + * {
     margin-top: 1.15em;
   }
   & h2 {
-    font-size: 1.75rem;
-    line-height: 1.25;
+    font-size: var(--t-h2);
+    line-height: var(--lh-h2);
     margin-top: 2.2em;
-    font-weight: 500;
+    font-weight: 600;
   }
   & h3 {
-    font-size: 1.3rem;
-    line-height: 1.35;
+    font-size: var(--t-h3);
+    line-height: var(--lh-h3);
     margin-top: 1.8em;
-    font-weight: 500;
+    font-weight: 600;
   }
   & a {
     color: var(--primary);
@@ -496,21 +488,6 @@
   --sc-fg: oklch(0.29 0.04 40);
   --sc-ic: oklch(0.45 0.1 40);
   --sc-line: oklch(0.45 0.08 40 / 0.25);
-}
-.dark .speccard {
-  --sc-bg: oklch(0.3 0.025 85);
-  --sc-fg: oklch(0.94 0.01 85);
-  --sc-ic: oklch(0.82 0.06 85);
-  --sc-chip: oklch(0.2 0.01 85 / 0.5);
-  --sc-line: oklch(0.8 0.04 85 / 0.25);
-}
-.dark .speccard-sage {
-  --sc-bg: oklch(0.3 0.03 160);
-  --sc-ic: oklch(0.82 0.06 155);
-}
-.dark .speccard-terracotta {
-  --sc-bg: oklch(0.31 0.03 45);
-  --sc-ic: oklch(0.82 0.08 50);
 }
 .speccard-icon {
   flex: none;

@@ -1,44 +1,5 @@
 /* My Passport v11: a collectible journal. Warm paper cover, memory cards, clear earned/locked rewards.
    Uses --pp-* tokens. Shared chevron/interaction classes may later move to interactions.css; these stay local. */
-.pv8-page .pv8-cover {
-  background:
-    radial-gradient(
-      circle at 90% 8%,
-      color-mix(in oklab, var(--pp-strawberry) 45%, transparent),
-      transparent 45%
-    ),
-    color-mix(in oklab, var(--pp-ochre) 38%, var(--pp-card));
-  color: var(--pp-ink);
-  box-shadow: var(--pp-shadow);
-  outline: 2px dashed color-mix(in oklab, var(--pp-ink) 35%, transparent);
-}
-.pv8-page .pv8-cover-kicker {
-  color: var(--pp-red);
-}
-.pv8-page .pv8-cover-link,
-.pv8-page .pv8-cover .pv8-cover-safe,
-.pv8-page .pv8-cover-error .pa-fine {
-  color: var(--pp-ink);
-}
-.pv11-slots {
-  gap: 0.6rem;
-}
-.pv11-slot {
-  display: grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  border: 2px dashed color-mix(in oklab, var(--pp-ink) 35%, transparent);
-  border-radius: 0.9rem;
-  color: color-mix(in oklab, var(--pp-ink) 45%, transparent);
-  rotate: calc((var(--i, 0)) * 1deg);
-}
-.pv11-slot:nth-child(odd) {
-  rotate: -4deg;
-}
-.pv11-slot:nth-child(even) {
-  rotate: 3deg;
-}
 
 /* Chapter rows: obviously interactive. The chevron comes from the shared rule in interactions.css. */
 .pv8-page .pv8-sec {
@@ -59,26 +20,6 @@
 }
 
 /* Collected memories: plain, warm, tactile cards. */
-.pv11-memory {
-  background: color-mix(in oklab, var(--pp-ochre) 10%, var(--pp-card));
-  box-shadow:
-    0 1px 0 var(--pp-hairline),
-    0 6px 14px oklch(0.27 0.015 40 / 0.1);
-  rotate: -0.4deg;
-}
-.pv11-memory:nth-child(even) {
-  rotate: 0.4deg;
-}
-.pv11-memory-date {
-  margin: 0;
-  font: 700 1.05rem/1.1 var(--font-hand);
-  color: var(--pp-red);
-}
-.pv11-memory .pp-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-}
 .pv11-empty {
   display: grid;
   gap: 0.6rem;
@@ -121,8 +62,7 @@
 }
 
 /* Links and next steps. */
-.pv11-links,
-.pv11-next {
+.pv11-links {
   display: grid;
   gap: 0.75rem;
 }
@@ -150,13 +90,6 @@
   outline: 3px solid var(--pp-focus);
   outline-offset: 2px;
 }
-.pv11-next {
-  margin: 0.4rem 0;
-}
-.pv11-next-h {
-  margin: 0;
-  font: 700 1rem/1.2 var(--font-display);
-}
 .pv11-done-icon {
   color: var(--pp-sage-text, var(--pp-pine));
   vertical-align: -4px;
@@ -170,7 +103,6 @@
   font-weight: 700;
 }
 @media (prefers-reduced-motion: reduce) {
-  .pv8-chev,
   .pv8-sum {
     transition: none;
   }
@@ -178,8 +110,6 @@
 
 /* ===== My Passport, art-direction pass: a personal journal on quiet paper. Primitives come from editorial.css. ===== */
 .pv12-page {
-  max-width: 44rem;
-  margin-inline: auto;
   gap: 1.75rem;
 }
 .pv12-head {

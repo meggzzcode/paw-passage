@@ -311,7 +311,15 @@ export function FreeStarter({ ctx }: { ctx?: CtxKey | undefined } = {}) {
   if (!ready || status === "checking")
     return (
       <Container>
-        <div className="pa-page" aria-busy="true" />
+        <div className="pa-page" aria-busy="true">
+          {/* Crawlable first paint: replaced as soon as the page knows who is visiting. */}
+          <h1 className="ed-h1">Find something fun to do together</h1>
+          <p className="ed-lede">
+            Tell us about your dog and what feels right today, and we suggest an adventure that
+            fits. Or browse the <a href="/collections">collections</a> and{" "}
+            <a href="/journal">Journal</a>.
+          </p>
+        </div>
       </Container>
     );
 

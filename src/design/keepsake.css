@@ -193,7 +193,7 @@
   border-bottom: 1px solid var(--ed-rule);
 }
 .kp-preview {
-  width: min(100%, 28rem, calc(var(--kp-pvh, 46svh) * var(--r, 1)));
+  width: min(100%, 28rem, calc(var(--kp-pvh, 36svh) * var(--r, 1)));
   height: auto;
   border-radius: var(--ed-r-sm);
   background: var(--pp-paper-2);

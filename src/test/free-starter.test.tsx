@@ -339,7 +339,9 @@ describe("free Discover: the introductory flow", () => {
     await screen.findByText("How it goes");
     fireEvent.click(screen.getByRole("button", { name: "Complete adventure" }));
     await screen.findByRole("heading", { name: "Another little memory made." });
-    expect(screen.getByRole("heading", { name: "Another little memory made." })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Another little memory made." }),
+    ).toBeInTheDocument();
     // Exactly one keepsake example and no second keepsake explainer or toggle.
     expect(screen.getAllByAltText(/keepsake/i)).toHaveLength(1);
     expect(screen.queryAllByLabelText("About personalized keepsakes")).toHaveLength(0);

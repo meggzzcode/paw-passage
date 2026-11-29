@@ -57,11 +57,7 @@ export function LapsedHome({ title = "Your Passport is waiting" }: { title?: str
           </h1>
           <p className="ed-lede">Sign in with your purchase code to pick up where you left off.</p>
         </header>
-        <div className="ed-actions">
-          <AppLink to="/restore-access" className="ed-btn ed-btn-secondary">
-            Sign in
-          </AppLink>
-        </div>
+        {/* The one Sign in button is in the notice under the header; it is never repeated here. */}
       </div>
     </Container>
   );

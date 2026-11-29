@@ -39,9 +39,8 @@ describe("home route for a device whose purchase sign-in expired", () => {
     window.localStorage.setItem(LAPSED_FLAG, "1");
     render(<Home />);
     expect(screen.getByTestId("lapsed-home")).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Sign in" }).getAttribute("href")).toBe(
-      "/restore-access",
-    );
+    // The one Sign in button is in the notice under the header, so the page body does not repeat it.
+    expect(screen.queryByRole("link", { name: "Sign in" })).toBeNull();
     expect(document.body.textContent).not.toMatch(/first adventure is free/i);
   });
   it("shows the visitor home when nothing is remembered", () => {

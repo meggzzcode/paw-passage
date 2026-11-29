@@ -282,12 +282,6 @@
   margin: 0;
   font: var(--w-semibold) 1.15rem / 1.2 var(--font-display);
 }
-.pp-footer .sf-tag {
-  margin: var(--sp-head) 0 0;
-  max-width: 20rem;
-  font-size: var(--t-support);
-  line-height: var(--lh-support);
-}
 .pp-footer .sf-h {
   margin: 0 0 var(--sp-chip);
   font-size: var(--t-support);
@@ -334,4 +328,30 @@
   display: inline;
   min-height: 0;
   min-width: 0;
+}
+/* Phones: the two link groups are compact inline rows (every link kept), the column headings stay for screen readers. */
+@media (max-width: 47.99rem) {
+  .pp-footer .sf-grid {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+    padding-block: 0.75rem 0.25rem;
+  }
+  .pp-footer .sf-h {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .pp-footer nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--sp-stack);
+  }
+  .pp-footer nav a,
+  .pp-footer .cn-link {
+    min-height: 1.75rem;
+    font-size: var(--t-support);
+  }
 }

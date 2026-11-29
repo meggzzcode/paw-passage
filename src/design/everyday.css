@@ -43,21 +43,6 @@
   translate: -50% 0;
   rotate: -4deg;
 }
-.pp-sticker {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  border-radius: 999px;
-  background: var(--pp-ochre);
-  color: var(--pp-ink);
-  font: 700 1rem/1 var(--font-display);
-  width: 7.5rem;
-  height: 7.5rem;
-  left: 44%;
-  top: 52%;
-  rotate: 12deg;
-}
 .pp-collage-note {
   margin-top: 0.75rem;
   font-size: 0.85rem;
@@ -133,20 +118,6 @@ main article p a:hover {
   opacity: 1;
 }
 
-/* Breadcrumbs read as a soft pill trail. */
-main nav[aria-label="Breadcrumb"] ol,
-main nav[aria-label="breadcrumb"] ol {
-  display: inline-flex;
-  flex-wrap: wrap;
-  padding: 0.35rem 0.9rem;
-  border-radius: 999px;
-  background: var(--pp-paper-2);
-}
-main nav[aria-label="Breadcrumb"] ol {
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0 0.9rem;
-}
 main a img,
 main figure img {
   border-radius: 1.25rem;
@@ -195,12 +166,6 @@ main figure img {
 .pp-polaroid span:not(.pp-tape) {
   bottom: 0.4rem;
   font-size: 1.35rem;
-}
-.pp-sticker {
-  background: var(--pp-ochre);
-  left: 46%;
-  top: 52%;
-  font-size: 1rem;
 }
 
 /* Facts strip */
@@ -458,23 +423,6 @@ main figure img {
   color: var(--pp-ink);
   box-shadow: var(--pp-shadow);
   text-align: center;
-  background:
-    radial-gradient(
-      circle at 20% 22%,
-      color-mix(in oklab, var(--pp-card) 80%, transparent) 0 3px,
-      transparent 4px
-    ),
-    radial-gradient(
-      circle at 76% 58%,
-      color-mix(in oklab, var(--pp-card) 80%, transparent) 0 3px,
-      transparent 4px
-    ),
-    radial-gradient(
-      circle at 38% 84%,
-      color-mix(in oklab, var(--pp-card) 80%, transparent) 0 2px,
-      transparent 3px
-    ),
-    linear-gradient(135deg, var(--pp-ochre), var(--pp-strawberry) 55%, var(--pp-powder));
 }
 .pa-scratch-foil {
   position: absolute;

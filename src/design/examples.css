@@ -1,4 +1,4 @@
-/* Public keepsake gallery: "Your photo" beside "Your little keepsake", fixed-ratio boxes, no layout jump. */
+/* Public keepsake gallery: "Your photo" beside "Your keepsake", fixed-ratio boxes, no layout jump. */
 .kx {
   margin: 0;
   min-width: 0;
@@ -83,6 +83,20 @@
 }
 .kx-compact .kx-item {
   flex-basis: min(78%, 16rem);
+}
+@media (max-width: 39.99rem) {
+  /* Phones, home: each pair is stacked (photo on top, keepsake below) so the keepsake is at least 300px wide. */
+  .kx:not(.kx-compact) .kx-item {
+    flex-basis: min(92%, 21rem);
+  }
+  .kx:not(.kx-compact) .kx-pair:not(.kx-solo) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .kx:not(.kx-compact) .kx-before .kx-box {
+    flex: none;
+    aspect-ratio: 3 / 2;
+  }
 }
 @media (min-width: 900px) {
   /* Home: a 2 by 2 grid with the keepsake large enough to judge. */

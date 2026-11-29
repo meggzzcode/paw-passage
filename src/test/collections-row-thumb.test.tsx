@@ -7,7 +7,11 @@ import type { CollectionStats } from "@/components/collections/stats";
 import { collections } from "@/passport/content";
 import { renderUi } from "./collections-fixtures";
 
-const stats = { countOf: () => 3, suitedOf: () => null } as unknown as CollectionStats;
+const stats = {
+  countOf: () => 3,
+  shownCountOf: () => 3,
+  suitedOf: () => null,
+} as unknown as CollectionStats;
 const c = collections.find((x) => x.slug === "rainy-day-club")!;
 afterEach(cleanup);
 const html = async (thumb?: boolean) => {

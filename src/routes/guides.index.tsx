@@ -38,9 +38,9 @@ function GuidesPage() {
     .map((s) => ({ ...s, guide: guides.find((x) => x.slug === s.slug) }))
     .filter((s) => s.guide);
   return (
-    <div className="container-page pg pt-10">
+    <div className="container-page pg pt-[var(--sp-page-top)]">
       <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Guides" }]} />
-      <header className="ed-head mt-6 max-w-[var(--ed-col)]">
+      <header className="ed-head mt-[var(--sp-group)] max-w-[var(--ed-col)]">
         <h1 className="ed-h1">Dog travel guides</h1>
         <p className="ed-lede">
           Practical guides for road trips and cabin stays with your dog. Each one is researched from

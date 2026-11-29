@@ -69,7 +69,7 @@ export function TodayMatches({
       data-testid="today-matches"
     >
       <h2 className="ed-h2" id="dt-results-h">
-        {r.repeats ? "Ones you have loved before" : "Here are a few ideas"}
+        {r.repeats ? "Ones you have loved before" : "Ideas for today"}
       </h2>
       {gentle && <p className="pa-fine">{GENTLE_START_NOTE}.</p>}
       {r.repeats && (

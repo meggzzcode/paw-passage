@@ -59,7 +59,7 @@ export const TILE_ICON: Record<string, string> = {
   Relaxing: "relax",
   "A mix of ages": "paw",
   "A cozy day at home": "relax",
-  "A little outing": "outdoors",
+  "An outing": "outdoors",
   "Something quiet": "quiet",
   "Something playful": "play",
   "Surprise us": "surprise",

@@ -99,12 +99,10 @@ describe("home page by access state", () => {
     expect(css).toMatch(/html\[data-acct\] \.pp-home-visitor\s*\{\s*visibility: hidden/);
   });
 
-  it("expired sign-in: a way back in and none of the free-funnel strings", async () => {
+  it("expired sign-in: no second Sign in button (the notice carries it) and none of the free-funnel strings", async () => {
     await renderUi(<LapsedHome />);
-    expect(screen.getByRole("link", { name: "Sign in" })).toHaveAttribute(
-      "href",
-      "/restore-access",
-    );
+    expect(screen.queryByRole("link", { name: "Sign in" })).toBeNull();
+    expect(screen.getByText(/Sign in with your purchase code/)).toBeTruthy();
     expect(document.body.textContent).not.toMatch(/first adventure is free|No account needed/i);
   });
 });

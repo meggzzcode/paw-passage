@@ -9,10 +9,6 @@
   align-items: center;
   text-decoration: none;
 }
-.co-tab[aria-current="page"] {
-  background: var(--pp-ink);
-  color: var(--pp-paper);
-}
 .co-stack {
   display: grid;
   gap: 1rem;

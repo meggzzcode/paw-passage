@@ -176,9 +176,8 @@ function Unlock() {
       <header className="bp-hero">
         <h1 className="bp-h1">{BRAND.unlockHeadline}</h1>
         <p className="bp-lede">
-          Your first adventure is free. The full Passport opens the whole library, with a stamp for
-          every adventure, keepsakes from your own photos and lists of your own. It opens in your
-          browser, so there is nothing to install.
+          {BRAND.unlockLead} Keepsakes from your own photos and lists of your own come with it. Your
+          first adventure is free, and it all opens in your browser, so there is nothing to install.
         </p>
       </header>
     );

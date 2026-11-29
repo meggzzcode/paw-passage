@@ -381,7 +381,7 @@ function HandpickedMembers({
                 <button
                   type="button"
                   className="lst-icon-btn"
-                  title="Move up"
+                  data-tip="Move up"
                   disabled={i === 0}
                   onClick={() => move(i, -1)}
                 >
@@ -391,7 +391,7 @@ function HandpickedMembers({
                 <button
                   type="button"
                   className="lst-icon-btn"
-                  title="Move down"
+                  data-tip="Move down"
                   disabled={i === c.ids.length - 1}
                   onClick={() => move(i, 1)}
                 >
@@ -401,7 +401,7 @@ function HandpickedMembers({
                 <button
                   type="button"
                   className="lst-icon-btn lst-danger"
-                  title="Remove from list"
+                  data-tip="Remove from list"
                   onClick={() => {
                     removeFromCustomCollection(c.id, id);
                     notify(`Removed ${a ? `“${a.title}”` : "the adventure"} from this list.`);

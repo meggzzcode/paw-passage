@@ -220,7 +220,7 @@ main .hm-h2::after {
   margin-inline: auto;
   display: grid;
   gap: 2rem;
-  padding-block: 1.5rem 3rem;
+  padding-block: var(--sp-page-top) var(--sp-page-bottom);
 }
 .bp-hero {
   max-width: 46rem;

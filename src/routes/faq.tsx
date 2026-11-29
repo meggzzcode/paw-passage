@@ -38,7 +38,7 @@ function Faq() {
     <Container>
       <div className="ed-page pg">
         <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "FAQ" }]} />
-        <div className="ed-page-col">
+        <div className="ed-measure">
           <h1 className="ed-h1">Questions, answered</h1>
           <p className="ed-lede">
             What the Adventure Passport is, what is free, what you pay for, and how your dog and

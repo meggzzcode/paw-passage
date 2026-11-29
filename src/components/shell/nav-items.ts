@@ -70,14 +70,14 @@ export const accountMenu: readonly AccountItem[] = [
     to: "/restore-access",
     label: "Sign in on another device",
     icon: "restore",
-    note: "Use your purchase code on a new phone or computer.",
+    note: "Use your purchase code on another device.",
   },
   {
     to: "/passport",
     hash: "acct-h",
     label: "Sign out of this device",
     icon: "signout",
-    note: "Your progress stays. We will ask you to confirm.",
+    note: "Your progress stays. You confirm first.",
   },
   {
     to: "/passport",
@@ -85,6 +85,6 @@ export const accountMenu: readonly AccountItem[] = [
     label: "Sign out and clear this device",
     icon: "clear",
     danger: true,
-    note: "For shared devices. Removes saved progress here too.",
+    note: "For shared devices. Clears progress here too.",
   },
 ];

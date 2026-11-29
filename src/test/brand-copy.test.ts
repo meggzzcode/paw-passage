@@ -30,6 +30,7 @@ const PUBLIC_SRC = () =>
 describe("approved brand copy", () => {
   it("pins the approved strings exactly", () => {
     expect(BRAND.hero.eyebrow).toBe("Because every dog deserves a little adventure.");
+    expect(BRAND.everyDog).toBe("Because every dog deserves a little adventure.");
     expect(`${BRAND.hero.titleLead} ${BRAND.hero.titleEm} ${BRAND.hero.titleTail}`).toBe(
       "A passport full of little adventures for you and your dog.",
     );
@@ -44,8 +45,9 @@ describe("approved brand copy", () => {
     expect(BRAND.hero.ctaNote).toBe("Your first adventure is free.");
     expect(ONE_TIME_LINE).toBe("One payment of $19.99. Yours to keep.");
     expect(BRAND.discoverHeadline).toBe("What shall we do today?");
-    expect(BRAND.unlockHeadline).toBe(
-      "The full Adventure Passport: over a hundred adventures to do together.",
+    expect(BRAND.unlockHeadline).toBe("The full Adventure Passport");
+    expect(BRAND.unlockLead).toBe(
+      "Over a hundred adventures to do together, with a stamp for every one.",
     );
     expect(BRAND.keepsakeHeadline).toBe("Adventures for your dog. Keepsakes for you.");
     expect(BRAND.passportHeadline).toBe("Collect adventures, not just things.");
@@ -123,7 +125,7 @@ describe("library-size claim", () => {
     expect(LIBRARY_CLAIM_MIN).toBe(100);
     expect(LIBRARY_CLAIM_WORDS).toBe("Over a hundred");
     expect(BRAND.hero.support).not.toMatch(/\d/);
-    expect(BRAND.unlockHeadline.toLowerCase()).toContain(LIBRARY_CLAIM_WORDS.toLowerCase());
+    expect(BRAND.unlockLead.toLowerCase()).toContain(LIBRARY_CLAIM_WORDS.toLowerCase());
   });
 
   it("no public page claims a bigger number than the constant (free-only check)", () => {

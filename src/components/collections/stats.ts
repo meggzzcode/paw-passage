@@ -7,8 +7,22 @@ import { usePremiumSummary } from "@/lib/premium-summary";
 import { members } from "@/passport/progress";
 import { usePassport } from "@/passport/usePassport";
 import { useLibrary } from "@/components/passport/collections-shared";
+import { LIBRARY_CLAIM_MIN } from "@/config/brand";
 
 export const totalCollections = () => collections.length;
+
+/** Adventure counts are only printed for the full library. A preview, trial or partial store would print numbers that
+ *  contradict each other and the "over a hundred" claim, so below the claim every adventure count is hidden. */
+export const isFullLibrary = (total: number) => total >= LIBRARY_CLAIM_MIN;
+
+/** Distinct adventures across several collections (one in two collections counts once), or null when not trustworthy. */
+export function distinctCount(
+  all: readonly { collections: readonly string[] }[],
+  slugs: readonly string[],
+): number | null {
+  if (!isFullLibrary(all.length)) return null;
+  return all.filter((a) => a.collections.some((s) => slugs.includes(s))).length;
+}
 
 export function useCollectionStats() {
   const { save } = usePassport();
@@ -29,12 +43,25 @@ export function useCollectionStats() {
   };
   /** Entitled only: distinct adventures across several collections (an adventure in two is counted once). */
   const distinctIn = (slugs: readonly string[]): number | null =>
-    lib.unlocked
-      ? lib.all.filter((a) => a.collections.some((s) => slugs.includes(s))).length
-      : null;
+    lib.unlocked ? distinctCount(lib.all, slugs) : null;
+  /** What may be printed: the true count, or null when the loaded library is only a part of the real one. */
+  const shownCountOf = (slug: string): number | null => {
+    const full = lib.unlocked
+      ? isFullLibrary(lib.all.length)
+      : !!summary && isFullLibrary(summary.count);
+    return full ? countOf(slug) : null;
+  };
   const eligibleIdsIn = (slug: string): string[] =>
     lib.eligible.filter((a) => a.collections.includes(slug)).map((a) => a.id);
-  return { unlocked: lib.unlocked, eligibleIdsIn, countOf, suitedOf, distinctIn, save };
+  return {
+    unlocked: lib.unlocked,
+    eligibleIdsIn,
+    countOf,
+    shownCountOf,
+    suitedOf,
+    distinctIn,
+    save,
+  };
 }
 export type CollectionStats = ReturnType<typeof useCollectionStats>;
 

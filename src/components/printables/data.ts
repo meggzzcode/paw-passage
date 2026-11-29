@@ -25,7 +25,7 @@ export const PRINTABLES: readonly Printable[] = [
   {
     slug: "adventure-bucket-list",
     title: "Adventure bucket list",
-    teaser: "Kinds of little adventures to tick off together, with room for your own.",
+    teaser: "Kinds of adventures to tick off together, with room for your own.",
     kind: "checklist",
     sample: true,
     intro: "Tick them off at your own pace. There is no order and no deadline.",
@@ -38,7 +38,7 @@ export const PRINTABLES: readonly Printable[] = [
           "A picnic together",
           "A trip to the water",
           "A visit to a pet-friendly spot",
-          "A little road trip",
+          "A short road trip",
         ],
       },
       {
@@ -56,7 +56,7 @@ export const PRINTABLES: readonly Printable[] = [
         items: [
           "A paw print keepsake",
           "A photo session",
-          "A little art project",
+          "A small art project",
           "A letter or story about your dog",
         ],
       },
@@ -145,7 +145,7 @@ export const PRINTABLES: readonly Printable[] = [
   {
     slug: "weekend-adventure-planner",
     title: "Weekend adventure planner",
-    teaser: "A blank two-day planner for fitting little adventures around your weekend.",
+    teaser: "A blank two-day planner for fitting adventures around your weekend.",
     kind: "planner",
     sample: false,
     intro: "Fill it in by hand. Plan as much or as little as you like.",
@@ -193,7 +193,7 @@ export const PRINTABLES: readonly Printable[] = [
           "Fresh water and a rest",
           "Everyone says one thing they liked",
           "A photo or a few words to remember it",
-          "Choose the next little adventure",
+          "Choose the next adventure",
         ],
       },
     ],

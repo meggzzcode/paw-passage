@@ -375,6 +375,25 @@
 .lst-icon-btn:hover:not(:disabled) {
   background: var(--ed-surface);
 }
+/* A visible tooltip (hover and keyboard focus); touch users still get the sr-only name and the Open row. */
+.lst-icon-btn {
+  position: relative;
+}
+.lst-icon-btn[data-tip]:is(:hover, :focus-visible):not(:disabled)::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 0.25rem);
+  right: 0;
+  z-index: 5;
+  padding: 0.25rem 0.55rem;
+  border-radius: 0.5rem;
+  background: var(--pp-ink);
+  color: var(--pp-paper);
+  font-size: var(--t-support);
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+}
 .lst-icon-btn:disabled {
   opacity: 0.35;
   cursor: default;

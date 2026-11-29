@@ -35,7 +35,6 @@ export function PassportCover({
   const shown = earnedStamps;
   return (
     <header className="pv12-head">
-      <p className="ed-overline">{name}'s Adventure Passport</p>
       <h1 className="ed-h1">{headline}</h1>
       {/* While access cannot be confirmed with nothing collected, say nothing about progress: the error card below speaks. */}
       {!(access === "unconfirmed" && adventures === 0) && (
@@ -44,7 +43,7 @@ export function PassportCover({
             ? access === "paid"
               ? "Your Passport is ready. Let's find your first adventure."
               : "Your first adventure is waiting."
-            : `${adventures} ${adventures === 1 ? "adventure" : "adventures"} collected · ${stamps} ${stamps === 1 ? "stamp" : "stamps"}`}
+            : `${name}'s Passport: ${adventures} ${adventures === 1 ? "adventure" : "adventures"} collected · ${stamps} ${stamps === 1 ? "stamp" : "stamps"}`}
         </p>
       )}
       {shown.length > 0 && (

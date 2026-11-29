@@ -478,7 +478,7 @@ export const seasonalFrame: FamilyDef = {
 
 /** Story is a full-width ticket with larger type: a small stub reads as a caption on a phone screen. */
 function ticketScale(p: Prep): number {
-  return p.story ? 1.5 : 1;
+  return p.story ? 1.4 : 1;
 }
 
 function ticketSize(p: Prep): { w: number; h: number } {
@@ -583,12 +583,13 @@ export const eventTicket: FamilyDef = {
       w: mw,
       lines: 1,
       size: 28 * f,
-      min: 24 * f,
-      wrap: 2,
+      min: 22 * f,
       font: sansBold,
       color: mute,
     };
-    const dateText = p.date ? `${word(p, "date", "DATE")}  \u00b7  ${p.date}` : "";
+    // abbreviated month on the stub so "NIGHT OF \u00b7 Nov 2026" never wraps onto a second line
+    const shortDate = p.date.replace(/^([A-Za-z]{3})[A-Za-z]+/, "$1");
+    const dateText = p.date ? `${word(p, "date", "DATE")} \u00b7 ${shortDate}` : "";
     const evText = word(p, "event", "ADMIT ONE");
     const nameText = cased(p, p.name);
     for (const [txt, st] of [
@@ -603,7 +604,8 @@ export const eventTicket: FamilyDef = {
     }
     const by = brandY(p);
     const tx = 52;
-    const ty = by - 34 - tk.h;
+    // the stub hugs the foot of the frame, clear of the muzzle: lower than the brand line, which sits beside it
+    const ty = by - (p.story ? 34 : 6) - tk.h;
 
     // handwriting above the ticket
     const noteW = p.story ? 900 : 760;
@@ -696,7 +698,8 @@ export const eventTicket: FamilyDef = {
 
 // ====================================================================== then-and-now
 
-const STRIP_BASE = { story: 136, portrait: 126, square: 130 } as const;
+// base strip heights include a thin line at the foot for the brand mark, so it never sits on a photograph
+const STRIP_BASE = { story: 150, portrait: 140, square: 144 } as const;
 
 /** Rough line count of the handwritten note, so caption strips can be sized from the text alone. */
 function noteLines(m: string): number {
@@ -725,6 +728,18 @@ function thenNowStrip(p: Prep): number {
   );
 }
 
+/**
+ * Wide, short frames cover-crop a portrait photo from its middle and cut the head off. Until the person has moved the
+ * photo themselves, show it from the top (head in frame); their own pan is always respected.
+ */
+function headBiased(
+  photo: PlacedPhoto | null | undefined,
+  s: Slot,
+): PlacedPhoto | null | undefined {
+  if (!photo || photo.panY !== 0 || s.w <= s.h * 0.9) return photo;
+  return { ...photo, panY: -0.4 };
+}
+
 export const thenAndNow: FamilyDef = {
   slots(p) {
     const strip = thenNowStrip(p);
@@ -751,8 +766,8 @@ export const thenAndNow: FamilyDef = {
     const z = zoneOf(p);
     ctx.fillStyle = c.bg;
     ctx.fillRect(0, 0, W, H);
-    paintPhoto(ctx, t, a, photos[0], 0);
-    paintPhoto(ctx, t, b, photos[1], 1);
+    paintPhoto(ctx, t, a, headBiased(photos[0], a), 0);
+    paintPhoto(ctx, t, b, headBiased(photos[1], b), 1);
     finish(ctx, a, k.deep, 0.18);
     finish(ctx, b, k.deep, 0.18);
 
@@ -822,7 +837,8 @@ export const thenAndNow: FamilyDef = {
       },
     ];
     const hh = stackHeight(ctx, rows);
-    stackUp(ctx, rows, cx, sy + sh - Math.max(8, (sh - hh) / 2));
+    stackUp(ctx, rows, cx, sy + sh - Math.max(8, (sh - hh) / 2) - 12);
+    brandMark(ctx, cx, sy + sh - 8, "center", rgba(ink, 0.62));
 
     // labels: small handwriting with a swash, in the outer corners of each photograph
     const label = (text: string, s: Slot, atBottom: boolean) => {
@@ -847,11 +863,9 @@ export const thenAndNow: FamilyDef = {
       label(thenWord, a, false);
       label(nowWord, b, false);
       arrowBadge(ctx, a.w + 6, a.h / 2, 32, false, c.accent, inkOn(c.accent, t));
-      brandMark(ctx, W - 30, a.h - 20, "right");
     } else {
       label(thenWord, a, true);
       label(nowWord, b, false);
-      brandMark(ctx, W - 40, p.story ? z.bottom : H - 34, "right");
     }
   },
 };
@@ -873,7 +887,7 @@ function gutterOf(p: Prep): number {
 function captionHeight(p: Prep): number {
   const n = noteLines(p.memory);
   return (
-    (p.story ? 160 : 146) +
+    (p.story ? 176 : p.spec.size === "square" ? 150 : 156) +
     (whoLine(p.name, p.date).length > 40 ? 44 : 0) +
     (p.sub ? (p.sub.length > 52 ? 100 : 50) : 0) +
     (n ? n * 50 + 10 : 0)
@@ -1167,15 +1181,9 @@ export const collage: FamilyDef = {
         { text: p.memory, gap: 4, style: { ...noteSt, shadow: 0 } },
       ];
       const h = stackHeight(ctx, rows);
-      const bottom = G.strip.y + G.strip.h - Math.max(10, (G.strip.h - h) / 2);
-      stackUp(ctx, rows, cx, bottom);
-      const last = slots[slots.length - 1] as Slot;
-      brandMark(
-        ctx,
-        last.x + last.w - 26,
-        Math.min(last.y + last.h - 22, p.story ? z.bottom : H - 22),
-        "right",
-      );
+      // the brand mark lives on the paper strip, never over a photograph; the text stack sits just above it
+      stackUp(ctx, rows, cx, G.strip.y + G.strip.h - 36);
+      brandMark(ctx, cx, G.strip.y + G.strip.h - 10, "center", rgba(inkOn(c.bg, t), 0.62));
     } else {
       const bottom = by - 40;
       const rows: Row[] = [

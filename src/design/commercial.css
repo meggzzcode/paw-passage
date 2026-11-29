@@ -114,8 +114,8 @@
 .pp-prompt {
   margin: 2rem 0 0;
   padding: 1rem 1.25rem;
-  border: 1.5px dashed var(--pp-line);
-  border-radius: var(--pp-radius);
+  border: 1px solid var(--ed-rule);
+  border-radius: var(--ed-r);
 }
 .pp-prompt-text {
   margin: 0;

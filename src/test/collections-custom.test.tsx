@@ -146,7 +146,7 @@ describe("shared completion", () => {
     for (const c of contentMock.collections)
       expect(within(all).getByRole("link", { name: c.title })).toBeInTheDocument();
     const row = within(all).getByRole("link", { name: "Rainy Day Club" }).closest("li")!;
-    expect(row.textContent).toMatch(/2 adventures/);
+    expect(row.textContent).not.toMatch(/\d+ adventures?/); // a partial library prints no adventure count
   });
 
   it("free visitors get no adventure instructions or Open buttons from a collection page", async () => {

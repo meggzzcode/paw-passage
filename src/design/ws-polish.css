@@ -2,43 +2,23 @@
    Loaded last so it can bring the remaining older-looking pieces (breadcrumbs, policy pages, status cards,
    adventure lists, disclosures, footer, 404) into the same soft, collected look as the home page. */
 
-/* ---- Breadcrumbs: one tidy pill, never stacked on phones ---- */
-main nav[aria-label="Breadcrumb"] ol {
-  flex-wrap: nowrap;
-  max-width: 100%;
-  gap: 0 0.2rem;
-  padding: 0 0.85rem;
-  background: color-mix(in oklab, var(--pp-ochre) 38%, var(--pp-paper));
-}
-main nav[aria-label="Breadcrumb"] li {
-  flex: 0 1 auto !important;
-}
+/* ---- Breadcrumbs: the look is in editorial.css; these two keep the separator inline and the links centred ---- */
 main nav[aria-label="Breadcrumb"] li > span[aria-hidden] {
   display: inline !important;
-  opacity: 0.6;
-  margin-left: 0.2rem;
 }
 main nav[aria-label="Breadcrumb"] li > a {
-  min-width: 44px;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding-inline: 0.15rem;
-  text-decoration: none;
-}
-main nav[aria-label="Breadcrumb"] li > [aria-current="page"] {
-  max-width: 11rem;
-  font-weight: 600;
 }
 
 /* ---- Friendly state cards: loading, empty, error and locked notes share one soft look ---- */
 .pa-card[role="status"],
 .pa-panel[role="status"],
 .ws-state {
-  background: color-mix(in oklab, var(--pp-ochre) 22%, var(--pp-card));
-  border: 1.5px dashed color-mix(in oklab, var(--pp-ink) 28%, transparent);
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-rule);
   box-shadow: none;
-  border-radius: 1.5rem;
+  border-radius: var(--ed-r);
   position: relative;
 }
 .pa-card[role="status"]::before,
@@ -187,7 +167,7 @@ main nav[aria-label="Breadcrumb"] li > [aria-current="page"] {
 .pa-sec {
   margin-top: 0.7rem;
   padding-top: 0.8rem;
-  border-top: 1.5px dashed var(--pp-hairline);
+  border-top: 1px solid var(--ed-rule);
 }
 .pa-fold,
 .pa-gtk {
@@ -217,16 +197,7 @@ main nav[aria-label="Breadcrumb"] li > [aria-current="page"] {
   content: "\2212";
 }
 
-/* ---- Purchase page: the offer card first, with a ticket feel ---- */
-[data-testid="buy-panel"] {
-  background: linear-gradient(
-    180deg,
-    color-mix(in oklab, var(--pp-ochre) 42%, var(--pp-card)),
-    var(--pp-card) 70%
-  );
-  border: 2px solid color-mix(in oklab, var(--pp-ochre) 75%, var(--pp-ink));
-  border-radius: 1.75rem;
-}
+/* ---- Purchase page: the offer card look lives in home-v9.css (.bp-offer) ---- */
 [data-testid="buy-panel"] .pp-btn-primary {
   width: 100%;
   justify-content: center;
@@ -284,15 +255,6 @@ main nav[aria-label="Breadcrumb"] li > [aria-current="page"] {
   }
   .pp-collage {
     height: 24rem;
-  }
-  .pp-sticker {
-    left: 2%;
-    top: auto;
-    bottom: 0;
-    width: 5.5rem;
-    height: 5.5rem;
-    font-size: 0.72rem;
-    rotate: -8deg;
   }
 }
 details.pa-card:not([open]) {

@@ -19,7 +19,7 @@ export function CategoryHero({ view }: { view: CategoryView }) {
           { label: c.name },
         ]}
       />
-      <header className="ed-head mt-6 max-w-[var(--ed-col)]">
+      <header className="ed-head mt-[var(--sp-group)] max-w-[var(--ed-col)]">
         <p className="ed-overline">Travel essentials</p>
         <h1 className="ed-h1">{c.name}</h1>
         <p className="ed-lede">{c.intro}</p>

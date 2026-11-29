@@ -55,7 +55,7 @@ function GearCategoryPage() {
   const siblings = siblingCategories(slug);
   const all = [...view.primary, ...view.secondary];
   return (
-    <div className="container-page pg pt-6 md:pt-10">
+    <div className="container-page pg pt-[var(--sp-page-top)]">
       <GearHashTarget />
       <CategoryHero view={view} />
       <GearDisclosure products={all} />

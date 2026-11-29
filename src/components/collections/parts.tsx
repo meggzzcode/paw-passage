@@ -41,7 +41,7 @@ export function CountLine({
   stats: CollectionStats;
   dogName: string | undefined;
 }) {
-  const n = stats.countOf(c.slug);
+  const n = stats.shownCountOf(c.slug);
   const s = stats.suitedOf(c.slug);
   if (n === null || n === 0) return null;
   return (

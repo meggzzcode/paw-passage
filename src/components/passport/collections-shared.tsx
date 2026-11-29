@@ -150,7 +150,6 @@ export function AdventureRow({
         </div>
       )}
       <div className="co-row-actions">
-        {!expanded && actions}
         {canOpen && (
           <button
             type="button"
@@ -167,6 +166,7 @@ export function AdventureRow({
             )}
           </button>
         )}
+        {!expanded && actions}
       </div>
       {expanded && (
         <div className="co-row-detail">

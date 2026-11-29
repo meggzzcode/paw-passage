@@ -57,7 +57,7 @@ function PublicCollection({ c }: { c: Collection }) {
   const n = useNarrow();
   const items = premiumPreviews(data?.items ?? []).filter((i) => i.collections.includes(c.slug));
   const shown = narrow(items, n.on);
-  const total = stats.countOf(c.slug);
+  const total = stats.shownCountOf(c.slug);
   const w = worldOf(c.slug);
   const { all } = useAccessLibrary(); // for a free visitor this holds only their own revealed intro adventure
   const own = all.filter((a) => a.collections.includes(c.slug));

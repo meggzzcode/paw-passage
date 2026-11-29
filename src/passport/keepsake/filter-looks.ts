@@ -79,15 +79,15 @@ const captionStrip: LookDef = {
         fill: "rgba(24,20,32,0.6)",
         shadow: false,
         rows: [
-          row(f.title, fRound, 42, "#ffffff", 1, 34),
-          row(f.explainer, fRoundReg, 34, "rgba(255,255,255,0.96)", 2, 30),
-          row(stampLine(f), fMono, 28, p.pa, 1, 26),
+          row(f.title, fRound, 50, "#ffffff", 1, 40),
+          row(f.explainer, fRoundReg, 38, "rgba(255,255,255,0.96)", 2, 34),
+          row(stampLine(f), fMono, 31, p.pa, 1, 28),
         ],
         x: f.m,
         y: 0,
-        maxW: 640,
+        maxW: 700,
         textAlign: "left",
-        padX: 30,
+        padX: 32,
         padY: 18,
         deco: (c, w, h) => {
           c.fillStyle = p.a;
@@ -117,13 +117,13 @@ const cornerPolaroid: LookDef = {
         shape: "paper",
         fill: "#fffdf8",
         rows: [
-          row(f.title, fScript, 48, p.aInk, 1, 44),
-          row(f.explainer, fRoundReg, 32, p.ink, 2, 30),
-          row(stampLine(f), fMono, 26, alpha(p.ink, 0.8), 1, 24),
+          row(f.title, fScript, 58, p.aInk, 1, 48),
+          row(f.explainer, fRoundReg, 36, p.ink, 2, 33),
+          row(stampLine(f), fMono, 29, alpha(p.ink, 0.8), 1, 26),
         ],
         x: f.m,
         y: 0,
-        maxW: 600,
+        maxW: 660,
         textAlign: "left",
         padX: 28,
         padY: 20,
@@ -153,13 +153,13 @@ const camcorderRec: LookDef = {
         textOutline: shade,
         textAlign: "left",
         rows: [
-          { ...row(f.title, fHeavy, 44, "#ffffff", 1, 36), upper: true },
-          row(f.explainer, fRound, 34, "#ffffff", 2, 34),
-          { ...row(stampLine(f), fMono, 30, "#ffc66b", 1, 26), upper: true },
+          { ...row(f.title, fHeavy, 52, "#ffffff", 1, 42), upper: true },
+          row(f.explainer, fRound, 38, "#ffffff", 2, 36),
+          { ...row(stampLine(f), fMono, 33, "#ffc66b", 1, 30), upper: true },
         ],
         x: f.m + 4,
         y: 0,
-        maxW: 640,
+        maxW: 700,
         padX: 0,
         padY: 0,
       },
@@ -176,9 +176,10 @@ const ticketCorner: LookDef = {
   draw(ctx, f, photo) {
     const { p } = f;
     drawFilterPhoto(ctx, f, photo, FULL(f));
-    const tw = 650;
-    const th = 200;
-    const stub = 220;
+    const sq = f.size === "square";
+    const tw = sq ? 640 : 720;
+    const th = sq ? 204 : 224;
+    const stub = sq ? 214 : 236;
     const tx = f.m;
     const ty = f.bottom - th - 4;
     label(ctx, f, {
@@ -211,9 +212,9 @@ const ticketCorner: LookDef = {
       kind: "title",
       shape: "none",
       textAlign: "left",
-      rows: [{ ...row(f.title, fHeavy, 38, p.aInk, 1, 34) }],
+      rows: [{ ...row(f.title, fHeavy, 43, p.aInk, 1, 38) }],
       x: tx + 30,
-      y: ty + 28,
+      y: ty + 26,
       maxW: lw,
       padX: 0,
       padY: 0,
@@ -222,9 +223,9 @@ const ticketCorner: LookDef = {
       kind: "explainer",
       shape: "none",
       textAlign: "left",
-      rows: [row(f.explainer, fRoundReg, 30, p.ink, 2, 28)],
+      rows: [row(f.explainer, fRoundReg, 33, p.ink, 2, 31)],
       x: tx + 30,
-      y: ty + 82,
+      y: ty + (sq ? 78 : 84),
       maxW: lw,
       padX: 0,
       padY: 0,
@@ -233,11 +234,11 @@ const ticketCorner: LookDef = {
       kind: "chip",
       shape: "none",
       rows: [
-        row(f.name, fRound, 34, p.ink, 2, 28),
-        ...(f.date ? [row(f.date, fMono, 24, alpha(p.ink, 0.85), 2, 22)] : []),
+        row(f.name, fRound, 37, p.ink, 2, 32),
+        ...(f.date ? [row(f.date, fMono, 28, alpha(p.ink, 0.85), 2, 26)] : []),
       ],
       x: tx + tw - stub / 2,
-      y: ty + 36,
+      y: ty + 40,
       maxW: stub - 24,
       align: "center",
       padX: 0,
@@ -261,10 +262,10 @@ const softBadge: LookDef = {
       outline: "#ffffff",
       outlineW: 3,
       shadow: false,
-      rows: [row(f.title, fRound, 40, p.onA, 1, 34)],
+      rows: [row(f.title, fRound, 46, p.onA, 1, 40)],
       x: f.m,
       y: f.top,
-      maxW: 760,
+      maxW: 820,
       padX: 30,
       padY: 12,
     });
@@ -273,10 +274,10 @@ const softBadge: LookDef = {
       shape: "pill",
       fill: "rgba(255,255,255,0.84)",
       shadow: false,
-      rows: [row(f.explainer, fRoundReg, 32, p.deep, 2, 30)],
+      rows: [row(f.explainer, fRoundReg, 37, p.deep, 2, 33)],
       x: f.m + 6,
       y: t.y + t.h + 10,
-      maxW: 780,
+      maxW: 820,
       padX: 26,
       padY: 10,
     });
@@ -285,10 +286,10 @@ const softBadge: LookDef = {
       shape: "pill",
       fill: alpha(p.deep, 0.55),
       shadow: false,
-      rows: [row(stampLine(f), fMono, 26, "#ffffff", 1, 24)],
+      rows: [row(stampLine(f), fMono, 30, "#ffffff", 1, 27)],
       x: f.m + 6,
       y: e.y + e.h + 10,
-      maxW: 640,
+      maxW: 700,
       padX: 22,
       padY: 8,
     });
@@ -309,13 +310,13 @@ const fieldNote: LookDef = {
       shape: "paper",
       fill: "#fffaf0",
       rows: [
-        row(f.title, fScript, 52, p.aInk, 2, 44),
-        row(f.explainer, fScript, 44, p.ink, 2, 44),
-        row(stampLine(f), fMono, 26, alpha(p.ink, 0.8), 1, 24),
+        row(f.title, fScript, 60, p.aInk, 2, 50),
+        row(f.explainer, fScript, 50, p.ink, 2, 46),
+        row(stampLine(f), fMono, 29, alpha(p.ink, 0.8), 1, 26),
       ],
       x: f.W - f.m,
       y: f.top,
-      maxW: 600,
+      maxW: f.size === "square" ? 600 : 660,
       align: "right",
       textAlign: "left",
       padX: 28,

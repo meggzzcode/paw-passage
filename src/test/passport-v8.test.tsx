@@ -143,8 +143,7 @@ describe("passport chapters", () => {
         facts={["Adult"]}
       />,
     );
-    expect(screen.getByText("Biscuit's Adventure Passport")).toBeTruthy();
-    expect(screen.getByText(/2 adventures collected · 1 stamp$/)).toBeTruthy();
+    expect(screen.getByText(/^Biscuit's Passport: 2 adventures collected · 1 stamp$/)).toBeTruthy();
   });
 
   it("the cover copy follows the access state and never claims free when unconfirmed", () => {

@@ -18,7 +18,7 @@ export const ITINERARIES: readonly Itinerary[] = [
   {
     slug: "weekend-doggy-date",
     title: "Weekend Doggy Date",
-    teaser: "A little weekend of treating each other, from an evening stroll to a special meal.",
+    teaser: "A weekend of treating each other, from an evening stroll to a special meal.",
     ids: ["adv-k3d9v2", "adv-h5t4n7", "adv-nd9r2m", "adv-9v7c2z"],
   },
   {

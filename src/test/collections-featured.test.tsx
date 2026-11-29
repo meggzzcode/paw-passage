@@ -57,7 +57,23 @@ describe("featured collection", () => {
     expect(feat).not.toBeNull();
     expect(feat.textContent).toMatch(/Rainy Day Club/);
     expect(feat.textContent).not.toMatch(/Home Sweet Home/);
-    expect(feat.textContent).toMatch(/2 adventures/);
+    // Two adventures is a partial library: its count is never printed (it would contradict the public claim).
+    expect(feat.textContent).not.toMatch(/\d+ adventures?/);
+  });
+
+  it("a full library prints the true count on the feature", async () => {
+    const many = Array.from({ length: 100 }, (_, i) => ({
+      ...A1,
+      id: `adv-bulk-${i}`,
+      collections: ["rainy-day-club"],
+    }));
+    setData(many, [
+      mk("home-sweet-home", "Home Sweet Home"),
+      mk("rainy-day-club", "Rainy Day Club"),
+    ]);
+    await renderUi(<CuratedCollections />);
+    const feat = document.querySelector(".co-featured")!;
+    expect(feat.textContent).toMatch(/100 adventures/);
   });
 
   it("with no collection that has adventures, the feature is not shown", async () => {

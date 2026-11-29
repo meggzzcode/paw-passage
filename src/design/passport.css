@@ -155,7 +155,7 @@ a.pp-card:hover {
   text-decoration: underline;
 }
 .pp-footer-fine {
-  border-top: 1px dashed rgb(247 240 225 / 0.3);
+  border-top: 1px solid rgb(247 240 225 / 0.2);
   font-size: 0.8125rem;
   line-height: 1.55;
   opacity: 0.92;
@@ -190,21 +190,6 @@ a.pp-card:hover {
   font-style: italic;
   color: var(--pp-red);
 }
-.pp-hero-points {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 1.25rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-.pp-hero-points li {
-  padding: 0.3rem 0.75rem;
-  border: 1.5px dashed var(--pp-line);
-  border-radius: 999px;
-  font-size: 0.875rem;
-  font-weight: 500;
-}
 
 /* Postcard / stamp / passport illustrations */
 .pp-postmark {
@@ -220,29 +205,6 @@ a.pp-card:hover {
   text-transform: uppercase;
   text-align: center;
   transform: rotate(-12deg);
-}
-.pp-stamps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.6rem;
-}
-.pp-stamp {
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  padding: 0.4rem;
-  text-align: center;
-  border: 2px dashed var(--pp-line);
-  border-radius: 4px;
-  font: 500 0.7rem/1.2 var(--font-display);
-  color: var(--pp-ink);
-  background: var(--pp-card);
-}
-.pp-stamp svg {
-  width: 1.6rem;
-  height: 1.6rem;
-  display: block;
-  margin: 0 auto 0.2rem;
 }
 .pp-passport {
   background: var(--pp-ink-2);

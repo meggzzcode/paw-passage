@@ -90,8 +90,8 @@
   display: grid;
   gap: 0.6rem;
   background: var(--pp-card);
-  border: 2px solid var(--pp-line);
-  border-radius: var(--pp-radius);
+  border: 1px solid var(--ed-rule);
+  border-radius: var(--ed-r);
   padding: 0.8rem;
 }
 .pd-grow {

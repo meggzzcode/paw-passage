@@ -34,7 +34,9 @@ export const BRAND = {
   fullOptionName: "The full Adventure Passport",
   testersHeading: "What people are saying",
   discoverHeadline: "What shall we do today?",
-  unlockHeadline: `The full Adventure Passport: ${LIBRARY_CLAIM_WORDS.toLowerCase()} adventures to do together.`,
+  unlockHeadline: "The full Adventure Passport",
+  /** The library claim lives in the supporting sentence under the unlock headline, so the headline stays two lines on a phone. */
+  unlockLead: `${LIBRARY_CLAIM_WORDS} adventures to do together, with a stamp for every one.`,
   keepsakeHeadline: "Adventures for your dog. Keepsakes for you.",
   passportHeadline: "Collect adventures, not just things.",
   ourStory: "A lifetime of little adventures.",

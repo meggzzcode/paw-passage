@@ -228,20 +228,6 @@
     flex: 1 1 auto;
   }
 }
-.pa-safety {
-  border: 1.5px dashed var(--pp-pine);
-  border-radius: var(--pp-radius);
-  padding: 0.7rem 0.9rem;
-  font-size: 0.95rem;
-}
-.pa-safety ul {
-  margin: 0.3rem 0;
-  padding-left: 1.1rem;
-}
-.pa-safety p {
-  margin: 0;
-  color: var(--pp-muted);
-}
 .pa-actions,
 .pa-row {
   display: flex;

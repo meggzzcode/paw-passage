@@ -1,8 +1,10 @@
 /** Gear hub header: the shared page title, one line of context and two jump links. No photo collage. */
 export function GearHero({ tripHeading }: { tripHeading?: string | undefined } = {}) {
   return (
-    <section aria-labelledby="gear-hero-title" className="ed-head mt-6 max-w-[var(--ed-col)]">
-      <p className="ed-overline">Dog travel essentials</p>
+    <section
+      aria-labelledby="gear-hero-title"
+      className="ed-head mt-[var(--sp-group)] max-w-[var(--ed-col)]"
+    >
       <h1 id="gear-hero-title" className="ed-h1">
         {tripHeading ?? "Travel essentials for your dog"}
       </h1>

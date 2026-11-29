@@ -85,7 +85,7 @@ function GuidePage() {
     .slice(0, 3);
   return (
     <article>
-      <div className="container-page pg pt-4 sm:pt-10">
+      <div className="container-page pg pt-[var(--sp-page-top)]">
         <Breadcrumbs
           hideCurrentOnPhone
           items={[

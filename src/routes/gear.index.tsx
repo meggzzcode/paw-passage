@@ -63,7 +63,7 @@ function GearHub() {
     ...(selected?.groups.flatMap((g) => g.products) ?? []),
   ];
   return (
-    <div className="container-page pg pt-6 pb-16">
+    <div className="container-page pg pt-[var(--sp-page-top)] pb-16">
       <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Travel essentials" }]} />
       <GearHero tripHeading={selected?.collection.heading} />
       <div className="[&>p]:mt-4 [&>p]:p-3 [&>p]:text-xs sm:[&>p]:text-sm">

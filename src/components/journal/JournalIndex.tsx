@@ -16,7 +16,6 @@ export function JournalIndex({ articles }: { articles: JournalArticle[] }) {
     <div className="container-page jn-wrap pg">
       <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: JOURNAL_NAME }]} />
       <header className="jn-head">
-        <p className="ed-overline">{JOURNAL_NAME}</p>
         <h1 className="ed-h1">{BRAND.journalHeadline}</h1>
         <p className="ed-lede">{JOURNAL_TAGLINE}</p>
       </header>

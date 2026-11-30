@@ -9,7 +9,7 @@ Rules: nothing here says a page is indexed or will rank; a sitemap helps discove
 Policy (owner, 2026-11-26).
 
 - Indexable: the homepage, `/journal` and its ten articles, the `/things-to-do-with-your-dog` hub, `/unlock`, `/faq`, meaningful public collection landing pages, `/how-we-write-adventures`, and the sample printables that have standalone value. `/discover` (plain URL) stays indexable and carries public intro text (section 1.2).
-- Noindex: My Passport, private collection tabs, profiles, restore/recovery, filter and context variants, account pages, admin, test and preview deployments, `/previews` (new) and `/concept` (no such route exists; if one is ever added it must be noindex).
+- Noindex: My Passport, private collection tabs, profiles, restore/recovery, filter and context variants, account pages, admin, test and preview deployments, `/previews` (new).
 - Noindex pages are never in the sitemap.
 - noindex is not access control. It asks search engines to leave a page out of results; anyone with the URL can still open it, and it protects no data. Private data stays private because it lives on the visitor's device or behind the server's entitlement check, not because of a robots tag.
 
@@ -69,7 +69,6 @@ Not pages, and how they behave:
 | retired addresses (section 2)                   | HTTP 410 from `netlify.toml`, body `/gone.html` which carries `<meta name="robots" content="noindex">`       |
 | `/sitemap.xml`                                  | Generated from `src/lib/sitemap-entries.ts`; no query strings, no private pages                              |
 | `/api/*`                                        | JSON endpoints, not crawlable content                                                                        |
-| `/concept`                                      | No such route exists in `src/routes` today. Policy: noindex if it is ever added                              |
 | non-production hosts (previews, branch deploys) | `X-Robots-Tag: noindex, nofollow` on HTML pages, from Netlify and from the app (section 1.4)                 |
 | private preview build (`SHOW_DRAFTS`)           | Whole site gets `noindex, nofollow` from the root head; never set on production                              |
 
@@ -91,7 +90,7 @@ Netlify's documentation (https://docs.netlify.com/site-deploys/overview/, "Searc
 
 ### 1.5 Sitemap rules
 
-The sitemap lists only canonical, indexable, current public URLs that answer 200 directly (no redirect, no query string). `lastmod` is written only where the repository has a genuine date (Journal articles' `dateModified`, guides' `lastReviewed`, the Journal index = newest article change); static pages carry none rather than an invented one. Tests (`google-setup.test.ts`) pin: no duplicates, no query strings, no noindex page (`/previews`, `/passport`, `/concept`, customer printables, `/collections/mine`), lastmod valid and not in the future, locs on the canonical host. After deploy, `scripts/check-live-seo.mjs` fetches every loc and reports status, redirects, canonical, robots meta, X-Robots-Tag and mismatches.
+The sitemap lists only canonical, indexable, current public URLs that answer 200 directly (no redirect, no query string). `lastmod` is written only where the repository has a genuine date (Journal articles' `dateModified`, guides' `lastReviewed`, the Journal index = newest article change); static pages carry none rather than an invented one. Tests (`google-setup.test.ts`) pin: no duplicates, no query strings, no noindex page (`/previews`, `/passport`, customer printables, `/collections/mine`), lastmod valid and not in the future, locs on the canonical host. After deploy, `scripts/check-live-seo.mjs` fetches every loc and reports status, redirects, canonical, robots meta, X-Robots-Tag and mismatches.
 
 ### 1.6 Open items from the earlier review, now decided
 
@@ -332,7 +331,7 @@ Flags: READ-ONLY (no change anywhere), OWNER APPROVAL (a decision or a change th
 
 Done by this amendment (in the repository, tested; nothing deployed):
 
-- Indexing policy applied: `/previews` noindex; `/collections?tab=mine|favorites` noindex; `/discover` indexable (the public intro box was removed in V13, so its server HTML is a shell until the quiz renders in the browser; flagged for the owner); `/our-story` is the indexed brand page (`/about` 301s to it); `/concept` has no route.
+- Indexing policy applied: `/previews` noindex; `/collections?tab=mine|favorites` noindex; `/discover` indexable (the public intro box was removed in V13, so its server HTML is a shell until the quiz renders in the browser; flagged for the owner); `/our-story` is the indexed brand page (`/about` 301s to it).
 - Bare-to-www 301 rules (http and https) in `netlify.toml` with tests; non-production hosts get `X-Robots-Tag` from the app.
 - Sitemap tests; `scripts/check-live-seo.mjs` (not run in CI).
 - Events: `pp_checkout_started` renamed `pp_checkout_handoff` with a 2-second dedupe; `keepsake_downloaded` emitted; four unused definitions removed; an emitter test.

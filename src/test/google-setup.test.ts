@@ -195,15 +195,7 @@ describe("indexing table matches the code", () => {
   });
 
   it("the sitemap lists no private or unbuilt page", () => {
-    for (const p of [
-      "/passport",
-      "/about",
-      "/welcome",
-      "/restore-access",
-      "/install",
-      "/previews",
-      "/concept",
-    ])
+    for (const p of ["/passport", "/about", "/welcome", "/restore-access", "/install", "/previews"])
       expect(sitemap.has(p)).toBe(false);
     for (const p of sitemap) {
       expect(p).not.toMatch(/\?|\/mine\//);
@@ -270,11 +262,11 @@ describe("analytics facts used by the GA4 steps", () => {
 });
 
 describe("indexing policy (owner amendment 2026-11-26)", () => {
-  it("/previews and /concept are noindex and unlisted, /about redirects to the listed /our-story; /discover is indexable and listed", () => {
+  it("/previews is noindex and unlisted, /about redirects to the listed /our-story; /discover is indexable and listed", () => {
     expect(sitemap.has("/discover")).toBe(true);
-    for (const p of ["/previews", "/about", "/concept"]) expect(sitemap.has(p)).toBe(false);
+    for (const p of ["/previews", "/about"]) expect(sitemap.has(p)).toBe(false);
     expect(sitemap.has("/our-story")).toBe(true);
-    expect(readdirSync("src/routes")).not.toContain("concept.tsx"); // no such route; if one is added it must be noindex
+    expect(readdirSync("src/routes").filter((f) => f.startsWith("concept"))).toEqual([]); // the design-concept pages are removed
   });
 
   it("the sitemap has only unique, canonical, query-free paths and genuine, past, valid lastmod dates", () => {

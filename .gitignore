@@ -51,3 +51,6 @@ coverage
 # Premium adventure text is NOT tracked (owner directive 2026-11-26). content/premium/ may hold a LOCAL working copy restored from the
 # protected package (see content/premium/README.md); it must never be committed.
 content/premium/*.json
+
+# Tool-generated lockfile (project uses npm package-lock.json)
+bun.lock

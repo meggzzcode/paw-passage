@@ -71,8 +71,8 @@ collections:
     premiumOnly: false
   - slug: "beach-days-and-waterside"
     title: "Beach Days & Waterside Escapes"
-    tagline: "Shores, lakes and riverbanks."
-    description: "Adventures by the shore, a lake or a riverbank, with extra care over conditions, water safety and supervision."
+    tagline: "Shores and riverbanks."
+    description: "Adventures by the sea or a riverbank, with extra care over conditions, water safety and supervision. Your dog never has to get wet."
     order: 11
     accent: "sky"
     premiumOnly: true
@@ -149,7 +149,7 @@ collections:
   - slug: "apartment-adventures"
     title: "Apartment Adventures"
     tagline: "Big fun, small space."
-    description: "Adventures that need no yard and no car: a hallway, a window, a few steps from your door."
+    description: "Adventures that need no yard, no car and only an ordinary room's worth of floor: a quiet corner, a window, an hour at home."
     order: 22
     accent: "sky"
     premiumOnly: true

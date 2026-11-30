@@ -49,7 +49,7 @@ None of these has been done, so none is claimed. Each has a task in `COWORK-HAND
 ## Known gaps (none are launch-blocking repository defects)
 
 1. **Content coverage.** The free pool of 14 has only two adventures that suit children, so some restrictive combinations (for example puppy plus adult plus senior plus children plus no car) return no free result and the page says so plainly. No adventures were added (scope freeze). Details in `INTRO-AUDIT.md` and `LIBRARY-INVENTORY.md`.
-2. **Thin collections** (after-hours, birthday-and-gotcha-day, adventures-without-spending, apartment-adventures, the-gentle-soul) and the family and two-dog tags: do not advertise those audiences yet (D14).
+2. **Thin collections** (after-hours, birthday-and-gotcha-day, adventures-without-spending, beach-days-and-waterside, the-gentle-soul) and the family and two-dog tags: do not advertise those audiences yet (D14).
 3. **Missing sign-out route** (low). Security headers: `X-Frame-Options` and an enforced Content-Security-Policy are not sent on purpose (a report-only policy is).
 4. **Dark mode** tokens exist but nothing sets the `dark` class (UNVERIFIED by search of `src/`); not a launch requirement.
 5. **Provider contract and deploy path** are unverified as listed above.

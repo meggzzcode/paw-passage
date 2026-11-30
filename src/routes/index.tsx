@@ -112,7 +112,7 @@ function SalesHome() {
                 <AppLink to="/discover" className="ed-btn ed-btn-primary">
                   {homePromo.primaryCta}
                 </AppLink>
-                <AppLink to="/unlock" className="ed-btn ed-btn-quiet" onClick={buy("home-hero")}>
+                <AppLink to="/unlock" className="ed-btn ed-btn-grey" onClick={buy("home-hero")}>
                   {homePromo.secondaryCta}
                 </AppLink>
               </div>
@@ -228,7 +228,7 @@ function SalesHome() {
             <AppLink to="/discover" className="ed-btn ed-btn-primary">
               {homePromo.primaryCta}
             </AppLink>
-            <AppLink to="/unlock" className="ed-btn ed-btn-quiet" onClick={buy("home-invite")}>
+            <AppLink to="/unlock" className="ed-btn ed-btn-grey" onClick={buy("home-invite")}>
               {homePromo.secondaryCta}
             </AppLink>
           </div>

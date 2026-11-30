@@ -351,6 +351,17 @@ main .ed-h3,
 .pp-btn-secondary:hover {
   background: var(--ed-surface-2);
 }
+.ed-btn-grey {
+  background: #e4e0da;
+  border-color: #c9c3ba;
+  color: var(--pp-ink);
+  min-height: var(--c-h-primary);
+  padding-inline: var(--s-6);
+}
+.ed-btn-grey:hover {
+  background: #d3cdc4;
+  border-color: #b3ab9f;
+}
 .ed-btn-quiet,
 .pp-btn-ghost {
   background: transparent;

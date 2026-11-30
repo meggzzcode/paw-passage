@@ -24,8 +24,8 @@
 }
 .hm-actions {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   gap: var(--sp-chip);
   margin-top: var(--sp-group);
 }
@@ -557,4 +557,7 @@ main .bp-h1.bp-h1::after {
   height: 0.4rem;
   border-radius: 50%;
   background: var(--pp-red);
+}
+.hm-actions + .ed-meta {
+  margin-top: var(--sp-chip);
 }

@@ -1,0 +1,99 @@
+/* Subtle card lift: one shared treatment for content cards (palette tints, hairline, soft shadow).
+   Loads after editorial.css. Tints are mixed with white/vanilla so text keeps >= 4.5:1 contrast. */
+html:root {
+  --cl-butter: color-mix(in oklab, var(--pp-ochre) 38%, var(--pp-card));
+  --cl-powder: color-mix(in oklab, var(--pp-powder) 38%, var(--pp-card));
+  --cl-garden: color-mix(in oklab, var(--pp-sage) 36%, var(--pp-card));
+  --cl-strawberry: color-mix(in oklab, var(--pp-strawberry) 34%, var(--pp-card));
+  --cl-fill: var(--cl-butter);
+  --cl-border: color-mix(in oklab, var(--pp-ink) 14%, var(--cl-fill));
+  --cl-shadow:
+    0 1px 2px color-mix(in oklab, var(--pp-ink) 7%, transparent),
+    0 6px 16px color-mix(in oklab, var(--pp-ink) 6%, transparent);
+  --cl-shadow-hover:
+    0 2px 4px color-mix(in oklab, var(--pp-ink) 8%, transparent),
+    0 10px 22px color-mix(in oklab, var(--pp-ink) 8%, transparent);
+}
+
+html .pa-card,
+html .pa-panel,
+html .ed-surface,
+html .ed-surface-card,
+html .pv-card,
+html .jn-card,
+html .jn-preview {
+  background: var(--cl-fill);
+  border: 1px solid var(--cl-border);
+  box-shadow: var(--cl-shadow);
+}
+/* Rotate the tint across a grid of cards. */
+:is(.pa-card, .pa-panel, .ed-surface, .ed-surface-card, .pv-card, .jn-card, .jn-preview):nth-child(
+  4n + 1
+) {
+  --cl-fill: var(--cl-butter);
+}
+:is(.pa-card, .pa-panel, .ed-surface, .ed-surface-card, .pv-card, .jn-card, .jn-preview):nth-child(
+  4n + 2
+) {
+  --cl-fill: var(--cl-powder);
+}
+:is(.pa-card, .pa-panel, .ed-surface, .ed-surface-card, .pv-card, .jn-card, .jn-preview):nth-child(
+  4n + 3
+) {
+  --cl-fill: var(--cl-garden);
+}
+:is(.pa-card, .pa-panel, .ed-surface, .ed-surface-card, .pv-card, .jn-card, .jn-preview):nth-child(
+  4n
+) {
+  --cl-fill: var(--cl-strawberry);
+}
+/* The journal index and preview cards sit inside list items: rotate by the item. */
+.jn-index > li:nth-child(4n + 2) .jn-card,
+.jn-previews > li:nth-child(4n + 2) {
+  --cl-fill: var(--cl-powder);
+}
+.jn-index > li:nth-child(4n + 3) .jn-card,
+.jn-previews > li:nth-child(4n + 3) {
+  --cl-fill: var(--cl-garden);
+}
+.jn-index > li:nth-child(4n) .jn-card,
+.jn-previews > li:nth-child(4n) {
+  --cl-fill: var(--cl-strawberry);
+}
+.jn-index > li:nth-child(4n + 1) .jn-card,
+.jn-previews > li:nth-child(4n + 1) {
+  --cl-fill: var(--cl-butter);
+}
+/* State cards keep their own quiet tint. */
+html .pa-card[role="status"],
+html .pa-panel[role="status"] {
+  background: var(--ed-surface);
+  border-color: var(--ed-rule);
+  box-shadow: none;
+}
+/* Gentle lift where the card is a link. */
+.jn-card,
+.jn-preview {
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.jn-card:hover,
+.jn-card:focus-within,
+.jn-preview:hover,
+.jn-preview:focus-within {
+  transform: translateY(-2px);
+  box-shadow: var(--cl-shadow-hover);
+}
+@media (prefers-reduced-motion: reduce) {
+  .jn-card,
+  .jn-preview {
+    transition: none;
+  }
+  .jn-card:hover,
+  .jn-card:focus-within,
+  .jn-preview:hover,
+  .jn-preview:focus-within {
+    transform: none;
+  }
+}

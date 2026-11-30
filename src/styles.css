@@ -20,6 +20,7 @@
 @import "./design/editorial.css";
 @import "./design/quiz-v12.css";
 @import "./design/pages-v12.css";
+@import "./design/card-lift.css";
 
 @custom-variant dark (&:is(.dark *));
 

@@ -131,7 +131,11 @@ describe("shell stylesheet contracts", () => {
     expect(entry.indexOf("design/shell.css")).toBeLessThan(entry.indexOf("design/editorial.css"));
     const order = [...entry.matchAll(/@import "\.\/design\/([\w-]+)\.css"/g)].map((m) => m[1]);
     expect(order.indexOf("editorial")).toBeGreaterThan(order.indexOf("interactions"));
-    expect(order.slice(order.indexOf("editorial") + 1)).toEqual(["quiz-v12", "pages-v12"]);
+    expect(order.slice(order.indexOf("editorial") + 1)).toEqual([
+      "quiz-v12",
+      "pages-v12",
+      "card-lift",
+    ]);
   });
   it("defines the type, layout and control tokens once, in editorial.css", () => {
     const ed = css("editorial.css");

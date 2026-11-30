@@ -55,7 +55,7 @@ describe("anonymous home page, final structure", () => {
     expect(container.textContent).toContain("costs $19.99 once, with no recurring payments");
     const paid = screen.getAllByRole("link", { name: "Get the full Passport — $19.99" });
     expect(paid[0]!.getAttribute("href")).toBe("/unlock");
-    expect(paid[0]!.className).toContain("ed-btn-quiet");
+    expect(paid[0]!.className).toContain("ed-btn-grey");
     expect(primary[0]!.className).toContain("ed-btn-primary");
   });
   it("shows the approved testimonials with a neutral rating summary, nothing labelled verified", () => {

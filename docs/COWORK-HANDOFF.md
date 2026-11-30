@@ -69,3 +69,9 @@ Canonical host (www or apex); the two flagged 301s (`docs/GOOGLE-SETUP.md` 2.3);
 - Private package `premium-2026-11-29-2` (100 premium adventures, 117 library, 25 collections, 258 variations). Since the owner decision of 2026-11-30 the same content is IN the repository (`private-content/premium/`, server-only, bundled into the API function; see `docs/PREMIUM-IN-REPO.md`), so a deploy carries it and no import is needed; a Blobs import (dry-run first, production needs owner approval) still overrides it. The package folder remains the source for updates.
 - Preview verification list: public routes, crawler HTML, headers, free flow, test-code paid flow, sign-out and replay, shared-device matrix, collections (road-trip, beach, apartment, no-spend, little-splurges).
 - Do not merge to main or deploy production without the owner's explicit instruction.
+
+## Preview of 7c6fe6d (premium bundled in the repo)
+
+- The premium catalogue ships with the deploy (`private-content/premium/`, see docs/PREMIUM-IN-REPO.md); no import, token or Blobs seeding is needed.
+- Check: entitled test session returns 100 adventures and 25 collections; no session returns 401; public pages, previews API (67 records) and client bundles contain no paid text.
+- Preview deploys use the public test provider (`TEST-VALID-ABC12345`). It must never be enabled in production.

@@ -62,3 +62,10 @@ Canonical host (www or apex); the two flagged 301s (`docs/GOOGLE-SETUP.md` 2.3);
 
 - Netlify state reported by Cowork before this build: Auto Publishing locked, published deploy `main@6d80efb`, branch deploys limited to `claude/lucid-davinci-l2fixa`, credits 502 (plan 2.2 plus the 500 pack), auto recharge disabled. No pushes to `main`.
 - The preview should be built from the head of this branch. Code is unchanged since e40fe4d (docs-only commits after it). After the build: confirm the deploy commit, run the checks, record credits after, and stop builds again.
+
+## Release candidate f34157f (preview verification)
+
+- Branch `claude/lucid-davinci-l2fixa`; code identical to f34157f (this note is the only later change).
+- Private package `premium-2026-11-29-2` (100 premium adventures, 117 library, 25 collections, 258 variations). It lives outside the repository and is supplied to the owner privately; verify its SHA-256 before use. Import to PREVIEW only (dry-run first). Production import needs owner approval.
+- Preview verification list: public routes, crawler HTML, headers, free flow, test-code paid flow, sign-out and replay, shared-device matrix, collections (road-trip, beach, apartment, no-spend, little-splurges).
+- Do not merge to main or deploy production without the owner's explicit instruction.

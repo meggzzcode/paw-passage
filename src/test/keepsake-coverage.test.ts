@@ -16,7 +16,7 @@ import { placed } from "../passport/keepsake/photo";
 import { MOTIFS, THEMES, THEME_REGISTRY, themeFor } from "../passport/keepsake/themes";
 import type { SizeId } from "../passport/keepsake/kit";
 
-const PREMIUM_DIR = process.env["PREMIUM_DIR"]?.trim() || "";
+const PREMIUM_DIR = process.env["PREMIUM_DIR"]?.trim() || "private-content/premium/adventures";
 const HAS_PREMIUM = Boolean(PREMIUM_DIR) && existsSync(PREMIUM_DIR);
 
 interface Mapping {

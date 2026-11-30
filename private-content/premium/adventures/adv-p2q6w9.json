@@ -1,0 +1,138 @@
+{
+  "schema": 2,
+  "reservation": {
+    "needed": false
+  },
+  "seasons": [],
+  "avoidWeather": [
+    "heat"
+  ],
+  "sizes": [],
+  "household": [],
+  "achievements": [],
+  "relatedGuides": [],
+  "affiliateProducts": [],
+  "optionalSupplies": [],
+  "substitutes": [],
+  "access": "premium",
+  "status": "published",
+  "showcase": false,
+  "stepFree": false,
+  "strangers": true,
+  "otherDogs": true,
+  "crowd": "some",
+  "noise": "some",
+  "water": "none",
+  "food": false,
+  "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+  ],
+  "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+  ],
+  "id": "adv-p2q6w9",
+  "title": "The Gotcha Day Expedition",
+  "clue": "A day that is yours, marked with three little stops.",
+  "reveal": "Gotcha day, adoption day, home day: use whichever name and date feel right, even a rough guess. Today is a three-stop expedition built from your dog's favorites, one tiny new thing and a cozy return home.",
+  "objective": "Visit your dog's favorite spot, offer one gentle new experience and come home to a cozy celebration.",
+  "instructions": [
+    "Pick the day and the name you like, or simply choose a day. You do not need the exact date or any story about the past; many dogs arrive with an unknown history and that is fine. Write the note now: two or three lines about what you like about your dog today.",
+    "Pack a leash, a favorite toy, a clean cloth from their bed and one new-to-them item that is plain and safe, such as a different towel or textured mat. Avoid candles, balloons, ribbon, bows and party foods.",
+    "Stop one, the Favorite: go to the spot or route your dog loves most, outdoors or a favorite room, and enjoy it for ten minutes at their pace.",
+    "Stop two, the New Thing: lay two new-to-them items a few steps apart (the new towel and a textured mat) with a toy tucked under one, and let your dog choose what to investigate. They can approach, skip or walk on; move on calmly if they are unsure.",
+    "Back home, set up the Welcome Hunt while your dog is out of the room or looking away: tuck three easy finds around one room, such as a toy in a towel fold, the clean bed cloth under a cushion edge and a second toy beside the couch.",
+    "Let your dog hunt at their pace. Help with a slow circle or by uncovering a corner if they get stuck. When they are done, spread the new towel beside their bed and read your note aloud while they rest.",
+    "Keep the note somewhere you can add to next year."
+  ],
+  "twist": "The day is built from the dog's present favorites and one tiny first, never from the past, so it works for any history.",
+  "variations": [
+    "Home-only: do all three stops in your living space. Puppies and newly arrived dogs stay home until your vet says public places are fine.",
+    "Senior dog: shorten Stop one to a comfortable bench or a sunny rug."
+  ],
+  "completion": "You have visited the favorite, tried the new, hunted the welcome finds at home and read the note.",
+  "photoIdea": "Your dog relaxed on the new mat or at their favorite spot, taken naturally, kept on your phone.",
+  "memoryPrompt": "What was the favorite stop, and what would you add next year?",
+  "minutesMin": 30,
+  "minutesMax": 90,
+  "activeMinutes": 30,
+  "costMin": 0,
+  "costMax": 25,
+  "prep": "light",
+  "supplies": [
+    "Favorite toy",
+    "Clean cloth",
+    "New towel or mat",
+    "Paper and pen",
+    "Leash and harness"
+  ],
+  "requires": [
+    "toys",
+    "blanket",
+    "leash-and-harness",
+    "paper-and-pens"
+  ],
+  "transport": "walkable",
+  "setting": "either",
+  "space": "none",
+  "places": [
+    "home",
+    "city",
+    "countryside"
+  ],
+  "energy": "gentle",
+  "dogMobility": "low",
+  "ownerMobility": "short-walk",
+  "safety": [
+    "Keep candles, balloons, ribbon and party foods away; they are swallowing and burning hazards.",
+    "Offer the new item and stay close; let your dog walk away from it.",
+    "Leash on outdoors; check pavement and weather. Puppies stay home until your vet says public places are fine."
+  ],
+  "personalities": [
+    "curious",
+    "cozy",
+    "gentle"
+  ],
+  "activityTypes": [
+    "celebrations",
+    "memory-making",
+    "outdoor-exploration"
+  ],
+  "collections": [
+    "holidays-and-celebrations",
+    "rescue-and-new-beginnings",
+    "our-story",
+    "birthday-and-gotcha-day"
+  ],
+  "stamps": [
+    "first-adventure",
+    "memory-maker"
+  ],
+  "keepsake": {
+    "family": "collage",
+    "theme": "anniversary-gold",
+    "headline": "OUR HOME DAY",
+    "subhead": "Favorites, one new thing, home",
+    "explainer": "Marked our day with three little stops"
+  },
+  "role": "lifestyle",
+  "teaser": "An annual day that is entirely yours, built from favorites and ending somewhere cozy.",
+  "research": [
+    {
+      "label": "Dogs Trust: enrichment activities for dogs",
+      "url": "https://www.dogstrust.org.uk/dog-advice/life-with-your-dog/enrichment/enrichment-activities-for-dogs"
+    }
+  ],
+  "review": {
+    "ownerAppeal": 8,
+    "dogEnjoyment": 7,
+    "originality": 6,
+    "adventureFactor": 6,
+    "practicality": 8,
+    "memoryValue": 9,
+    "reviewedOn": "2026-11-26"
+  }
+}

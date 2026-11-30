@@ -1,0 +1,138 @@
+{
+  "schema": 2,
+  "access": "premium",
+  "status": "published",
+  "optionalSupplies": [
+    "Bright scarf for the lamp",
+    "Folding seat or flask",
+    "Lightweight long line of five to ten meters",
+    "Gloves for a long line"
+  ],
+  "achievements": [],
+  "relatedGuides": [],
+  "affiliateProducts": [],
+  "research": [],
+  "reservation": {
+    "needed": false
+  },
+  "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+  ],
+  "space": "none",
+  "seasons": [],
+  "sizes": [],
+  "food": false,
+  "transport": "walkable",
+  "water": "none",
+  "prep": "light",
+  "costMin": 0,
+  "costMax": 0,
+  "substitutes": [
+    "No long line? A regular leash works."
+  ],
+  "stamps": [
+    "first-adventure",
+    "trail-blazer"
+  ],
+  "id": "adv-efxova",
+  "title": "The Lighthouse Hour",
+  "clue": "You are not allowed to move. Your dog is not allowed to be steered.",
+  "reveal": "You are the lighthouse on a bench; your dog sails the radius of a leash, returns to the beacon whenever they like and may lead you to a second harbor. You steer nothing. You only keep the leash clear and log the ports they visit.",
+  "objective": "Sit still on a bench or yard seat while your dog explores the radius of their leash freely, log the ports they visit, then dim the beacon and walk home the same quiet way.",
+  "instructions": [
+    "Choose a quiet, legal spot with a seat: your own fenced yard or a quiet corner of a park. Check the local rules. Roads, water and other dogs must be out of reach of the leash. Use a regular six-foot leash, or a lightweight five to ten meter line if you already own one and your dog does not bolt, lunge or chase wildlife.",
+    "Light the beacon: clip the leash or line to a well-fitting harness (never a collar), put your dog's mat or a towel by the bench as the port, and drape a bright scarf over the bench back as the lamp. Wear gloves if you are using a long line.",
+    "Sit. Hand the radius to your dog: this is their kingdom. You do not tell them where to go. You keep the leash clear of your legs, the bench and snags, and you keep still.",
+    "Log the ports: each time your dog stops to read something, jot or sketch it on a card ('the hedge', 'the bench leg', 'the drain'). When they come back to your feet or the mat, that is In Port: wait and let them rest as long as they like.",
+    "Before you sit, tuck a favorite toy in a tuft of grass or at the foot of a post within the leash's radius, partly showing, as the lighthouse's buried treasure. Your dog may find it, carry it off or ignore it.",
+    "Harbor hop: after about ten minutes, or when your dog leans gently toward somewhere else, let them lead you to a new spot within about thirty steps (another corner of the yard or a different bench), then sit again. Skip it if either of you would rather stay put.",
+    "If the leash gets tangled or your dog heads toward a hazard, stand slowly and walk in toward them rather than pulling. With a long line, step on it with your foot rather than grabbing it. Never wrap any leash around your hand or body.",
+    "After the time you planned, or when your dog is done, dim the beacon: take the scarf off the bench, stand slowly and call quietly. Coil a long line in loose loops, never reeling it in. Walk home the same quiet way with water at the door."
+  ],
+  "twist": "You are not allowed to tell the dog where to go: the lighthouse only shines, and the log of ports is the dog's own map of the hour.",
+  "variations": [
+    "Living-Room Lighthouse, no line at all, for apartments and rainy days: sit in an armchair, let your dog roam the room and name the places they visit like harbors. A Seated Safari.",
+    "Free Lighthouse for a dog with no line: in a securely fenced yard, just sit and let your dog roam."
+  ],
+  "completion": "You have sat through your planned time, or until your dog is done, and logged at least one port. If your dog stays on the mat the whole time, that is a whole voyage.",
+  "photoIdea": "Your dog at the end of the line, nose down, with the empty bench and scarf in the foreground. A photo from the seat, no calling.",
+  "memoryPrompt": "How far did your dog sail, and where did they go when nobody was steering?",
+  "minutesMin": 20,
+  "minutesMax": 40,
+  "activeMinutes": 30,
+  "supplies": [
+    "A regular leash (a long line is optional)",
+    "Well-fitting harness",
+    "Mat or towel",
+    "Card and pen",
+    "Water and a bowl"
+  ],
+  "requires": [
+    "leash-and-harness",
+    "towels",
+    "paper-and-pens"
+  ],
+  "setting": "outdoor",
+  "places": [
+    "home",
+    "countryside",
+    "city"
+  ],
+  "avoidWeather": [
+    "heat",
+    "cold"
+  ],
+  "lifeStages": [
+    "adult",
+    "senior"
+  ],
+  "energy": "gentle",
+  "personalities": [
+    "cozy",
+    "gentle",
+    "curious"
+  ],
+  "dogMobility": "low",
+  "ownerMobility": "minimal-walking",
+  "stepFree": true,
+  "crowd": "some",
+  "strangers": true,
+  "otherDogs": true,
+  "noise": "quiet",
+  "safety": [
+    "Sidewalk too hot for the back of your hand is too hot for paws; head home if your dog pants hard or shivers.",
+    "Clip any leash or line to a harness, never a collar, and never wrap it around yourself; wear gloves with a long line.",
+    "Use it only where allowed, away from roads, water and other dogs."
+  ],
+  "activityTypes": [
+    "outdoor-exploration",
+    "relaxation",
+    "scent-and-discovery"
+  ],
+  "collections": [
+    "the-great-outdoors",
+    "the-golden-years",
+    "the-curious-explorer"
+  ],
+  "keepsake": {
+    "family": "trading-card",
+    "theme": "tide-line-card",
+    "headline": "KEEPER OF THE LIGHT",
+    "subhead": "Stayed put while the dog sailed",
+    "explainer": "I stayed on the bench. The dog did the exploring"
+  },
+  "review": {
+    "ownerAppeal": 7,
+    "dogEnjoyment": 8,
+    "originality": 8,
+    "adventureFactor": 7,
+    "practicality": 6,
+    "memoryValue": 7,
+    "reviewedOn": "2026-11-26"
+  },
+  "role": "aspirational",
+  "teaser": "A quiet hour at the edge of the world, with a very good view.",
+  "showcase": false
+}

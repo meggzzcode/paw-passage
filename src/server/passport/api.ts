@@ -10,7 +10,7 @@ import {
   REVERIFY_MS,
 } from "./config";
 import { MATCH_MAX_BODY_BYTES, matchProfile, validateMatchBody } from "./match";
-import { PREVIEW_INDEX_KEY, parsePreviewIndex } from "./previews";
+import { PREVIEW_INDEX_KEY, parsePreviewIndex, type PreviewIndex } from "./previews";
 import { buildSyntheticPreviewIndex, SYNTHETIC_HEADER } from "./synthetic-previews";
 import { open, purchaseRefHash, seal } from "./crypto";
 import { createNotificationsApi, type NotifEnv } from "./notifications-api";
@@ -47,6 +47,11 @@ import {
 export type ApiDeps = {
   customers: KV;
   premium: KV;
+  /**
+   * The premium catalogue bundled with the server function (netlify.ts wires it; tests leave it out). The Blobs store stays
+   * the primary source: the bundle is used only while the store has no library / no preview index.
+   */
+  bundled?: { adventures: unknown[]; previewIndex: PreviewIndex | null };
   provider: CheckoutProvider;
   secret: string | undefined;
   /** Key for purchase hashes and sealed codes. Falls back to the session secret. Keep it stable once customers exist. */
@@ -427,13 +432,13 @@ export function createApi(deps: ApiDeps) {
     const rec = await freshEntitlement(rec0, dataKey);
     if (rec.entitlement.status !== "active")
       return fail(403, "not_entitled", { reason: rec.entitlement.status });
-    return json(200, { ok: true, adventures: await readPremium(deps.premium) });
+    return json(200, { ok: true, adventures: await readPremium(deps.premium, deps.bundled) });
   }
 
   /** Cacheable for 10 minutes. An unreadable store is a 503 the client treats as "unknown"; an empty one is zero. */
   async function summary() {
     try {
-      const s = await premiumSummary(deps.premium);
+      const s = await premiumSummary(deps.premium, deps.bundled);
       return json(200, { ok: true, ...s }, { "cache-control": "public, max-age=600" });
     } catch {
       log("summary_unavailable");
@@ -444,7 +449,9 @@ export function createApi(deps: ApiDeps) {
   /** The stored index, or (preview contexts only, and only when none is stored) the synthetic one. */
   async function readPreviewStore() {
     const stored = parsePreviewIndex((await deps.premium.get(PREVIEW_INDEX_KEY))?.value);
-    if (stored || deps.syntheticPreviews !== true) return { index: stored, synthetic: false };
+    if (stored) return { index: stored, synthetic: false };
+    if (deps.bundled?.previewIndex) return { index: deps.bundled.previewIndex, synthetic: false };
+    if (deps.syntheticPreviews !== true) return { index: stored, synthetic: false };
     return { index: buildSyntheticPreviewIndex(), synthetic: true };
   }
 

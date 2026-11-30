@@ -1,0 +1,150 @@
+{
+  "schema": 2,
+  "household": [],
+  "achievements": [],
+  "relatedGuides": [],
+  "affiliateProducts": [],
+  "sizes": [],
+  "access": "premium",
+  "status": "published",
+  "showcase": false,
+  "research": [
+    {
+      "label": "Dogs Trust: enrichment ideas for bored dogs",
+      "url": "https://www.dogstrust.org.uk/help-advice/behaviour/enrichment-ideas-for-bored-dogs"
+    },
+    {
+      "label": "ASPCA: canine DIY enrichment",
+      "url": "https://www.aspca.org/pet-care/dog-care/canine-diy-enrichment"
+    }
+  ],
+  "stamps": [
+    "first-adventure"
+  ],
+  "avoidWeather": [
+    "rain",
+    "heat"
+  ],
+  "substitutes": [
+    "No dog-welcoming bookshop? Use books from home or the library."
+  ],
+  "optionalSupplies": [
+    "A tote bag for the book",
+    "A thermos for you"
+  ],
+  "variations": [
+    "Seated version: pick one book spot with a bench or lawn right beside it, skip the walk, and do the toy search and reading there."
+  ],
+  "id": "adv-k4b8h5",
+  "role": "lifestyle",
+  "title": "The Bookshop & Biscuit Date",
+  "clue": "Somewhere between the shelves and the bench, a good story is waiting to be chosen.",
+  "reveal": "A slow, nose-led book hunt: your dog chooses the route between two or three book spots, and wherever they linger longest picks the book. Then a bench, a toy search and the first page read aloud.",
+  "objective": "Let your dog lead a sniff walk between book spots, choose a book where they linger longest, then search for a hidden toy on a bench and read the first page aloud.",
+  "instructions": [
+    "Pick two or three book spots within walking distance: an outdoor book market or stall, a little free library, a library lawn bench, or a bookshop only if you have phoned and it welcomes dogs. Never assume dogs are allowed.",
+    "Choose a quiet time, such as a weekday morning. Pack water and a bowl, waste bags, a mat, a favorite toy for the Bookmark Find and a lick mat or a small portion of regular food.",
+    "Set off on a loose leash and let your dog lead the way between the spots, choosing the direction at each corner where it is safe. Plan on 20 to 30 minutes of unhurried, nose-led walking; follow their sniffing rather than the clock.",
+    "At each book spot, stop for a few minutes: browse with your dog beside you on a short leash, away from low shelves, tables and other people's feet, and let them sniff the ground. Note where they linger longest; that spot picks the book. If a spot is crowded or they pull away, move on without going in.",
+    "Choose one book from the Dog's Pick spot. Find a quiet bench or lawn, lay out the mat and offer water. While your dog looks elsewhere, tuck the Bookmark Find under a fold of the mat or behind your tote and let them search for it. Make a second find easier if the first takes long. Finish with the lick mat or a small portion of food.",
+    "Read the first page aloud in a calm voice. If your dog lies down or settles near you, the book is a keeper. If they wander off, it simply is not the day: close it and enjoy the view.",
+    "Stay as long as you both like, then head home with the book."
+  ],
+  "twist": "Your dog is the book club's scout: their nose picks the route, the spot they linger longest picks the book, and the story only comes home if it can be read aloud while they settle beside you.",
+  "completion": "Counts once you have found a book and spent a few quiet minutes reading beside your dog, even if it is not the day to buy.",
+  "photoIdea": "Your dog resting beside the open book on the bench, taken from above or the side, without asking them to pose.",
+  "memoryPrompt": "What was the book, and how did your dog react to the first page?",
+  "minutesMin": 45,
+  "minutesMax": 90,
+  "activeMinutes": 45,
+  "costMin": 0,
+  "costMax": 30,
+  "prep": "light",
+  "supplies": [
+    "Leash and harness",
+    "Water and a bowl",
+    "Waste bags",
+    "A mat or blanket",
+    "A favorite toy for the Bookmark Find",
+    "A lick mat or a small portion of regular food"
+  ],
+  "requires": [
+    "leash-and-harness",
+    "blanket",
+    "treats"
+  ],
+  "transport": "walkable",
+  "reservation": {
+    "needed": false,
+    "note": "Phone ahead only if you plan to go inside a bookshop; outdoor markets, lawns and library benches need no booking. Cost is only for a book you choose to buy."
+  },
+  "setting": "either",
+  "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+  ],
+  "space": "none",
+  "places": [
+    "city"
+  ],
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn",
+    "winter"
+  ],
+  "lifeStages": [
+    "adult",
+    "senior"
+  ],
+  "energy": "gentle",
+  "personalities": [
+    "cozy",
+    "curious",
+    "gentle"
+  ],
+  "dogMobility": "moderate",
+  "ownerMobility": "short-walk",
+  "stepFree": false,
+  "crowd": "some",
+  "strangers": true,
+  "otherDogs": true,
+  "noise": "quiet",
+  "food": true,
+  "dietNotes": "Use a small portion of your dog's regular food, counted in the day's meals. Ask your vet about diet. A food-free option is included.",
+  "water": "none",
+  "safety": [
+    "Confirm dogs are welcome before entering any shop; never leave your dog tied outside or in a vehicle.",
+    "Keep the leash short near shelves, tables and other visitors, and skip a spot if your dog pulls away.",
+    "Watch floors and pavements for slips, litter and dropped food."
+  ],
+  "activityTypes": [
+    "relaxation",
+    "outdoor-exploration",
+    "memory-making"
+  ],
+  "collections": [
+    "doggy-date-club",
+    "little-splurges",
+    "city-explorers",
+    "the-golden-years"
+  ],
+  "keepsake": {
+    "family": "travel-postcard",
+    "theme": "bookshop-postcard",
+    "headline": "THE READING COMPANION",
+    "subhead": "Book club for two",
+    "explainer": "The book came home. My dog approved"
+  },
+  "teaser": "Let your dog's nose lead you to your next book, then read its first page on a bench.",
+  "review": {
+    "ownerAppeal": 8,
+    "dogEnjoyment": 7,
+    "originality": 6,
+    "adventureFactor": 7,
+    "practicality": 7,
+    "memoryValue": 7,
+    "reviewedOn": "2026-11-26"
+  }
+}

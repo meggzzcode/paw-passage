@@ -1,0 +1,144 @@
+{
+  "schema": 2,
+  "access": "premium",
+  "status": "published",
+  "achievements": [],
+  "relatedGuides": [],
+  "affiliateProducts": [],
+  "id": "adv-3b9n5q",
+  "title": "The Summit Club",
+  "clue": "Your highest point doesn't need to be very high to count.",
+  "reveal": "Find the highest point you can comfortably reach together: a rise, a footbridge, a bench on a bank. Spot it the day before, agree a turnaround rule, and reach it in ten to twenty minutes from home. Every summit goes into an open-ended register jar.",
+  "objective": "Reach a comfortable high point near home at your dog's pace, pause for the view and add a named summit to your register jar.",
+  "instructions": [
+    "The day before, spot your summit: the highest point within an easy walk, such as a rise at the end of the street, a footbridge, a bench on a bank or the top of a gentle slope. Look at it from where you stand and say, that one is ours. Check for steep edges and leash rules.",
+    "Agree the turnaround rule out loud: if either of you is tired, worried or simply done, the summit is wherever you are standing and it counts in full. Your dog's exit is built in: a sit, a lie-down or a turn toward home is a vote for summiting right here.",
+    "Go at a cool time with water and a loose leash. Walk at your dog's pace and stop for every sniff, with no time limit; the sniffing is the climb. Where two ways both lead up safely, let your dog choose.",
+    "At the top, offer water. Then a summit find: while your dog watches, tuck a favorite toy partly under a fold of a jacket or mat on the ground a few steps away and let them nose it out; it is theirs to keep for a minute of play. Then do nothing for five minutes while you look at the view and find your own home in it.",
+    "Name your summit after the best thing your dog sniffed on the way up ('Lamp Post Hill') and note which way they faced at the top.",
+    "Take the way down slowly on the easiest ground, and stop wherever your dog wants to.",
+    "At home, write the summit's name, the best sniff and the date on a slip of paper, fold it and drop it in the Summit Register, any jar or tin. The jar never gets full; it is simply where summits live."
+  ],
+  "twist": "Wherever you turn around counts in full, the top has a find waiting for your dog, and every summit goes in a jar with no total to reach.",
+  "variations": [
+    "No hill nearby, or a slow day: your summit is the top-floor window, a balcony, the top step or the highest bench. Sit with the view for five minutes and name it.",
+    "Senior, small or stiff dog: choose the smallest rise on the flattest surface, go in cool hours, and ask your vet which slopes suit your dog. Going around instead of up is a fine answer.",
+    "Seated or limited-mobility owner: choose a level viewpoint with a smooth path and a bench, and let the summit be the bench."
+  ],
+  "completion": "You have reached your summit or your agreed turnaround, sat for a moment and named it.",
+  "photoIdea": "The view from the top with your dog's back or paws at the edge of the frame, taken while they sniff.",
+  "memoryPrompt": "What is your summit called, and what did your dog find at the top?",
+  "minutesMin": 15,
+  "minutesMax": 60,
+  "activeMinutes": 20,
+  "costMin": 0,
+  "costMax": 0,
+  "prep": "none",
+  "supplies": [
+    "Leash and harness",
+    "Water and a bowl",
+    "Waste bags",
+    "Paper and a pen for the register slip"
+  ],
+  "optionalSupplies": [
+    "A jar or tin for the register",
+    "Phone camera",
+    "A favorite toy and a jacket or mat for the summit find"
+  ],
+  "substitutes": [
+    "No jar: an envelope or a mug works as the register"
+  ],
+  "requires": [
+    "leash-and-harness",
+    "paper-and-pens"
+  ],
+  "transport": "walkable",
+  "reservation": {
+    "needed": false,
+    "note": "The core is on foot and needs nothing booked. The landmark-day version needs a car or bus; check dog and leash rules and closures first."
+  },
+  "setting": "outdoor",
+  "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+  ],
+  "space": "none",
+  "places": [
+    "city",
+    "countryside"
+  ],
+  "seasons": [],
+  "avoidWeather": [
+    "heat",
+    "cold",
+    "rain"
+  ],
+  "lifeStages": [
+    "adult",
+    "senior"
+  ],
+  "sizes": [],
+  "energy": "moderate",
+  "personalities": [
+    "adventurous",
+    "curious"
+  ],
+  "dogMobility": "moderate",
+  "ownerMobility": "short-walk",
+  "stepFree": false,
+  "crowd": "some",
+  "strangers": true,
+  "otherDogs": true,
+  "noise": "some",
+  "food": false,
+  "water": "none",
+  "safety": [
+    "Sidewalk too hot for the back of your hand is too hot for paws; head home if your dog pants hard or shivers.",
+    "Keep your dog on a leash near drops and edges, take the way down slowly, and leave wildlife alone.",
+    "Leash rules vary, so check signs. Keep a car-length or more from other dogs, it is fine to decline greetings, and check for ticks afterwards. Ask your vet what slopes suit an older or stiff dog."
+  ],
+  "activityTypes": [
+    "outdoor-exploration",
+    "memory-making"
+  ],
+  "collections": [
+    "the-great-outdoors",
+    "the-curious-explorer",
+    "the-golden-years"
+  ],
+  "stamps": [
+    "first-adventure",
+    "trail-blazer",
+    "memory-maker"
+  ],
+  "keepsake": {
+    "family": "certificate",
+    "theme": "summit-crest",
+    "headline": "SUMMIT CLUB MEMBER",
+    "subhead": "Reached at our own pace",
+    "explainer": "Summit reached. It was not high, and that is fine"
+  },
+  "research": [
+    {
+      "label": "Cornell Riney Canine Health Center: senior dog enrichment",
+      "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/senior-dog-enrichment"
+    },
+    {
+      "label": "Cornell Riney Canine Health Center: summer heat safety tips",
+      "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/health-info/summer-heat-safety-tips-dogs"
+    }
+  ],
+  "review": {
+    "ownerAppeal": 7,
+    "dogEnjoyment": 7,
+    "originality": 6,
+    "adventureFactor": 7,
+    "practicality": 8,
+    "memoryValue": 7,
+    "reviewedOn": "2026-11-26"
+  },
+  "role": "aspirational",
+  "teaser": "Some summits are tiny. Every single one counts.",
+  "showcase": false
+}

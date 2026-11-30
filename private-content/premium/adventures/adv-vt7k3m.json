@@ -1,0 +1,136 @@
+{
+  "schema": 2,
+  "access": "premium",
+  "status": "published",
+  "relatedGuides": [],
+  "affiliateProducts": [],
+  "research": [],
+  "achievements": [],
+  "reservation": {
+    "needed": false
+  },
+  "sizes": [],
+  "crowd": "none",
+  "water": "none",
+  "transport": "none",
+  "prep": "light",
+  "id": "adv-vt7k3m",
+  "title": "The Token Arcade",
+  "clue": "Three tokens, a very small counter and a ticket price nobody expected.",
+  "reveal": "Open a tiny arcade for a lively dog. Each of three booths is a short game your dog picks by choosing a toy, and every ticket is paid with your own ten slow breaths at the counter, which sets a calm pace between games. Your dog does not have to be still. The finale is the quietest.",
+  "objective": "Run three short booths your dog chooses, pay for each with ten slow breaths, and close the arcade on a read-aloud.",
+  "instructions": [
+    "Build the arcade in a clear room or hallway with grippy footing (rugs, a yoga mat). Put a mat with a water bowl in one corner: that is the counter. Put a jar on a table or shelf beside it, out of paw reach, with three tokens in it: large wooden spoons or chunky jar lids, too big for your dog to swallow.",
+    "Set three booths on the floor, each on a towel: Roll (a soft ball bigger than your dog's mouth, rolled along a clear stretch), Find (a toy under a folded towel in plain view) and Tunnel (a large cardboard box open at both ends, with a toy visible at the far end). Keep the box steady and well away from furniture.",
+    "Open the arcade: sit on the counter mat and hold out two of the toys, low and still. Whichever your dog leans toward is the first booth. Play there for a minute or two, with no more than three rolls, finds or runs. Stop while they are still keen.",
+    "Pay at the counter: sit on the mat, hands in your lap, and take ten slow breaths while you move one token from the jar to a tray. This is your price, not theirs: your dog can drink, lie down, sniff, wander or stay bouncy. If they are still wound up, add ten more breaths. The next booth opens when they look ready, and skipping one is fine.",
+    "Play the other booths the same way, letting the toys choose. Between booths keep your voice low and slow.",
+    "Prize and close: unwrap a toy your dog has not seen for a week from a towel on the counter mat and let them have the first sniff and a gentle play. Then dim the lights, sit on the mat and read a page or two aloud. Unspent tokens stay in the jar; put the jar back up and the prize toy away."
+  ],
+  "twist": "Your dog's toy choice picks each booth, ten slow breaths from you set a calm pace between games, and the best score is tokens left over.",
+  "variations": [
+    "Short session: any two booths and the prize, with one token left in the jar.",
+    "Seated owner: roll and find from a chair, with the booths within arm's reach and the counter beside you.",
+    "Gentle or older dog: only the Find booth and the quiet read-aloud, played slowly on a rug. Ask your vet what suits them.",
+    "Fenced yard circuit: three towels as booths on dry, level ground you have walked first, with water at the counter and a shaded spot. Skip it in heat, frost or cold."
+  ],
+  "completion": "Counts after any booth and a quiet pay-at-the-counter, even if your dog skips most of the arcade or the prize stays wrapped.",
+  "photoIdea": "The strip of ticket stubs next to the jar of unspent tokens, with a sleepy dog or a toy in the corner of the frame.",
+  "memoryPrompt": "Which toy chose the first booth, and what did your dog do while you paid for it?",
+  "minutesMin": 15,
+  "minutesMax": 30,
+  "activeMinutes": 12,
+  "costMin": 0,
+  "costMax": 0,
+  "supplies": [
+    "A mat and a water bowl",
+    "A jar and three large wooden spoons or chunky jar lids, too big to swallow",
+    "A soft ball bigger than your dog's mouth",
+    "Two or three of your dog's toys",
+    "A large cardboard box",
+    "Towels",
+    "A book or magazine"
+  ],
+  "optionalSupplies": [
+    "A tray for spent tokens"
+  ],
+  "substitutes": [
+    "No jar? A mixing bowl on a table or shelf works."
+  ],
+  "requires": [
+    "toys",
+    "towels",
+    "household-items",
+    "cardboard-boxes"
+  ],
+  "setting": "either",
+  "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+  ],
+  "space": "a-room",
+  "places": [
+    "home"
+  ],
+  "seasons": [],
+  "avoidWeather": [
+    "heat",
+    "cold"
+  ],
+  "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+  ],
+  "energy": "lively",
+  "personalities": [
+    "playful",
+    "adventurous"
+  ],
+  "dogMobility": "moderate",
+  "ownerMobility": "minimal-walking",
+  "stepFree": true,
+  "strangers": false,
+  "otherDogs": false,
+  "noise": "quiet",
+  "food": false,
+  "safety": [
+    "Use a non-slip floor and a clear room. Keep each booth to a minute or two, max three repeats, and no chasing, zoomies or tug.",
+    "Tokens, balls and toys must be intact and too big to swallow; the jar stays off the floor. The tunnel box stays open at both ends and steady.",
+    "A game, not a calming exercise: if your dog will not settle, close the arcade. Puppies get two booths and lots of rest."
+  ],
+  "activityTypes": [
+    "play-and-games",
+    "relaxation"
+  ],
+  "collections": [
+    "the-playful-pup",
+    "rainy-day-club",
+    "home-sweet-home"
+  ],
+  "stamps": [
+    "first-adventure",
+    "playtime-champion"
+  ],
+  "keepsake": {
+    "family": "event-ticket",
+    "theme": "puppet-theatre",
+    "headline": "ADMIT ONE DOG",
+    "subhead": "Three booths, one prize, ticket stubs in the jar",
+    "explainer": "I paid for every ticket with ten slow breaths"
+  },
+  "review": {
+    "ownerAppeal": 8,
+    "dogEnjoyment": 7,
+    "originality": 8,
+    "adventureFactor": 6,
+    "practicality": 7,
+    "memoryValue": 6,
+    "reviewedOn": "2026-11-26"
+  },
+  "_source": "premium-private-revived",
+  "role": "signature",
+  "teaser": "The booths are open and the prizes are priceless.",
+  "showcase": true
+}

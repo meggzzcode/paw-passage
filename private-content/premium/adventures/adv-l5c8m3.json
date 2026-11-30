@@ -1,0 +1,130 @@
+{
+  "schema": 2,
+  "access": "premium",
+  "status": "published",
+  "variations": [
+    "Easier: only one layer, left loosely open, for a puppy or a dog new to puzzles.",
+    "Bigger: four layers over a weekend, one new layer each time, with the toy in the middle."
+  ],
+  "supplies": [
+    "Three soft fabrics (dish towel, pillowcase, hand towel)",
+    "A favorite soft toy",
+    "A little of today's regular food"
+  ],
+  "optionalSupplies": [
+    "A blanket for the nap pile"
+  ],
+  "substitutes": [
+    "No pillowcase? A clean cotton scarf or small towel.",
+    "No dish towel? A flannel or small hand towel."
+  ],
+  "requires": [
+    "towels",
+    "toys",
+    "treats"
+  ],
+  "transport": "none",
+  "reservation": {
+    "needed": false
+  },
+  "seasons": [],
+  "avoidWeather": [],
+  "sizes": [],
+  "relatedGuides": [],
+  "affiliateProducts": [],
+  "achievements": [],
+  "research": [],
+  "stamps": [
+    "first-adventure",
+    "playtime-champion"
+  ],
+  "id": "adv-l5c8m3",
+  "title": "The Mystery Unwrapping Party",
+  "clue": "Open it, and there is another inside, and another inside that.",
+  "reveal": "A tiny unwrapping party: one favorite toy sits in the middle, wrapped in layers of soft fabric, each hiding a small find. Your dog opens them in their own time, and the best moment is layer three.",
+  "objective": "Wrap a toy in three washable fabric layers with a small find in each, and let your dog work through them at their own pace.",
+  "instructions": [
+    "Gather three fabrics: a dish towel, a clean pillowcase and a hand towel, each large enough to knot loosely. No paper, tape, cling film or string. Check for loose threads or holes.",
+    "Wrap the favorite toy in the hand towel and tie it loosely. Put a few pieces of today's ration around it inside the pillowcase and knot it loosely. Put a few more around that inside the dish towel.",
+    "Let your dog watch you wrap it if they like, then sit on the floor within arm's reach. Set the parcel down.",
+    "Let your dog explore and open each layer: nose, nudge, paw, pull. If they tug on a knot, simply let go.",
+    "As each layer comes off, take it away or let it lie. If your dog gets stuck, loosen a knot for them, never snatch. If they start chewing or shredding the fabric, trade the layer for a piece of food and end the game.",
+    "At the center, the toy is theirs. Leave the layers in a pile for them to rest on while you stay with them, then put the fabrics away."
+  ],
+  "twist": "One favorite toy waits at the center, and each layer hides a small find on the way to it.",
+  "completion": "Your dog has worked through at least one layer or walked away, and the parcel has been unwrapped or abandoned.",
+  "photoIdea": "Your dog lying on the pile of unwrapped fabric layers with the center toy between their paws.",
+  "memoryPrompt": "Which layer did your dog choose to open first, and which was the best moment?",
+  "minutesMin": 10,
+  "minutesMax": 20,
+  "activeMinutes": 10,
+  "costMin": 0,
+  "costMax": 0,
+  "prep": "light",
+  "setting": "indoor",
+  "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+  ],
+  "space": "small-indoor",
+  "places": [
+    "home"
+  ],
+  "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+  ],
+  "energy": "gentle",
+  "personalities": [
+    "curious",
+    "playful",
+    "gentle"
+  ],
+  "dogMobility": "low",
+  "ownerMobility": "seated",
+  "stepFree": true,
+  "crowd": "none",
+  "strangers": false,
+  "otherDogs": false,
+  "noise": "quiet",
+  "food": true,
+  "dietNotes": "Use part of today's normal ration and count it in. Ask your vet if your dog has dietary restrictions, allergies or health conditions.",
+  "water": "none",
+  "safety": [
+    "Cloth only, never paper, tape or string, and remove each layer as it comes off.",
+    "If your dog guards the parcel or tugs at a knot, let go and run it one dog at a time.",
+    "Use only part of today's normal food, never chocolate, grapes, raisins or xylitol."
+  ],
+  "activityTypes": [
+    "problem-solving",
+    "scent-and-discovery",
+    "play-and-games"
+  ],
+  "collections": [
+    "the-playful-pup",
+    "rainy-day-club",
+    "five-minute-wonders",
+    "home-sweet-home"
+  ],
+  "keepsake": {
+    "family": "id-card",
+    "theme": "parcel-courier",
+    "headline": "PARCEL OPENER",
+    "subhead": "Three layers deep, found by nose",
+    "explainer": "A parcel inside a parcel inside a parcel"
+  },
+  "review": {
+    "ownerAppeal": 7,
+    "dogEnjoyment": 8,
+    "originality": 7,
+    "adventureFactor": 7,
+    "practicality": 9,
+    "memoryValue": 7,
+    "reviewedOn": "2026-11-26"
+  },
+  "role": "signature",
+  "teaser": "Something wonderful is wrapped up and waiting. Take all the time in the world.",
+  "showcase": true
+}

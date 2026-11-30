@@ -1,5 +1,7 @@
 # content/premium (no premium text is tracked here)
 
+> Since 2026-11-30 the catalogue is tracked in `private-content/premium/` (server-only, `docs/PREMIUM-IN-REPO.md`). This folder is only an optional git-ignored scratch copy.
+
 The premium adventure instructions are **not stored in this repository**. This folder is a git-ignored place for a LOCAL working copy
 (`content/premium/*.json` is in `.gitignore`, and a test fails if any of those files is ever tracked).
 

@@ -9,7 +9,7 @@ import { flags, homePromo, FULL_OPTION_LABEL, ONE_TIME_LINE, KEEP_LINE } from "@
 import { site } from "@/config/site";
 
 const read = (f: string) => readFileSync(f, "utf8");
-const PREMIUM_DIR = process.env["PREMIUM_DIR"]?.trim() || "";
+const PREMIUM_DIR = process.env["PREMIUM_DIR"]?.trim() || "private-content/premium/adventures";
 const HAS_PREMIUM = Boolean(PREMIUM_DIR) && existsSync(PREMIUM_DIR);
 
 function sources(dirs: string[], re = /\.(tsx?|md|json|webmanifest|html)$/): string[] {

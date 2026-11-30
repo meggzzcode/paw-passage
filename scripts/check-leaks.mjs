@@ -4,26 +4,32 @@
 // Fails (exit 1) when it finds
 //   1. any marker string taken from the synthetic premium fixtures (src/passport/fixtures/premium.synthetic.ts), or
 //   2. an `instructions` array that sits next to `access:"premium"` (a non-free card shipped in the bundle).
-// By default it cannot see real premium text (not tracked in the repo), so it proves the pipeline cannot ship a card record.
-// OWNER-MACHINE MODE: add `--premium-dir <folder>` (or set PREMIUM_DIR) to also scan the build for REAL premium fragments
+// REAL PREMIUM TEXT: since the owner decision of 2026-11-30 (docs/PREMIUM-IN-REPO.md) the catalogue is tracked in the SERVER-ONLY folder
+// private-content/premium/adventures, and that folder is the default source of real fragments, so every run proves the paid text is
+// absent from the scanned directory. The scan target must NOT be private-content (the one place the text is allowed): it is refused.
+// Scan dist (client + static output), public/, content/, src/ and any other directory; only the server function bundle may hold the text.
+// `--premium-dir <folder>` (or PREMIUM_DIR) overrides the folder (e.g. a protected package) to also scan for REAL premium fragments
 // (titles, ids, instructions, twist, safety text, clue/reveal/objective/completion/memoryPrompt) taken from that folder:
 //   PREMIUM_DIR=<protected package folder>/adventures node scripts/check-leaks.mjs dist
 // Fragments are never printed in full (40 characters). Needs Node 22.18+ (imports the TypeScript fixture directly).
-import { readdirSync, readFileSync, statSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { syntheticPremium } from "../src/passport/fixtures/premium.synthetic.ts";
 
 const argv = process.argv.slice(2);
 const pdIdx = argv.indexOf("--premium-dir");
-const premiumDir = (pdIdx >= 0 ? argv[pdIdx + 1] : process.env.PREMIUM_DIR) || undefined;
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const BUNDLED_DIR = join(root, "private-content", "premium", "adventures");
+const premiumDir =
+  (pdIdx >= 0 ? argv[pdIdx + 1] : process.env.PREMIUM_DIR) ||
+  (existsSync(BUNDLED_DIR) ? BUNDLED_DIR : undefined);
 const dir = argv.find((a, i) => !a.startsWith("--") && (pdIdx < 0 || i !== pdIdx + 1));
 if (!dir) {
   console.error("usage: node scripts/check-leaks.mjs <build output dir> [--premium-dir <folder>]");
   process.exit(2);
 }
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const TEXT = /\.(?:js|mjs|cjs|css|html|json|txt|xml|map|webmanifest|svg|md|yml|yaml)$/i;
+const TEXT = /\.(?:js|mjs|cjs|ts|tsx|css|html|json|txt|xml|map|webmanifest|svg|md|yml|yaml)$/i;
 
 export const PREMIUM_TEXT_KEYS = [
   "clue",
@@ -88,6 +94,12 @@ function* walk(d) {
 }
 
 const abs = resolve(dir);
+if (abs === join(root, "private-content") || abs.startsWith(join(root, "private-content") + sep)) {
+  console.error(
+    "Refusing: private-content is the server-only folder that is ALLOWED to hold premium text. Scan a build output, public/, content/ or src/.",
+  );
+  process.exit(2);
+}
 const found = [];
 const ms = markers();
 let real = [];
@@ -107,7 +119,9 @@ let files = 0;
 for (const f of walk(abs)) {
   files++;
   const text = readFileSync(f, "utf8");
-  for (const m of ms)
+  // Source files (.ts/.tsx) legitimately hold the synthetic fixtures and test data, so only REAL premium fragments are checked there.
+  const isSource = /\.tsx?$/.test(f);
+  for (const m of isSource ? [] : ms)
     if (text.includes(m))
       found.push(`${f.replace(root + "/", "")}: contains fixture marker "${m.slice(0, 40)}"`);
   for (const m of real)
@@ -115,7 +129,7 @@ for (const f of walk(abs)) {
       found.push(
         `${f.replace(root + "/", "")}: contains a REAL premium fragment (${m.length} chars, starts "${m.slice(0, 40)}")`,
       );
-  for (const at of premiumInstructionHits(text))
+  for (const at of isSource ? [] : premiumInstructionHits(text))
     found.push(
       `${f.replace(root + "/", "")}: instructions array next to access:"premium" at offset ${at}`,
     );

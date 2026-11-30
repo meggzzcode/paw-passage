@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 import { MIN_COLLECTION_SIZE, achievements, add, emptySave, type Save } from "../passport/progress";
 
 const root = process.cwd();
-const PREMIUM_DIR = process.env["PREMIUM_DIR"]?.trim() || "";
+const PREMIUM_DIR = process.env["PREMIUM_DIR"]?.trim() || "private-content/premium/adventures";
 const HAS_PREMIUM = Boolean(PREMIUM_DIR) && existsSync(PREMIUM_DIR);
 
 type Card = {

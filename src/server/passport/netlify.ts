@@ -1,5 +1,6 @@
 // Wires the handler to Netlify Blobs and the real environment. Kept separate so tests never import @netlify/blobs.
 import { getStore } from "@netlify/blobs";
+import { bundledLibrary } from "./bundled-library";
 import { createApi, type ApiDeps } from "./api";
 import { customersStoreName, premiumStoreName, withPreviewDefaults, type Env } from "./config";
 import { BlobsKV, type BlobStoreLike } from "./kv";
@@ -21,6 +22,7 @@ export function handleNetlify(req: Request, context: NetlifyContextLike): Promis
   const deps: ApiDeps = {
     customers: strong(customersStoreName(ctx)),
     premium: strong(premiumStoreName(ctx)),
+    bundled: bundledLibrary(),
     provider: selectProvider(env, ctx),
     secret: env.SESSION_SECRET,
     dataKey: env.PP_DATA_KEY,

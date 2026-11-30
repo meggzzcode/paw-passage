@@ -1,4 +1,4 @@
-// Premium adventure text must not be tracked in this repository (owner directive 2026-11-26). These tests guard the CURRENT tree only.
+// content/premium stays a git-ignored scratch folder: no premium file is tracked there. (Since 2026-11-30 the catalogue is tracked ONLY in private-content/premium; tests in handover-premium-isolation.test.ts.)
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";

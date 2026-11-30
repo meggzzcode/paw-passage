@@ -1,0 +1,147 @@
+{
+  "schema": 2,
+  "id": "adv-q8w3c5",
+  "title": "The Quiet Garden Expedition",
+  "clue": "A quiet corner holds three kinds of weather, and only one visitor can feel the difference properly.",
+  "reveal": "You and your dog survey a quiet outdoor corner as explorers of the smallest climate on earth. Find a sunny, a shady and a sheltered patch, let your dog settle where they like and write the field entry for the winning spot.",
+  "objective": "Find three patches in a quiet green corner, let your dog choose where they rest and write up the one they picked as the winner.",
+  "instructions": [
+    "Choose a quiet green spot at home: your own yard, porch or balcony garden. Bring a blanket, a water bowl and something to sit on, and sit down for a few minutes so your dog can look around before anything starts.",
+    "Scout three patches within a few steps of each other with your hand: a sunny patch, a shady patch and a sheltered patch out of the wind. Lay a corner of the blanket or a towel in each. Note one thing you can hear, one you can smell and how the ground feels in your palm.",
+    "While your dog watches, tuck a small find in two patches: a toy under the towel corner in one, a worn sock of yours under the corner in another. Leave the third patch plain. Stay beside your dog during the finds and take the sock back once they have sniffed it, so it is never chewed or kept.",
+    "Let your dog wander at their pace, on a slack leash or loose in a closed yard. They may sniff, find, sit, stretch, lie down or skip a patch. Do not call, lure or place them. Offer water after each patch.",
+    "Watch where your dog settles longest. That patch is the winner of the survey, and if they choose none, the winner is wherever they chose to stand and watch.",
+    "Optional: press a page over a leaf or bark at each patch and rub it with a crayon for a ground rubbing. Write a short field entry: the three patches, one sound, one smell and the winning patch. Give the garden a name.",
+    "Sit with your dog on their winning patch for a few quiet minutes. Leave the corner as you found it and take any blanket and rubbish home."
+  ],
+  "twist": "The dog is the weather instrument. The winning patch is decided by where they relax, not by what you think looks nicest.",
+  "variations": [
+    "For a noise-sensitive dog: go at the quietest time of day and stay in a closed yard or on a porch.",
+    "For a hot or windy day: only use the shady and sheltered patches, and make the winner the cooler of the two."
+  ],
+  "completion": "You have found three patches, your dog has chosen where to settle and you have written the field entry for the winner.",
+  "photoIdea": "Your dog on their winning patch, taken from low down and a few steps back.",
+  "memoryPrompt": "Which patch did your dog choose, and what did the quiet sound like?",
+  "minutesMin": 20,
+  "minutesMax": 40,
+  "activeMinutes": 15,
+  "costMin": 0,
+  "costMax": 0,
+  "prep": "light",
+  "supplies": [
+    "Blanket or towel",
+    "Water and a bowl",
+    "Paper and a crayon or pencil",
+    "Something to sit on",
+    "A favorite toy",
+    "A worn sock",
+    "Leash"
+  ],
+  "optionalSupplies": [],
+  "requires": [
+    "blanket",
+    "paper-and-pens",
+    "toys",
+    "leash-and-harness"
+  ],
+  "substitutes": [
+    "No spare blanket? Use a clean towel or a jacket."
+  ],
+  "transport": "none",
+  "reservation": {
+    "needed": false
+  },
+  "setting": "outdoor",
+  "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+  ],
+  "space": "yard",
+  "places": [
+    "home"
+  ],
+  "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+  ],
+  "avoidWeather": [
+    "rain",
+    "heat"
+  ],
+  "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+  ],
+  "personalities": [
+    "cozy",
+    "curious",
+    "gentle"
+  ],
+  "sizes": [],
+  "energy": "gentle",
+  "dogMobility": "low",
+  "ownerMobility": "seated",
+  "stepFree": true,
+  "crowd": "none",
+  "strangers": false,
+  "otherDogs": false,
+  "noise": "quiet",
+  "food": false,
+  "water": "none",
+  "safety": [
+    "Puppies should only go to places your vet has said are safe for their vaccination stage. Your own closed yard or balcony is the safest start.",
+    "Choose shade, bring water and skip hot ground and hot parts of the day. Keep your dog on a leash or in a closed yard, and leave if they seem tired or uneasy.",
+    "Check the patches for sharp objects, treated plants and anything that is unsafe to sniff or eat, and do not let your dog eat plants."
+  ],
+  "household": [],
+  "activityTypes": [
+    "outdoor-exploration",
+    "relaxation"
+  ],
+  "collections": [
+    "the-great-outdoors",
+    "the-curious-explorer",
+    "the-gentle-soul"
+  ],
+  "stamps": [
+    "first-adventure",
+    "sunshine-seeker"
+  ],
+  "achievements": [],
+  "keepsake": {
+    "family": "travel-postcard",
+    "theme": "picnic-postcard",
+    "headline": "GARDEN SURVEY",
+    "subhead": "The quietest corner, rated by me",
+    "explainer": "Field notes: I picked the winning patch"
+  },
+  "access": "premium",
+  "status": "published",
+  "relatedGuides": [],
+  "affiliateProducts": [],
+  "research": [
+    {
+      "label": "Dogs Trust: enrichment activities for dogs",
+      "url": "https://www.dogstrust.org.uk/dog-advice/life-with-your-dog/enrichment/enrichment-activities-for-dogs"
+    },
+    {
+      "label": "RSPCA: heatstroke in dogs",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/health/heatstroke"
+    }
+  ],
+  "review": {
+    "ownerAppeal": 7,
+    "dogEnjoyment": 7,
+    "originality": 6,
+    "adventureFactor": 6,
+    "practicality": 8,
+    "memoryValue": 8,
+    "reviewedOn": "2026-11-26"
+  },
+  "role": "lifestyle",
+  "teaser": "Three corners of one quiet green space are about to be judged by a very particular expert.",
+  "showcase": false
+}

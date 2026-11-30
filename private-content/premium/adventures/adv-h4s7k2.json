@@ -1,0 +1,133 @@
+{
+  "schema": 2,
+  "id": "adv-h4s7k2",
+  "access": "premium",
+  "status": "published",
+  "activeMinutes": 15,
+  "costMin": 0,
+  "costMax": 0,
+  "supplies": [
+    "Two blankets or towels",
+    "A worn T-shirt of yours",
+    "A favorite toy",
+    "Phone for the Strip photos"
+  ],
+  "optionalSupplies": [
+    "Water bowl",
+    "Warm drink for you"
+  ],
+  "substitutes": [
+    "No spare blanket? Use a bath towel, a coat or a folded duvet cover.",
+    "No printer for the Strip? A phone collage is fine."
+  ],
+  "requires": [
+    "blanket",
+    "camera-phone",
+    "household-items",
+    "toys"
+  ],
+  "transport": "none",
+  "reservation": {
+    "needed": false
+  },
+  "seasons": [],
+  "avoidWeather": [],
+  "sizes": [],
+  "crowd": "none",
+  "strangers": false,
+  "otherDogs": false,
+  "noise": "quiet",
+  "food": false,
+  "water": "none",
+  "stepFree": true,
+  "achievements": [],
+  "relatedGuides": [],
+  "affiliateProducts": [],
+  "research": [],
+  "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+  ],
+  "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+  ],
+  "title": "The Sunbeam Timetable",
+  "clue": "The destination moves all afternoon, and your dog probably knows where it is going before you do.",
+  "reveal": "Follow one sun patch across your home in two stops. At each stop your dog can choose between a plain blanket and one with your worn T-shirt tucked in, with a short sniff patrol and a toy search in between. Two photos from the same spot make a Sunbeam Strip.",
+  "objective": "Lay two blankets in a sun patch, let your dog wander and search while the sun moves, lay them again in the new patch and make a two-photo Sunbeam Strip.",
+  "instructions": [
+    "Pick a bright day and a room with floor sun. Gather two blankets or towels, a worn T-shirt, your phone and a favorite toy. Choose a seat where you can photograph the patch; both Strip photos come from there.",
+    "Stop 1: feel the fabric first, since sun through glass can warm it; comfortably warm at most. Lay both blankets side by side in the patch, T-shirt under a fold of one, and take photo 1. Sit nearby for a few minutes. Your dog may lie on one, sniff or ignore both.",
+    "Sun patrol, 10 to 15 minutes: while the sun moves, let your dog lead a slow wander through the sunny rooms, sniffing wherever they like. Add one or two short toy searches with the toy half hidden and easy to find, then let them rest. Never lift or move a resting dog; if the patch gets ahead of them, let it go.",
+    "Stop 2: lay both blankets in the new patch, set the toy half-tucked at its edge as the sun treasure and take photo 2 from the same seat. Your dog may take the toy, nose it, move onto a blanket or keep napping.",
+    "Make the Sunbeam Strip: put the two photos side by side and note the times. Take a turn in the best patch yourself with a warm drink."
+  ],
+  "twist": "The sun moves, your dog picks where to be, and the Sunbeam Strip shows the afternoon in two frames.",
+  "variations": [
+    "Two dogs: lay a separate pair of blankets for each dog, a few meters apart. Skip it if either dog guards a spot."
+  ],
+  "completion": "You have laid the blankets at two stops and taken both photos. However your dog used the patch counts.",
+  "photoIdea": "The two Strip photos, taken from the same seat at each stop, with your dog in the patch if they chose it. Take them only if they are already resting.",
+  "memoryPrompt": "Which blanket did your dog choose, and where was the sun at the second stop?",
+  "minutesMin": 25,
+  "minutesMax": 40,
+  "prep": "none",
+  "setting": "indoor",
+  "space": "a-room",
+  "places": [
+    "home"
+  ],
+  "energy": "gentle",
+  "personalities": [
+    "cozy",
+    "curious",
+    "gentle"
+  ],
+  "dogMobility": "low",
+  "ownerMobility": "minimal-walking",
+  "safety": [
+    "Feel any blanket first, since sun through glass can warm it. Keep fabric off heaters and leave water and a cooler spot.",
+    "Never lift or move a resting dog; lay the blankets beside them. Use a T-shirt too big to swallow and remove it if chewed.",
+    "Two dogs: give each their own blankets a few meters apart, and never disturb a dog who is resting."
+  ],
+  "activityTypes": [
+    "relaxation",
+    "photography",
+    "memory-making"
+  ],
+  "collections": [
+    "seasons-together",
+    "the-golden-years",
+    "home-sweet-home",
+    "rainy-day-club",
+    "adventures-without-spending"
+  ],
+  "stamps": [
+    "first-adventure",
+    "cozy-companion",
+    "seasonal-explorer"
+  ],
+  "keepsake": {
+    "family": "seasonal-frame",
+    "theme": "sundial-log",
+    "headline": "SUNBEAM TIMETABLE",
+    "subhead": "Where the sun went, and which blanket won",
+    "explainer": "Followed the sun with my dog, two blankets and a toy"
+  },
+  "review": {
+    "ownerAppeal": 7,
+    "dogEnjoyment": 6,
+    "originality": 7,
+    "adventureFactor": 6,
+    "practicality": 8,
+    "memoryValue": 8,
+    "reviewedOn": "2026-11-26"
+  },
+  "_source": "premium-private",
+  "role": "everyday",
+  "teaser": "The warmest spot in the house moves all afternoon. Care to guess where it goes?",
+  "showcase": false
+}

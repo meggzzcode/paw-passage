@@ -194,12 +194,18 @@ export class CustomerStore {
 }
 
 /** Premium library layout in the premium-<env> store: `index` -> {ids}, `adventure/<id>` -> one adventure. */
-export async function readPremium(kv: KV): Promise<unknown[]> {
+export async function readPremium(kv: KV, fallback?: BundledPremium): Promise<unknown[]> {
   const idx = await kv.get("index");
   const ids = (idx?.value as { ids?: string[] } | undefined)?.ids ?? [];
+  // The store is the primary source (a later import overrides the bundled files). An empty or absent store falls back to the
+  // catalogue bundled with the server function (docs/PREMIUM-IN-REPO.md).
+  if (ids.length === 0 && fallback) return [...fallback.adventures];
   const all = await Promise.all(ids.map((id) => kv.get(`adventure/${id}`)));
   return all.filter((x) => x !== null).map((x) => x.value);
 }
+
+/** The catalogue bundled with the server function; structurally what the import script stores. */
+export type BundledPremium = { adventures: unknown[] };
 
 /** Public, anonymous shape: counts only. No titles, text or ids. */
 export type PremiumSummary = { count: number; collections: { slug: string; count: number }[] };
@@ -209,10 +215,17 @@ export type PremiumSummary = { count: number; collections: { slug: string; count
  * `items: [{id, status, collections}]` there, so no adventure body is read. An older index with only `ids` falls back
  * to reading each adventure once. Throws when the store cannot be read (the caller maps that to unknown).
  */
-export async function premiumSummary(kv: KV): Promise<PremiumSummary> {
+export async function premiumSummary(kv: KV, fallback?: BundledPremium): Promise<PremiumSummary> {
   const idx = (await kv.get("index"))?.value as { ids?: unknown; items?: unknown } | undefined;
   let rows: { status?: unknown; collections?: unknown }[] = [];
-  if (Array.isArray(idx?.items)) {
+  const stored = Array.isArray(idx?.items)
+    ? idx.items.length
+    : Array.isArray(idx?.ids)
+      ? idx.ids.length
+      : 0;
+  if (stored === 0 && fallback) {
+    rows = fallback.adventures as typeof rows;
+  } else if (Array.isArray(idx?.items)) {
     rows = idx.items as typeof rows;
   } else if (Array.isArray(idx?.ids)) {
     const got = await Promise.all(

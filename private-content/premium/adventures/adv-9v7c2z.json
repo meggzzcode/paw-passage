@@ -1,0 +1,160 @@
+{
+  "id": "adv-9v7c2z",
+  "title": "The Letter Arrives",
+  "clue": "A letter has come for someone with a very good nose. It has been out all day, and it has news from the other side of the door.",
+  "reveal": "A clean cloth spends a day out in the world, in your pocket or on your own sheltered windowsill. That evening it is hidden as a letter in one of three paper bags, and your dog finds it by nose in their own time. A toy parcel and a slept-on cloth are the reply.",
+  "objective": "Send a plain cotton cloth out into your day, hide it as a letter in one of three paper bags, let your dog find it by nose and seal their reply.",
+  "instructions": [
+    "In the morning, post the letter. Take a clean, plain cotton cloth with no fragrance and let it spend the day somewhere that gets outside smells: in your coat pocket or bag on errands, or on your own sheltered balcony, porch or windowsill. Keep it out of rain, off the ground and out of reach of other dogs and wildlife.",
+    "Write the note. Address it to your dog and write three small facts about where the cloth has been: \"Dear Biscuit, this letter has been to the bakery and the mailbox.\" In the evening keep the note and the cloth together, out of your dog's reach.",
+    "Set up the post office while your dog is in another room: on a non-slip floor of a quiet room, lay three open paper bags on their sides along a wall, a few steps apart. Put the letter cloth in one bag and leave the other two empty.",
+    "Open the post office: bring your dog in, sit a few meters away and say nothing. Read the note aloud once in your ordinary voice. Your dog may check the bags in any order, stay with one, glance and leave, or fall asleep, and all of these are answers. If they ignore the bags, slide one closer to them and sit still. Notice which bag they visit first, with no meaning attached.",
+    "A cloth is not a toy: if your dog grabs, paws or tears at a bag or the cloth, calmly take it away. Never call, point or pull.",
+    "The parcel: when your dog has finished, set their favorite toy, too big to swallow, in one open emptied bag in a corner with the toy showing, and say nothing. They may nose it out, carry it off or leave it.",
+    "The reply: put a second clean cloth in their usual resting spot for the evening with no fuss. In the morning, seal it in an envelope with one line about how they found the letter, date it and store it out of reach. Next season, open it beside a fresh letter."
+  ],
+  "twist": "Your dog finds a letter made of smell from a day in the world outside, then a toy parcel, and replies with the cloth they slept on.",
+  "variations": [
+    "Family letter: a household member who is away or at work sends a worn scarf or cloth in an envelope for the evening reading."
+  ],
+  "completion": "The post office has been open and your dog has explored the bags as they chose, even if that was a glance, and the reply is sealed.",
+  "photoIdea": "Your dog beside the cloth, nose just touching or turned away, in soft light. If they ignore it, photograph the cloth on the floor with the envelope.",
+  "memoryPrompt": "How did your dog read the letter, and what was the very first thing they did?",
+  "minutesMin": 10,
+  "minutesMax": 25,
+  "activeMinutes": 10,
+  "costMin": 0,
+  "costMax": 0,
+  "prep": "some",
+  "supplies": [
+    "Two clean cotton cloths (old pillowcases or dish towels)",
+    "Four paper bags or envelopes",
+    "A pen and paper",
+    "A favorite toy, too big to swallow"
+  ],
+  "optionalSupplies": [
+    "Your dog's own bed beside the cloth"
+  ],
+  "substitutes": [
+    "No paper bags? Use shoeboxes on their sides or paper lunch bags.",
+    "No outdoor spot? Carry the cloth in your pocket for the day."
+  ],
+  "requires": [
+    "household-items",
+    "paper-and-pens",
+    "toys"
+  ],
+  "transport": "none",
+  "reservation": {
+    "needed": false
+  },
+  "setting": "either",
+  "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+  ],
+  "space": "small-indoor",
+  "places": [
+    "home"
+  ],
+  "seasons": [],
+  "avoidWeather": [],
+  "lifeStages": [
+    "adult",
+    "senior"
+  ],
+  "sizes": [],
+  "energy": "gentle",
+  "personalities": [
+    "curious",
+    "gentle",
+    "cozy"
+  ],
+  "dogMobility": "low",
+  "ownerMobility": "seated",
+  "stepFree": true,
+  "crowd": "none",
+  "strangers": false,
+  "otherDogs": false,
+  "noise": "quiet",
+  "food": false,
+  "water": "none",
+  "safety": [
+    "Use plain unscented cotton, kept away from food, medicines and dirty ground; take the cloth and paper away if your dog chews them.",
+    "Keep the cloth out of rain and away from other dogs and wildlife while it travels; a household member's worn scarf is fine for the family version."
+  ],
+  "activityTypes": [
+    "scent-and-discovery",
+    "play-and-games",
+    "memory-making"
+  ],
+  "collections": [
+    "doggy-date-club",
+    "home-sweet-home",
+    "the-curious-explorer",
+    "rainy-day-club",
+    "rescue-and-new-beginnings"
+  ],
+  "stamps": [
+    "first-adventure",
+    "cozy-companion",
+    "memory-maker"
+  ],
+  "keepsake": {
+    "family": "travel-postcard",
+    "theme": "parcel-post",
+    "headline": "SPECIAL DELIVERY",
+    "subhead": "Read by nose, answered in kind",
+    "explainer": "Special delivery, addressed to the nose"
+  },
+  "research": [
+    {
+      "label": "PetMD: the importance of scent walks for dogs",
+      "url": "https://petmd.com/dog/behavior/importance-scent-walks-dogs"
+    },
+    {
+      "label": "Dogs Trust: sensory enrichment",
+      "url": "https://www.dogstrust.ie/dog-advice/life-with-your-dog/enrichment/sensory-enrichment"
+    },
+    {
+      "label": "Dogs Trust: sniff-ari at home",
+      "url": "https://dogstrust.ie/dog-advice/life-with-your-dog/enrichment/sniffari"
+    },
+    {
+      "label": "Cornell Riney Canine Health Center: canine enrichment ideas",
+      "url": "https://riney.vet.cornell.edu/member-benefits-health-tips/canine-enrichment-ideas"
+    },
+    {
+      "label": "Dogs Trust: enrichment activities for dogs",
+      "url": "https://www.dogstrust.org.uk/dog-advice/life-with-your-dog/enrichment/enrichment-activities-for-dogs"
+    },
+    {
+      "label": "Dogs Trust: signs your dog may be stressed",
+      "url": "https://www.dogstrust.ie/dog-advice/training/understanding-your-dog/signs-your-dog-may-be-stressed"
+    },
+    {
+      "label": "AKC: offer your dog more choices and autonomy",
+      "url": "https://www.akc.org/expert-advice/training/offer-dog-more-choices-and-autonomy/"
+    }
+  ],
+  "review": {
+    "ownerAppeal": 8,
+    "dogEnjoyment": 7,
+    "originality": 8,
+    "adventureFactor": 7,
+    "practicality": 7,
+    "memoryValue": 8,
+    "reviewedOn": "2026-11-26"
+  },
+  "status": "published",
+  "schema": 2,
+  "access": "premium",
+  "achievements": [],
+  "relatedGuides": [],
+  "affiliateProducts": [],
+  "_source": "premium-private",
+  "role": "lifestyle",
+  "teaser": "A letter has come for your dog, and it is full of news from outside.",
+  "showcase": false
+}

@@ -3,8 +3,8 @@
 //   node scripts/library-stats.mjs            JSON, then a markdown table
 //   node scripts/library-stats.mjs --json     JSON only
 //   node scripts/library-stats.mjs --md       markdown only
-// Reads content/adventures/*.yml (free), the premium folder (--premium-dir <folder> or env PREMIUM_DIR; premium text is NOT tracked in this
-// repository), content/collections.yml,
+// Reads content/adventures/*.yml (free), the premium folder (--premium-dir <folder> or env PREMIUM_DIR; default: the bundled server-only
+// private-content/premium/adventures), content/collections.yml,
 // stamps.yml, achievements.yml and the keepsake theme registry (src/passport/keepsake/themes.ts).
 // Without a premium folder it runs in FREE-ONLY (partial) mode and says so (stats.mode, a notice on stderr and in the markdown): premium
 // counts are then 0 and are NOT the real library. Set PREMIUM_DIR for the full inventory (owner machine).
@@ -45,7 +45,11 @@ const readJsonDir = (d) =>
 const rawFree = readYamlDir(join(root, "content/adventures"));
 const cliArgs = process.argv.slice(2);
 const pdIdx = cliArgs.indexOf("--premium-dir");
-const premiumDir = (pdIdx >= 0 ? cliArgs[pdIdx + 1] : process.env.PREMIUM_DIR) || undefined;
+// Default: the bundled, server-only catalogue (private-content/premium/adventures, docs/PREMIUM-IN-REPO.md). PREMIUM_DIR overrides it.
+const BUNDLED = join(root, "private-content/premium/adventures");
+const premiumDir =
+  (pdIdx >= 0 ? cliArgs[pdIdx + 1] : process.env.PREMIUM_DIR) ||
+  (existsSync(BUNDLED) ? BUNDLED : undefined);
 if (premiumDir && !existsSync(premiumDir)) {
   console.error(`Premium folder not found: ${premiumDir}`);
   process.exit(2);

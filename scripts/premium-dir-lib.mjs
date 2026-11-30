@@ -1,7 +1,8 @@
 // Shared helpers for the `--dir` mode of premium-import.mjs and premium-export.mjs: one JSON file per premium adventure.
-// Pure file handling, no network. The folder must be OUTSIDE the repository, except the single sanctioned in-repo folder
-// content/premium, which is a GIT-IGNORED local working copy (premium text is NOT tracked in this repository; content/premium/README.md,
-// docs/PREMIUM-CONTENT-WORKFLOW.md). The source folder is never assumed: it comes from --dir or PREMIUM_DIR.
+// Pure file handling, no network. The folder must be OUTSIDE the repository, except the sanctioned in-repo folders:
+// private-content/premium (the TRACKED, server-only catalogue that ships inside the function bundle; owner decision 2026-11-30,
+// docs/PREMIUM-IN-REPO.md) and content/premium (a git-ignored local working copy, content/premium/README.md).
+// The source folder is never assumed: it comes from --dir or PREMIUM_DIR.
 import {
   existsSync,
   mkdirSync,
@@ -14,7 +15,7 @@ import { join, relative, resolve, sep } from "node:path";
 
 export const NO_PREMIUM_DIR_MESSAGE =
   "No premium folder given. Premium text is not stored in this repository. Pass --dir <folder> or set PREMIUM_DIR to the folder of one <id>.json per adventure " +
-  "(the adventures/ folder of the protected package, kept outside this repository). See content/premium/README.md.";
+  "(the adventures/ folder of the protected package, or private-content/premium/adventures in this repository). See docs/PREMIUM-IN-REPO.md.";
 
 /** The premium folder named on the command line (--dir <folder>) or in PREMIUM_DIR; undefined when neither is set. Never a default path. */
 export function premiumDirFromArgs(args, env = process.env, flag = "--dir") {
@@ -35,11 +36,14 @@ export function resolvePremiumDir(dir, root, { create = false } = {}) {
   }
   const abs = realpathSync(p);
   const realRoot = realpathSync(root);
-  const sanctioned = join(realRoot, "content", "premium");
+  const sanctioned = [
+    join(realRoot, "content", "premium"),
+    join(realRoot, "private-content", "premium"),
+  ];
   const inside = abs === realRoot || abs.startsWith(realRoot + sep);
-  if (inside && abs !== sanctioned && !abs.startsWith(sanctioned + sep))
+  if (inside && !sanctioned.some((s) => abs === s || abs.startsWith(s + sep)))
     throw new Error(
-      "Refusing: the premium folder must be outside the repository, or exactly content/premium (a git-ignored local working copy; premium text is not tracked here).",
+      "Refusing: the premium folder must be outside the repository, or inside private-content/premium (the server-only bundled catalogue) or content/premium (a git-ignored local working copy).",
     );
   return abs;
 }

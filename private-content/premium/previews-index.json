@@ -1,0 +1,6758 @@
+{
+ "v": 1,
+ "items": [
+  {
+   "id": "adv-1d9m2q",
+   "title": "The Canine Archaeologist",
+   "teaser": "A brand-new dig site, a fresh survey and a whole expedition team of one.",
+   "category": "Problem solving",
+   "minutesMin": 15,
+   "minutesMax": 25,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "either",
+   "effort": "moderate",
+   "ownerEffort": "seated",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "poster",
+    "theme": "trench-survey-report"
+   },
+   "role": "signature",
+   "collections": [
+    "rainy-day-club",
+    "the-curious-explorer",
+    "creative-companions",
+    "home-sweet-home"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-2t8c7d",
+   "title": "The Tugboat Adventure",
+   "teaser": "All aboard for a very small voyage with a very big cargo.",
+   "category": "Play and games",
+   "minutesMin": 10,
+   "minutesMax": 20,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "indoor",
+   "effort": "moderate",
+   "ownerEffort": "easy-walking",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "adult"
+   ],
+   "keepsake": {
+    "family": "certificate",
+    "theme": "maritime-captain"
+   },
+   "role": "signature",
+   "collections": [
+    "the-playful-pup",
+    "rainy-day-club",
+    "home-sweet-home"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-3w1m4a",
+   "title": "The Message in a Bottle",
+   "teaser": "Something has washed ashore, and it has your dog's name on it.",
+   "category": "Scent and discovery",
+   "minutesMin": 30,
+   "minutesMax": 60,
+   "costMin": 0,
+   "costMax": 10,
+   "setting": "outdoor",
+   "effort": "moderate",
+   "ownerEffort": "easy-walking",
+   "stepFree": false,
+   "needs": {
+    "car": true,
+    "booking": true,
+    "food": true,
+    "water": true
+   },
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "travel-postcard",
+    "theme": "sunset-shore"
+   },
+   "role": "aspirational",
+   "collections": [
+    "beach-days-and-waterside",
+    "the-curious-explorer",
+    "seasons-together",
+    "road-trip-adventures"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-4d2q6j",
+   "title": "The Mystery Destination Walk",
+   "teaser": "Where today's walk ends is a surprise, even to you.",
+   "category": "Outdoor exploring",
+   "minutesMin": 20,
+   "minutesMax": 60,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "outdoor",
+   "effort": "moderate",
+   "ownerEffort": "easy-walking",
+   "stepFree": false,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "travel-postcard",
+    "theme": "envelope-getaway"
+   },
+   "role": "aspirational",
+   "collections": [
+    "the-curious-explorer",
+    "city-explorers",
+    "doggy-date-club"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-4k3z8f",
+   "title": "The Dog Line",
+   "teaser": "One unbroken line, one very busy dog and a drawing nobody could have planned.",
+   "category": "Creative projects",
+   "minutesMin": 15,
+   "minutesMax": 35,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "either",
+   "effort": "gentle",
+   "ownerEffort": "seated",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": true,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "poster",
+    "theme": "paint-studio"
+   },
+   "role": "everyday",
+   "collections": [
+    "creative-companions",
+    "home-sweet-home",
+    "the-curious-explorer",
+    "the-golden-years",
+    "adventures-without-spending"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-5b5d2u",
+   "title": "The Best Day, Reimagined",
+   "teaser": "A lifelong favorite, gently remixed for today.",
+   "category": "Play and games",
+   "minutesMin": 20,
+   "minutesMax": 45,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "either",
+   "effort": "gentle",
+   "ownerEffort": "easy-walking",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "senior"
+   ],
+   "keepsake": {
+    "family": "trading-card",
+    "theme": "gold-foil-card"
+   },
+   "role": "lifestyle",
+   "collections": [
+    "the-golden-years",
+    "our-story",
+    "home-sweet-home"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-5h3n8z",
+   "title": "Lunch With a View",
+   "teaser": "A good view, a good lunch and a long, lazy afternoon for two.",
+   "category": "Outdoor exploring",
+   "minutesMin": 60,
+   "minutesMax": 180,
+   "costMin": 0,
+   "costMax": 15,
+   "setting": "outdoor",
+   "effort": "moderate",
+   "ownerEffort": "easy-walking",
+   "stepFree": false,
+   "needs": {
+    "car": true,
+    "booking": false,
+    "food": true,
+    "water": false
+   },
+   "lifeStages": [
+    "adult"
+   ],
+   "keepsake": {
+    "family": "travel-postcard",
+    "theme": "lake-dock"
+   },
+   "role": "aspirational",
+   "collections": [
+    "the-great-outdoors",
+    "road-trip-adventures",
+    "camping-companions",
+    "seasons-together"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-6b9r1e",
+   "title": "The Birthday Adventure Box",
+   "teaser": "A birthday gift made from the year behind you, with a wish for the year ahead.",
+   "category": "Celebrations",
+   "minutesMin": 20,
+   "minutesMax": 45,
+   "costMin": 0,
+   "costMax": 5,
+   "setting": "indoor",
+   "effort": "gentle",
+   "ownerEffort": "seated",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "magazine-cover",
+    "theme": "birthday-cover"
+   },
+   "role": "lifestyle",
+   "collections": [
+    "holidays-and-celebrations",
+    "home-sweet-home",
+    "our-story",
+    "birthday-and-gotcha-day"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-6p6e2t",
+   "title": "Our Perfect Day",
+   "teaser": "One ordinary day, rebuilt around everything your dog loves most.",
+   "category": "Memory making",
+   "minutesMin": 40,
+   "minutesMax": 120,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "either",
+   "effort": "gentle",
+   "ownerEffort": "easy-walking",
+   "stepFree": false,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "magazine-cover",
+    "theme": "sunrise-edition"
+   },
+   "role": "aspirational",
+   "collections": [
+    "our-story",
+    "holidays-and-celebrations",
+    "home-sweet-home"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-7h9t5j",
+   "title": "Connect the Sniffs",
+   "teaser": "Every walk draws a picture. Today you get to see it.",
+   "category": "Outdoor exploring",
+   "minutesMin": 20,
+   "minutesMax": 40,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "outdoor",
+   "effort": "moderate",
+   "ownerEffort": "easy-walking",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "seasonal-frame",
+    "theme": "star-chart"
+   },
+   "role": "everyday",
+   "collections": [
+    "the-great-outdoors",
+    "creative-companions",
+    "the-curious-explorer"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-7r6u2x",
+   "title": "The Rainbow Maker",
+   "teaser": "A little sunshine, a little mist and a rainbow made to order.",
+   "category": "Water",
+   "minutesMin": 15,
+   "minutesMax": 30,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "outdoor",
+   "effort": "gentle",
+   "ownerEffort": "easy-walking",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": true,
+    "water": true
+   },
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "seasonal-frame",
+    "theme": "spring"
+   },
+   "role": "lifestyle",
+   "collections": [
+    "seasons-together",
+    "five-minute-wonders"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-7v8b3n",
+   "title": "The Vanishing Prints",
+   "teaser": "Beautiful art that only lasts a moment, so be ready.",
+   "category": "Creative projects",
+   "minutesMin": 15,
+   "minutesMax": 25,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "indoor",
+   "effort": "gentle",
+   "ownerEffort": "seated",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": true,
+    "water": true
+   },
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "travel-postcard",
+    "theme": "two-tone-postcard"
+   },
+   "role": "lifestyle",
+   "collections": [
+    "rainy-day-club",
+    "creative-companions",
+    "home-sweet-home"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-9k8t1n",
+   "title": "The Seven-Minute Mission",
+   "teaser": "A secret map, a tight deadline and a prize waiting at the end.",
+   "category": "Problem solving",
+   "minutesMin": 10,
+   "minutesMax": 25,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "indoor",
+   "effort": "lively",
+   "ownerEffort": "easy-walking",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": true,
+    "water": false
+   },
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "id-card",
+    "theme": "field-listener"
+   },
+   "role": "signature",
+   "collections": [
+    "rainy-day-club",
+    "the-playful-pup",
+    "home-sweet-home",
+    "the-curious-explorer",
+    "apartment-adventures"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-9m2r5w",
+   "title": "The Monogram Route",
+   "teaser": "A walk that signs its own name.",
+   "category": "Outdoor exploring",
+   "minutesMin": 35,
+   "minutesMax": 60,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "outdoor",
+   "effort": "lively",
+   "ownerEffort": "active",
+   "stepFree": false,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "adult"
+   ],
+   "keepsake": {
+    "family": "collage",
+    "theme": "friendship-map"
+   },
+   "role": "everyday",
+   "collections": [
+    "city-explorers",
+    "the-great-outdoors",
+    "creative-companions",
+    "our-story"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-9p4c7k",
+   "title": "The Pace Car",
+   "teaser": "A race with no rivals, a leader who loves it and a trophy at the finish line.",
+   "category": "Outdoor exploring",
+   "minutesMin": 30,
+   "minutesMax": 50,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "outdoor",
+   "effort": "lively",
+   "ownerEffort": "active",
+   "stepFree": false,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "adult"
+   ],
+   "keepsake": {
+    "family": "magazine-cover",
+    "theme": "adventure-legend"
+   },
+   "role": "everyday",
+   "collections": [
+    "the-great-outdoors",
+    "the-playful-pup",
+    "seasons-together"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-9s4q7b",
+   "title": "One Square Meter",
+   "teaser": "A tiny patch of ground holds a whole world, and your dog already knows it.",
+   "category": "Scent and discovery",
+   "minutesMin": 10,
+   "minutesMax": 30,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "outdoor",
+   "effort": "gentle",
+   "ownerEffort": "easy-walking",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "seasonal-frame",
+    "theme": "botanical-plate"
+   },
+   "role": "everyday",
+   "collections": [
+    "five-minute-wonders",
+    "the-curious-explorer",
+    "the-golden-years",
+    "city-explorers"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-ai4eir",
+   "title": "Who Chose This Route?",
+   "teaser": "Every corner brings a decision, and this household has a very opinionated vote.",
+   "category": "Outdoor exploring",
+   "minutesMin": 15,
+   "minutesMax": 25,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "outdoor",
+   "effort": "moderate",
+   "ownerEffort": "easy-walking",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "travel-postcard",
+    "theme": "street-art"
+   },
+   "role": "everyday",
+   "collections": [
+    "the-curious-explorer",
+    "city-explorers",
+    "five-minute-wonders",
+    "adventures-without-spending"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-d29326",
+   "title": "The Missing Human Mystery",
+   "teaser": "Someone has vanished from the house, and the best tracker around is on the case.",
+   "category": "Scent and discovery",
+   "minutesMin": 10,
+   "minutesMax": 25,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "either",
+   "effort": "moderate",
+   "ownerEffort": "easy-walking",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": true,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "id-card",
+    "theme": "explorer-id"
+   },
+   "role": "signature",
+   "collections": [
+    "the-curious-explorer",
+    "rainy-day-club",
+    "the-playful-pup",
+    "home-sweet-home"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-d2m7os",
+   "title": "After Hours at the Museum",
+   "teaser": "The doors are closed to the public, but the most inquisitive visitor is already inside.",
+   "category": "Scent and discovery",
+   "minutesMin": 15,
+   "minutesMax": 25,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "either",
+   "effort": "gentle",
+   "ownerEffort": "easy-walking",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "magazine-cover",
+    "theme": "gallery-portrait"
+   },
+   "role": "signature",
+   "collections": [
+    "home-sweet-home",
+    "rainy-day-club",
+    "the-curious-explorer",
+    "creative-companions"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-d8cz2k",
+   "title": "The VIP Discovery Room",
+   "teaser": "There is a door that always stays closed. Today your dog is the guest of honor.",
+   "category": "Scent and discovery",
+   "minutesMin": 5,
+   "minutesMax": 15,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "indoor",
+   "effort": "gentle",
+   "ownerEffort": "easy-walking",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": true,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "magazine-cover",
+    "theme": "hotel-corridor"
+   },
+   "role": "signature",
+   "collections": [
+    "the-curious-explorer",
+    "home-sweet-home",
+    "five-minute-wonders",
+    "rainy-day-club"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-dmpb3u",
+   "title": "The Night Watch",
+   "teaser": "Every evening, somebody makes the last round. Tonight it becomes official.",
+   "category": "Relaxation",
+   "minutesMin": 10,
+   "minutesMax": 15,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "indoor",
+   "effort": "gentle",
+   "ownerEffort": "easy-walking",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "seasonal-frame",
+    "theme": "moonlight-frame"
+   },
+   "role": "everyday",
+   "collections": [
+    "home-sweet-home",
+    "the-golden-years",
+    "rescue-and-new-beginnings",
+    "five-minute-wonders",
+    "after-hours"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-e2paoq",
+   "title": "The Bazaar of Smells",
+   "teaser": "A little market of aromas, and exactly one very discerning customer.",
+   "category": "Scent and discovery",
+   "minutesMin": 25,
+   "minutesMax": 50,
+   "costMin": 0,
+   "costMax": 6,
+   "setting": "outdoor",
+   "effort": "gentle",
+   "ownerEffort": "easy-walking",
+   "stepFree": false,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": true,
+    "water": false
+   },
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "event-ticket",
+    "theme": "market-day"
+   },
+   "role": "aspirational",
+   "collections": [
+    "city-explorers",
+    "little-splurges",
+    "taste-and-treat",
+    "the-curious-explorer"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-e9alhe",
+   "title": "Coast to Coast in a Cul-de-Sac",
+   "teaser": "An epic journey across the continent, without leaving the neighborhood.",
+   "category": "Outdoor exploring",
+   "minutesMin": 15,
+   "minutesMax": 30,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "outdoor",
+   "effort": "gentle",
+   "ownerEffort": "easy-walking",
+   "stepFree": false,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "poster",
+    "theme": "roadside-signage"
+   },
+   "role": "everyday",
+   "collections": [
+    "city-explorers",
+    "five-minute-wonders",
+    "home-sweet-home"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-ej0eya",
+   "title": "The River Explorer Expedition",
+   "teaser": "Follow the water as far as the day allows, and see where the adventure ends.",
+   "category": "Outdoor exploring",
+   "minutesMin": 25,
+   "minutesMax": 50,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "outdoor",
+   "effort": "moderate",
+   "ownerEffort": "easy-walking",
+   "stepFree": false,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": true
+   },
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "travel-postcard",
+    "theme": "riverside-bridge"
+   },
+   "role": "aspirational",
+   "collections": [
+    "the-great-outdoors",
+    "city-explorers",
+    "beach-days-and-waterside"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-ejbg17",
+   "title": "The Wind Compass",
+   "teaser": "No map, no plan, no destination. Just a breeze and a very good nose.",
+   "category": "Outdoor exploring",
+   "minutesMin": 20,
+   "minutesMax": 40,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "outdoor",
+   "effort": "gentle",
+   "ownerEffort": "easy-walking",
+   "stepFree": false,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "certificate",
+    "theme": "explorer"
+   },
+   "role": "signature",
+   "collections": [
+    "the-great-outdoors",
+    "five-minute-wonders",
+    "seasons-together",
+    "the-curious-explorer"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-fq5j4e",
+   "title": "The Dog's Own Holiday",
+   "teaser": "Every dog deserves a day with their own name on it.",
+   "category": "Celebrations",
+   "minutesMin": 20,
+   "minutesMax": 45,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "either",
+   "effort": "gentle",
+   "ownerEffort": "easy-walking",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "poster",
+    "theme": "carnival-prize"
+   },
+   "role": "lifestyle",
+   "collections": [
+    "holidays-and-celebrations",
+    "our-story",
+    "doggy-date-club"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-i8yy6z",
+   "title": "Base Camp",
+   "teaser": "A gentle welcome for the newest member of the household.",
+   "category": "Relaxation",
+   "minutesMin": 10,
+   "minutesMax": 30,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "indoor",
+   "effort": "gentle",
+   "ownerEffort": "easy-walking",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": true,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "id-card",
+    "theme": "ranger-card"
+   },
+   "role": "everyday",
+   "collections": [
+    "rescue-and-new-beginnings",
+    "puppys-first-chapter",
+    "home-sweet-home"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-k8s4n1",
+   "title": "Saturday Morning Mystery",
+   "teaser": "A jar, a few folded slips and a Saturday morning with no plan except the one you draw.",
+   "category": "Outdoor exploring",
+   "minutesMin": 60,
+   "minutesMax": 120,
+   "costMin": 0,
+   "costMax": 20,
+   "setting": "outdoor",
+   "effort": "moderate",
+   "ownerEffort": "easy-walking",
+   "stepFree": false,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": true
+   },
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "event-ticket",
+    "theme": "saturday-draw-ticket"
+   },
+   "role": "lifestyle",
+   "collections": [
+    "the-curious-explorer",
+    "doggy-date-club",
+    "the-great-outdoors",
+    "seasons-together"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-l4n7a2",
+   "title": "The Napathlon",
+   "teaser": "The gentlest sporting event in the world, with a gold medal to prove it.",
+   "category": "Play and games",
+   "minutesMin": 10,
+   "minutesMax": 25,
+   "costMin": 0,
+   "costMax": 2,
+   "setting": "either",
+   "effort": "gentle",
+   "ownerEffort": "easy-walking",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": true,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "certificate",
+    "theme": "laurel-award"
+   },
+   "role": "signature",
+   "collections": [
+    "the-playful-pup",
+    "five-minute-wonders",
+    "rainy-day-club",
+    "the-golden-years"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-l5c8m3",
+   "title": "The Mystery Unwrapping Party",
+   "teaser": "Something wonderful is wrapped up and waiting. Take all the time in the world.",
+   "category": "Problem solving",
+   "minutesMin": 10,
+   "minutesMax": 20,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "indoor",
+   "effort": "gentle",
+   "ownerEffort": "seated",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": true,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "id-card",
+    "theme": "parcel-courier"
+   },
+   "role": "signature",
+   "collections": [
+    "the-playful-pup",
+    "rainy-day-club",
+    "five-minute-wonders",
+    "home-sweet-home"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-l7p4z1",
+   "title": "The Case of the Curious Coat",
+   "teaser": "Someone has been in your pockets. Fortunately, it is the best kind of crime.",
+   "category": "Scent and discovery",
+   "minutesMin": 5,
+   "minutesMax": 10,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "indoor",
+   "effort": "gentle",
+   "ownerEffort": "seated",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": true,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "trading-card",
+    "theme": "mystery-card"
+   },
+   "role": "signature",
+   "collections": [
+    "the-playful-pup",
+    "five-minute-wonders",
+    "rainy-day-club",
+    "home-sweet-home"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-m1c5b8",
+   "title": "Cabin Companion Getaway",
+   "teaser": "A woodland weekend, a warm porch and a dog who gets the best seat.",
+   "category": "Travel",
+   "minutesMin": 720,
+   "minutesMax": 2880,
+   "costMin": 0,
+   "costMax": 500,
+   "setting": "either",
+   "effort": "gentle",
+   "ownerEffort": "easy-walking",
+   "stepFree": false,
+   "needs": {
+    "car": true,
+    "booking": false,
+    "food": true,
+    "water": true
+   },
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "travel-postcard",
+    "theme": "tiny-traveler-boarding-pass"
+   },
+   "role": "aspirational",
+   "collections": [
+    "road-trip-adventures",
+    "little-splurges",
+    "camping-companions",
+    "doggy-date-club"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-m6s4a1",
+   "title": "Sandy Paws & Sunset",
+   "teaser": "Golden light, cool sand and the sound of the sea are waiting for the two of you.",
+   "category": "Outdoor exploring",
+   "minutesMin": 45,
+   "minutesMax": 90,
+   "costMin": 0,
+   "costMax": 15,
+   "setting": "outdoor",
+   "effort": "moderate",
+   "ownerEffort": "easy-walking",
+   "stepFree": false,
+   "needs": {
+    "car": true,
+    "booking": false,
+    "food": false,
+    "water": true
+   },
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "travel-postcard",
+    "theme": "sunset-beach-postcard"
+   },
+   "role": "aspirational",
+   "collections": [
+    "beach-days-and-waterside",
+    "road-trip-adventures",
+    "doggy-date-club"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-m8c9p3",
+   "title": "Camp Paw & Passage",
+   "teaser": "One night away from home, and a camp that is unmistakably yours.",
+   "category": "Outdoor exploring",
+   "minutesMin": 720,
+   "minutesMax": 1440,
+   "costMin": 0,
+   "costMax": 120,
+   "setting": "outdoor",
+   "effort": "moderate",
+   "ownerEffort": "easy-walking",
+   "stepFree": false,
+   "needs": {
+    "car": true,
+    "booking": false,
+    "food": true,
+    "water": true
+   },
+   "lifeStages": [
+    "adult"
+   ],
+   "keepsake": {
+    "family": "event-ticket",
+    "theme": "campground-patch"
+   },
+   "role": "aspirational",
+   "collections": [
+    "camping-companions",
+    "road-trip-adventures",
+    "the-great-outdoors",
+    "little-splurges"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-m9f2d7",
+   "title": "The Field Is Ours",
+   "teaser": "A gate, a field and nobody else: a little piece of countryside just for the two of you.",
+   "category": "Outdoor exploring",
+   "minutesMin": 30,
+   "minutesMax": 60,
+   "costMin": 0,
+   "costMax": 40,
+   "setting": "outdoor",
+   "effort": "moderate",
+   "ownerEffort": "easy-walking",
+   "stepFree": false,
+   "needs": {
+    "car": true,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "id-card",
+    "theme": "private-field-pass"
+   },
+   "role": "aspirational",
+   "collections": [
+    "the-great-outdoors",
+    "little-splurges",
+    "the-playful-pup",
+    "rescue-and-new-beginnings",
+    "road-trip-adventures"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-nd9r2m",
+   "title": "A Table for Two",
+   "teaser": "Your dog has a reservation tonight, and the service is excellent.",
+   "category": "Food and treats",
+   "minutesMin": 25,
+   "minutesMax": 50,
+   "costMin": 0,
+   "costMax": 3,
+   "setting": "indoor",
+   "effort": "gentle",
+   "ownerEffort": "easy-walking",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": true,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "poster",
+    "theme": "menu-card"
+   },
+   "role": "lifestyle",
+   "collections": [
+    "taste-and-treat",
+    "home-sweet-home",
+    "doggy-date-club",
+    "our-story"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-p4a7k2",
+   "title": "The Gallery Opening",
+   "teaser": "A very small gallery is opening, and the critic has a wet nose.",
+   "category": "Creative projects",
+   "minutesMin": 30,
+   "minutesMax": 60,
+   "costMin": 0,
+   "costMax": 15,
+   "setting": "indoor",
+   "effort": "gentle",
+   "ownerEffort": "seated",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": true,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "certificate",
+    "theme": "toy-champion-certificate"
+   },
+   "role": "lifestyle",
+   "collections": [
+    "creative-companions",
+    "rainy-day-club",
+    "our-story",
+    "home-sweet-home"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-p5t8j3",
+   "title": "The Christmas Morning Mystery",
+   "teaser": "Christmas morning is about to get a lot more interesting from the floor.",
+   "category": "Celebrations",
+   "minutesMin": 15,
+   "minutesMax": 30,
+   "costMin": 0,
+   "costMax": 20,
+   "setting": "indoor",
+   "effort": "gentle",
+   "ownerEffort": "seated",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": true,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "travel-postcard",
+    "theme": "christmas-card"
+   },
+   "role": "lifestyle",
+   "collections": [
+    "holidays-and-celebrations",
+    "seasons-together",
+    "home-sweet-home",
+    "rainy-day-club"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-q2w8n4",
+   "title": "The Field Day",
+   "teaser": "Five tryouts, one gold medal, and the dog does the judging.",
+   "category": "Play and games",
+   "minutesMin": 20,
+   "minutesMax": 40,
+   "costMin": 0,
+   "costMax": 5,
+   "setting": "outdoor",
+   "effort": "moderate",
+   "ownerEffort": "easy-walking",
+   "stepFree": false,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": true,
+    "water": false
+   },
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "trading-card",
+    "theme": "field-day-medal-card"
+   },
+   "role": "lifestyle",
+   "collections": [
+    "the-playful-pup",
+    "the-great-outdoors",
+    "seasons-together",
+    "our-story"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-q4m7k2",
+   "title": "The Open-Door Escape Room",
+   "teaser": "A case file is open, and only your dog can crack it.",
+   "category": "Problem solving",
+   "minutesMin": 15,
+   "minutesMax": 30,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "indoor",
+   "effort": "gentle",
+   "ownerEffort": "seated",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": true,
+    "water": false
+   },
+   "lifeStages": [
+    "adult",
+    "senior",
+    "puppy"
+   ],
+   "keepsake": {
+    "family": "certificate",
+    "theme": "escape-room-certificate"
+   },
+   "role": "signature",
+   "collections": [
+    "five-minute-wonders",
+    "rainy-day-club",
+    "the-curious-explorer",
+    "home-sweet-home",
+    "apartment-adventures"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-q7r4j5",
+   "title": "The Treasure Island Map",
+   "teaser": "The map was drawn by someone with a nose, and X is closer than you think.",
+   "category": "Outdoor exploring",
+   "minutesMin": 15,
+   "minutesMax": 30,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "outdoor",
+   "effort": "gentle",
+   "ownerEffort": "easy-walking",
+   "stepFree": false,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "adult",
+    "senior",
+    "puppy"
+   ],
+   "keepsake": {
+    "family": "travel-postcard",
+    "theme": "treasure-island-postcard"
+   },
+   "role": "signature",
+   "collections": [
+    "the-curious-explorer",
+    "the-great-outdoors",
+    "our-story",
+    "seasons-together"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-r4w7fa",
+   "title": "The Little World's Fair",
+   "teaser": "Opening day is here, and your puppy is the guest of honor.",
+   "category": "Scent and discovery",
+   "minutesMin": 10,
+   "minutesMax": 20,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "indoor",
+   "effort": "gentle",
+   "ownerEffort": "easy-walking",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": true,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy"
+   ],
+   "keepsake": {
+    "family": "event-ticket",
+    "theme": "safari-pass"
+   },
+   "role": "signature",
+   "collections": [
+    "puppys-first-chapter",
+    "home-sweet-home",
+    "the-curious-explorer",
+    "apartment-adventures"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-s2r6bq",
+   "title": "The Same Street, Backwards",
+   "teaser": "The street you know best, seen from a direction you have never tried.",
+   "category": "Outdoor exploring",
+   "minutesMin": 15,
+   "minutesMax": 30,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "outdoor",
+   "effort": "gentle",
+   "ownerEffort": "easy-walking",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "collage",
+    "theme": "stamp-montage"
+   },
+   "role": "everyday",
+   "collections": [
+    "five-minute-wonders",
+    "the-curious-explorer",
+    "city-explorers",
+    "our-story"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-vt7k3m",
+   "title": "The Token Arcade",
+   "teaser": "The booths are open and the prizes are priceless.",
+   "category": "Play and games",
+   "minutesMin": 15,
+   "minutesMax": 30,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "either",
+   "effort": "lively",
+   "ownerEffort": "easy-walking",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "event-ticket",
+    "theme": "puppet-theatre"
+   },
+   "role": "signature",
+   "collections": [
+    "the-playful-pup",
+    "rainy-day-club",
+    "home-sweet-home"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-y6d1u9",
+   "title": "The Dusk Lantern Stroll",
+   "teaser": "Soft lights, long shadows and the quiet hour between day and night.",
+   "category": "Outdoor exploring",
+   "minutesMin": 15,
+   "minutesMax": 35,
+   "costMin": 0,
+   "costMax": 20,
+   "setting": "outdoor",
+   "effort": "gentle",
+   "ownerEffort": "easy-walking",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "seasonal-frame",
+    "theme": "lantern-woods"
+   },
+   "role": "lifestyle",
+   "collections": [
+    "seasons-together",
+    "the-great-outdoors",
+    "city-explorers",
+    "the-golden-years",
+    "after-hours"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-z7xpml",
+   "title": "The Punch Card Trail",
+   "teaser": "A trail with its own loyalty card and a very good reason to keep going.",
+   "category": "Scent and discovery",
+   "minutesMin": 20,
+   "minutesMax": 40,
+   "costMin": 0,
+   "costMax": 15,
+   "setting": "outdoor",
+   "effort": "lively",
+   "ownerEffort": "easy-walking",
+   "stepFree": false,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": true,
+    "water": false
+   },
+   "lifeStages": [
+    "adult"
+   ],
+   "keepsake": {
+    "family": "travel-postcard",
+    "theme": "route-postcard"
+   },
+   "role": "aspirational",
+   "collections": [
+    "the-great-outdoors",
+    "the-curious-explorer",
+    "city-explorers",
+    "seasons-together"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-z8y06m",
+   "title": "The Stunt Double",
+   "teaser": "Lights, camera, paws. Your dog has the starring role and does all their own stunts.",
+   "category": "Outdoor exploring",
+   "minutesMin": 20,
+   "minutesMax": 40,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "outdoor",
+   "effort": "lively",
+   "ownerEffort": "easy-walking",
+   "stepFree": false,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": true,
+    "water": false
+   },
+   "lifeStages": [
+    "adult"
+   ],
+   "keepsake": {
+    "family": "trading-card",
+    "theme": "showbiz-card"
+   },
+   "role": "signature",
+   "collections": [
+    "city-explorers",
+    "the-great-outdoors",
+    "the-playful-pup",
+    "seasons-together"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-zeupws",
+   "title": "The Giant Ball Soccer Club",
+   "teaser": "A ball too big to carry and a goal too tempting to ignore.",
+   "category": "Play and games",
+   "minutesMin": 15,
+   "minutesMax": 25,
+   "costMin": 0,
+   "costMax": 25,
+   "setting": "either",
+   "effort": "lively",
+   "ownerEffort": "easy-walking",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": true,
+    "water": false
+   },
+   "lifeStages": [
+    "adult"
+   ],
+   "keepsake": {
+    "family": "magazine-cover",
+    "theme": "luxe-editorial"
+   },
+   "role": "signature",
+   "collections": [
+    "the-playful-pup",
+    "rainy-day-club",
+    "home-sweet-home",
+    "the-curious-explorer"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-zexjil",
+   "title": "The Canine Inventor's Workshop",
+   "teaser": "Great ideas strike without warning, and your dog has a workshop full of them.",
+   "category": "Problem solving",
+   "minutesMin": 10,
+   "minutesMax": 20,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "indoor",
+   "effort": "moderate",
+   "ownerEffort": "seated",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": true,
+    "water": false
+   },
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "certificate",
+    "theme": "awards-night"
+   },
+   "role": "signature",
+   "collections": [
+    "the-curious-explorer",
+    "rainy-day-club",
+    "creative-companions",
+    "home-sweet-home",
+    "apartment-adventures"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-zl0hcx",
+   "title": "The Vanishing Ball",
+   "teaser": "Now you see it, now you don't. The ball still has a trick or two left.",
+   "category": "Play and games",
+   "minutesMin": 15,
+   "minutesMax": 25,
+   "costMin": 0,
+   "costMax": 15,
+   "setting": "outdoor",
+   "effort": "lively",
+   "ownerEffort": "easy-walking",
+   "stepFree": false,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": true,
+    "water": false
+   },
+   "lifeStages": [
+    "adult"
+   ],
+   "keepsake": {
+    "family": "event-ticket",
+    "theme": "cinema-marquee"
+   },
+   "role": "everyday",
+   "collections": [
+    "the-playful-pup",
+    "the-great-outdoors",
+    "home-sweet-home"
+   ],
+   "access": "premium"
+  },
+  {
+   "id": "adv-c2h7v4",
+   "title": "The Paw-trait Studio",
+   "teaser": "A photo shoot where your dog is the art director and has the final say.",
+   "category": "Photography",
+   "minutesMin": 25,
+   "minutesMax": 40,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "indoor",
+   "effort": "gentle",
+   "ownerEffort": "seated",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "magazine-cover",
+    "theme": "editorial-cover"
+   },
+   "role": "lifestyle",
+   "collections": [
+    "creative-companions",
+    "rainy-day-club",
+    "home-sweet-home"
+   ],
+   "access": "free"
+  },
+  {
+   "id": "adv-d9g5p2",
+   "title": "The Dog's Time Capsule Dig",
+   "teaser": "Something small from today is about to be uncovered by a very keen excavator.",
+   "category": "Play and games",
+   "minutesMin": 15,
+   "minutesMax": 30,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "indoor",
+   "effort": "lively",
+   "ownerEffort": "seated",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "poster",
+    "theme": "archaeology-report"
+   },
+   "role": "everyday",
+   "collections": [
+    "our-story",
+    "rainy-day-club",
+    "home-sweet-home"
+   ],
+   "access": "free"
+  },
+  {
+   "id": "adv-f3k8r2",
+   "title": "The Little Family Discovery Club",
+   "teaser": "A small club with one very important member, and no one is allowed to rush the meeting.",
+   "category": "Creative projects",
+   "minutesMin": 20,
+   "minutesMax": 30,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "indoor",
+   "effort": "gentle",
+   "ownerEffort": "seated",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "id-card",
+    "theme": "library-borrower-card"
+   },
+   "role": "everyday",
+   "collections": [
+    "creative-companions",
+    "home-sweet-home",
+    "rainy-day-club"
+   ],
+   "access": "free"
+  },
+  {
+   "id": "adv-g5y7h2",
+   "title": "The Great Neighborhood Safari",
+   "teaser": "Your own neighborhood, as seen by the most curious explorer you know.",
+   "category": "Outdoor exploring",
+   "minutesMin": 20,
+   "minutesMax": 40,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "outdoor",
+   "effort": "moderate",
+   "ownerEffort": "easy-walking",
+   "stepFree": false,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "trading-card",
+    "theme": "explorer-card"
+   },
+   "role": "everyday",
+   "collections": [
+    "the-curious-explorer",
+    "city-explorers",
+    "the-great-outdoors"
+   ],
+   "access": "free"
+  },
+  {
+   "id": "adv-g6t4m9",
+   "title": "The Family Storybook Afternoon",
+   "teaser": "A tiny book gets written by the whole family, and the main character will never read it.",
+   "category": "Creative projects",
+   "minutesMin": 25,
+   "minutesMax": 40,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "indoor",
+   "effort": "gentle",
+   "ownerEffort": "seated",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "travel-postcard",
+    "theme": "partners-in-adventure"
+   },
+   "role": "lifestyle",
+   "collections": [
+    "creative-companions",
+    "home-sweet-home",
+    "rainy-day-club"
+   ],
+   "access": "free"
+  },
+  {
+   "id": "adv-j4k9e1",
+   "title": "The Great Doggy Taste-Off",
+   "teaser": "A very serious tasting event with one deeply qualified judge.",
+   "category": "Food and treats",
+   "minutesMin": 15,
+   "minutesMax": 25,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "indoor",
+   "effort": "gentle",
+   "ownerEffort": "easy-walking",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": true,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "poster",
+    "theme": "bake-off"
+   },
+   "role": "lifestyle",
+   "collections": [
+    "taste-and-treat",
+    "rainy-day-club",
+    "home-sweet-home"
+   ],
+   "access": "free"
+  },
+  {
+   "id": "adv-k7q2m9",
+   "title": "The Great Toy Showdown",
+   "teaser": "Every toy wants the title, and only one dog gets to decide who wins.",
+   "category": "Play and games",
+   "minutesMin": 10,
+   "minutesMax": 15,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "indoor",
+   "effort": "gentle",
+   "ownerEffort": "seated",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "magazine-cover",
+    "theme": "toy-champion"
+   },
+   "role": "signature",
+   "collections": [
+    "five-minute-wonders",
+    "rainy-day-club",
+    "the-playful-pup",
+    "home-sweet-home"
+   ],
+   "access": "free"
+  },
+  {
+   "id": "adv-l4d7h3",
+   "title": "A Dog's-Eye Adventure",
+   "teaser": "The whole house looks different from down there. Come and see.",
+   "category": "Creative projects",
+   "minutesMin": 20,
+   "minutesMax": 35,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "indoor",
+   "effort": "gentle",
+   "ownerEffort": "easy-walking",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "poster",
+    "theme": "ground-level-report"
+   },
+   "role": "everyday",
+   "collections": [
+    "creative-companions",
+    "rainy-day-club",
+    "home-sweet-home"
+   ],
+   "access": "free"
+  },
+  {
+   "id": "adv-n8u3j5",
+   "title": "The Living Room Campout",
+   "teaser": "Adventure under the covers, with no tent poles, no packing and no mosquitoes.",
+   "category": "Relaxation",
+   "minutesMin": 30,
+   "minutesMax": 50,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "indoor",
+   "effort": "gentle",
+   "ownerEffort": "easy-walking",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "event-ticket",
+    "theme": "campout-ticket"
+   },
+   "role": "lifestyle",
+   "collections": [
+    "home-sweet-home",
+    "rainy-day-club",
+    "camping-companions"
+   ],
+   "access": "free"
+  },
+  {
+   "id": "adv-q6v2s9",
+   "title": "The Secret Detective Agency",
+   "teaser": "A new case has landed on the desk, and the sharpest nose in town is already on it.",
+   "category": "Scent and discovery",
+   "minutesMin": 10,
+   "minutesMax": 15,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "indoor",
+   "effort": "moderate",
+   "ownerEffort": "easy-walking",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "id-card",
+    "theme": "secret-agent"
+   },
+   "role": "signature",
+   "collections": [
+    "rainy-day-club",
+    "the-playful-pup",
+    "home-sweet-home"
+   ],
+   "access": "free"
+  },
+  {
+   "id": "adv-s3d8f6",
+   "title": "The Secret Handshake Club",
+   "teaser": "A tiny club with exactly two members and one very important greeting.",
+   "category": "Play and games",
+   "minutesMin": 10,
+   "minutesMax": 15,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "indoor",
+   "effort": "gentle",
+   "ownerEffort": "seated",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "trading-card",
+    "theme": "star-card"
+   },
+   "role": "everyday",
+   "collections": [
+    "five-minute-wonders",
+    "the-playful-pup",
+    "home-sweet-home",
+    "the-golden-years"
+   ],
+   "access": "free"
+  },
+  {
+   "id": "adv-t5s7w3",
+   "title": "The Sunrise Breakfast Club",
+   "teaser": "A slow morning, a breakfast hunt and the quiet neighborhood all to yourselves.",
+   "category": "Relaxation",
+   "minutesMin": 25,
+   "minutesMax": 45,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "either",
+   "effort": "gentle",
+   "ownerEffort": "seated",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": true,
+    "water": false
+   },
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "seasonal-frame",
+    "theme": "sunrise"
+   },
+   "role": "lifestyle",
+   "collections": [
+    "seasons-together",
+    "the-great-outdoors",
+    "home-sweet-home"
+   ],
+   "access": "free"
+  },
+  {
+   "id": "adv-u6r3k8",
+   "title": "The Listening Post",
+   "teaser": "A tiny station opens outdoors, and the only staff on duty are two very good ears.",
+   "category": "Relaxation",
+   "minutesMin": 15,
+   "minutesMax": 20,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "outdoor",
+   "effort": "gentle",
+   "ownerEffort": "seated",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "certificate",
+    "theme": "quiet-club-certificate"
+   },
+   "role": "everyday",
+   "collections": [
+    "the-curious-explorer",
+    "the-great-outdoors"
+   ],
+   "access": "free"
+  },
+  {
+   "id": "adv-v7m2c8",
+   "title": "The Pick-a-Path Expedition",
+   "teaser": "Every fork in the path is a small decision, and your dog has opinions.",
+   "category": "Outdoor exploring",
+   "minutesMin": 20,
+   "minutesMax": 45,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "outdoor",
+   "effort": "moderate",
+   "ownerEffort": "easy-walking",
+   "stepFree": false,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "travel-postcard",
+    "theme": "day-trip"
+   },
+   "role": "everyday",
+   "collections": [
+    "the-curious-explorer",
+    "city-explorers"
+   ],
+   "access": "free"
+  },
+  {
+   "id": "adv-w9n5t6",
+   "title": "Tourists in Our Own Town",
+   "teaser": "See the streets you know by heart through fresh, wide-eyed tourist eyes.",
+   "category": "Outdoor exploring",
+   "minutesMin": 35,
+   "minutesMax": 60,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "outdoor",
+   "effort": "moderate",
+   "ownerEffort": "easy-walking",
+   "stepFree": false,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "travel-postcard",
+    "theme": "hometown-postcard"
+   },
+   "role": "aspirational",
+   "collections": [
+    "the-curious-explorer",
+    "city-explorers"
+   ],
+   "access": "free"
+  },
+  {
+   "id": "adv-z7c4v5",
+   "title": "The Photo Finish Lane",
+   "teaser": "A starting line, a finish line and a camera that never misses the moment.",
+   "category": "Play and games",
+   "minutesMin": 15,
+   "minutesMax": 30,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "either",
+   "effort": "lively",
+   "ownerEffort": "easy-walking",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "trading-card",
+    "theme": "champion-medal-card"
+   },
+   "role": "everyday",
+   "collections": [
+    "the-playful-pup",
+    "the-great-outdoors",
+    "home-sweet-home"
+   ],
+   "access": "free"
+  }
+ ],
+ "total": 117,
+ "collections": 25,
+ "pool": [
+  {
+   "id": "adv-c2h7v4",
+   "status": "published",
+   "access": "free",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "photography",
+    "creative-projects"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "small-indoor",
+   "costMax": 0,
+   "collections": [
+    "creative-companions",
+    "rainy-day-club",
+    "home-sweet-home"
+   ]
+  },
+  {
+   "id": "adv-d9g5p2",
+   "status": "published",
+   "access": "free",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "play-and-games",
+    "memory-making"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "small-indoor",
+   "costMax": 0,
+   "collections": [
+    "our-story",
+    "rainy-day-club",
+    "home-sweet-home"
+   ]
+  },
+  {
+   "id": "adv-f3k8r2",
+   "status": "published",
+   "access": "free",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "creative-projects",
+    "relaxation"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "creative-companions",
+    "home-sweet-home",
+    "rainy-day-club"
+   ]
+  },
+  {
+   "id": "adv-g5y7h2",
+   "status": "published",
+   "access": "free",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": false,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "scent-and-discovery",
+    "play-and-games"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "the-curious-explorer",
+    "city-explorers",
+    "the-great-outdoors"
+   ]
+  },
+  {
+   "id": "adv-g6t4m9",
+   "status": "published",
+   "access": "free",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "creative-projects",
+    "memory-making"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "creative-companions",
+    "home-sweet-home",
+    "rainy-day-club"
+   ]
+  },
+  {
+   "id": "adv-j4k9e1",
+   "status": "published",
+   "access": "free",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "food-and-treats",
+    "creative-projects",
+    "celebrations"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "small-indoor",
+   "costMax": 0,
+   "collections": [
+    "taste-and-treat",
+    "rainy-day-club",
+    "home-sweet-home"
+   ]
+  },
+  {
+   "id": "adv-k7q2m9",
+   "status": "published",
+   "access": "free",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "play-and-games",
+    "celebrations"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "small-indoor",
+   "costMax": 0,
+   "collections": [
+    "five-minute-wonders",
+    "rainy-day-club",
+    "the-playful-pup",
+    "home-sweet-home"
+   ]
+  },
+  {
+   "id": "adv-l4d7h3",
+   "status": "published",
+   "access": "free",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "creative-projects",
+    "scent-and-discovery"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "creative-companions",
+    "rainy-day-club",
+    "home-sweet-home"
+   ]
+  },
+  {
+   "id": "adv-m5z1q7",
+   "status": "published",
+   "access": "free",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "memory-making",
+    "photography",
+    "scent-and-discovery"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "small-indoor",
+   "costMax": 0,
+   "collections": [
+    "the-golden-years",
+    "our-story",
+    "creative-companions"
+   ]
+  },
+  {
+   "id": "adv-n8u3j5",
+   "status": "published",
+   "access": "free",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "relaxation",
+    "celebrations",
+    "memory-making"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "home-sweet-home",
+    "rainy-day-club",
+    "camping-companions"
+   ]
+  },
+  {
+   "id": "adv-q6v2s9",
+   "status": "published",
+   "access": "free",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "scent-and-discovery",
+    "problem-solving",
+    "play-and-games"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "rainy-day-club",
+    "the-playful-pup",
+    "home-sweet-home"
+   ]
+  },
+  {
+   "id": "adv-s3d8f6",
+   "status": "published",
+   "access": "free",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "play-and-games",
+    "memory-making"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "small-indoor",
+   "costMax": 0,
+   "collections": [
+    "five-minute-wonders",
+    "the-playful-pup",
+    "home-sweet-home",
+    "the-golden-years"
+   ]
+  },
+  {
+   "id": "adv-t5s7w3",
+   "status": "published",
+   "access": "free",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "relaxation",
+    "food-and-treats",
+    "memory-making"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "seasons-together",
+    "the-great-outdoors",
+    "home-sweet-home"
+   ]
+  },
+  {
+   "id": "adv-u6r3k8",
+   "status": "published",
+   "access": "free",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "relaxation",
+    "outdoor-exploration",
+    "memory-making"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "the-curious-explorer",
+    "the-great-outdoors"
+   ]
+  },
+  {
+   "id": "adv-v7m2c8",
+   "status": "published",
+   "access": "free",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": false,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "travel",
+    "problem-solving"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "the-curious-explorer",
+    "city-explorers"
+   ]
+  },
+  {
+   "id": "adv-w9n5t6",
+   "status": "published",
+   "access": "free",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": false,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "travel",
+    "photography"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "the-curious-explorer",
+    "city-explorers"
+   ]
+  },
+  {
+   "id": "adv-z7c4v5",
+   "status": "published",
+   "access": "free",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "high",
+   "ownerMobility": "short-walk",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "play-and-games",
+    "photography"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "the-playful-pup",
+    "the-great-outdoors",
+    "home-sweet-home"
+   ]
+  },
+  {
+   "id": "adv-1d9m2q",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "problem-solving",
+    "scent-and-discovery",
+    "creative-projects"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "rainy-day-club",
+    "the-curious-explorer",
+    "creative-companions",
+    "home-sweet-home"
+   ]
+  },
+  {
+   "id": "adv-2t8c7d",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "some",
+   "food": false,
+   "activityTypes": [
+    "play-and-games",
+    "scent-and-discovery"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "the-playful-pup",
+    "rainy-day-club",
+    "home-sweet-home"
+   ]
+  },
+  {
+   "id": "adv-3b9n5q",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": false,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "memory-making"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "the-great-outdoors",
+    "the-curious-explorer",
+    "the-golden-years"
+   ]
+  },
+  {
+   "id": "adv-3w1m4a",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "high",
+   "ownerMobility": "short-walk",
+   "stepFree": false,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": true,
+   "activityTypes": [
+    "scent-and-discovery",
+    "outdoor-exploration",
+    "water"
+   ],
+   "water": "in-water",
+   "transport": "car",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 10,
+   "collections": [
+    "beach-days-and-waterside",
+    "the-curious-explorer",
+    "seasons-together",
+    "road-trip-adventures"
+   ]
+  },
+  {
+   "id": "adv-4d2q6j",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": false,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "travel",
+    "memory-making"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "the-curious-explorer",
+    "city-explorers",
+    "doggy-date-club"
+   ]
+  },
+  {
+   "id": "adv-4k3z8f",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "creative-projects",
+    "memory-making"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "creative-companions",
+    "home-sweet-home",
+    "the-curious-explorer",
+    "the-golden-years",
+    "adventures-without-spending"
+   ]
+  },
+  {
+   "id": "adv-5b5d2u",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "play-and-games",
+    "memory-making"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "the-golden-years",
+    "our-story",
+    "home-sweet-home"
+   ]
+  },
+  {
+   "id": "adv-5c9y3k",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "problem-solving",
+    "play-and-games"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "rainy-day-club",
+    "five-minute-wonders",
+    "home-sweet-home",
+    "apartment-adventures"
+   ]
+  },
+  {
+   "id": "adv-5g9x4p",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "short-walk",
+   "stepFree": true,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "relaxation"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "the-golden-years",
+    "the-great-outdoors",
+    "the-curious-explorer"
+   ]
+  },
+  {
+   "id": "adv-5h3n8z",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": false,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": true,
+   "activityTypes": [
+    "outdoor-exploration",
+    "relaxation",
+    "memory-making"
+   ],
+   "water": "none",
+   "transport": "car",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 15,
+   "collections": [
+    "the-great-outdoors",
+    "road-trip-adventures",
+    "camping-companions",
+    "seasons-together"
+   ]
+  },
+  {
+   "id": "adv-5m2q7v",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "problem-solving",
+    "play-and-games"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "rainy-day-club",
+    "five-minute-wonders",
+    "home-sweet-home"
+   ]
+  },
+  {
+   "id": "adv-5t8m2c",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "memory-making",
+    "play-and-games",
+    "creative-projects"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "small-indoor",
+   "costMax": 0,
+   "collections": [
+    "puppys-first-chapter",
+    "our-story",
+    "creative-companions"
+   ]
+  },
+  {
+   "id": "adv-6a3n7y",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "scent-and-discovery",
+    "memory-making"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "the-golden-years",
+    "home-sweet-home",
+    "our-story"
+   ]
+  },
+  {
+   "id": "adv-6b9r1e",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "celebrations",
+    "play-and-games",
+    "scent-and-discovery"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "small-indoor",
+   "costMax": 5,
+   "collections": [
+    "holidays-and-celebrations",
+    "home-sweet-home",
+    "our-story",
+    "birthday-and-gotcha-day"
+   ]
+  },
+  {
+   "id": "adv-6c8k3d",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "food-and-treats",
+    "play-and-games"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "puppys-first-chapter",
+    "home-sweet-home",
+    "taste-and-treat"
+   ]
+  },
+  {
+   "id": "adv-6d9p2s",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "play-and-games",
+    "celebrations"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "the-golden-years",
+    "creative-companions",
+    "our-story"
+   ]
+  },
+  {
+   "id": "adv-6k2e8u",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "food-and-treats",
+    "relaxation"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "the-golden-years",
+    "home-sweet-home"
+   ]
+  },
+  {
+   "id": "adv-6n4t2x",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "minimal-walking",
+   "stepFree": false,
+   "crowd": "none",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "scent-and-discovery",
+    "memory-making"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "seasons-together",
+    "the-great-outdoors",
+    "five-minute-wonders"
+   ]
+  },
+  {
+   "id": "adv-6p6e2t",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "minimal-walking",
+   "stepFree": false,
+   "crowd": "none",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "memory-making",
+    "celebrations"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "our-story",
+    "holidays-and-celebrations",
+    "home-sweet-home"
+   ]
+  },
+  {
+   "id": "adv-7f2m6r",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "play-and-games",
+    "scent-and-discovery"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "rainy-day-club",
+    "doggy-date-club",
+    "home-sweet-home"
+   ]
+  },
+  {
+   "id": "adv-7h9t5j",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "scent-and-discovery",
+    "creative-projects"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "yard",
+   "costMax": 0,
+   "collections": [
+    "the-great-outdoors",
+    "creative-companions",
+    "the-curious-explorer"
+   ]
+  },
+  {
+   "id": "adv-7r6u2x",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "water",
+    "photography",
+    "memory-making"
+   ],
+   "water": "near-water",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "yard",
+   "costMax": 0,
+   "collections": [
+    "seasons-together",
+    "five-minute-wonders"
+   ]
+  },
+  {
+   "id": "adv-7v8b3n",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "creative-projects",
+    "photography"
+   ],
+   "water": "near-water",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "rainy-day-club",
+    "creative-companions",
+    "home-sweet-home"
+   ]
+  },
+  {
+   "id": "adv-8t3j9q",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "minimal-walking",
+   "stepFree": false,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "problem-solving"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "camping-companions",
+    "home-sweet-home",
+    "the-curious-explorer"
+   ]
+  },
+  {
+   "id": "adv-9k8t1n",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "problem-solving",
+    "play-and-games"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "rainy-day-club",
+    "the-playful-pup",
+    "home-sweet-home",
+    "the-curious-explorer",
+    "apartment-adventures"
+   ]
+  },
+  {
+   "id": "adv-9m2r5w",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult"
+   ],
+   "sizes": [],
+   "dogMobility": "high",
+   "ownerMobility": "long-walk",
+   "stepFree": false,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "creative-projects",
+    "memory-making"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "city-explorers",
+    "the-great-outdoors",
+    "creative-companions",
+    "our-story"
+   ]
+  },
+  {
+   "id": "adv-9p4c7k",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult"
+   ],
+   "sizes": [],
+   "dogMobility": "high",
+   "ownerMobility": "long-walk",
+   "stepFree": false,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "play-and-games"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "the-great-outdoors",
+    "the-playful-pup",
+    "seasons-together"
+   ]
+  },
+  {
+   "id": "adv-9s4q7b",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": false,
+   "activityTypes": [
+    "scent-and-discovery",
+    "outdoor-exploration",
+    "photography"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "five-minute-wonders",
+    "the-curious-explorer",
+    "the-golden-years",
+    "city-explorers"
+   ]
+  },
+  {
+   "id": "adv-9v7c2z",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "scent-and-discovery",
+    "play-and-games",
+    "memory-making"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "small-indoor",
+   "costMax": 0,
+   "collections": [
+    "doggy-date-club",
+    "home-sweet-home",
+    "the-curious-explorer",
+    "rainy-day-club",
+    "rescue-and-new-beginnings"
+   ]
+  },
+  {
+   "id": "adv-ai4eir",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": true,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "play-and-games"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "the-curious-explorer",
+    "city-explorers",
+    "five-minute-wonders",
+    "adventures-without-spending"
+   ]
+  },
+  {
+   "id": "adv-ay6us9",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "creative-projects",
+    "relaxation"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "home-sweet-home",
+    "rainy-day-club",
+    "five-minute-wonders"
+   ]
+  },
+  {
+   "id": "adv-d29326",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "scent-and-discovery",
+    "play-and-games"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "the-curious-explorer",
+    "rainy-day-club",
+    "the-playful-pup",
+    "home-sweet-home"
+   ]
+  },
+  {
+   "id": "adv-d2m7os",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "scent-and-discovery",
+    "creative-projects"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "home-sweet-home",
+    "rainy-day-club",
+    "the-curious-explorer",
+    "creative-companions"
+   ]
+  },
+  {
+   "id": "adv-d8cz2k",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "scent-and-discovery",
+    "play-and-games"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "the-curious-explorer",
+    "home-sweet-home",
+    "five-minute-wonders",
+    "rainy-day-club"
+   ]
+  },
+  {
+   "id": "adv-da7edc",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "relaxation",
+    "creative-projects"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "rainy-day-club",
+    "home-sweet-home",
+    "rescue-and-new-beginnings",
+    "the-golden-years"
+   ]
+  },
+  {
+   "id": "adv-dmpb3u",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "relaxation",
+    "memory-making"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "home-sweet-home",
+    "the-golden-years",
+    "rescue-and-new-beginnings",
+    "five-minute-wonders",
+    "after-hours"
+   ]
+  },
+  {
+   "id": "adv-e0bc7m",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "scent-and-discovery",
+    "memory-making"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "the-great-outdoors",
+    "the-curious-explorer",
+    "city-explorers"
+   ]
+  },
+  {
+   "id": "adv-e2paoq",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": false,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": true,
+   "activityTypes": [
+    "scent-and-discovery",
+    "outdoor-exploration",
+    "food-and-treats"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 6,
+   "collections": [
+    "city-explorers",
+    "little-splurges",
+    "taste-and-treat",
+    "the-curious-explorer"
+   ]
+  },
+  {
+   "id": "adv-e9alhe",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": false,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "scent-and-discovery",
+    "creative-projects"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "city-explorers",
+    "five-minute-wonders",
+    "home-sweet-home"
+   ]
+  },
+  {
+   "id": "adv-eeinq0",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": false,
+   "crowd": "none",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "water",
+    "play-and-games"
+   ],
+   "water": "near-water",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "rainy-day-club",
+    "seasons-together"
+   ]
+  },
+  {
+   "id": "adv-efxova",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "relaxation",
+    "scent-and-discovery"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "the-great-outdoors",
+    "the-golden-years",
+    "the-curious-explorer"
+   ]
+  },
+  {
+   "id": "adv-ej0eya",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": false,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "problem-solving",
+    "water"
+   ],
+   "water": "near-water",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "the-great-outdoors",
+    "city-explorers",
+    "beach-days-and-waterside"
+   ]
+  },
+  {
+   "id": "adv-ejbg17",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": false,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "scent-and-discovery",
+    "problem-solving"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "the-great-outdoors",
+    "five-minute-wonders",
+    "seasons-together",
+    "the-curious-explorer"
+   ]
+  },
+  {
+   "id": "adv-elepow",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": false,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "creative-projects",
+    "memory-making"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "city-explorers",
+    "the-curious-explorer",
+    "our-story"
+   ]
+  },
+  {
+   "id": "adv-f7z2w4",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "some",
+   "food": true,
+   "activityTypes": [
+    "scent-and-discovery",
+    "play-and-games",
+    "memory-making"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "doggy-date-club",
+    "the-playful-pup",
+    "the-curious-explorer",
+    "rainy-day-club"
+   ]
+  },
+  {
+   "id": "adv-fc8r5m",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": true,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "outdoor-exploration",
+    "scent-and-discovery",
+    "photography"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "seasons-together",
+    "the-great-outdoors",
+    "the-curious-explorer"
+   ]
+  },
+  {
+   "id": "adv-fq5j4e",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "celebrations",
+    "creative-projects",
+    "memory-making"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "holidays-and-celebrations",
+    "our-story",
+    "doggy-date-club"
+   ]
+  },
+  {
+   "id": "adv-h2w8p5",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "scent-and-discovery",
+    "memory-making",
+    "problem-solving"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "our-story",
+    "home-sweet-home",
+    "the-curious-explorer"
+   ]
+  },
+  {
+   "id": "adv-h3q6j8",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": true,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "scent-and-discovery",
+    "problem-solving"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "seasons-together",
+    "the-curious-explorer",
+    "city-explorers"
+   ]
+  },
+  {
+   "id": "adv-h4s7k2",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "relaxation",
+    "photography",
+    "memory-making"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "seasons-together",
+    "the-golden-years",
+    "home-sweet-home",
+    "rainy-day-club",
+    "adventures-without-spending"
+   ]
+  },
+  {
+   "id": "adv-h5t4n7",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": true,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "relaxation",
+    "memory-making"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "doggy-date-club",
+    "city-explorers",
+    "seasons-together",
+    "after-hours"
+   ]
+  },
+  {
+   "id": "adv-i8yy6z",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "relaxation",
+    "scent-and-discovery",
+    "memory-making"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "rescue-and-new-beginnings",
+    "puppys-first-chapter",
+    "home-sweet-home"
+   ]
+  },
+  {
+   "id": "adv-ico6a3",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "scent-and-discovery",
+    "relaxation"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 5,
+   "collections": [
+    "the-golden-years",
+    "home-sweet-home",
+    "the-curious-explorer"
+   ]
+  },
+  {
+   "id": "adv-iu18cq",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "short-walk",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "scent-and-discovery",
+    "memory-making",
+    "celebrations"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "rescue-and-new-beginnings",
+    "home-sweet-home",
+    "our-story",
+    "the-curious-explorer",
+    "birthday-and-gotcha-day"
+   ]
+  },
+  {
+   "id": "adv-k3d9v2",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": false,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": true,
+   "activityTypes": [
+    "outdoor-exploration",
+    "relaxation",
+    "memory-making"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 25,
+   "collections": [
+    "doggy-date-club",
+    "seasons-together",
+    "little-splurges",
+    "the-golden-years"
+   ]
+  },
+  {
+   "id": "adv-k4b8h5",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": false,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "relaxation",
+    "outdoor-exploration",
+    "memory-making"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 30,
+   "collections": [
+    "doggy-date-club",
+    "little-splurges",
+    "city-explorers",
+    "the-golden-years"
+   ]
+  },
+  {
+   "id": "adv-k7p3g6",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": true,
+   "activityTypes": [
+    "food-and-treats",
+    "outdoor-exploration",
+    "relaxation"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 5,
+   "collections": [
+    "five-minute-wonders",
+    "doggy-date-club",
+    "taste-and-treat",
+    "the-great-outdoors"
+   ]
+  },
+  {
+   "id": "adv-k8s4n1",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": false,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "problem-solving",
+    "memory-making"
+   ],
+   "water": "near-water",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 20,
+   "collections": [
+    "the-curious-explorer",
+    "doggy-date-club",
+    "the-great-outdoors",
+    "seasons-together"
+   ]
+  },
+  {
+   "id": "adv-kbq7z3",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "minimal-walking",
+   "stepFree": false,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "relaxation",
+    "memory-making"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "the-curious-explorer",
+    "city-explorers",
+    "the-golden-years",
+    "our-story"
+   ]
+  },
+  {
+   "id": "adv-l2k9w5",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "scent-and-discovery",
+    "relaxation",
+    "creative-projects"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 3,
+   "collections": [
+    "rainy-day-club",
+    "home-sweet-home",
+    "five-minute-wonders",
+    "the-curious-explorer"
+   ]
+  },
+  {
+   "id": "adv-l4n7a2",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "play-and-games",
+    "relaxation",
+    "celebrations"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 2,
+   "collections": [
+    "the-playful-pup",
+    "five-minute-wonders",
+    "rainy-day-club",
+    "the-golden-years"
+   ]
+  },
+  {
+   "id": "adv-l5c8m3",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "problem-solving",
+    "scent-and-discovery",
+    "play-and-games"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "small-indoor",
+   "costMax": 0,
+   "collections": [
+    "the-playful-pup",
+    "rainy-day-club",
+    "five-minute-wonders",
+    "home-sweet-home"
+   ]
+  },
+  {
+   "id": "adv-l7p4z1",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "scent-and-discovery",
+    "play-and-games",
+    "problem-solving"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "small-indoor",
+   "costMax": 0,
+   "collections": [
+    "the-playful-pup",
+    "five-minute-wonders",
+    "rainy-day-club",
+    "home-sweet-home"
+   ]
+  },
+  {
+   "id": "adv-m16g7x",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": false,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "scent-and-discovery",
+    "photography"
+   ],
+   "water": "near-water",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 15,
+   "collections": [
+    "the-curious-explorer",
+    "city-explorers",
+    "doggy-date-club",
+    "seasons-together"
+   ]
+  },
+  {
+   "id": "adv-m17r2w",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": false,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": true,
+   "activityTypes": [
+    "creative-projects",
+    "outdoor-exploration",
+    "photography"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 5,
+   "collections": [
+    "city-explorers",
+    "creative-companions",
+    "the-curious-explorer"
+   ]
+  },
+  {
+   "id": "adv-m18s5k",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "relaxation",
+    "memory-making",
+    "creative-projects"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "after-hours",
+    "home-sweet-home",
+    "adventures-without-spending",
+    "the-golden-years"
+   ]
+  },
+  {
+   "id": "adv-m1c5b8",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": false,
+   "crowd": "none",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "travel",
+    "relaxation",
+    "outdoor-exploration"
+   ],
+   "water": "near-water",
+   "transport": "car",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 500,
+   "collections": [
+    "road-trip-adventures",
+    "little-splurges",
+    "camping-companions",
+    "doggy-date-club"
+   ]
+  },
+  {
+   "id": "adv-m53p4q",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": false,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "scent-and-discovery",
+    "memory-making"
+   ],
+   "water": "near-water",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "the-curious-explorer",
+    "city-explorers",
+    "the-great-outdoors",
+    "our-story"
+   ]
+  },
+  {
+   "id": "adv-m6s4a1",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": false,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "travel",
+    "relaxation"
+   ],
+   "water": "near-water",
+   "transport": "car",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 15,
+   "collections": [
+    "beach-days-and-waterside",
+    "road-trip-adventures",
+    "doggy-date-club"
+   ]
+  },
+  {
+   "id": "adv-m8c9p3",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": false,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": true,
+   "activityTypes": [
+    "outdoor-exploration",
+    "travel",
+    "relaxation"
+   ],
+   "water": "near-water",
+   "transport": "car",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 120,
+   "collections": [
+    "camping-companions",
+    "road-trip-adventures",
+    "the-great-outdoors",
+    "little-splurges"
+   ]
+  },
+  {
+   "id": "adv-m9f2d7",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": false,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "play-and-games",
+    "relaxation"
+   ],
+   "water": "none",
+   "transport": "car",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 40,
+   "collections": [
+    "the-great-outdoors",
+    "little-splurges",
+    "the-playful-pup",
+    "rescue-and-new-beginnings",
+    "road-trip-adventures"
+   ]
+  },
+  {
+   "id": "adv-nb4k7x",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "food-and-treats",
+    "creative-projects",
+    "celebrations"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "small-indoor",
+   "costMax": 6,
+   "collections": [
+    "taste-and-treat",
+    "creative-companions",
+    "rainy-day-club",
+    "home-sweet-home"
+   ]
+  },
+  {
+   "id": "adv-nd9r2m",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "food-and-treats",
+    "celebrations",
+    "creative-projects"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "small-indoor",
+   "costMax": 3,
+   "collections": [
+    "taste-and-treat",
+    "home-sweet-home",
+    "doggy-date-club",
+    "our-story"
+   ]
+  },
+  {
+   "id": "adv-nf6t3q",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "food-and-treats",
+    "scent-and-discovery",
+    "play-and-games"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "small-indoor",
+   "costMax": 4,
+   "collections": [
+    "taste-and-treat",
+    "seasons-together",
+    "home-sweet-home"
+   ]
+  },
+  {
+   "id": "adv-or9d3m",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "play-and-games",
+    "problem-solving"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "puppys-first-chapter",
+    "the-playful-pup",
+    "rainy-day-club",
+    "home-sweet-home"
+   ]
+  },
+  {
+   "id": "adv-p1w9b4",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "relaxation",
+    "photography",
+    "memory-making"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "the-gentle-soul",
+    "our-story",
+    "home-sweet-home",
+    "rescue-and-new-beginnings",
+    "adventures-without-spending"
+   ]
+  },
+  {
+   "id": "adv-p2q6w9",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "short-walk",
+   "stepFree": false,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": false,
+   "activityTypes": [
+    "celebrations",
+    "memory-making",
+    "outdoor-exploration"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 25,
+   "collections": [
+    "holidays-and-celebrations",
+    "rescue-and-new-beginnings",
+    "our-story",
+    "birthday-and-gotcha-day"
+   ]
+  },
+  {
+   "id": "adv-p4a7k2",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "creative-projects",
+    "memory-making",
+    "relaxation"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 15,
+   "collections": [
+    "creative-companions",
+    "rainy-day-club",
+    "our-story",
+    "home-sweet-home"
+   ]
+  },
+  {
+   "id": "adv-p5t8j3",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "some",
+   "food": true,
+   "activityTypes": [
+    "celebrations",
+    "scent-and-discovery",
+    "play-and-games"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 20,
+   "collections": [
+    "holidays-and-celebrations",
+    "seasons-together",
+    "home-sweet-home",
+    "rainy-day-club"
+   ]
+  },
+  {
+   "id": "adv-p6h2n8",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "celebrations",
+    "scent-and-discovery",
+    "outdoor-exploration"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "yard",
+   "costMax": 10,
+   "collections": [
+    "holidays-and-celebrations",
+    "seasons-together",
+    "the-great-outdoors",
+    "home-sweet-home"
+   ]
+  },
+  {
+   "id": "adv-p7s3e6",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "some",
+   "food": false,
+   "activityTypes": [
+    "creative-projects",
+    "play-and-games",
+    "photography"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "creative-companions",
+    "rainy-day-club",
+    "the-playful-pup",
+    "home-sweet-home"
+   ]
+  },
+  {
+   "id": "adv-p9d4x7",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "celebrations",
+    "relaxation",
+    "play-and-games"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 20,
+   "collections": [
+    "holidays-and-celebrations",
+    "doggy-date-club",
+    "seasons-together",
+    "home-sweet-home"
+   ]
+  },
+  {
+   "id": "adv-q2w8n4",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": false,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "play-and-games",
+    "outdoor-exploration"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "house-with-yard"
+   ],
+   "space": "yard",
+   "costMax": 5,
+   "collections": [
+    "the-playful-pup",
+    "the-great-outdoors",
+    "seasons-together",
+    "our-story"
+   ]
+  },
+  {
+   "id": "adv-q3p9v6",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior",
+    "puppy"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "play-and-games",
+    "problem-solving"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "small-indoor",
+   "costMax": 0,
+   "collections": [
+    "five-minute-wonders",
+    "rainy-day-club",
+    "the-playful-pup",
+    "home-sweet-home",
+    "apartment-adventures"
+   ]
+  },
+  {
+   "id": "adv-q4m7k2",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior",
+    "puppy"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "problem-solving",
+    "scent-and-discovery",
+    "play-and-games"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "five-minute-wonders",
+    "rainy-day-club",
+    "the-curious-explorer",
+    "home-sweet-home",
+    "apartment-adventures"
+   ]
+  },
+  {
+   "id": "adv-q6h5c3",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior",
+    "puppy"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "play-and-games",
+    "celebrations"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 10,
+   "collections": [
+    "five-minute-wonders",
+    "rainy-day-club",
+    "the-playful-pup",
+    "doggy-date-club"
+   ]
+  },
+  {
+   "id": "adv-q7r4j5",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior",
+    "puppy"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": false,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "scent-and-discovery"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "house-with-yard"
+   ],
+   "space": "yard",
+   "costMax": 0,
+   "collections": [
+    "the-curious-explorer",
+    "the-great-outdoors",
+    "our-story",
+    "seasons-together"
+   ]
+  },
+  {
+   "id": "adv-q8w3c5",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "relaxation"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "yard",
+   "costMax": 0,
+   "collections": [
+    "the-great-outdoors",
+    "the-curious-explorer",
+    "the-gentle-soul"
+   ]
+  },
+  {
+   "id": "adv-r4w7fa",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "scent-and-discovery",
+    "play-and-games",
+    "celebrations"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "puppys-first-chapter",
+    "home-sweet-home",
+    "the-curious-explorer",
+    "apartment-adventures"
+   ]
+  },
+  {
+   "id": "adv-r5t3jq",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "senior",
+    "adult"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "play-and-games",
+    "scent-and-discovery",
+    "relaxation"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "the-golden-years",
+    "the-gentle-soul",
+    "home-sweet-home",
+    "apartment-adventures"
+   ]
+  },
+  {
+   "id": "adv-r7m4dz",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "relaxation",
+    "scent-and-discovery",
+    "outdoor-exploration"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "small-indoor",
+   "costMax": 8,
+   "collections": [
+    "the-golden-years",
+    "the-gentle-soul",
+    "home-sweet-home",
+    "apartment-adventures",
+    "puppys-first-chapter"
+   ]
+  },
+  {
+   "id": "adv-r8k2mx",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "play-and-games",
+    "celebrations",
+    "relaxation"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "puppys-first-chapter",
+    "the-playful-pup",
+    "home-sweet-home",
+    "doggy-date-club"
+   ]
+  },
+  {
+   "id": "adv-s2r6bq",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": true,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "scent-and-discovery",
+    "photography"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "five-minute-wonders",
+    "the-curious-explorer",
+    "city-explorers",
+    "our-story"
+   ]
+  },
+  {
+   "id": "adv-vt7k3m",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": false,
+   "activityTypes": [
+    "play-and-games",
+    "relaxation"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "the-playful-pup",
+    "rainy-day-club",
+    "home-sweet-home"
+   ]
+  },
+  {
+   "id": "adv-y6d1u9",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "moderate",
+   "ownerMobility": "short-walk",
+   "stepFree": true,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": false,
+   "activityTypes": [
+    "outdoor-exploration",
+    "relaxation",
+    "memory-making"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 20,
+   "collections": [
+    "seasons-together",
+    "the-great-outdoors",
+    "city-explorers",
+    "the-golden-years",
+    "after-hours"
+   ]
+  },
+  {
+   "id": "adv-z7xpml",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult"
+   ],
+   "sizes": [],
+   "dogMobility": "high",
+   "ownerMobility": "short-walk",
+   "stepFree": false,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": true,
+   "activityTypes": [
+    "scent-and-discovery",
+    "outdoor-exploration"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 15,
+   "collections": [
+    "the-great-outdoors",
+    "the-curious-explorer",
+    "city-explorers",
+    "seasons-together"
+   ]
+  },
+  {
+   "id": "adv-z8y06m",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult"
+   ],
+   "sizes": [],
+   "dogMobility": "high",
+   "ownerMobility": "short-walk",
+   "stepFree": false,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": true,
+   "activityTypes": [
+    "outdoor-exploration",
+    "play-and-games"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "none",
+   "costMax": 0,
+   "collections": [
+    "city-explorers",
+    "the-great-outdoors",
+    "the-playful-pup",
+    "seasons-together"
+   ]
+  },
+  {
+   "id": "adv-zeupws",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult"
+   ],
+   "sizes": [],
+   "dogMobility": "high",
+   "ownerMobility": "minimal-walking",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "play-and-games",
+    "problem-solving"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 25,
+   "collections": [
+    "the-playful-pup",
+    "rainy-day-club",
+    "home-sweet-home",
+    "the-curious-explorer"
+   ]
+  },
+  {
+   "id": "adv-zexjil",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult",
+    "senior"
+   ],
+   "sizes": [],
+   "dogMobility": "low",
+   "ownerMobility": "seated",
+   "stepFree": true,
+   "crowd": "none",
+   "strangers": false,
+   "otherDogs": false,
+   "noise": "quiet",
+   "food": true,
+   "activityTypes": [
+    "problem-solving",
+    "play-and-games"
+   ],
+   "water": "none",
+   "transport": "none",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "a-room",
+   "costMax": 0,
+   "collections": [
+    "the-curious-explorer",
+    "rainy-day-club",
+    "creative-companions",
+    "home-sweet-home",
+    "apartment-adventures"
+   ]
+  },
+  {
+   "id": "adv-zl0hcx",
+   "status": "published",
+   "access": "premium",
+   "lifeStages": [
+    "adult"
+   ],
+   "sizes": [],
+   "dogMobility": "high",
+   "ownerMobility": "minimal-walking",
+   "stepFree": false,
+   "crowd": "some",
+   "strangers": true,
+   "otherDogs": true,
+   "noise": "some",
+   "food": true,
+   "activityTypes": [
+    "play-and-games",
+    "scent-and-discovery"
+   ],
+   "water": "none",
+   "transport": "walkable",
+   "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+   ],
+   "space": "yard",
+   "costMax": 15,
+   "collections": [
+    "the-playful-pup",
+    "the-great-outdoors",
+    "home-sweet-home"
+   ]
+  }
+ ]
+}

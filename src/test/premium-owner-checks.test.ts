@@ -9,7 +9,7 @@ import { join, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 
 const REPO = process.cwd();
-const PREMIUM_DIR = process.env["PREMIUM_DIR"]?.trim() || "";
+const PREMIUM_DIR = process.env["PREMIUM_DIR"]?.trim() || "private-content/premium/adventures";
 const HAS_PREMIUM = Boolean(PREMIUM_DIR) && existsSync(PREMIUM_DIR);
 const made: string[] = [];
 const tmp = () => {
@@ -57,10 +57,30 @@ describe("check-leaks.mjs --premium-dir (synthetic data, always runs)", () => {
     expect(r.code).toBe(1);
     expect(r.err).toMatch(/REAL premium fragment/);
   });
-  it("says plainly that real text was NOT checked when no folder is given", () => {
+  it("with no folder given it checks the bundled server-only catalogue (private-content/premium/adventures)", () => {
     const r = leaks([cleanBuild]);
     expect(r.code).toBe(0);
-    expect(r.out).toMatch(/real premium text NOT checked/);
+    expect(r.out).toMatch(/\d+ REAL premium fragments/);
+    expect(r.out).not.toMatch(/NOT checked/);
+  });
+  it("by default fails a build that contains a bundled premium fragment, and never prints it in full", () => {
+    const bundled = join(REPO, "private-content", "premium", "adventures");
+    const first = JSON.parse(
+      readFileSync(
+        join(bundled, readdirSync(bundled).filter((f) => f.endsWith(".json"))[0]!),
+        "utf8",
+      ),
+    ) as { instructions: string[] };
+    const frag = first.instructions.find((s) => s.trim().length >= 12)!;
+    const dir = tmp();
+    writeFileSync(join(dir, "chunk.js"), `var x=${JSON.stringify(frag)};`);
+    const r = leaks([dir]);
+    expect(r.code).toBe(1);
+    expect(r.err).toMatch(/REAL premium fragment/);
+    expect(r.err).not.toContain(frag);
+  });
+  it("refuses to scan the allowed server-only folder itself (exit 2)", () => {
+    expect(leaks([join(REPO, "private-content")]).code).toBe(2);
   });
   it("exits 2 for an unreadable or empty premium folder", () => {
     expect(leaks([cleanBuild, "--premium-dir", join(premium, "nope")]).code).toBe(2);

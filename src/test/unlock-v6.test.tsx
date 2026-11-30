@@ -102,9 +102,9 @@ describe("/unlock: refund terms and the full demonstration adventure", () => {
   it("the demonstration card is original: not a public library card", () => {
     notACopy(demoFiles("content/adventures", ".yml"));
   });
-  const PREMIUM_DIR = process.env["PREMIUM_DIR"]?.trim() || "";
+  const PREMIUM_DIR = process.env["PREMIUM_DIR"]?.trim() || "private-content/premium/adventures";
   it.skipIf(!PREMIUM_DIR || !existsSync(PREMIUM_DIR))(
-    "OWNER-MACHINE check (skipped without PREMIUM_DIR): the demonstration card is not a premium card either",
+    "OWNER-MACHINE check (runs against the bundled catalogue unless PREMIUM_DIR overrides it): the demonstration card is not a premium card either",
     () => {
       notACopy(demoFiles(PREMIUM_DIR, ".json"));
     },

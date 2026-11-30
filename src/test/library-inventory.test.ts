@@ -12,7 +12,7 @@ const run = (flag: string) =>
   });
 // Premium text is not tracked in the repository. The script runs in FREE-ONLY mode unless PREMIUM_DIR points at the premium folder.
 // The checks that need the real library are OWNER-MACHINE checks (skipped here, visibly, without PREMIUM_DIR; docs/PREMIUM-INTEGRATION-TESTS.md).
-const PREMIUM_DIR = process.env["PREMIUM_DIR"]?.trim() || "";
+const PREMIUM_DIR = process.env["PREMIUM_DIR"]?.trim() || "private-content/premium/adventures";
 const HAS_PREMIUM = Boolean(PREMIUM_DIR) && existsSync(PREMIUM_DIR);
 const sum = (o: Record<string, number>) => Object.values(o).reduce((a, b) => a + b, 0);
 

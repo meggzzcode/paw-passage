@@ -1,0 +1,150 @@
+{
+  "schema": 2,
+  "reservation": {
+    "needed": false
+  },
+  "seasons": [
+    "autumn"
+  ],
+  "avoidWeather": [
+    "rain"
+  ],
+  "sizes": [],
+  "household": [],
+  "achievements": [],
+  "relatedGuides": [],
+  "affiliateProducts": [],
+  "optionalSupplies": [
+    "Leash"
+  ],
+  "substitutes": [],
+  "access": "premium",
+  "status": "published",
+  "showcase": false,
+  "stepFree": true,
+  "strangers": false,
+  "otherDogs": false,
+  "crowd": "none",
+  "noise": "quiet",
+  "water": "none",
+  "food": false,
+  "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+  ],
+  "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+  ],
+  "id": "adv-p6h2n8",
+  "title": "The Harvest Festival",
+  "clue": "A little autumn fair is opening, and your dog is the judge.",
+  "reveal": "Set up four tiny harvest stalls and let your dog tour them: a leaf pile, a cloth sack, a cozy towel nest and a water bowl. A hidden toy waits in two of them, and the stall they linger at longest wins a few minutes of play or quiet time right there.",
+  "objective": "Let your dog tour four tiny autumn stalls, hunt for toys hidden in two of them and pick a favorite.",
+  "instructions": [
+    "Choose a yard, garage or room corner. Check the area for fungus, mushrooms, fallen apples or corn cobs and clear them. Wet leaves are slippery.",
+    "Build the stalls a few steps apart: a shallow box of dry, clean leaves you checked today for mold and mushrooms (indoors, use a basket of clean towels instead), a cloth sack with a worn T-shirt of yours tucked in, a folded towel nest, and a bowl of fresh water.",
+    "Walk your dog through the festival on a slack leash or let them wander in. They can sniff, play or skip any stall. Watch which stall holds their interest longest and say nothing.",
+    "The Harvest Hunt: while your dog watches, tuck a favorite toy under the leaves in the pile, and another toy in a fold of the sack.",
+    "Let your dog hunt at their pace. If they get stuck, move a leaf or two aside to make the find easier. They are there to sniff, not to eat leaves, so lift anything they start to chew.",
+    "Give the festival prize at the stall they liked best: a few minutes of play or quiet time there, with a fresh bowl of water.",
+    "Tidy the leaves and stalls away afterwards so nothing is chewed unseen."
+  ],
+  "twist": "Your dog is the festival judge: the stall they choose wins, and the prize goes there.",
+  "variations": [
+    "Slow version: set up only two stalls, the leaf pile and the sack, for a dog who likes things calm.",
+    "For a puppy: one stall and one toy, two minutes."
+  ],
+  "completion": "Your dog has toured the stalls, hunted for a toy and you know their favorite.",
+  "photoIdea": "Your dog at the winning stall, relaxed and natural, taken from a distance.",
+  "memoryPrompt": "Which stall won the festival?",
+  "minutesMin": 30,
+  "minutesMax": 60,
+  "activeMinutes": 20,
+  "costMin": 0,
+  "costMax": 10,
+  "prep": "light",
+  "supplies": [
+    "Box",
+    "Dry leaves",
+    "Cloth sack",
+    "Towel",
+    "Water bowl",
+    "Favorite toy",
+    "A clean worn T-shirt"
+  ],
+  "requires": [
+    "toys",
+    "household-items",
+    "cardboard-boxes",
+    "towels"
+  ],
+  "transport": "none",
+  "setting": "either",
+  "space": "yard",
+  "places": [
+    "home",
+    "countryside"
+  ],
+  "energy": "gentle",
+  "dogMobility": "moderate",
+  "ownerMobility": "minimal-walking",
+  "safety": [
+    "Keep any pumpkins, gourds, corn cobs and apple cores out of the room; they are not dog snacks.",
+    "Check leaves for fungus, mushrooms and mold before use; wet leaves are slippery.",
+    "Supervise the whole festival, and tidy leaves away afterward so nothing is chewed unseen."
+  ],
+  "personalities": [
+    "curious",
+    "adventurous"
+  ],
+  "activityTypes": [
+    "celebrations",
+    "scent-and-discovery",
+    "outdoor-exploration"
+  ],
+  "collections": [
+    "holidays-and-celebrations",
+    "seasons-together",
+    "the-great-outdoors",
+    "home-sweet-home"
+  ],
+  "stamps": [
+    "first-adventure",
+    "seasonal-explorer"
+  ],
+  "keepsake": {
+    "family": "travel-postcard",
+    "theme": "harvest-festival",
+    "headline": "HARVEST FESTIVAL",
+    "subhead": "Stalls judged by the dog",
+    "explainer": "Judged the harvest festival by nose"
+  },
+  "role": "lifestyle",
+  "teaser": "A tiny autumn fair is waiting, and the jury has four paws.",
+  "research": [
+    {
+      "label": "ASPCA: people foods to avoid feeding your pets",
+      "url": "https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets"
+    },
+    {
+      "label": "ASPCA: toxic and non-toxic plants database",
+      "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants"
+    },
+    {
+      "label": "Dogs Trust: enrichment activities for dogs",
+      "url": "https://www.dogstrust.org.uk/dog-advice/life-with-your-dog/enrichment/enrichment-activities-for-dogs"
+    }
+  ],
+  "review": {
+    "ownerAppeal": 8,
+    "dogEnjoyment": 7,
+    "originality": 6,
+    "adventureFactor": 7,
+    "practicality": 7,
+    "memoryValue": 7,
+    "reviewedOn": "2026-11-26"
+  }
+}

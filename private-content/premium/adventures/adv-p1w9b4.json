@@ -1,0 +1,133 @@
+{
+  "schema": 2,
+  "reservation": {
+    "needed": false
+  },
+  "seasons": [],
+  "avoidWeather": [],
+  "sizes": [],
+  "household": [],
+  "achievements": [],
+  "relatedGuides": [],
+  "affiliateProducts": [],
+  "optionalSupplies": [],
+  "substitutes": [],
+  "access": "premium",
+  "status": "published",
+  "showcase": false,
+  "stepFree": true,
+  "strangers": false,
+  "otherDogs": false,
+  "crowd": "none",
+  "noise": "quiet",
+  "water": "none",
+  "food": false,
+  "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+  ],
+  "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+  ],
+  "id": "adv-p1w9b4",
+  "title": "The Same View",
+  "clue": "For ten minutes, your favorite seat is the floor.",
+  "reveal": "Join your dog in their own favorite spot, see what they see and trade places for a moment. The portrait of the two of you comes from a quiet shared look at the same view, not a posed smile.",
+  "objective": "Share your dog's favorite spot, follow them on a short tour of places they choose, and take a natural photo of the two of you together.",
+  "instructions": [
+    "Notice where your dog likes to be: the window, a rug, a doorway, a garden step. Choose that spot. If you are unsure, watch for a day.",
+    "Before you sit down, tuck a favorite toy halfway under the edge of their blanket or rug, and put a second toy behind a cushion a few steps away, both easy to find by nose. Set your phone to a timer or ask a helper, propped behind and to the side so the frame shows your backs and the view ahead.",
+    "Sit or lie beside your dog at their level, a comfortable distance away, phone set aside. Let them decide how close. Stay about five minutes and just look, listen and smell.",
+    "Dog's tour: get up slowly and let your dog lead a slow wander to two or three spots nearby that they choose. At each, sit or crouch for a minute to see the view from there. If they find a toy on the way, it is theirs to enjoy while you stay beside them. Skip the tour if they would rather stay put.",
+    "Trade places: offer your dog your own folded jacket or cushion a few steps away. They can sniff, sit on it or ignore it. Take their spot with a blanket for yourself.",
+    "When you are both settled, take three or four unposed frames of the two of you facing the same view. Keep the best.",
+    "End by moving away slowly and leaving them to settle. Look at the frames later on screen, not in front of them."
+  ],
+  "twist": "You see your dog's world from their spot, they get a nose-led find and a tour of places they choose, and the portrait is the two of you looking the same way.",
+  "variations": [
+    "Garden version: use a garden step or a yard bench your dog likes, with the leash on.",
+    "For a shy or new dog: stay a little farther away and keep the sit to three minutes."
+  ],
+  "completion": "You have shared your dog's spot and have a natural frame of both of you.",
+  "photoIdea": "A rear view of you and your dog looking at the same thing, taken with the phone propped on a shelf or by a helper, unposed.",
+  "memoryPrompt": "What did you notice from your dog's spot that you never see from the sofa?",
+  "minutesMin": 20,
+  "minutesMax": 35,
+  "activeMinutes": 15,
+  "costMin": 0,
+  "costMax": 0,
+  "prep": "none",
+  "supplies": [
+    "Phone for photos",
+    "Cushion or jacket",
+    "Blanket",
+    "A favorite toy"
+  ],
+  "requires": [
+    "camera-phone",
+    "blanket",
+    "toys"
+  ],
+  "transport": "none",
+  "setting": "either",
+  "space": "none",
+  "places": [
+    "home"
+  ],
+  "energy": "gentle",
+  "dogMobility": "low",
+  "ownerMobility": "seated",
+  "safety": [
+    "Let your dog choose the distance and leave whenever they want; never hold them close for the photo.",
+    "Stay with your dog the whole time and take back any toy they start to chew apart. No flash, and keep the phone away from their face.",
+    "In a garden or on a bench, keep the leash on and check local rules."
+  ],
+  "personalities": [
+    "cozy",
+    "gentle"
+  ],
+  "activityTypes": [
+    "relaxation",
+    "photography",
+    "memory-making"
+  ],
+  "collections": [
+    "the-gentle-soul",
+    "our-story",
+    "home-sweet-home",
+    "rescue-and-new-beginnings",
+    "adventures-without-spending"
+  ],
+  "stamps": [
+    "first-adventure",
+    "cozy-companion",
+    "memory-maker"
+  ],
+  "keepsake": {
+    "family": "seasonal-frame",
+    "theme": "partners-portrait",
+    "headline": "THE SAME VIEW",
+    "subhead": "Two of us, one window",
+    "explainer": "Sat in the dog's favorite spot for a while"
+  },
+  "role": "lifestyle",
+  "teaser": "Swap your seat for theirs and see what the best spot in the house looks like.",
+  "research": [
+    {
+      "label": "Dogs Trust: enrichment activities for dogs",
+      "url": "https://www.dogstrust.org.uk/dog-advice/life-with-your-dog/enrichment/enrichment-activities-for-dogs"
+    }
+  ],
+  "review": {
+    "ownerAppeal": 7,
+    "dogEnjoyment": 6,
+    "originality": 6,
+    "adventureFactor": 7,
+    "practicality": 8,
+    "memoryValue": 8,
+    "reviewedOn": "2026-11-26"
+  }
+}

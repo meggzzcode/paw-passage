@@ -1,0 +1,160 @@
+{
+  "schema": 2,
+  "access": "premium",
+  "status": "published",
+  "variations": [
+    "Shorter or slower: walk one block and back with one sniff stop, on the flattest shaded route. For a senior dog or a warm day add a bench at the halfway point.",
+    "Nervous dog: go at the quietest hour on a street with room to move away, or cross to the opposite sidewalk, and skip the walk if loose dogs or people are about. Puppies before full vaccination stay in the yard or on the doorstep; ask your vet where they can walk."
+  ],
+  "optionalSupplies": [
+    "Water and a bowl"
+  ],
+  "substitutes": [
+    "Your yard or a hallway instead of a street loop"
+  ],
+  "reservation": {
+    "needed": false,
+    "note": "The core needs nothing booked. For the bigger version, check the path's dog and leash rules and any closures."
+  },
+  "seasons": [],
+  "avoidWeather": [
+    "heat",
+    "cold"
+  ],
+  "sizes": [],
+  "achievements": [],
+  "relatedGuides": [],
+  "affiliateProducts": [],
+  "transport": "walkable",
+  "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+  ],
+  "stepFree": true,
+  "crowd": "some",
+  "strangers": true,
+  "otherDogs": true,
+  "food": false,
+  "water": "none",
+  "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+  ],
+  "dogMobility": "moderate",
+  "id": "adv-s2r6bq",
+  "title": "The Same Street, Backwards",
+  "clue": "You know this walk by heart, until you walk it the other way round.",
+  "reveal": "Walk a familiar street out to a photo spot, then come back the other way so the smells arrive in a different order. A photo at the same spot facing each direction becomes a then-and-now pair.",
+  "objective": "Walk a familiar street out and back at a calm hour, give one hurried-past spot all the time your dog wants and take a matching photo from each direction.",
+  "instructions": [
+    "Before you leave, name three spots on your usual street or loop: where your dog always stops, one place you always hurry past, and one place your dog tries to go that you never allow. Choose a fixed anchor for photos (a post, bench or gate) about ten minutes from your door.",
+    "Pick a calm hour in daylight or on a lit street, away from the school run. Do the heat or cold check, then at the door pause for twenty seconds to watch your dog's nose. If they sit, lie down or turn for home, follow them.",
+    "Walk to the anchor the usual way on a loose leash at your dog's pace, with no timer. Take one photo at your dog's eye level, facing the way you were going, without calling or posing them.",
+    "Turn around and walk back the way you came, at your dog's pace. Plan three sniff stops and never cut one short. At the spot you always hurry past, give it all the time your dog wants: five seconds or five minutes. If your dog heads for the place you never let them go and it is safe, let them look from the leash's length.",
+    "At the anchor, take the second photo from the other side, again at eye level.",
+    "Finish with water and a rest; a nap is normal. Put the two photos side by side."
+  ],
+  "twist": "Nothing changes but direction: the same street with its smells in the other order, one hurried-past spot that finally gets its full stop, and two photos from one anchor.",
+  "completion": "You have walked out and back, your dog has had their sniff stops, and you have two photos from the same spot.",
+  "photoIdea": "Your dog beside the anchor spot, at eye level and from the same distance, once each way.",
+  "memoryPrompt": "What did you notice walking back that you had missed walking out?",
+  "minutesMin": 15,
+  "minutesMax": 30,
+  "activeMinutes": 15,
+  "costMin": 0,
+  "costMax": 0,
+  "prep": "none",
+  "supplies": [
+    "A leash",
+    "A phone camera"
+  ],
+  "requires": [
+    "leash-and-harness",
+    "camera-phone"
+  ],
+  "setting": "outdoor",
+  "space": "none",
+  "places": [
+    "home",
+    "city"
+  ],
+  "energy": "gentle",
+  "ownerMobility": "short-walk",
+  "noise": "some",
+  "personalities": [
+    "curious",
+    "adventurous"
+  ],
+  "safety": [
+    "Sidewalk too hot for the back of your hand is too hot for paws; head home if your dog pants hard or shivers.",
+    "Follow local leash rules, keep your dog away from traffic and anything edible, and never plan a meeting.",
+    "Puppies: before full vaccination keep to your yard or doorstep, and ask your vet where they can walk."
+  ],
+  "activityTypes": [
+    "outdoor-exploration",
+    "scent-and-discovery",
+    "photography"
+  ],
+  "collections": [
+    "five-minute-wonders",
+    "the-curious-explorer",
+    "city-explorers",
+    "our-story"
+  ],
+  "stamps": [
+    "first-adventure",
+    "city-explorer",
+    "memory-maker"
+  ],
+  "keepsake": {
+    "family": "collage",
+    "theme": "stamp-montage",
+    "headline": "THE SAME STREET, BACKWARDS",
+    "subhead": "Same spot, opposite directions",
+    "explainer": "Same street, other direction, new smells"
+  },
+  "research": [
+    {
+      "label": "Cornell Riney Canine Health Center: canine enrichment ideas",
+      "url": "https://riney.vet.cornell.edu/member-benefits-health-tips/canine-enrichment-ideas"
+    },
+    {
+      "label": "Dogs Trust: sniff-ari at home",
+      "url": "https://dogstrust.ie/dog-advice/life-with-your-dog/enrichment/sniffari"
+    },
+    {
+      "label": "Dogs Trust: sensory enrichment",
+      "url": "https://www.dogstrust.ie/dog-advice/life-with-your-dog/enrichment/sensory-enrichment"
+    },
+    {
+      "label": "Cornell Riney Canine Health Center: summer heat safety tips for dogs",
+      "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/health-info/summer-heat-safety-tips-dogs"
+    },
+    {
+      "label": "Cornell Riney Canine Health Center: senior dog enrichment",
+      "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/senior-dog-enrichment"
+    },
+    {
+      "label": "Dogtipper: Plan a Sniffari",
+      "url": "https://www.dogtipper.com/sniffari/"
+    },
+    {
+      "label": "PetMD: the importance of scent walks for dogs",
+      "url": "https://petmd.com/dog/behavior/importance-scent-walks-dogs"
+    }
+  ],
+  "review": {
+    "ownerAppeal": 8,
+    "dogEnjoyment": 7,
+    "originality": 7,
+    "adventureFactor": 7,
+    "practicality": 9,
+    "memoryValue": 8,
+    "reviewedOn": "2026-11-26"
+  },
+  "role": "everyday",
+  "teaser": "The street you know best, seen from a direction you have never tried.",
+  "showcase": true
+}

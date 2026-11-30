@@ -66,6 +66,6 @@ Canonical host (www or apex); the two flagged 301s (`docs/GOOGLE-SETUP.md` 2.3);
 ## Release candidate f34157f (preview verification)
 
 - Branch `claude/lucid-davinci-l2fixa`; code identical to f34157f (this note is the only later change).
-- Private package `premium-2026-11-29-2` (100 premium adventures, 117 library, 25 collections, 258 variations). It lives outside the repository and is supplied to the owner privately; verify its SHA-256 before use. Import to PREVIEW only (dry-run first). Production import needs owner approval.
+- Private package `premium-2026-11-29-2` (100 premium adventures, 117 library, 25 collections, 258 variations). Since the owner decision of 2026-11-30 the same content is IN the repository (`private-content/premium/`, server-only, bundled into the API function; see `docs/PREMIUM-IN-REPO.md`), so a deploy carries it and no import is needed; a Blobs import (dry-run first, production needs owner approval) still overrides it. The package folder remains the source for updates.
 - Preview verification list: public routes, crawler HTML, headers, free flow, test-code paid flow, sign-out and replay, shared-device matrix, collections (road-trip, beach, apartment, no-spend, little-splurges).
 - Do not merge to main or deploy production without the owner's explicit instruction.

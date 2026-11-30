@@ -4,7 +4,7 @@ Retrieved 2026-11-28. Research only, no code changed. Items marked UNVERIFIED co
 
 ## Constraints applied
 
-Authentication is separate from purchase entitlement. A verified email never grants premium. A purchase email alone is not proof of purchase. Authorization stays server-side. No new paid service without owner approval. Existing customer ids, Blobs stores, Gumroad verification, shared-device isolation, conflict-safe linking and revocation handling are preserved.
+Authentication is separate from purchase entitlement. A verified email never grants premium. A purchase email alone is not proof of purchase. Authorization stays server-side. (Premium text is bundled into the server function by owner decision 2026-11-30, `docs/PREMIUM-IN-REPO.md`; delivery still requires an active, Gumroad-verified entitlement, and a verified email still never grants premium.) No new paid service without owner approval. Existing customer ids, Blobs stores, Gumroad verification, shared-device isolation, conflict-safe linking and revocation handling are preserved.
 
 ## Facts
 

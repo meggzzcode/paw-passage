@@ -6,7 +6,7 @@ import { syntheticPremium } from "../passport/fixtures/premium.synthetic";
 import { freeLibrary, stamps } from "../passport/content";
 import { emptySave, type Save } from "../passport/progress";
 import type { Adventure } from "../passport/schema";
-import { createApi } from "../server/passport/api";
+import { createApi, type ApiDeps } from "../server/passport/api";
 import { MemoryKV } from "../server/passport/kv";
 import { createRateLimiter } from "../server/passport/limits";
 import { TestProvider } from "../server/passport/provider";
@@ -70,7 +70,9 @@ const NOTIF_ENV = {
 };
 
 export type World = ReturnType<typeof world>;
-export function world(opts: { seedPremium?: boolean } = {}) {
+export function world(
+  opts: { seedPremium?: boolean; bundled?: NonNullable<ApiDeps["bundled"]> } = {},
+) {
   const customers = new MemoryKV();
   const premium = new MemoryKV();
   if (opts.seedPremium !== false) {
@@ -87,6 +89,7 @@ export function world(opts: { seedPremium?: boolean } = {}) {
   const api = createApi({
     customers,
     premium,
+    ...(opts.bundled ? { bundled: opts.bundled } : {}),
     provider,
     secret: SECRET,
     now: () => clock.t,

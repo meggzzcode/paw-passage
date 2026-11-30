@@ -4,7 +4,7 @@ How the paid adventure library is edited, checked, backed up and loaded into the
 
 ## 0. Read this first: where the premium text lives now
 
-**By the owner's directive of 2026-11-26, the premium adventure text is NOT tracked in this repository any more.** The 99 premium adventure JSON files were removed from the current source tree (`content/premium/*.json` is git-ignored; a test fails if one is ever tracked again). What stays public: marketing previews (teasers, never instructions), the schema, free adventures and synthetic test fixtures.
+**SUPERSEDED on 2026-11-30 by the owner decision in `docs/PREMIUM-IN-REPO.md`: the premium catalogue is tracked in the server-only folder `private-content/premium/` and ships inside the API function bundle (the public-repository risk is recorded there). The text below describes the earlier directive of 2026-11-26 and the protected-package workflow, which remains the source for updates.** Earlier text: **by the owner's directive of 2026-11-26, the premium adventure text was NOT tracked in this repository.** The 99 premium adventure JSON files were removed from the current source tree (`content/premium/*.json` is git-ignored; a test fails if one is ever tracked again). What stays public: marketing previews (teasers, never instructions), the schema, free adventures and synthetic test fixtures.
 
 Run `node scripts/sanitize-check.mjs` as a repo-hygiene check (before a release or any hand-over of the repository): it scans every tracked file for private markers and secret patterns and exits non-zero on a hit. The owner can add private strings that must never appear (for example a storage path or an id) through the `SANITIZE_EXTRA_MARKERS` environment variable (comma separated); those strings are never written into the repository.
 
@@ -32,7 +32,7 @@ What is inside: `premium-import.json` (one array), `adventures/` (one file per a
 
 ## 1. Repository hygiene
 
-The repository tracks no premium text. Run the leak check on every build (section 5a) and `node scripts/sanitize-check.mjs` (0 findings expected) before a release. Private records about the repository are kept by the owner outside the repository.
+The repository tracks premium text only in `private-content/premium/` (since 2026-11-30, `docs/PREMIUM-IN-REPO.md`). Run the leak check on every build (section 5a) and `node scripts/sanitize-check.mjs` (0 findings expected) before a release. Private records about the repository are kept by the owner outside the repository.
 
 ## 2. The folder and the file format
 

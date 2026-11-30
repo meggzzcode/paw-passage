@@ -1,0 +1,130 @@
+{
+  "schema": 2,
+  "optionalSupplies": [
+    "Wall calendar",
+    "Your own drink"
+  ],
+  "substitutes": [
+    "No calendar? Set a phone reminder a year ahead."
+  ],
+  "reservation": {
+    "needed": false
+  },
+  "seasons": [],
+  "avoidWeather": [],
+  "sizes": [],
+  "homes": [
+    "apartment",
+    "house-no-yard",
+    "house-with-yard"
+  ],
+  "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+  ],
+  "stepFree": true,
+  "access": "premium",
+  "status": "published",
+  "achievements": [],
+  "relatedGuides": [],
+  "affiliateProducts": [],
+  "research": [],
+  "id": "adv-fq5j4e",
+  "title": "The Dog's Own Holiday",
+  "clue": "Your dog already celebrates something every day, and nobody has ever put it on the calendar.",
+  "reveal": "Set up a tiny three-station festival at home: a sniff table of safe scents, a sunny soft spot and a toy corner. Your dog wanders the stations as they like, and the one they choose most becomes the holiday, with a name, a date, a proclamation and a place on the calendar every year.",
+  "objective": "Hold a small three-station festival at home, see which station your dog chooses most, name a yearly holiday after it and mark the date.",
+  "instructions": [
+    "Set up three stations a few steps apart in one room, on a non-slip floor: a Sniff Table (a towel with four or five safe, washable items that smell different, such as a worn T-shirt, a clean dish towel, a cardboard tube and a fleece scrap, each too big to swallow), a Sunny Spot (the softest blanket in the warmest comfortable patch) and a Toy Corner (a favorite toy or two on a rug).",
+    "Keep the room calm: other pets and children out, nothing dangling, small or edible, and nobody calling or crowding the dog.",
+    "Open the festival: sit on the floor at the edge, say a short hello and let your dog wander. They can visit any station in any order, skip all of them or leave. Nothing is asked of them.",
+    "Watch where your dog spends the most time over 10 to 20 minutes: sniffing, resting or playing. If they lose interest early, add one new smell to the table or move the blanket into a new patch, or end the festival.",
+    "Name the holiday after the winning station, such as Sunbeam Day, Sniff Day or Toy Day, and choose a date: today works, or any day each year that suits you.",
+    "Write a three-line proclamation on a card about why this holiday deserves a place on the calendar, read it aloud once in a calm voice, and sign it with the date.",
+    "Mark the date on the calendar for next year and the year after. Each year, set up the winning station again and see what your dog chooses."
+  ],
+  "twist": "Your dog picks the holiday: whichever station they linger at becomes a yearly tradition.",
+  "variations": [
+    "Puppy: set up two stations only, keep the festival to ten minutes and let the nap be longer. Habits change fast, so you may rename it next year.",
+    "Senior or low-energy dog: place all three stations within a few steps of their bed on non-slip rugs, and let them watch or doze through it."
+  ],
+  "completion": "Counts once your dog has had the festival to explore, even if they only visited one station, and the holiday has a name and a date on the calendar.",
+  "photoIdea": "The proclamation card beside the winning station, with your dog nearby if they are already there.",
+  "memoryPrompt": "Which station won, and what is your dog's holiday called?",
+  "minutesMin": 20,
+  "minutesMax": 45,
+  "activeMinutes": 15,
+  "costMin": 0,
+  "costMax": 0,
+  "prep": "light",
+  "supplies": [
+    "Towel, blanket and a few safe household items",
+    "A favorite toy",
+    "Card and pen",
+    "Calendar or phone"
+  ],
+  "requires": [
+    "paper-and-pens",
+    "household-items",
+    "toys",
+    "blanket"
+  ],
+  "transport": "none",
+  "setting": "either",
+  "space": "none",
+  "places": [
+    "home"
+  ],
+  "energy": "gentle",
+  "personalities": [
+    "curious",
+    "gentle",
+    "cozy"
+  ],
+  "dogMobility": "low",
+  "ownerMobility": "minimal-walking",
+  "crowd": "none",
+  "strangers": false,
+  "otherDogs": false,
+  "noise": "quiet",
+  "food": false,
+  "water": "none",
+  "safety": [
+    "Use items too big to swallow, with no strings, buttons or small parts, and take away anything your dog chews.",
+    "Keep decorations flat and out of reach, nothing dangling, small or edible."
+  ],
+  "activityTypes": [
+    "celebrations",
+    "creative-projects",
+    "memory-making"
+  ],
+  "collections": [
+    "holidays-and-celebrations",
+    "our-story",
+    "doggy-date-club"
+  ],
+  "stamps": [
+    "first-adventure",
+    "memory-maker"
+  ],
+  "keepsake": {
+    "family": "poster",
+    "theme": "carnival-prize",
+    "headline": "OFFICIAL DOG HOLIDAY",
+    "subhead": "Proclaimed and observed every year",
+    "explainer": "Made my dog's favorite day an official holiday"
+  },
+  "review": {
+    "ownerAppeal": 8,
+    "dogEnjoyment": 6,
+    "originality": 8,
+    "adventureFactor": 6,
+    "practicality": 8,
+    "memoryValue": 9,
+    "reviewedOn": "2026-11-26"
+  },
+  "role": "lifestyle",
+  "teaser": "Every dog deserves a day with their own name on it.",
+  "showcase": true
+}

@@ -3,7 +3,7 @@ title: "Things to Do With Your Dog This Weekend: 6 Ideas"
 slug: things-to-do-with-your-dog-this-weekend
 description: "Six easy weekend plans for you and your dog, from a slow sniff walk to a themed morning, with tips for matching the plan to your dog's mood."
 datePublished: 2026-11-26
-dateModified: 2026-11-26
+dateModified: 2026-11-30
 primaryQuery: things to do with your dog this weekend
 secondaryQueries:
   - weekend activities with your dog
@@ -21,6 +21,8 @@ imageAlt: A white and black dog in an orange harness sitting on a rocky trail
 sources:
   - label: "Cornell Riney Canine Health Center: Senior dog enrichment"
     url: "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/senior-dog-enrichment"
+  - label: "AKC: How hot is too hot for a dog's paws? (accessed 2026-11-30)"
+    url: "https://www.akc.org/expert-advice/health/dog-paws-hot-pavement/"
 ---
 
 It is Friday evening and the weekend is wide open. You want something better than the usual loop, but not a three-hour project. Search results this time of week are full of event listings and long lists, and most of them are about places, not about your dog. A good weekend plan starts with the dog and the day you actually have.
@@ -31,7 +33,7 @@ Pick one theme for the weekend, keep the plan small, and have a backup. A single
 
 ## Six weekend ideas
 
-**1. A sniff-first morning.** Choose a familiar park or street and let your dog decide the route for a stretch. Cornell's guidance on senior dogs calls these walks "sniffathons" and it works for any age. Bring water.
+**1. A sniff-first morning.** Choose a familiar park or street and let your dog decide the route for a stretch. Cornell's guidance on senior dogs calls these relaxed sniff walks "sniffathons". Bring water.
 
 **2. A neighborhood detour.** Walk the usual loop in the opposite direction, or visit a street you never use. New angles mean new smells.
 
@@ -45,7 +47,7 @@ Pick one theme for the weekend, keep the plan small, and have a backup. A single
 
 ## Practical considerations
 
-Check the weather, the surface temperature of pavement and the shade before you go. Bring water, waste bags and a plan to head home if your dog seems done. Confirm dog rules for any venue, since policies change. Keep a long outing for a dog who is fit for it, and ask your veterinarian if you are unsure about distance or heat.
+Check the weather, the shade and the pavement before you go: if the back of your hand cannot rest on the ground comfortably, it is too hot for paws. Bring water, waste bags and a plan to head home if your dog seems done. Confirm dog rules for any venue, since policies change. Keep a long outing for a dog who is fit for it, and ask your veterinarian if you are unsure about distance or heat.
 
 ## Your dog, your pace
 

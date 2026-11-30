@@ -3,7 +3,7 @@ title: "Fun Things to Do With Your Senior Dog: 6 Gentle Ideas"
 slug: fun-things-to-do-with-your-senior-dog
 description: "Six gentle, fun things to do with your senior dog, from sniffathons to scent games, built around comfort, choice and joy in the everyday."
 datePublished: 2026-11-26
-dateModified: 2026-11-26
+dateModified: 2026-11-30
 primaryQuery: fun things to do with your senior dog
 secondaryQueries:
   - activities for older dogs
@@ -16,6 +16,8 @@ ctaContext: senior
 related:
   - activities-to-bond-with-your-dog
   - rainy-day-dog-activities
+image: /journal/fun-things-to-do-with-your-senior-dog.webp
+imageAlt: A scruffy older-looking dog curled up on a soft blanket beside a person's socked feet and a cup of coffee
 sources:
   - label: "Cornell Riney Canine Health Center: Senior dog enrichment"
     url: "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/senior-dog-enrichment"
@@ -49,4 +51,4 @@ Check with your veterinarian at the annual wellness visit about activities that 
 
 ## Your dog, your pace
 
-Some seniors still love an adventure; others like a warm patch of sun. Both are good days. Watch for signals like lagging, panting or stopping, and shorten the plan. With more than one dog, choose activities that suit the oldest, and give each dog their own space for food games.
+Some seniors still love an adventure; others like a warm patch of sun. Both are good days. The [Golden Years](/collections/the-golden-years) and [Gentle Soul](/collections/the-gentle-soul) collections are full of unhurried ideas. Watch for signals like lagging, panting or stopping, and shorten the plan. With more than one dog, choose activities that suit the oldest, and give each dog their own space for food games.

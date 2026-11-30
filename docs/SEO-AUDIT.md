@@ -43,3 +43,7 @@ The consolidated versions are D10 (verify the property), F7 (submit the sitemap,
 3. URL Inspection, then "Request indexing", for `/journal`, the ten articles and `/things-to-do-with-your-dog`; confirm canonical is the page itself.
 4. Inspect one retired URL (e.g. /stays) and confirm HTTP 410; inspect `/doggy-date-ideas` and confirm 301 to the article.
 5. Monitor Pages (coverage) and Sitemaps reports weekly for the first month; treat "Discovered, not indexed" as normal early on. No ranking outcome is promised.
+
+## Consolidated SEO release (2026-11-30)
+
+Metadata descriptions for /discover, /unlock, /journal and titles for /collections and puppy-bucket-list (`seoTitle`) updated; collection `our-story` displays as "Life Together" (URL and id unchanged; "Our Story" remains only the brand page); robots.txt disallows GPTBot, ClaudeBot and Applebot-Extended only; one Organization `@id` with the paw-print brand icon as logo, referenced by every article's author and publisher; every BreadcrumbList starts with Home; sitemap lastmod stays limited to article and guide dates. No Review or AggregateRating markup.

@@ -62,6 +62,13 @@ export function pageHead({
   return { meta, links: [{ rel: "canonical", href: absoluteUrl(path) }] };
 }
 
+/** The one stable identifier of the Organization node (declared in the root layout, referenced by every page's author/publisher). */
+export const ORG_ID = absoluteUrl("/#organization");
+/** Reference to the Organization node, for author and publisher properties. */
+export const orgRef = () => ({ "@id": ORG_ID });
+/** The approved brand logo: the paw-print app icon (512x512 PNG, public/icons/icon-512.png). Never the social share image. */
+export const ORG_LOGO_PATH = "/icons/icon-512.png";
+
 /** JSON for a <script type="application/ld+json"> block. "<" is escaped so text can never close the script tag. */
 export function jsonLd(value: unknown): string {
   return JSON.stringify(value)
@@ -71,12 +78,14 @@ export function jsonLd(value: unknown): string {
 }
 
 export function breadcrumbLd(items: { name: string; path: string }[]) {
+  // Home is always position 1 (not repeated when the caller already starts at "/").
+  const all = items[0]?.path === "/" ? items : [{ name: "Home", path: "/" }, ...items];
   return {
     type: "application/ld+json",
     children: jsonLd({
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
-      itemListElement: items.map((it, i) => ({
+      itemListElement: all.map((it, i) => ({
         "@type": "ListItem",
         position: i + 1,
         name: it.name,

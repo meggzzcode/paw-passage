@@ -133,9 +133,9 @@ collections:
     accent: "ochre"
     premiumOnly: true
   - slug: "our-story"
-    title: "Our Story"
+    title: "Life Together"
     tagline: "The adventures that become your history."
-    description: "Adventures about looking back together and keeping what you find, from old photographs to favorite things."
+    description: "Celebrate the little moments, favorite memories and special occasions that make your life together uniquely yours."
     order: 20
     accent: "ink"
     premiumOnly: false

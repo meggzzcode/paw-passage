@@ -213,7 +213,16 @@ describe("indexing table matches the code", () => {
 
   it("robots.txt blocks nothing (noindex must stay crawlable) and names the one sitemap on the canonical host", () => {
     const t = readFileSync("public/robots.txt", "utf8");
-    expect(t).not.toMatch(/^\s*Disallow:\s*\S/im);
+    // Only the three AI-training crawlers are disallowed; search bots and the default group stay open.
+    const groups = t.split(/\n\s*\n/).filter((g) => /^\s*Disallow:\s*\S/im.test(g));
+    expect(groups.map((g) => /User-agent:\s*(\S+)/i.exec(g)?.[1])).toEqual([
+      "GPTBot",
+      "ClaudeBot",
+      "Applebot-Extended",
+    ]);
+    expect(t).toMatch(/User-agent: Googlebot\s+Allow: \//);
+    expect(t).toMatch(/User-agent: Bingbot\s+Allow: \//);
+    expect(t).not.toMatch(/Google-Extended|CCBot/);
     expect(t).toContain(`Sitemap: ${site.siteUrl}/sitemap.xml`);
     expect(t.match(/^Sitemap:/gim)).toHaveLength(1);
   });

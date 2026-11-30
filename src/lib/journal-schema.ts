@@ -20,6 +20,8 @@ const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "lowercase words joine
 export const journalFrontmatterSchema = z.object({
   title: z.string().min(5).max(90),
   slug,
+  // Optional: the <title> and og:title when it should differ from the visible H1 (`title`).
+  seoTitle: z.string().min(5).max(70).optional(),
   description: z.string().min(40).max(155),
   datePublished: day,
   dateModified: day,

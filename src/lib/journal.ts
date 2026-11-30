@@ -1,10 +1,12 @@
 // Read side of the Adventure Journal: lookups, related articles, structured data. Pure functions over JournalArticle.
 import { journalArticles } from "virtual:journal";
-import { absoluteUrl, isoDate, jsonLd, breadcrumbLd } from "@/lib/seo";
-import { site } from "@/config/site";
+import { absoluteUrl, isoDate, jsonLd, breadcrumbLd, orgRef } from "@/lib/seo";
 import type { JournalArticle } from "./journal-schema";
 
 export const JOURNAL_NAME = "The Adventure Journal";
+/** Meta description of the /journal index (search results and shares). */
+export const JOURNAL_META_DESCRIPTION =
+  "Fresh ideas for things to do with your dog, from indoor activities and brain games to weekend outings and everyday adventures.";
 export const JOURNAL_TAGLINE = "Ideas, new discoveries and more ways to enjoy life together.";
 
 export const allJournal: JournalArticle[] = journalArticles;
@@ -23,7 +25,6 @@ export const articlePath = (slug: string) => `/journal/${slug}`;
 
 export function articleJsonLd(a: JournalArticle) {
   const path = articlePath(a.slug);
-  const org = { "@type": "Organization", name: site.name };
   return {
     type: "application/ld+json",
     children: jsonLd({
@@ -34,8 +35,8 @@ export function articleJsonLd(a: JournalArticle) {
       ...(a.image ? { image: absoluteUrl(a.image) } : {}),
       datePublished: isoDate(a.datePublished),
       dateModified: isoDate(a.dateModified),
-      author: org,
-      publisher: org,
+      author: orgRef(),
+      publisher: orgRef(),
       mainEntityOfPage: absoluteUrl(path),
       inLanguage: "en-US",
     }),

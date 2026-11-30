@@ -68,3 +68,7 @@ would not match the reader's device.
 
 The cartoon ribbon bow was removed. The card keeps its existing photograph (`src/assets/concept/*.jpg`, already approved)
 with a lucide Gift badge.
+
+## Journal heroes added 2026-11-30
+
+`public/journal/puppy-bucket-list.webp` and `public/journal/fun-things-to-do-with-your-senior-dog.webp` are copies of the already-approved `rainy-day-dog-activities.webp` and `things-to-do-with-your-dog-at-home.webp` heroes (no new image, source or rights).

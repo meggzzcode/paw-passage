@@ -12,6 +12,25 @@ const FILTERS: Record<PreviewFilterKey, (p: PreviewItem) => boolean> = {
   any: () => true,
 };
 
+/** Paragraph text with `[label](/path)` links turned into on-site links. */
+function Inline({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\(\/[^)]+\))/g);
+  return (
+    <>
+      {parts.map((part, i) => {
+        const m = /^\[([^\]]+)\]\((\/[^)]+)\)$/.exec(part);
+        return m ? (
+          <AppLink key={i} to={m[2]!} className="pp-textlink">
+            {m[1]}
+          </AppLink>
+        ) : (
+          part
+        );
+      })}
+    </>
+  );
+}
+
 export function LandingPage({ slug }: { slug: string }) {
   const l = landingFor(slug);
   return (
@@ -30,7 +49,9 @@ export function LandingPage({ slug }: { slug: string }) {
           <section key={s.h} className="pp-prose">
             <h2 className="pp-h2">{s.h}</h2>
             {s.body.map((p) => (
-              <p key={p.slice(0, 40)}>{p}</p>
+              <p key={p.slice(0, 40)}>
+                <Inline text={p} />
+              </p>
             ))}
           </section>
         ))}

@@ -38,7 +38,7 @@ export const Route = createFileRoute("/collections/")({
   // ?tab=mine and ?tab=favorites show the visitor's own lists (stored on their device): noindex, canonical stays /collections.
   head: ({ match }) =>
     pageHead({
-      title: "Adventure collections for dogs",
+      title: "Dog Adventure Collections | Paws & Passage",
       description:
         "Adventures for every kind of day: cozy days at home, doggy dates, playful moments and outdoor discoveries. Self-paced, no deadlines.",
       path: "/collections",
@@ -58,7 +58,7 @@ function CollectionsPage() {
       <div className="pa-page co-page ed-scope">
         {!inWorld && (
           <>
-            <h1 className="ed-h1">Collections</h1>
+            <h1 className="ed-h1">An adventure for every kind of day</h1>
             <p className="ed-lede co-lede">Find inspiration for every kind of day.</p>
             <nav aria-label="Collections sections" className="co-tabs">
               {TABS.filter((t) => !t.paid || unlocked || tab === t.tab).map((t) => (

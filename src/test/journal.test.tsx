@@ -111,10 +111,10 @@ describe("journal SEO", () => {
     expect(ld["headline"]).toBe(rainy.title);
     expect(String(ld["datePublished"])).toMatch(/^2026-11-26T/);
     expect(String(ld["dateModified"])).toMatch(/^2026-11-27T/);
-    expect(ld["author"]).toEqual({ "@type": "Organization", name: "Paws & Passage" });
+    expect(ld["author"]).toEqual({ "@id": "https://www.pawsandpassage.com/#organization" });
     expect(ld["publisher"]).toEqual(ld["author"]);
     const bc = JSON.parse(articleBreadcrumbs(rainy).children) as Record<string, unknown>;
-    expect(bc["itemListElement"] as unknown[]).toHaveLength(2);
+    expect(bc["itemListElement"] as unknown[]).toHaveLength(3); // Home, Journal, article
   });
   it("has a self canonical, OG and a unique title and description", () => {
     const h = pageHead({

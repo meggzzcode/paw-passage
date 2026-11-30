@@ -167,7 +167,7 @@ function Certificate() {
       <p className="pr-cert-line">has bravely and happily completed</p>
       {field("what", "Adventure", what, setWhat, "A new adventure")}
       <p className="pr-cert-line">with</p>
-      {field("owner", "With", owner, setOwner, "Your name")}
+      {field("owner", "Your name", owner, setOwner, "Your name")}
       {field("date", "Date", date, setDate, "Date")}
       <p className="pr-cert-seal" aria-hidden="true">
         ★

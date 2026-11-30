@@ -3,7 +3,7 @@ title: "Activities for High-Energy Dogs: 6 Ideas Beyond the Walk"
 slug: activities-for-high-energy-dogs
 description: "Six activities for high-energy dogs beyond the daily walk, mixing movement with scent and brain games, plus safety notes for hot days and young dogs."
 datePublished: 2026-11-26
-dateModified: 2026-11-26
+dateModified: 2026-11-30
 primaryQuery: activities for high energy dogs
 secondaryQueries:
   - things to do with a high energy dog
@@ -49,4 +49,4 @@ Check heat before any active game and bring water. Ask your veterinarian when a 
 
 ## Your dog, your pace
 
-Not every energetic dog wants the same thing. A scent-lover may prefer a search to a chase, and a retriever may want a job. Rest is part of the plan. With more than one dog, make sure each can take part comfortably, and keep toys and food games apart so nobody guards. Whichever ideas you try, let your dog stop when they want to.
+Not every energetic dog wants the same thing. A scent-lover may prefer a search to a chase, and a retriever may want a job. Rest is part of the plan, and so is exercising the mind as well as the body. On a day when the weather keeps you in, see [rainy day dog activities](/journal/rainy-day-dog-activities), and for more games, browse the [Playful Pup](/collections/the-playful-pup) collection. With more than one dog, make sure each can take part comfortably, and keep toys and food games apart so nobody guards. Whichever ideas you try, let your dog stop when they want to.

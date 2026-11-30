@@ -9,7 +9,7 @@ import { GearPicks } from "@/components/site/GearPicks";
 import { AffiliateNotice } from "@/components/site/AffiliateNotice";
 import { GuideCard } from "@/components/site/GuideCard";
 import { PreviewBadge } from "@/components/site/StatusBadge";
-import { pageHead, breadcrumbLd, jsonLd, absoluteUrl, isoDate } from "@/lib/seo";
+import { pageHead, breadcrumbLd, jsonLd, absoluteUrl, isoDate, orgRef } from "@/lib/seo";
 import { site } from "@/config/site";
 import { TableOfContents } from "@/components/site/TableOfContents";
 import { guideReadingMinutes } from "@/lib/reading-time";
@@ -52,8 +52,8 @@ export const Route = createFileRoute("/guides/$slug")({
           image: absoluteUrl(`/share/${g.slug}.jpg`),
           datePublished: isoDate(g.publishedOn),
           dateModified: isoDate(g.lastReviewed),
-          author: { "@type": "Organization", name: g.author },
-          publisher: { "@type": "Organization", name: site.name },
+          author: g.author === site.name ? orgRef() : { "@type": "Organization", name: g.author },
+          publisher: orgRef(),
           mainEntityOfPage: absoluteUrl(path),
         }),
       },

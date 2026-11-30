@@ -20,7 +20,7 @@ export const Route = createFileRoute("/journal/$slug")({
       return { meta: [{ title: "Article unavailable" }, { name: "robots", content: "noindex" }] };
     const a = loaderData.article;
     const h = pageHead({
-      title: a.title,
+      title: a.seoTitle ?? a.title,
       description: a.description,
       path: articlePath(a.slug),
       type: "article",

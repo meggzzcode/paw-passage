@@ -23,6 +23,7 @@ Everything is edited in Pages CMS under **Journal**. Each article is one file in
 - "Web address ending" (slug): changing it breaks links and search rankings. It must match the file name.
 - The "Starting point for the quiz" choices and "Collection to link": only pick from the lists/real collections; a wrong collection name stops the site from building (this is intended: you will see a clear message).
 - Do not paste raw HTML, tracking codes or `?utm_` links into articles. Do not add medical or behavior promises, made-up statistics, reviews or expert quotes. Do not add the paid adventure steps.
+- Optional `seoTitle` (frontmatter) sets the `<title>` and og:title when they should differ from the visible H1 (used by puppy-bucket-list).
 - The product paragraph inside each article is written for that article's reader. Do not reuse one paragraph across articles.
 
 ## Voice and social blurbs

@@ -3,7 +3,7 @@ title: "Rainy Day Dog Activities: 6 Cozy Ideas for Wet Weather"
 slug: rainy-day-dog-activities
 description: "Six cozy rainy day dog activities, plus how to handle the wet-walk logistics, so a gray day becomes a good one for you and your dog."
 datePublished: 2026-11-26
-dateModified: 2026-11-26
+dateModified: 2026-11-30
 primaryQuery: rainy day dog activities
 secondaryQueries:
   - indoor dog activities for bad weather
@@ -46,6 +46,10 @@ On a rainy day, pair one short, sniff-filled outing with one or two calm indoor 
 ## Practical considerations
 
 Dry your dog thoroughly after a wet walk, and wipe feet if salt or de-icer has been used on pavement. Keep indoor play away from stairs, glass and slippery floors. If the day is too stormy for outdoors and your dog needs a bathroom break, keep it brief and on a leash.
+
+## Cold or snowy day?
+
+Most of these ideas work indoors in any weather. If you do go out in the cold, keep outings shorter, wipe your dog's paws after walking on salt or de-icer, and watch cold-sensitive dogs such as small, thin-coated, young or older dogs. Never leave a dog in a cold car. The [Rainy Day Club](/collections/rainy-day-club) and [Seasons Together](/collections/seasons-together) collections have more ideas for changing weather.
 
 ## Your dog, your pace
 

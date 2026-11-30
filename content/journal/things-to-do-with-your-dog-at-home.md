@@ -3,7 +3,7 @@ title: "Things to Do With Your Dog at Home: 6 Easy Ideas"
 slug: things-to-do-with-your-dog-at-home
 description: "Six easy things to do with your dog at home, from sniff trails to trick of the week, plus how to pick what suits your dog's age, mood and space."
 datePublished: 2026-11-26
-dateModified: 2026-11-26
+dateModified: 2026-11-30
 primaryQuery: things to do with your dog at home
 secondaryQueries:
   - fun things to do with your dog indoors
@@ -47,6 +47,16 @@ The easiest things to do with your dog at home are short, calm and nose-led: a s
 
 Use only things your dog already eats well, and keep xylitol, grapes, chocolate and other known hazards out of reach. Supervise anything made from household items, and rotate toys instead of leaving everything out. In a small apartment, work along a wall or in a hallway and keep the volume down for neighbors.
 
+## Small space or apartment?
+
+You do not need a yard. Work along a wall or down a hallway, lay a short sniff trail, play a quick search game or try a quiet indoor tug. Keep sessions to five to fifteen minutes, keep the noise down for neighbors, supervise, and stop when your dog's interest fades. For more ideas, see the [Apartment Adventures](/collections/apartment-adventures) and [Home Sweet Home](/collections/home-sweet-home) collections.
+
+## No-treat brain games
+
+Not every game needs food. Try hide-and-seek with a favorite toy, a sniff-based find-it with a scented item, a room tour with something new to sniff, or a simple puzzle made from household items. Supervise anything homemade and remove small parts before your dog can swallow them. The [Curious Explorer](/collections/the-curious-explorer) and [Playful Pup](/collections/the-playful-pup) collections have more.
+
 ## Your dog, your pace
 
 A young dog may want movement, while a senior may prefer a slow sniff and a nap. A nervous dog may do best with new things in tiny doses. If your dog turns away, walks off or stops taking treats, that is a clear answer; make it easier or stop. If you have more than one dog, choose activities that suit every dog, and keep food games separate so nobody feels crowded.
+
+Want one picked for your dog and your day? [Your first adventure is free](/discover).

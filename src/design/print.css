@@ -263,6 +263,10 @@
   margin: 0.5in;
 }
 @media print {
+  /* The certificate's on-screen instruction is not part of the printed certificate. */
+  body.pr-active .pr-sheet-landscape .pr-intro {
+    display: none;
+  }
   body.pr-active {
     background: #fff !important;
   }

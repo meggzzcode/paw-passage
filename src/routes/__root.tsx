@@ -1,5 +1,5 @@
 import { PWA_ENABLED } from "@/lib/pwa";
-import { jsonLd } from "@/lib/seo";
+import { ORG_ID, ORG_LOGO_PATH, absoluteUrl, jsonLd } from "@/lib/seo";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -136,14 +136,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       ...(PWA_ENABLED ? [{ rel: "manifest", href: "/manifest.webmanifest" }] : []),
     ],
     scripts: [
-      // Organization: url and name always; sameAs lists only the Pinterest profile, and only once site.pinterestUrl is set. No logo property: the site's logo is a text wordmark, and there is no brand logo image file to point to.
+      // Organization: one stable @id referenced by every article's author and publisher. url and name always; logo is the approved paw-print brand icon (public/icons/icon-512.png); sameAs lists only the Pinterest profile, and only once site.pinterestUrl is set.
       {
         type: "application/ld+json",
         children: jsonLd({
           "@context": "https://schema.org",
           "@type": "Organization",
+          "@id": ORG_ID,
           name: site.name,
-          ...(site.siteUrl ? { url: site.siteUrl } : {}),
+          ...(site.siteUrl ? { url: site.siteUrl, logo: absoluteUrl(ORG_LOGO_PATH) } : {}),
           slogan: site.tagline,
           description: site.description,
           ...(site.pinterestUrl ? { sameAs: [site.pinterestUrl] } : {}),

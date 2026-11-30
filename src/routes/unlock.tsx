@@ -41,8 +41,7 @@ export const Route = createFileRoute("/unlock")({
   head: () =>
     pageHead({
       title: `Get the Adventure Passport: ${price} Once`,
-      description:
-        "Find something enjoyable for ordinary days with your dog. Your first adventure is free; the full Adventure Passport is one payment, yours to keep. No subscription.",
+      description: `Discover over ${LIBRARY_CLAIM_MIN} adventures, themed collections and creative photo keepsakes with the Adventure Passport. ${price}, one-time purchase.`,
       path: "/unlock",
     }),
   component: Unlock,
@@ -66,6 +65,10 @@ const BENEFITS: readonly (readonly [string, string])[] = [
   ],
   ["Memories worth keeping", "Turn your favorite photos into beautiful personalized keepsakes."],
   ["Make it yours", "Save favorite adventures and plan experiences to look forward to."],
+  [
+    "Printable digital resources",
+    "Four printable pages come with the full Passport, including bingo, a weekend planner and a certificate. Print them or save as PDF at home.",
+  ],
 ];
 
 const DELIVERY_STEPS = [

@@ -3,7 +3,7 @@ title: "Free Things to Do With Your Dog: 7 No-Spend Ideas"
 slug: free-things-to-do-with-your-dog
 description: "Seven free things to do with your dog, using only what you already have, plus honest notes on what free really means and where costs hide."
 datePublished: 2026-11-26
-dateModified: 2026-11-26
+dateModified: 2026-11-30
 primaryQuery: free things to do with your dog
 secondaryQueries:
   - cheap things to do with your dog
@@ -55,4 +55,4 @@ Use only what your dog normally eats, and keep anything small enough to swallow 
 
 ## Your dog, your pace
 
-A cautious dog may prefer porch time to a new route. A senior may love a slow sniff. If you have more than one dog, give food games separate spaces. If your dog turns away, change the plan.
+If you want more no-spend ideas, see the [Adventures Without Spending](/collections/adventures-without-spending) collection. A cautious dog may prefer porch time to a new route. A senior may love a slow sniff. If you have more than one dog, give food games separate spaces. If your dog turns away, change the plan.

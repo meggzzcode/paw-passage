@@ -1,9 +1,10 @@
 ---
 title: "Puppy Bucket List: Little Adventures for Your Puppy's First Year"
+seoTitle: "Puppy Bucket List: Fun First-Year Adventures"
 slug: puppy-bucket-list
 description: "A puppy bucket list of seven gentle first experiences, with notes on vaccinations, vet advice and letting your puppy say no."
 datePublished: 2026-11-26
-dateModified: 2026-11-26
+dateModified: 2026-11-30
 primaryQuery: puppy bucket list
 secondaryQueries:
   - puppy firsts list
@@ -16,6 +17,8 @@ ctaContext: puppy
 related:
   - family-activities-with-dogs
   - activities-to-bond-with-your-dog
+image: /journal/puppy-bucket-list.webp
+imageAlt: A fluffy corgi puppy in a yellow raincoat splashing through a puddle
 sources:
   - label: "AVSAB: Puppy socialization position statement (Purdue Canine Welfare)"
     url: "https://caninewelfare.centers.purdue.edu/resource/avsab-puppy-socialization-position-statement"
@@ -51,4 +54,4 @@ Vaccination timing matters. The AVSAB position statement describes the first thr
 
 ## Your puppy, your pace
 
-Participation is voluntary. If a puppy freezes, hides or turns away, increase distance and end on something easy. Puppies tire quickly, so short outings and plenty of naps are normal. Ask your veterinarian before starting running, jumping or long outings with a growing dog. If you have more than one dog at home, introduce new games separately.
+For more first-year ideas, see the [Puppy's First Chapter](/collections/puppys-first-chapter) collection. Participation is voluntary. If a puppy freezes, hides or turns away, increase distance and end on something easy. Puppies tire quickly, so short outings and plenty of naps are normal. Ask your veterinarian before starting running, jumping or long outings with a growing dog. If you have more than one dog at home, introduce new games separately.

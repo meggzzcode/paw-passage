@@ -37,32 +37,32 @@ export const LANDINGS: readonly Landing[] = [
         h: "Start with the dog in front of you",
         body: [
           "The best activity is the one your dog actually enjoys, and that depends on the dog. A young retriever and a ten-year-old terrier who hates rain want very different afternoons. Before you pick anything, think about three things: how much energy your dog has on a normal day, what they find rewarding (food, toys, sniffing, people, space to run), and what makes them uneasy (crowds, noise, other dogs, slippery floors).",
-          "That small checklist does most of the work. A dog who loves food does well with scent and searching games. A dog who loves people does well with a trip somewhere friendly. A dog who is cautious is often happiest with quiet novelty close to home, such as a new smell to investigate or a new route at a slower pace.",
+          "That small checklist does most of the work. A dog who loves food does well with scent and searching games. A dog who loves people does well with a trip somewhere friendly. A dog who is cautious is often happiest with quiet novelty close to home, such as a new smell to investigate or a new route at a slower pace. Looking for ideas by life stage? See the [puppy bucket list](/journal/puppy-bucket-list), [fun things to do with your senior dog](/journal/fun-things-to-do-with-your-senior-dog) and [activities for high-energy dogs](/journal/activities-for-high-energy-dogs).",
         ],
       },
       {
         h: "Five-minute things that count",
         body: [
           "You do not need an hour. Five focused minutes of doing something together beats a distracted forty-minute walk with your eyes on your phone. Hide a few treats around a room and let your dog hunt. Teach a silly trick you will never need. Let them lead on a short walk and stop wherever they want to sniff. Sit on the porch and watch the world together.",
-          "Short activities are also easy to repeat, which matters more than people expect. Dogs like patterns, and a small ritual you do most days becomes something they look forward to.",
+          "Short activities are also easy to repeat, which matters more than people expect. Dogs like patterns, and a small ritual you do most days becomes something they look forward to. More ideas are in [things to do with your dog at home](/journal/things-to-do-with-your-dog-at-home) and [rainy day dog activities](/journal/rainy-day-dog-activities).",
         ],
       },
       {
         h: "Make the ordinary walk different",
         body: [
-          "If your life only has room for the daily walk, change one thing about it. Go a different direction. Let your dog choose every turn for a block. Walk the same loop at a different time of day, when the smells and sounds change. Bring a small blanket and stop for a few minutes somewhere with a view. A dog's world is mostly smell, so giving them time to sniff is a real treat.",
+          "If your life only has room for the daily walk, change one thing about it. Go a different direction. Let your dog choose every turn for a block. Walk the same loop at a different time of day, when the smells and sounds change. Bring a small blanket and stop for a few minutes somewhere with a view. A dog's world is mostly smell, so giving them time to sniff is a real treat. If budget matters, see [free things to do with your dog](/journal/free-things-to-do-with-your-dog).",
         ],
       },
       {
         h: "Weekends and days off",
         body: [
-          "With more time, think about a destination or a theme. A trail you have not tried, a pet-friendly cafe patio, a lakeside bench, a farmers market that welcomes dogs. Always check the place's current dog rules before you go, bring water, and keep an exit plan if your dog is overwhelmed. Our guides on road trips and cabin weekends cover the practical side.",
+          "With more time, think about a destination or a theme. A trail you have not tried, a pet-friendly cafe patio, a lakeside bench, a farmers market that welcomes dogs. Always check the place's current dog rules before you go, bring water, and keep an exit plan if your dog is overwhelmed. Our guides on road trips and cabin weekends cover the practical side. For a plan, try [things to do with your dog this weekend](/journal/things-to-do-with-your-dog-this-weekend) or [doggy date ideas](/journal/doggy-date-ideas).",
         ],
       },
       {
         h: "Keep it kind",
         body: [
-          "Whatever you try, watch your dog's body language and let them opt out. A dog who turns away, freezes, licks their lips repeatedly or will not take a treat is telling you something. Ease off, make it easier, or stop. The goal is a good memory for both of you, not completing a list. If you have concerns about your dog's health or behavior, a veterinarian or qualified trainer is the right person to ask.",
+          "Whatever you try, watch your dog's body language and let them opt out. A dog who turns away, freezes, licks their lips repeatedly or will not take a treat is telling you something. Ease off, make it easier, or stop. The goal is a good memory for both of you, not completing a list. If you have concerns about your dog's health or behavior, a veterinarian or qualified trainer is the right person to ask. For more on building trust, see [activities to bond with your dog](/journal/activities-to-bond-with-your-dog) and [family activities with dogs](/journal/family-activities-with-dogs).",
         ],
       },
       {

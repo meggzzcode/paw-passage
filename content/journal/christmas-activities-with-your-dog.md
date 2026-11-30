@@ -58,7 +58,7 @@ Put on a favorite film, lay out your dog's bed or a blanket and settle in togeth
 
 ### A Twinkling Christmas Lights Walk
 
-A slow evening walk past the neighborhood lights is an easy tradition. Keep your dog on a leash, wear something reflective or carry a light, and let them sniff as much as they like. If crowds or music make your dog uneasy, choose a quieter street.
+A slow evening walk past the neighborhood lights is an easy tradition. Keep your dog on a leash, wear something reflective or carry a light, and let them take their time sniffing. If crowds or music make your dog uneasy, choose a quieter street.
 
 ### A Christmas Morning Stroll
 

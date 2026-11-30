@@ -54,7 +54,7 @@ Pair one small outing with one indoor game. Take a short walk or a sunny sit out
 
 **A Cozy Spa Afternoon.** Make a nest with a favorite blanket in a spot that's off the floor and away from drafts, add a long-lasting chew, and sit nearby with your own warm drink.
 
-**Play Indoor Discovery Bingo.** Our free [Indoor Discovery Bingo](/printables/indoor-discovery-bingo) printable is a card of things to notice around the house on a day you're staying in,.
+**Play Indoor Discovery Bingo.** Our free [Indoor Discovery Bingo](/printables/indoor-discovery-bingo) printable is a card of things to notice around the house on a day you're staying in.
 
 ## Little outdoor winter adventures
 

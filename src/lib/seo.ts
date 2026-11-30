@@ -66,8 +66,7 @@ export function pageHead({
 export const ORG_ID = absoluteUrl("/#organization");
 /** Reference to the Organization node, for author and publisher properties. */
 export const orgRef = () => ({ "@id": ORG_ID });
-/** The approved brand logo: the paw-print app icon (512x512 PNG, public/icons/icon-512.png). Never the social share image. */
-export const ORG_LOGO_PATH = "/icons/icon-512.png";
+// No Organization `logo`: the brand mark is a text wordmark and the owner has not supplied a logo file (the 512px app icon and the share image are not approved logos).
 
 /** JSON for a <script type="application/ld+json"> block. "<" is escaped so text can never close the script tag. */
 export function jsonLd(value: unknown): string {

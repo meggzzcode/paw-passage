@@ -224,3 +224,12 @@
 .jn-sources > h2 {
   color: var(--pp-ink);
 }
+
+/* The collection chip above an article title is a link to that collection; it keeps the overline look. */
+.jn-head .ed-overline a {
+  color: inherit;
+  text-decoration: none;
+}
+.jn-head .ed-overline a:hover {
+  text-decoration: underline;
+}

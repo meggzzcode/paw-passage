@@ -1,6 +1,6 @@
 # The Adventure Journal
 
-"The Adventure Journal" is the site's article section (`/journal`): ten original, useful articles that answer what dog owners search for and lead gently to a free personalized adventure. It is linked from the footer only, not from the four main menu items.
+"The Adventure Journal" is the site's article section (`/journal`): thirteen useful articles (ten original plus three seasonal) that answer what dog owners search for and lead gently to a free personalized adventure. It is linked from the footer only, not from the four main menu items.
 
 ## For the owner: editing without code
 
@@ -23,6 +23,7 @@ Everything is edited in Pages CMS under **Journal**. Each article is one file in
 - "Web address ending" (slug): changing it breaks links and search rankings. It must match the file name.
 - The "Starting point for the quiz" choices and "Collection to link": only pick from the lists/real collections; a wrong collection name stops the site from building (this is intended: you will see a clear message).
 - Do not paste raw HTML, tracking codes or `?utm_` links into articles. Do not add medical or behavior promises, made-up statistics, reviews or expert quotes. Do not add the paid adventure steps.
+- Seasonal articles (2026-11-30, Christmas, Winter, New Year) also use optional `shareImage` (a 1200x630 `/journal/<slug>-share.jpg` used for og:image/twitter:image; the hero stays the BlogPosting image), `indexOrder` (order among same-day articles in the index) and `cta` (the owner-approved closing block: heading, text, primary address, secondary links, small note). Heroes are real Unsplash photographs, not illustrations (see IMAGE-CREDITS.md).
 - Optional `seoTitle` (frontmatter) sets the `<title>` and og:title when they should differ from the visible H1 (used by puppy-bucket-list).
 - The product paragraph inside each article is written for that article's reader. Do not reuse one paragraph across articles.
 

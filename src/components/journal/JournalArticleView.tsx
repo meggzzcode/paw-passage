@@ -40,6 +40,7 @@ export function JournalArticleView({
     track("journal_article_view", { source: a.slug });
   }, [a.slug]);
   const html = renderJournalMarkdown(a.body);
+  const cta = a.cta;
   const ev =
     (name: Parameters<typeof track>[0], extra: Record<string, string> = {}) =>
     () =>
@@ -57,7 +58,16 @@ export function JournalArticleView({
       />
       <article className="jn-article">
         <header className="jn-head">
-          {collection && <p className="ed-overline">{collection.title}</p>}
+          {collection && (
+            <p className="ed-overline">
+              <AppLink
+                to={`/collections/${collection.slug}`}
+                onClick={ev("journal_collection_click", { where: collection.slug })}
+              >
+                {collection.title}
+              </AppLink>
+            </p>
+          )}
           <h1 className="ed-h1">{a.title}</h1>
           <p className="ed-meta">
             By Paws &amp; Passage · Published{" "}
@@ -108,30 +118,41 @@ export function JournalArticleView({
         <div className="jn-section">
           <PassportNote
             primary
-            heading="Looking for more inspiration?"
+            heading={cta?.heading ?? "Looking for more inspiration?"}
             cta={{
               label: a.ctaLabel,
-              href: discoverHref(a.ctaContext),
+              href: cta?.href ?? discoverHref(a.ctaContext),
               onClick: ev("journal_cta_click", { where: a.ctaContext }),
             }}
-            links={[
-              ...(collection
-                ? [
+            links={
+              cta
+                ? cta.links.map((l) => ({
+                    ...l,
+                    onClick: ev(
+                      l.to === "/unlock" ? "purchase_cta_clicked" : "journal_cta_click",
+                      l.to === "/unlock" ? { where: "journal" } : { where: a.ctaContext },
+                    ),
+                  }))
+                : [
+                    ...(collection
+                      ? [
+                          {
+                            label: `Explore ${collection.title}`,
+                            to: `/collections/${collection.slug}`,
+                            onClick: ev("journal_collection_click", { where: collection.slug }),
+                          },
+                        ]
+                      : []),
                     {
-                      label: `Explore ${collection.title}`,
-                      to: `/collections/${collection.slug}`,
-                      onClick: ev("journal_collection_click", { where: collection.slug }),
+                      label: "Explore what's included",
+                      to: "/unlock",
+                      onClick: ev("purchase_cta_clicked", { where: "journal" }),
                     },
                   ]
-                : []),
-              {
-                label: "Explore what's included",
-                to: "/unlock",
-                onClick: ev("purchase_cta_clicked", { where: "journal" }),
-              },
-            ]}
+            }
+            {...(cta?.note ? { note: cta.note } : {})}
           >
-            {JOURNAL_TRANSITIONS[a.slug] ?? JOURNAL_TRANSITION_FALLBACK}
+            {cta?.text ?? JOURNAL_TRANSITIONS[a.slug] ?? JOURNAL_TRANSITION_FALLBACK}
           </PassportNote>
         </div>
 

@@ -9,7 +9,11 @@ export const JOURNAL_META_DESCRIPTION =
   "Fresh ideas for things to do with your dog, from indoor activities and brain games to weekend outings and everyday adventures.";
 export const JOURNAL_TAGLINE = "Ideas, new discoveries and more ways to enjoy life together.";
 
-export const allJournal: JournalArticle[] = journalArticles;
+/** Newest first (the Journal index order); on the same day `indexOrder` decides, then the file name. */
+export const allJournal: JournalArticle[] = [...journalArticles].sort(
+  (x, y) =>
+    y.datePublished.localeCompare(x.datePublished) || (x.indexOrder ?? 99) - (y.indexOrder ?? 99),
+);
 export const getJournalArticle = (slug: string, list: JournalArticle[] = allJournal) =>
   list.find((a) => a.slug === slug);
 

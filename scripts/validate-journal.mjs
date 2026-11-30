@@ -18,7 +18,13 @@ export const SLUGS = [
   "fun-things-to-do-with-your-senior-dog",
   "family-activities-with-dogs",
   "activities-for-high-energy-dogs",
+  // Seasonal articles (2026-11-30). Longer than the original ten by design (owner-approved copy incl. safety sections).
+  "christmas-activities-with-your-dog",
+  "winter-activities-for-dogs",
+  "new-year-dog-adventure-bucket-list",
 ];
+/** Seasonal articles share the ten ctaContext keys, so contexts repeat; they are also allowed a longer body. */
+const SEASONAL = SLUGS.slice(10);
 const CTX = [
   "at-home",
   "rainy-day",
@@ -104,7 +110,9 @@ export function validate(premiumDir = premiumDirFromEnv()) {
   const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(".md")) : [];
   const found = files.map((f) => f.replace(/\.md$/, "")).sort();
   if (JSON.stringify(found) !== JSON.stringify([...SLUGS].sort())) {
-    errors.push(`slug list must be exactly the ten contract slugs, found: ${found.join(", ")}`);
+    errors.push(
+      `slug list must be exactly the thirteen contract slugs, found: ${found.join(", ")}`,
+    );
   }
   const collections = new Set(
     [
@@ -169,7 +177,8 @@ export function validate(premiumDir = premiumDirFromEnv()) {
     const wc = wordCount(body);
     // Floor 340 (was 400): the repeated Passport and "Keep exploring" paragraphs now live in the shared PassportNote
     // component, not in each article, so articles are about 50 words shorter by design.
-    if (wc < 340 || wc > 650) e(`word count ${wc} outside 340-650`);
+    const max = SEASONAL.includes(slug) ? 1100 : 650;
+    if (wc < 340 || wc > max) e(`word count ${wc} outside 340-${max}`);
     const h1 = (body.match(/^# /gm) ?? []).length;
     if (h1 !== 0) e("body must not contain an h1 (the page renders the title)");
     const text = `${fm.title}\n${fm.description}\n${body}`;

@@ -49,7 +49,7 @@ Dry your dog thoroughly after a wet walk, and wipe feet if salt or de-icer has b
 
 ## Cold or snowy day?
 
-Most of these ideas work indoors in any weather. If you do go out in the cold, keep outings shorter, wipe your dog's paws after walking on salt or de-icer, and watch cold-sensitive dogs such as small, thin-coated, young or older dogs. Never leave a dog in a cold car. The [Rainy Day Club](/collections/rainy-day-club) and [Seasons Together](/collections/seasons-together) collections have more ideas for changing weather.
+Most of these ideas work indoors in any weather. If you do go out in the cold, keep outings shorter, wipe your dog's paws after walking on salt or de-icer, and watch cold-sensitive dogs such as small, thin-coated, young or older dogs. Never leave a dog in a cold car. Cold rather than wet? See [Fun Winter Activities for Dogs](/journal/winter-activities-for-dogs). The [Rainy Day Club](/collections/rainy-day-club) and [Seasons Together](/collections/seasons-together) collections have more ideas for changing weather.
 
 ## Your dog, your pace
 

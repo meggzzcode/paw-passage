@@ -1,8 +1,9 @@
-// Pre-launch SEO audit guards for the ten Adventure Journal articles, the six folded landing-page redirects and the sitemap.
+// Pre-launch SEO audit guards for the thirteen Adventure Journal articles, the six folded landing-page redirects and the sitemap.
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import YAML from "yaml";
+import { PRINTABLES } from "@/components/printables/data";
 import { sitemapEntries } from "@/lib/sitemap-entries";
 import { ctxPresets } from "@/passport/journal-context";
 
@@ -50,13 +51,26 @@ function resolves(href: string): boolean {
     return routeFiles.includes(p.slice(1) || "index") || routeFiles.includes(`${p.slice(1)}.index`);
   if (p.startsWith("/journal/"))
     return slugs.has(p.slice(9)) && routeFiles.includes("journal.$slug");
+  if (p.startsWith("/printables/"))
+    return PRINTABLES.some((x) => x.slug === p.slice(12) && x.sample);
   if (p.startsWith("/collections/"))
     return collectionSlugs.has(p.slice(13)) && routeFiles.includes("collections.$slug");
   return false;
 }
 
 describe("journal link validator", () => {
-  it("has the ten articles", () => expect(articles).toHaveLength(10));
+  // The original ten plus the three seasonal articles (Christmas, Winter, New Year) published together on 2026-11-30.
+  const SEASONAL = [
+    "christmas-activities-with-your-dog",
+    "winter-activities-for-dogs",
+    "new-year-dog-adventure-bucket-list",
+  ];
+  const ORIGINAL = articles.filter((a) => !SEASONAL.includes(a.slug));
+  it("has the thirteen articles: the original ten and the three seasonal ones", () => {
+    expect(articles).toHaveLength(13);
+    expect(ORIGINAL).toHaveLength(10);
+    for (const s of SEASONAL) expect(slugs.has(s), s).toBe(true);
+  });
 
   it("every internal link in every article body resolves to a real route or file", () => {
     for (const a of articles) {
@@ -85,8 +99,9 @@ describe("journal link validator", () => {
     }
   });
 
-  it("each article uses a distinct context key, collection and hero image", () => {
-    for (const key of ["ctaContext", "collection", "image", "title", "primaryQuery"] as const) {
+  it("each article uses a distinct hero image, title and query; the original ten also a distinct collection and context key", () => {
+    // Only ten CTA context keys exist, so the three seasonal articles reuse some of them.
+    for (const key of ["image", "title", "primaryQuery"] as const) {
       const vals = articles
         .filter((a) => key !== "image" || a.fm.image)
         .map((a) => String(a.fm[key]));
@@ -95,13 +110,41 @@ describe("journal link validator", () => {
   });
 
   it("no article is an orphan: each is linked from another article (related or body)", () => {
-    for (const a of articles) {
+    // The seasonal articles are reached from the top of the Journal index (all articles are listed there) and are not required to be cross-linked.
+    for (const a of ORIGINAL) {
       const inbound = articles.some(
         (o) =>
           o.slug !== a.slug &&
           (o.fm.related.includes(a.slug) || o.body.includes(`](/journal/${a.slug})`)),
       );
       expect(inbound, `${a.slug} has no inbound article link`).toBe(true);
+    }
+  });
+
+  it("the original ten use a distinct context key and collection", () => {
+    // Seasonal articles reuse a context key, and New Year shares The Curious Explorer with the weekend article (owner decision).
+    for (const key of ["ctaContext", "collection"] as const) {
+      const vals = ORIGINAL.map((a) => a.fm[key]);
+      expect(new Set(vals).size, key).toBe(vals.length);
+    }
+  });
+
+  it("every article has a 1200x630 share image or falls back to its hero", () => {
+    for (const a of articles) {
+      const share = (a.fm as { shareImage?: string }).shareImage;
+      if (!share) continue;
+      const buf = readFileSync(resolve(root, "public", share.slice(1)));
+      // JPEG SOF0/SOF2 marker: height then width.
+      let w = 0;
+      let h = 0;
+      for (let i = 2; i < buf.length - 9; i++) {
+        if (buf[i] === 0xff && (buf[i + 1] === 0xc0 || buf[i + 1] === 0xc2)) {
+          h = buf.readUInt16BE(i + 5);
+          w = buf.readUInt16BE(i + 7);
+          break;
+        }
+      }
+      expect([w, h], a.slug).toEqual([1200, 630]);
     }
   });
 
@@ -115,7 +158,8 @@ describe("journal link validator", () => {
   it("states the offer accurately and never invents a refund period", () => {
     for (const a of articles) {
       // The offer line now lives once in the shared PassportNote (rendered on every article), not in each body.
-      expect(a.body, a.slug).not.toMatch(/\$\d+\.\d\d/);
+      // The only price an article may state is the real one-time $19.99.
+      for (const m of a.body.matchAll(/\$\d+(?:\.\d\d)?/g)) expect(m[0], a.slug).toBe("$19.99");
       expect(a.body, a.slug).not.toMatch(/\b\d+[- ]day (money[- ]back|refund)/i);
       expect(a.body, a.slug).not.toMatch(
         /lifetime updates|unlimited updates|forever updates|new adventures every/i,
@@ -154,7 +198,7 @@ describe("folded landing pages and the sitemap", () => {
     }
   });
 
-  it("the sitemap lists the hub, the Journal index and all ten articles once, with no duplicates", () => {
+  it("the sitemap lists the hub, the Journal index and all thirteen articles once, with no duplicates", () => {
     const paths = sitemapEntries().map((e) => e.path);
     expect(paths).toContain("/things-to-do-with-your-dog");
     expect(paths).toContain("/journal");

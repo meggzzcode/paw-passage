@@ -19,12 +19,15 @@ export function PassportNote({
   cta = { label: "Find your first adventure", href: "/discover" },
   primary = false,
   links = [],
+  note,
 }: {
   heading?: string;
   children?: string;
   cta?: { label: string; href: string; onClick?: () => void };
   primary?: boolean;
   links?: PassportNoteLink[];
+  /** Optional small line under the buttons. */
+  note?: string;
 }) {
   return (
     <aside className="passport-note no-print" aria-labelledby="passport-note-h">
@@ -44,6 +47,7 @@ export function PassportNote({
           </AppLink>
         ))}
       </div>
+      {note && <p className="passport-note-fine">{note}</p>}
     </aside>
   );
 }

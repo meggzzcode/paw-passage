@@ -50,7 +50,7 @@ export const LANDINGS: readonly Landing[] = [
       {
         h: "Make the ordinary walk different",
         body: [
-          "If your life only has room for the daily walk, change one thing about it. Go a different direction. Let your dog choose every turn for a block. Walk the same loop at a different time of day, when the smells and sounds change. Bring a small blanket and stop for a few minutes somewhere with a view. A dog's world is mostly smell, so giving them time to sniff is a real treat. If budget matters, see [free things to do with your dog](/journal/free-things-to-do-with-your-dog).",
+          "If your life only has room for the daily walk, change one thing about it. Go a different direction. Let your dog choose every turn for a block. Walk the same loop at a different time of day, when the smells and sounds change. Bring a small blanket and stop for a few minutes somewhere with a view. A dog's world is mostly smell, so giving them time to sniff is a real treat. If budget matters, see [free things to do with your dog](/journal/free-things-to-do-with-your-dog). For the season, see [Christmas activities with your dog](/journal/christmas-activities-with-your-dog), [fun winter activities for dogs](/journal/winter-activities-for-dogs) and [a dog adventure bucket list for the New Year](/journal/new-year-dog-adventure-bucket-list).",
         ],
       },
       {

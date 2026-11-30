@@ -25,6 +25,8 @@ export const journalFrontmatterSchema = z.object({
   description: z.string().min(40).max(155),
   datePublished: day,
   dateModified: day,
+  // Optional: position among articles published on the same day in the Journal index (1 = first).
+  indexOrder: z.number().int().min(1).optional(),
   primaryQuery: z.string().min(3),
   secondaryQueries: z.array(z.string()).default([]),
   intent: z.string().default(""),
@@ -37,7 +39,30 @@ export const journalFrontmatterSchema = z.object({
     .string()
     .regex(/^\/journal\/[a-z0-9-]+\.(webp|jpg|png)$/, "a path like /journal/<slug>.webp")
     .optional(),
-  imageAlt: z.string().min(10).max(200).optional(),
+  imageAlt: z.string().min(10).max(260).optional(),
+  // Optional: the 1200x630 share image (og:image / twitter:image), a path like /journal/<slug>-share.jpg. Falls back to `image`.
+  shareImage: z
+    .string()
+    .regex(/^\/journal\/[a-z0-9-]+-share\.(jpg|png|webp)$/, "a path like /journal/<slug>-share.jpg")
+    .optional(),
+  // Optional: article-specific call-to-action copy for the closing Passport block (heading, text, primary button address,
+  // secondary links, small line under the buttons). Without it the shared Passport note is used.
+  cta: z
+    .object({
+      heading: z.string().min(3).max(80),
+      text: z.string().min(10).max(400),
+      href: z
+        .string()
+        .regex(/^\/[a-z0-9/-]*$/)
+        .optional(),
+      links: z
+        .array(
+          z.object({ label: z.string().min(3).max(80), to: z.string().regex(/^\/[a-z0-9/-]*$/) }),
+        )
+        .default([]),
+      note: z.string().max(120).optional(),
+    })
+    .optional(),
   sources: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
 });
 

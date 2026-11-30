@@ -24,7 +24,7 @@ export const Route = createFileRoute("/journal/$slug")({
       description: a.description,
       path: articlePath(a.slug),
       type: "article",
-      ...(a.image ? { image: a.image } : {}),
+      ...((a.shareImage ?? a.image) ? { image: (a.shareImage ?? a.image)! } : {}),
     });
     return {
       ...h,

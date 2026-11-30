@@ -72,3 +72,11 @@ with a lucide Gift badge.
 ## Journal heroes added 2026-11-30
 
 `public/journal/puppy-bucket-list.webp` and `public/journal/fun-things-to-do-with-your-senior-dog.webp` are copies of the already-approved `rainy-day-dog-activities.webp` and `things-to-do-with-your-dog-at-home.webp` heroes (no new image, source or rights).
+
+## Seasonal Journal heroes added 2026-11-30
+
+Free-tier Unsplash photographs ("Free Photo", not Unsplash+), accepted by the owner. Model and property releases are not verified. Hero = 16:9 WebP in `public/journal/<slug>.webp`; share image = 1200x630 JPG `public/journal/<slug>-share.jpg`.
+
+- christmas-activities-with-your-dog: Jackie Best (@bugsandslugs), https://unsplash.com/photos/a-small-dog-walks-under-a-christmas-tree-bH6X2fJrOBc
+- winter-activities-for-dogs: liane may (@lianeg), https://unsplash.com/photos/a-dog-laying-on-a-blanket-on-a-couch-1vz_5H3GNvE
+- new-year-dog-adventure-bucket-list: Zach Lucero (@zlucerophoto), https://unsplash.com/photos/a-woman-sitting-on-the-side-of-a-road-next-to-a-dog-0Us9CiaQECc

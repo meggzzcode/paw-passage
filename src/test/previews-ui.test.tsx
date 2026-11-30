@@ -289,6 +289,26 @@ describe("save before you buy", () => {
     expect(members(getSave().saved).sort()).toEqual([A.id, B.id]);
   });
 
+  it("offers one primary free first-adventure action under the intro to public visitors", async () => {
+    await renderUi(<PreviewsPage />);
+    const cta = screen.getByRole("link", { name: "Find your first adventure, free" });
+    expect(cta).toHaveAttribute("href", "/discover");
+    expect(cta.className).toContain("ed-btn-primary");
+    expect(screen.getByTestId("previews-first-adventure")).toBeInTheDocument();
+  });
+
+  it("hides the free first-adventure action for paid visitors", async () => {
+    state.ent = "entitled";
+    await renderUi(<PreviewsPage />);
+    expect(screen.queryByRole("link", { name: /first adventure, free/ })).toBeNull();
+  });
+
+  it("hides the free first-adventure action once the free adventure was revealed", async () => {
+    mergeRemote({ ...emptySave(), rev: 2, starter: { id: "x", at: 1, revealedAt: 2 } });
+    await renderUi(<PreviewsPage />);
+    expect(screen.queryByRole("link", { name: /first adventure, free/ })).toBeNull();
+  });
+
   it("paid visitors see no purchase prompt", async () => {
     state.ent = "entitled";
     await renderUi(<PreviewsPage />);

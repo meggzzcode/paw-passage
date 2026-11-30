@@ -1,7 +1,8 @@
 // Customer testimonials, as restrained editorial cards. Renders NOTHING (not even spacing) unless at least one entry is
 // approved AND has words and a display name (src/config/testimonials.ts, content/testimonials.yml). A per-card label or
 // relationship line shows only when the entry supplies one. The rating summary shows only from RATING_SUMMARY_MIN ratings.
-import { Star } from "lucide-react";
+import { useState } from "react";
+import { ChevronDown, ChevronUp, Star } from "lucide-react";
 import { Container } from "@/components/shell/Container";
 import { BRAND } from "@/config/brand";
 import {
@@ -14,6 +15,9 @@ import {
   ratingSummary,
   type Testimonial,
 } from "@/config/testimonials";
+
+/** Cards visible before the "See more" control (the layout's original set). */
+const INITIAL_VISIBLE = 6;
 
 function Stars({ rating }: { rating: number }) {
   return (
@@ -69,13 +73,15 @@ export function EarlyTesters({
   /** Show the rating summary above the cards (only ever appears from the threshold). */
   summary?: boolean;
 }) {
+  const [open, setOpen] = useState(false);
   const pool = publishable(entries);
   if (pool.length === 0) return null;
   const shown = pickByTopic(
     pool,
     topics ?? (compact ? PURCHASE_TOPICS : HOME_TOPICS),
-    max ?? (compact ? 3 : 6),
+    max ?? (compact ? 3 : pool.length),
   );
+  const extra = compact ? 0 : Math.max(0, shown.length - INITIAL_VISIBLE);
   const H = headingLevel === 3 ? "h3" : "h2";
   const block = (
     <section
@@ -87,9 +93,12 @@ export function EarlyTesters({
         {BRAND.testersHeading}
       </H>
       {summary && <RatingSummary entries={pool} shown={shown.length} />}
-      <ul className="tm-list">
-        {shown.map((e) => (
-          <li key={e.id || e.displayName}>
+      <ul className="tm-list" id="testers-list">
+        {shown.map((e, i) => (
+          <li
+            key={e.id || e.displayName}
+            className={extra > 0 && !open && i >= INITIAL_VISIBLE ? "tm-extra" : undefined}
+          >
             <figure className="tm-card">
               {typeof e.rating === "number" && <Stars rating={e.rating} />}
               <blockquote>{e.text}</blockquote>
@@ -102,6 +111,22 @@ export function EarlyTesters({
           </li>
         ))}
       </ul>
+      {extra > 0 && (
+        <button
+          type="button"
+          className="tm-more"
+          aria-expanded={open}
+          aria-controls="testers-list"
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? "Show fewer" : `See ${extra} more`}
+          {open ? (
+            <ChevronUp size={18} aria-hidden="true" />
+          ) : (
+            <ChevronDown size={18} aria-hidden="true" />
+          )}
+        </button>
+      )}
     </section>
   );
   return framed ? (

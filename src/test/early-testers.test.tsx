@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { EarlyTesters, RatingSummary } from "@/components/site/EarlyTesters";
 import {
@@ -112,6 +112,46 @@ describe("rating summary threshold", () => {
       { id: "f11", text: "FIXTURE words 11", displayName: "FIXTURE NAME 11", approved: true },
     ];
     expect(ratingSummary(e)).toBeNull();
+  });
+});
+
+describe("show more", () => {
+  const visible = (c: HTMLElement) =>
+    Array.from(c.querySelectorAll("li")).filter((l) => !l.classList.contains("tm-extra"));
+  it("renders all 10 in the DOM, shows 6, and an arrow button reveals the rest", () => {
+    const { container } = render(<EarlyTesters entries={many(10)} framed summary />);
+    expect(container.querySelectorAll("li")).toHaveLength(10);
+    expect(visible(container)).toHaveLength(6);
+    const btn = screen.getByRole("button", { name: "See 4 more" });
+    expect(btn.getAttribute("aria-expanded")).toBe("false");
+    expect(btn.getAttribute("aria-controls")).toBe("testers-list");
+    expect(btn.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true");
+    fireEvent.click(btn);
+    expect(visible(container)).toHaveLength(10);
+    const back = screen.getByRole("button", { name: "Show fewer" });
+    expect(back.getAttribute("aria-expanded")).toBe("true");
+    fireEvent.click(back);
+    expect(visible(container)).toHaveLength(6);
+  });
+  it("has no button at 6 or fewer, none on the compact selection, and nothing for zero", () => {
+    render(<EarlyTesters entries={many(6)} />);
+    expect(screen.queryByRole("button")).toBeNull();
+    cleanup();
+    render(<EarlyTesters entries={many(10)} compact />);
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(document.querySelectorAll("li")).toHaveLength(3);
+    cleanup();
+    expect(render(<EarlyTesters entries={[]} framed summary />).container.innerHTML).toBe("");
+  });
+  it("ships all ten real entries on the home page with the control", () => {
+    const { container } = render(<EarlyTesters framed summary />);
+    expect(container.querySelectorAll("li")).toHaveLength(10);
+    expect(screen.getByRole("button", { name: "See 4 more" })).toBeTruthy();
+  });
+  it("styles the control with a 44px target and a visible focus ring", () => {
+    const css = readFileSync("src/design/home-v9.css", "utf8");
+    expect(css).toMatch(/\.tm-more\s*{[^}]*min-height: 44px/);
+    expect(css).toMatch(/\.tm-more:focus-visible/);
   });
 });
 

@@ -183,6 +183,33 @@ main .hm-h2::after {
     grid-template-columns: 1fr;
   }
 }
+.tm-extra {
+  display: none;
+}
+.tm-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  min-width: 44px;
+  margin: 1.25rem 0 0;
+  padding: 0 1.1rem;
+  font: inherit;
+  font-weight: var(--w-semibold);
+  color: var(--pp-ink);
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: var(--ed-r);
+  cursor: pointer;
+}
+.tm-more:hover {
+  background: var(--ed-surface);
+}
+.tm-more:focus-visible {
+  outline: 3px solid var(--pp-red);
+  outline-offset: 2px;
+}
 .tm-card {
   margin: 0;
   display: grid;

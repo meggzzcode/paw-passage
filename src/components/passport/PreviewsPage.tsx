@@ -16,6 +16,7 @@ import {
 } from "@/passport/preview-view";
 import { useEntitlement } from "@/passport/useEntitlement";
 import { usePassport } from "@/passport/usePassport";
+import { isRevealed } from "@/passport/starter";
 import { hasProfile } from "./ProfileEditor";
 import { PreviewCard } from "./PreviewCard";
 import { PreviewMatch } from "./PreviewMatch";
@@ -136,6 +137,13 @@ export function PreviewsPage() {
           <p className="ed-meta">
             Full adventure instructions are included with the paid Passport.
           </p>
+          {ready && !isRevealed(save) && (
+            <div className="pa-row" data-testid="previews-first-adventure">
+              <AppLink to="/discover" className="ed-btn ed-btn-primary">
+                Find your first adventure, free
+              </AppLink>
+            </div>
+          )}
         </div>
         {status === "loading" && <PreviewsLoading />}
         {status === "unavailable" && (

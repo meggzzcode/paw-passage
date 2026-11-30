@@ -11,10 +11,12 @@ The **Adventure Passport** is a set of small things to do together, from a game 
 
 ## How adventures are written
 
-Every adventure is a gentle idea, not a training plan or health advice, and your dog is always free to walk away. Where an adventure depends on something we can't know, it asks you first. Read [how we write adventures](/how-we-write-adventures).
+Every adventure is a gentle idea, not a training plan or health advice. Where an adventure depends on something we can't know, it asks you first. Read [how we write adventures](/how-we-write-adventures).
 
 ## Who is behind it
 
-Paws & Passage is an independent publication written by the Paws & Passage Editors. We hold no veterinary or trainer credentials, so ask a vet about health and a qualified trainer about behaviour. See our [editorial standards](/editorial-standards) and [corrections log](/corrections).
+Paws & Passage is an independent publication written by the Paws & Passage Editors. We hold no veterinary or trainer credentials, so ask a vet about health and a qualified trainer about behavior. See our [editorial standards](/editorial-standards) and [corrections log](/corrections).
 
-The reviews on this site are comments from early testers, shared with their permission, and your dog's photos never leave your device. Questions? [Get in touch](/contact).`;
+Your dog's photos never leave your device. Questions? [Get in touch](/contact).
+
+${BRAND.lifetime}`;

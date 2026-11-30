@@ -202,7 +202,7 @@ export function smartTemplates(dogName: string | undefined): FilterTemplate[] {
       blurb: "Ones we have not done yet",
       filters: { novelty: "new-only" },
     },
-    { name: "Quick Adventures", blurb: "Thirty minutes or less", filters: { minutes: 30 } },
+    { name: "Quick Adventures", blurb: "Up to 30 minutes", filters: { minutes: 30 } },
     {
       name: "No-Car Adventures",
       blurb: "Home or on foot",

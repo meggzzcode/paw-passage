@@ -8,18 +8,18 @@ How the paid adventure library is edited, checked, backed up and loaded into the
 
 Run `node scripts/sanitize-check.mjs` as a repo-hygiene check (before a release or any hand-over of the repository): it scans every tracked file for private markers and secret patterns and exits non-zero on a hit. The owner can add private strings that must never appear (for example a storage path or an id) through the `SANITIZE_EXTRA_MARKERS` environment variable (comma separated); those strings are never written into the repository.
 
-- The website never reads premium text from the repository: the content plugin skips `content/premium/`, no import glob can match it, and `src/test/handover-premium-isolation.test.ts` fails if that changes. Customers receive premium text only from the server, after a purchase.
-- Scripts and tests that need the real library take its folder from `--dir <folder>` or the environment variable `PREMIUM_DIR`. There is no default folder. Without it, scripts that need premium data stop with an explicit message, and `library-stats` and the Journal overlap check run in a clearly labelled free-only (partial) mode.
-- Real premium content is loaded into a store only in a protected environment, after the owner authorizes it. An undisclosed URL is not access control.
+- The website bundle never reads premium text (the content plugin skips `content/premium/` and `private-content/`; only the server function bundles `private-content/premium/`): the content plugin skips `content/premium/`, no import glob can match it, and `src/test/handover-premium-isolation.test.ts` fails if that changes. Customers receive premium text only from the server, after a purchase.
+- Scripts and tests that need the real library take its folder from `--dir <folder>` or the environment variable `PREMIUM_DIR`. Without either, `library-stats` and the tests read the bundled `private-content/premium/`; the import and export scripts have no default folder and stop with an explicit message.
+- A Blobs import of real premium content (optional override) happens only in a protected environment, after the owner authorizes it. An undisclosed URL is not access control.
 
 ## 0a. The protected content package (authoritative copy)
 
-**The protected package is the authoritative copy of the paid library.** The repository no longer tracks the text (section 0),. **Commit no further premium text.** Treat the package, never the repository, as the source of truth for restores and transfers.
+**Since 2026-11-30 the catalogue is bundled in the repository** (`private-content/premium/`, server-only; `docs/PREMIUM-IN-REPO.md`) and a deploy needs no import. The protected package remains the source for updates and the copy kept outside this repository for restores and transfers; keep the two identical.
 
 | Item       | Value                                                                                                                              |
 | ---------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | Local path | `<package folder>/<version>/` (outside the repository; location held by the owner) plus `<version>.zip` and `<version>.zip.sha256` |
-| Current    | package number 6 (`premium-<date>-6`: 100 premium adventures, 50 showcase previews, 25 collections in the library)                 |
+| Current    | `premium-2026-11-29-2` (100 premium adventures, 67 preview records, 25 collections, 258 variations; bundled in the repo)           |
 | Backup     | A private copy of the zip is held by the owner; its sha256 is recorded in the owner's private records                              |
 
 What is inside: `premium-import.json` (one array), `adventures/` (one file per adventure; point `PREMIUM_DIR` here), `public-previews.json`, `collections.json`, `keepsake-configs.json` (per card family, theme, headline, subhead, explainer, plus the registered theme ids), `validation-report.txt` (the exact dry-run output), `MANIFEST.json` (version, date, git commit, sha256 of every file, counts), `IMPORT.md` and `EXPORT-RECOVERY.md`.

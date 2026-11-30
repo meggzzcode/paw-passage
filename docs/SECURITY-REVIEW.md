@@ -12,7 +12,7 @@ Result key: OK = read and (where noted) tested, no defect. Defect = needs action
 
 None found in the code. One owner decision is outstanding and is a risk to the paywall, not a code defect:
 
-- **P1 (closed in the tree): premium text is not tracked.** `content/premium/*.json` is git-ignored and guarded by a test; the protected package is kept outside the repository (location held by the owner), and `scripts/sanitize-check.mjs` scans tracked files for private markers and secret patterns.
+- **P1 (superseded 2026-11-30, `docs/PREMIUM-IN-REPO.md`: premium text is now bundled in the repo, server-only).** Earlier state: premium text was not tracked. `content/premium/*.json` is git-ignored and guarded by a test; the protected package is kept outside the repository (location held by the owner), and `scripts/sanitize-check.mjs` scans tracked files for private markers and secret patterns.
 
 ## Area by area
 

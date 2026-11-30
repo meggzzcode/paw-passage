@@ -189,3 +189,18 @@
 .prose-article > :first-child {
   margin-top: 0;
 }
+
+/* Secondary Passport-note actions are quiet text links beside the one dominant button. */
+.passport-note-link {
+  color: var(--pp-muted);
+  font-size: var(--t-support);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--sp-chip);
+}
+.passport-note-link:hover {
+  color: inherit;
+}

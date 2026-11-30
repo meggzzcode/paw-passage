@@ -102,7 +102,7 @@ Copy the **product id**: it is shown in the License key block on the Content tab
 
 ## 4. Customer journey (what a buyer sees)
 
-1. **Before buying** (`/unlock`): price, "One payment of $19.99. Yours to keep. No subscription. No renewals.", the 14-day money-back guarantee, and, next to the button: "You pay once, securely, on Gumroad. Your purchase code is on your Gumroad receipt and on the Gumroad content page. Copy it and keep it somewhere safe (a note or password manager); you will use it to sign in on any device. Then come back here and paste it to open the full Passport."
+1. **Before buying** (`/unlock`): price, "One payment of $19.99. Yours to keep.", the 14-day money-back guarantee, and next to the button: "Your Gumroad receipt has the purchase code that opens it on any device." plus "Keep your code safe for signing in on other devices." (`PURCHASE_DELIVERY_LINE`, `PURCHASE_CODE_NOTE` in `src/config/commercial.ts`)
 2. **On Gumroad:** pays; sees the content page with the code and the Open your Passport button; gets the receipt email with the code and the same instructions.
 3. **`/welcome`** (first purchase; returning customers use **Sign in**, `/restore-access`; the two pages cross-link and share one form and one code path): it states where the code is (the sentence above), then three short steps, the sign-in box right there, help for a lost code (receipt email, spam folder, Gumroad's license lookup, which emails the receipt to the purchase email; we cannot see or resend codes), a support link, and "On a new device sign in with the same code, nothing more to pay".
 4. **After signing in:** the same page turns into the welcome with one next step.

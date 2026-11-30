@@ -9,7 +9,7 @@ export type Narrowable = {
 export type NarrowKey = "quick" | "free" | "indoor";
 
 const OPTIONS: { key: NarrowKey; label: string }[] = [
-  { key: "quick", label: "Under 30 minutes" },
+  { key: "quick", label: "Up to 30 minutes" },
   { key: "free", label: "Costs nothing" },
   { key: "indoor", label: "Indoors" },
 ];

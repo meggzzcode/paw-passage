@@ -91,7 +91,7 @@ Owner approved about four experiences to close the two gaps above. Result:
 | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | The Little Family Discovery Club  | NEW card. Supervised, quiet, indoor family observation club; puppy, adult and senior; no food, no strangers, no other dogs                                             | Free    |
 | The Family Storybook Afternoon    | NEW card. Gentle family booklet written from three real moments; puppy, adult and senior                                                                               | Free    |
-| The Quiet Garden Expedition       | NEW card, in the protected package `premium-2026-11-26-2` (outside the repository). Quiet, seated, low effort; puppy, adult and senior                                 | Premium |
+| The Quiet Garden Expedition       | NEW card, in the premium catalogue (now bundled in the repo, `docs/PREMIUM-IN-REPO.md`). Quiet, seated, low effort; puppy, adult and senior                            | Premium |
 | The Little Outdoor Treasure Trail | NOT written. An existing premium card already covers the same mechanic (puppy-suitable, family-tagged). Adapted as a walking-effort variation on that card (no new id) | n/a     |
 
 Coverage now, strictly (no widening):

@@ -39,7 +39,7 @@ export function PassportNote({
           {cta.label}
         </a>
         {links.map((l) => (
-          <AppLink key={l.to} to={l.to} className="ed-btn ed-btn-quiet" onClick={l.onClick}>
+          <AppLink key={l.to} to={l.to} className="passport-note-link" onClick={l.onClick}>
             {l.label}
           </AppLink>
         ))}

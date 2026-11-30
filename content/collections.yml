@@ -156,7 +156,7 @@ collections:
   - slug: "adventures-without-spending"
     title: "Adventures Without Spending"
     tagline: "Nothing to buy."
-    description: "Adventures planned around spending nothing extra, using things you already have at home."
+    description: "A few favorites that need nothing from the shop, using things you already have at home."
     order: 23
     accent: "sage"
     premiumOnly: true

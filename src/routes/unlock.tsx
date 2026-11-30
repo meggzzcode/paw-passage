@@ -209,6 +209,7 @@ function Unlock() {
               <p className="bp-price">
                 <strong>{price}</strong> {OFFER_SUBLINE}
               </p>
+              <RatingSummary />
               <ul className="bp-points" aria-label="What is included">
                 {OFFER_POINTS.map((t) => (
                   <li key={t}>{t}</li>

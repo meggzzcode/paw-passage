@@ -10,7 +10,7 @@ Provisional; the lead confirms the final verdict. The commercial code paths beha
 
 1. **Netlify has not been exercised.** A clean local build with the Netlify preset succeeds (static files in `dist/`, server in `.netlify/functions-internal/server`), but a real preview deploy has never run: `/api/*` routing to the Function, redirect and header application, environment isolation, blob behavior and cost are unverified (A1 to A5, B2 to B8).
 2. **Gumroad contract UNVERIFIED (A7, E4).** Endpoint, parameters and the response fields `success`, `purchase.id`, `refunded`, `chargebacked`, `disputed`, `dispute_won`, `license_disabled` are from documentation shape, not a real key. If any is wrong, activation fails closed (503 or 403): nobody is wrongly granted access, but a wrong field on re-check could revoke a paying customer, so E4 and E7 matter.
-3. **No premium library is in any store yet (B8, F3).** Until it is imported, the paid product, showcase previews and public counts have no data (previews fall back to an honest empty answer).
+3. **Premium library (B8, F3): bundled in the repo since 2026-11-30** (`docs/PREMIUM-IN-REPO.md`), so no import is needed; paid product, previews (67 records) and counts work from the deploy. An import is an optional override.
 4. **No real-device QA (C2, C3, C6).**
 5. **Owner administrative decisions and Gumroad setup (D1 to D4, E1 to E3).**
 

@@ -55,6 +55,12 @@ describe("/unlock: refund terms and the full demonstration adventure", () => {
     )!;
     expect(terms.closest("aside")).toBe(buy.closest("aside"));
   });
+  it("shows the early-testers rating summary inside the offer card", async () => {
+    const { container } = await renderUnlock(false);
+    const sum = container.querySelector('[data-testid="rating-summary"]')!;
+    expect(sum.textContent).toContain("5.0 out of 5 from 10 early testers");
+    expect(sum.closest("aside")?.getAttribute("data-testid")).toBe("buy-panel");
+  });
   it("the refund summary matches the policy page, and the offer card states the guarantee", async () => {
     const policy = readFileSync("src/routes/refund-policy.tsx", "utf8");
     expect(policy).toMatch(/14-day money-back guarantee/);

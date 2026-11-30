@@ -2089,6 +2089,42 @@
    "access": "free"
   },
   {
+   "id": "adv-m5z1q7",
+   "title": "A Trip Down Memory Lane",
+   "teaser": "Will your dog still choose the old favorite? A favorite corner, an old toy and one very honest judge.",
+   "category": "Memory making",
+   "minutesMin": 15,
+   "minutesMax": 30,
+   "costMin": 0,
+   "costMax": 0,
+   "setting": "indoor",
+   "effort": "gentle",
+   "ownerEffort": "seated",
+   "stepFree": true,
+   "needs": {
+    "car": false,
+    "booking": false,
+    "food": false,
+    "water": false
+   },
+   "lifeStages": [
+    "puppy",
+    "adult",
+    "senior"
+   ],
+   "keepsake": {
+    "family": "then-and-now",
+    "theme": "then-and-now"
+   },
+   "role": "lifestyle",
+   "collections": [
+    "the-golden-years",
+    "our-story",
+    "creative-companions"
+   ],
+   "access": "free"
+  },
+  {
    "id": "adv-n8u3j5",
    "title": "The Living Room Campout",
    "teaser": "Adventure under the covers, with no tent poles, no packing and no mosquitoes.",

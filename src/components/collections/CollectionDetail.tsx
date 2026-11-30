@@ -139,7 +139,8 @@ function FullCollection({ c }: { c: Collection }) {
   const { all } = useAccessLibrary();
   const items = all.filter((a) => a.collections.includes(c.slug));
   const suitedIds = new Set(stats.eligibleIdsIn(c.slug));
-  const eligible = items.filter((a) => suitedIds.has(a.id));
+  // With no dog profile nothing can be judged yet: list the whole collection and do not claim any suit or not.
+  const eligible = stats.hasDog ? items.filter((a) => suitedIds.has(a.id)) : items;
   const shown = narrow(eligible, n.on);
   const doneIds = new Set(members(save.done));
   const s = stats.suitedOf(c.slug);
@@ -154,8 +155,16 @@ function FullCollection({ c }: { c: Collection }) {
       <div className="co-block">
         <p className="pa-fine" role="status">
           {adventureWord(items.length)} in this collection
-          {s ? `, ${s.total} suit ${dogName || "your dog"}` : ""}.
+          {s && s.total > 0 ? `, ${s.total} suit ${dogName || "your dog"}` : ""}.
         </p>
+        {!stats.hasDog && items.length > 0 && (
+          <p className="pa-fine">
+            Tell us about your dog and we will show which of these suit them.{" "}
+            <AppLink to="/discover" className="pa-linkbtn">
+              Answer a few questions
+            </AppLink>
+          </p>
+        )}
         {s && s.total > 0 && (
           <progress
             className="co-progress"
@@ -172,7 +181,9 @@ function FullCollection({ c }: { c: Collection }) {
       </div>
       {eligible.length === 0 ? (
         <p className="pa-fine">
-          None of the adventures in this collection suit what we know about your dog right now.
+          {items.length === 0
+            ? "There are no adventures in this collection yet."
+            : `None of the ${adventureWord(items.length)} in this collection suit what we know about ${dogName || "your dog"} right now.`}
         </p>
       ) : (
         <>

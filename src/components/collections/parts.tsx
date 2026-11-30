@@ -47,7 +47,7 @@ export function CountLine({
   return (
     <span className="co-count">
       {adventureWord(n)}
-      {s && s.total !== n ? ` · ${s.total} suit ${dogName || "your dog"}` : ""}
+      {s && s.total > 0 && s.total !== n ? ` · ${s.total} suit ${dogName || "your dog"}` : ""}
     </span>
   );
 }

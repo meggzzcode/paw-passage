@@ -346,7 +346,9 @@ html[data-acct] .pp-header .pp-restore-link {
 @media (min-width: 64rem) {
   /* logo | nav | actions: the outer columns are equal (1fr) so the nav is centred on the page, and never narrower than their content. */
   .pp-header-row {
-    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+    /* The nav and the actions sit together at the right with the same 30px gap as every nav pair (Sign in included). */
+    grid-template-columns: minmax(max-content, 1fr) auto auto;
+    column-gap: var(--hd-nav-gap);
   }
   .pp-nav {
     display: flex;

@@ -121,8 +121,10 @@ describe("shell stylesheet contracts", () => {
     const acct = shell.slice(shell.indexOf(".pp-account-list {"));
     expect(acct.slice(0, acct.indexOf("}"))).toMatch(/inset-inline-end:\s*0/);
   });
-  it("the header is a 1fr auto 1fr grid so the nav is centred", () => {
-    expect(shell).toMatch(/minmax\(max-content, 1fr\) auto minmax\(max-content, 1fr\)/);
+  it("the header is a logo | nav | actions grid with the same 30px gap before Sign in as between nav items", () => {
+    expect(shell).toMatch(
+      /minmax\(max-content, 1fr\) auto auto;\s*column-gap:\s*var\(--hd-nav-gap\)/,
+    );
   });
   it("editorial.css loads after shell.css and is the last shared file", () => {
     const entry = readFileSync("src/styles.css", "utf8");

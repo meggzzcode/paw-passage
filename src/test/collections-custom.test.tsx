@@ -122,6 +122,7 @@ describe("shared completion", () => {
       name: "Mixed",
       ids: [A1.id, A3.id],
     });
+    act(() => setProfile({ lifeStage: "adult" })); // progress counts adventures that suit a known dog
     const view = await renderUi(<CuratedDetail c={rainy()} />);
     expect(screen.getByRole("progressbar", { name: "0 of 2 done" })).toBeInTheDocument();
     act(() => completeAdventure(A1.id)); // belongs to two curated decks and the custom one

@@ -116,3 +116,15 @@ describe("navigation by access state", () => {
     expect(screen.getByRole("button", { name: "Retry access check" })).toBeInTheDocument();
   });
 });
+
+describe("header spacing", () => {
+  it("one 30px gap token spaces logo-side columns, nav items and header actions alike", async () => {
+    const { readFileSync } = await import("node:fs");
+    const css = readFileSync("src/design/shell.css", "utf8");
+    expect(css).toMatch(/--hd-nav-gap:\s*1\.875rem/);
+    expect(css).toMatch(/\.pp-header-actions\s*\{[^}]*gap:\s*var\(--hd-nav-gap\)/);
+    expect(css).toMatch(
+      /grid-template-columns:\s*minmax\(max-content, 1fr\) auto auto;\s*column-gap:\s*var\(--hd-nav-gap\)/,
+    );
+  });
+});

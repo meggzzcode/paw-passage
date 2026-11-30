@@ -7,6 +7,7 @@ import { usePremiumSummary } from "@/lib/premium-summary";
 import { members } from "@/passport/progress";
 import { usePassport } from "@/passport/usePassport";
 import { useLibrary } from "@/components/passport/collections-shared";
+import { hasProfile } from "@/components/passport/ProfileEditor";
 import { LIBRARY_CLAIM_MIN } from "@/config/brand";
 
 export const totalCollections = () => collections.length;
@@ -35,9 +36,12 @@ export function useCollectionStats() {
     const premium = summary.collections.find((c) => c.slug === slug)?.count ?? 0;
     return premium + adventures.filter((a) => a.collections.includes(slug)).length;
   };
-  /** Entitled only: how many suit this dog (hard suitability), and how many of those are done. */
+  /** True once something is known about the dog. Without it nothing can be judged, so no "suit your dog" count exists. */
+  const hasDog = hasProfile(save.profile.data);
+  /** Entitled with a dog profile only: how many suit this dog (hard suitability), and how many of those are done.
+   *  With no profile every adventure is "still to confirm", which is not the same as "none suit", so it is null. */
   const suitedOf = (slug: string) => {
-    if (!lib.unlocked) return null;
+    if (!lib.unlocked || !hasDog) return null;
     const items = lib.eligible.filter((a) => a.collections.includes(slug));
     return { total: items.length, done: items.filter((a) => doneIds.has(a.id)).length };
   };
@@ -55,6 +59,7 @@ export function useCollectionStats() {
     lib.eligible.filter((a) => a.collections.includes(slug)).map((a) => a.id);
   return {
     unlocked: lib.unlocked,
+    hasDog,
     eligibleIdsIn,
     countOf,
     shownCountOf,

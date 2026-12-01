@@ -9,7 +9,13 @@ import { SESSION_DAYS } from "./config";
 
 export const COOKIE = "pp_session";
 export const CSRF_HEADER = "x-pp-csrf";
-export type Session = { cus: string; exp: number; sid: string };
+/** `iat` = when the customer last entered their purchase code (never moved by renewal). Absent on cookies issued before renewal existed. */
+export type Session = { cus: string; exp: number; sid: string; iat?: number };
+const DAY_MS = 86_400_000;
+/** Absolute ceiling: no cookie lives past this long after the purchase code was last entered, however often it is used. */
+export const SESSION_MAX_DAYS = 180;
+/** A request renews the cookie only when less than this much of its life remains (half of SESSION_DAYS). */
+export const RENEW_BELOW_MS = (SESSION_DAYS / 2) * DAY_MS;
 const SID_RE = /^[A-Za-z0-9_-]{22}$/;
 
 const b64 = (s: string) => Buffer.from(s, "utf8").toString("base64url");
@@ -19,11 +25,11 @@ export function signSession(
   secret: string,
   cus: string,
   now: number,
-): { token: string; exp: number } {
-  const exp = now + SESSION_DAYS * 86_400_000;
+): { token: string; exp: number; sid: string } {
+  const exp = now + SESSION_DAYS * DAY_MS;
   const sid = randomBytes(16).toString("base64url"); // 128 random bits, never reused
-  const payload = b64(JSON.stringify({ v: 2, cus, exp, sid }));
-  return { token: `${payload}.${hmac(deriveKey(secret, "session"), payload)}`, exp };
+  const payload = b64(JSON.stringify({ v: 2, cus, exp, sid, iat: now }));
+  return { token: `${payload}.${hmac(deriveKey(secret, "session"), payload)}`, exp, sid };
 }
 
 export function verifySession(
@@ -42,13 +48,19 @@ export function verifySession(
       cus?: unknown;
       exp?: unknown;
       sid?: unknown;
+      iat?: unknown;
     };
     // v:1 cookies (no sid) cannot be revoked, so they are rejected. Decision: the product had no real customers when
     // this shipped, so nobody is signed out by it; a stray old cookie simply asks for the purchase code again.
     if (p.v !== 2 || typeof p.cus !== "string" || !CUSTOMER_ID_RE.test(p.cus)) return null;
     if (typeof p.sid !== "string" || !SID_RE.test(p.sid)) return null;
     if (typeof p.exp !== "number" || p.exp <= now) return null;
-    return { cus: p.cus, exp: p.exp, sid: p.sid };
+    // iat is optional (cookies from before renewal have none). A malformed or future value is ignored, never trusted.
+    const iat =
+      typeof p.iat === "number" && Number.isFinite(p.iat) && p.iat > 0 && p.iat <= now
+        ? p.iat
+        : undefined;
+    return { cus: p.cus, exp: p.exp, sid: p.sid, ...(iat !== undefined ? { iat } : {}) };
   } catch {
     return null;
   }
@@ -71,9 +83,34 @@ export async function isRevoked(kv: KV, secret: string, s: Session): Promise<boo
   return (await kv.get(revokedKey(secret, s.sid))) !== null;
 }
 
-/** Double-submit token derived from the session: the page reads it from a JSON response and echoes it in a header. */
-export const csrfFor = (secret: string, s: Pick<Session, "cus" | "exp">): string =>
-  hmac(deriveKey(secret, "csrf"), `${s.cus}|${s.exp}`);
+/**
+ * Double-submit token derived from the session: the page reads it from a JSON response and echoes it in a header.
+ * Derived from cus and sid (NOT exp), so renewing the cookie does not change it and open tabs keep working. It is
+ * still verified server-side on every state-changing request, and a different session (sid) gets a different token.
+ */
+export const csrfFor = (secret: string, s: Pick<Session, "cus" | "sid">): string =>
+  hmac(deriveKey(secret, "csrf"), `${s.cus}|${s.sid}`);
+
+/**
+ * Sliding renewal. Returns a re-signed cookie for the SAME customer and session id (so the revocation marker, the CSRF
+ * token and the device's identity are unchanged) with a fresh expiry, or null when no renewal is due. Due means: under
+ * half the lifetime left AND the absolute ceiling (SESSION_MAX_DAYS after `iat`) allows a later expiry than today's.
+ * A cookie without `iat` (issued before this existed) gets `iat = now`, so it renews at most once without a sign-in and
+ * then counts toward the ceiling. The caller must already have verified the signature, expiry, revocation and
+ * entitlement: this function decides timing only.
+ */
+export function renewSession(
+  secret: string,
+  s: Session,
+  now: number,
+): { token: string; exp: number } | null {
+  if (s.exp - now >= RENEW_BELOW_MS) return null;
+  const iat = s.iat ?? now;
+  const exp = Math.min(now + SESSION_DAYS * DAY_MS, iat + SESSION_MAX_DAYS * DAY_MS);
+  if (exp <= s.exp) return null;
+  const payload = b64(JSON.stringify({ v: 2, cus: s.cus, exp, sid: s.sid, iat }));
+  return { token: `${payload}.${hmac(deriveKey(secret, "session"), payload)}`, exp };
+}
 
 /**
  * An opaque, one-way tag for the customer, safe to hand to the browser: the browser stores it next to its local copy of

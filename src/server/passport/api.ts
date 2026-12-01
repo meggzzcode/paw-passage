@@ -28,6 +28,7 @@ import {
   sameOrigin,
   ownerTagFor,
   isRevoked,
+  renewSession,
   revokeSession,
   sessionCookie,
   signSession,
@@ -340,7 +341,7 @@ export function createApi(deps: ApiDeps) {
 
     const { rec, created } = await store.activate(hash, seal(dataKey, code), local, "active");
     const t = now();
-    const { token, exp } = signSession(secret, rec.id, t);
+    const { token, exp, sid } = signSession(secret, rec.id, t);
     const reason = created ? "activated" : kind === "restore" ? "restored" : "already_active";
     log("access_granted", { kind, reason });
     return json(
@@ -349,7 +350,7 @@ export function createApi(deps: ApiDeps) {
         ok: true,
         reason,
         entitled: true,
-        csrf: csrfFor(secret, { cus: rec.id, exp }),
+        csrf: csrfFor(secret, { cus: rec.id, sid }),
         owner: ownerTagFor(secret, rec.id),
         save: rec.save,
         rev: rec.save.rev,
@@ -396,15 +397,36 @@ export function createApi(deps: ApiDeps) {
     dataKey: string,
   ) {
     const rec = await freshEntitlement(rec0, dataKey);
-    return json(200, {
-      ok: true,
-      authenticated: true,
-      entitled: rec.entitlement.status === "active",
-      status: rec.entitlement.status,
-      csrf: csrfFor(secret, session),
-      owner: ownerTagFor(secret, session.cus),
-      expiresAt: session.exp,
-    });
+    const active = rec.entitlement.status === "active";
+    // Sliding renewal: only for a signed-in, not-revoked (checked in handle) customer whose entitlement is still active
+    // after the fresh provider check, and only when due. Same sid, so a sign-out marker still covers the new cookie.
+    // One extra strong read of the marker right before issuing, so a sign-out that landed while this request ran is
+    // not undone by a late Set-Cookie. Any failure here just skips renewal (the current cookie is still valid).
+    let renewed: { token: string; exp: number } | null = null;
+    if (active) {
+      const due = renewSession(secret, session, now());
+      if (due) {
+        try {
+          if (!(await isRevoked(deps.customers, secret, session))) renewed = due;
+        } catch {
+          log("session_renew_skipped");
+        }
+      }
+    }
+    return json(
+      200,
+      {
+        ok: true,
+        authenticated: true,
+        entitled: active,
+        status: rec.entitlement.status,
+        csrf: csrfFor(secret, session),
+        owner: ownerTagFor(secret, session.cus),
+        expiresAt: renewed ? renewed.exp : session.exp,
+      },
+      {},
+      renewed ? [sessionCookie(renewed.token, renewed.exp, now())] : [],
+    );
   }
 
   async function putProgress(req: Request, session: Session) {

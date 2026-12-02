@@ -7,6 +7,8 @@ import { FavoriteCollections } from "@/components/passport/CollectionsFavorites"
 import { useAccessLibrary } from "@/components/passport/collections-shared";
 import { worldBySlug } from "@/passport/worlds";
 import { pageHead } from "@/lib/seo";
+import { uiV2 } from "@/design/ui-flag";
+import { CollectionsIndexV2 } from "@/components/v2/PublicBrowseV2";
 
 export type CollectionsTab = "curated" | "mine" | "favorites";
 // Organised around what a visitor wants to do: explore our collections, revisit what they saved, or keep their own lists
@@ -50,9 +52,11 @@ export const Route = createFileRoute("/collections/")({
 
 function CollectionsPage() {
   const { tab: tabParam, world } = Route.useSearch();
+  // The approved interface takes over the seven-collection landing only; the saved and own-list tabs keep their current screens.
   const tab: CollectionsTab = tabParam ?? "curated";
   const { unlocked } = useAccessLibrary();
   const inWorld = tab === "curated" && !!world;
+  if (uiV2("previews") && !tabParam && !world) return <CollectionsIndexV2 />;
   return (
     <Container>
       <div className="pa-page co-page ed-scope">

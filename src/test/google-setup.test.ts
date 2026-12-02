@@ -125,6 +125,8 @@ const rows: Row[] = [
   r("/welcome", () => import("@/routes/welcome"), plain, true, null),
   r("/restore-access", () => import("@/routes/restore-access"), plain, true, null),
   r("/install", () => import("@/routes/install"), plain, true, null),
+  r("/auth/verify", () => import("@/routes/auth.verify"), plain, true, null),
+  r("/memories", () => import("@/routes/memories"), plain, true, null),
   ...(
     [
       ["/contact", "contact"],

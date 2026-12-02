@@ -1,0 +1,833 @@
+/* Approved interface, part 2 (W5b): quiz, personalized preview, public browse, paid Explore / library / detail / completion,
+   My Passport, Memories, settings. Tokens and shared components are W5a's (tokens.css, components.css); this file only ADDS p2-
+   classes scoped under .pp2, in rem, with reduced-motion handled by tokens.css. */
+.pp2 .p2-screen {
+  padding-top: 1.25rem;
+  padding-bottom: 3rem;
+}
+@media (min-width: 48em) {
+  .pp2 .p2-screen {
+    padding-top: 2rem;
+    padding-bottom: 5rem;
+  }
+}
+.pp2 .p2-greet {
+  margin-bottom: 1rem;
+}
+.pp2 .p2-greet h1 {
+  margin-bottom: 0.25rem;
+}
+.pp2 .p2-greet .p2-lead {
+  margin: 0;
+}
+.pp2 .p2-back {
+  margin: 0 0 0.75rem;
+}
+.pp2 .p2-back a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.25rem;
+}
+.pp2 .p2-h-small {
+  font: 700 1rem/1.3 var(--sans);
+  margin: 0 0 0.5rem;
+}
+.pp2 .p2-sect-s {
+  margin-top: 2rem;
+}
+.pp2 .p2-sect-s h2 {
+  font-size: 1.5rem;
+}
+.pp2 .p2-quiet {
+  background: none;
+  border: 0;
+  padding: 0.5rem 0.25rem;
+  min-height: 2.75rem;
+  color: var(--primary);
+  font: 600 1rem var(--sans);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.pp2 .p2-once {
+  margin: 0.5rem 0 0;
+  font-weight: 600;
+  text-align: center;
+}
+.pp2 .p2-plain {
+  margin: 0.5rem 0;
+  padding-left: 1.25rem;
+}
+.pp2 .p2-plain li {
+  margin-bottom: 0.375rem;
+}
+.pp2 .p2-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  color: var(--primary);
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+}
+.pp2 .p2-count {
+  margin: 0.75rem 0;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+}
+.pp2 .p2-skel {
+  min-height: 12rem;
+  border-radius: var(--r-card);
+  background: var(--sage-soft);
+}
+.pp2 .p2-skel-feat {
+  min-height: 18rem;
+}
+.pp2 .p2-tile-img {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  background: var(--sage-soft);
+  color: var(--text-2);
+  font-size: 0.8125rem;
+  text-align: center;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+}
+.pp2 .p2-card-nomatch {
+  opacity: 0.92;
+}
+
+/* ------------------------------------------------------------------ quiz */
+.pp2 .p2-quiz {
+  max-width: 45rem;
+  margin: 0 auto;
+}
+.pp2 .p2-quiz h1 {
+  font-size: 1.75rem;
+}
+.pp2 .p2-fs {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  min-width: 0;
+}
+.pp2 .p2-fs > legend {
+  font: 600 1.125rem/1.3 var(--sans);
+  padding: 0;
+  margin-bottom: 0.5rem;
+}
+.pp2 .p2-tiles {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 40em) {
+  .pp2 .p2-tiles {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.pp2 .p2-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0.5rem 0.875rem;
+  background: var(--card);
+  border: 2px solid var(--control);
+  border-radius: var(--r-ctl);
+  cursor: pointer;
+}
+.pp2 .p2-tile:hover {
+  border-color: var(--primary);
+}
+.pp2 .p2-tile input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.pp2 .p2-tile:has(input:focus-visible),
+.pp2 .p2-seg label:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.pp2 .p2-tile-mark {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 2px solid var(--control);
+  display: grid;
+  place-items: center;
+  background: var(--card);
+}
+.pp2 .p2-tile:has(input[type="checkbox"]) .p2-tile-mark {
+  border-radius: 0.375rem;
+}
+.pp2 .p2-tile.is-on,
+.pp2 .p2-tile:has(input:checked) {
+  background: var(--sage-soft);
+  border-color: var(--primary);
+}
+.pp2 .p2-tile.is-on .p2-tile-mark,
+.pp2 .p2-tile:has(input:checked) .p2-tile-mark {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.pp2 .p2-tile .p2-icon {
+  width: 1rem;
+  height: 1rem;
+}
+.pp2 .p2-help {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  color: var(--text-2);
+}
+.pp2 .p2-quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+.pp2 .p2-quiz-browse {
+  margin-top: 1.5rem;
+}
+.pp2 .p2-quiz-clear {
+  max-width: 45rem;
+  margin: 1rem auto 0;
+}
+/* the comfort question: one compact grid, never five screens */
+.pp2 .p2-cgrid {
+  display: grid;
+  gap: 0.5rem;
+}
+.pp2 .p2-crow {
+  border: 1px solid var(--border);
+  border-radius: var(--r-ctl);
+  padding: 0.5rem 0.75rem 0.625rem;
+  margin: 0;
+  background: var(--card);
+  min-width: 0;
+}
+.pp2 .p2-crow > legend {
+  font: 600 0.9375rem/1.3 var(--sans);
+  padding: 0 0.25rem;
+}
+@media (min-width: 40em) {
+  .pp2 .p2-crow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .pp2 .p2-crow > legend {
+    float: left;
+    width: 40%;
+    padding: 0;
+  }
+}
+.pp2 .p2-seg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.25rem;
+}
+.pp2 .p2-seg label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.375rem;
+  border: 2px solid var(--control);
+  border-radius: var(--r-ctl);
+  background: var(--card);
+  font: 600 0.8125rem/1.2 var(--sans);
+  text-align: center;
+  cursor: pointer;
+}
+.pp2 .p2-seg label.is-on,
+.pp2 .p2-seg label:has(input:checked) {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.pp2 .p2-seg input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.pp2 .p2-segwrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1rem;
+}
+.pp2 .p2-tri {
+  margin-bottom: 0.75rem;
+}
+
+/* ------------------------------------------------------------------ personalized preview (mobile first, spec section 28) */
+.pp2 .p2-pv {
+  max-width: 45rem;
+  margin: 0 auto;
+  display: block;
+  /* reserve room for the compact purchase bar so it never covers the last controls */
+  padding-bottom: 5.5rem;
+}
+.pp2 .p2-pv-label {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+}
+.pp2 .p2-pv-title {
+  font-size: 1.75rem;
+  margin: 0 0 0.75rem;
+}
+.pp2 .p2-pv-img {
+  width: 100%;
+  height: 10.5rem; /* 168px: the 160-180px target at a 390px viewport */
+  object-fit: cover;
+  border-radius: var(--r-card);
+  aspect-ratio: auto;
+}
+.pp2 .p2-pv-cap {
+  margin: 0.25rem 0 0;
+}
+.pp2 .p2-pv-syn {
+  margin: 0.75rem 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.pp2 .p2-pv-meta {
+  margin: 0 0 0.75rem;
+}
+.pp2 .p2-pv-version {
+  margin: 0.25rem 0 0;
+}
+.pp2 .p2-pv-why h2,
+.pp2 .p2-pv-taste h2,
+.pp2 .p2-pv-benefits h2,
+.pp2 .p2-pv-locked h2 {
+  font-size: 1.25rem;
+}
+.pp2 .p2-pv-why {
+  margin: 0 0 0.5rem;
+}
+.pp2 .p2-pv-need {
+  margin: 0 0 0.75rem;
+  font-size: 0.9375rem;
+}
+.pp2 .p2-pv-suit {
+  margin: 0 0 1rem;
+}
+.pp2 .p2-pv-offer,
+.pp2 .p2-pv-offer2 {
+  margin: 0 0 1.25rem;
+}
+.pp2 .p2-pv-support {
+  text-align: center;
+  margin: 0.5rem 0 0;
+}
+.pp2 .p2-pv-taste {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+}
+.pp2 .p2-pv-locked {
+  margin: 0 0 1.25rem;
+}
+.pp2 .p2-pv-benefits {
+  margin: 0 0 1.25rem;
+}
+.pp2 .p2-pv-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+.pp2 .p2-pbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem var(--pad) calc(0.5rem + env(safe-area-inset-bottom));
+  background: var(--card);
+  border-top: 1px solid var(--control);
+  box-shadow: 0 -4px 14px rgba(51, 58, 49, 0.1);
+}
+.pp2 .p2-pbar p {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  max-width: 9rem;
+  line-height: 1.25;
+}
+.pp2 .p2-pbar .p2-btn {
+  flex: 1;
+  min-width: 0;
+  white-space: normal;
+  text-align: center;
+  padding-inline: 0.75rem;
+}
+html:has(.p2-pbar) {
+  scroll-padding-bottom: 5.5rem;
+}
+.pp2 .p2-nomatch {
+  max-width: 45rem;
+  margin: 0 auto;
+}
+@media (min-width: 48em) {
+  .pp2 .p2-pbar {
+    display: none;
+  }
+  .pp2 .p2-pv {
+    max-width: none;
+    padding-bottom: 2rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    column-gap: 3rem;
+    align-items: start;
+  }
+  .pp2 .p2-pv > * {
+    grid-column: 1;
+  }
+  .pp2 .p2-pv > .p2-pv-offer {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    position: sticky;
+    top: 5.5rem;
+    align-self: start;
+    padding: 1.25rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow);
+  }
+  .pp2 .p2-pv-img {
+    height: 17rem;
+  }
+  .pp2 .p2-pv-title {
+    font-size: 2.5rem;
+  }
+}
+
+/* ------------------------------------------------------------------ Explore */
+.pp2 .p2-collgrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+@media (min-width: 64em) {
+  .pp2 .p2-collgrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.pp2 .p2-coll-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--text);
+  font: 600 1rem/1.3 var(--sans);
+}
+.pp2 .p2-coll-link:hover {
+  border-color: var(--control);
+}
+.pp2 .p2-coll-link img {
+  width: 100%;
+  height: 6.5rem;
+  object-fit: cover;
+}
+.pp2 .p2-coll-link span {
+  padding: 0.625rem 0.75rem 0.25rem;
+}
+.pp2 .p2-coll-link small {
+  padding: 0 0.75rem 0.75rem;
+  font: 400 0.875rem/1.4 var(--sans);
+  color: var(--text-2);
+}
+.pp2 .p2-coll-link span:last-child {
+  padding-bottom: 0.75rem;
+}
+.pp2 .p2-progress-line {
+  margin-top: 2rem;
+  color: var(--text-2);
+}
+.pp2 .p2-feat-body h2 {
+  font-size: 1.75rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 47.99em) {
+  /* 390x844: title and the primary action stay in the first viewport */
+  .pp2 .p2-greet .p2-lead {
+    display: none;
+  }
+  .pp2 .p2-feat .p2-feat-need,
+  .pp2 .p2-feat .p2-ticks {
+    display: none;
+  }
+}
+.pp2 .p2-filters {
+  margin-bottom: 1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+.pp2 .p2-collsel {
+  max-width: 20rem;
+}
+.pp2 .p2-panel {
+  margin: 1.5rem 0;
+}
+.pp2 .p2-merge {
+  margin-top: 0;
+}
+
+/* ------------------------------------------------------------------ adventure detail and completion */
+.pp2 .p2-ad-head {
+  margin-bottom: 1rem;
+}
+.pp2 .p2-ad-img {
+  width: 100%;
+  max-height: 17rem;
+  object-fit: cover;
+  border-radius: var(--r-card);
+  margin-bottom: 0.75rem;
+  aspect-ratio: 16 / 9;
+}
+.pp2 .p2-ad-head h1,
+.pp2 .p2-ad-sec,
+.pp2 .p2-ad-ver,
+.pp2 .p2-intro,
+.pp2 .p2-ad-actions {
+  max-width: var(--read);
+}
+.pp2 .p2-ad-sec {
+  margin-top: 2rem;
+}
+.pp2 .p2-ad-sec h2,
+.pp2 .p2-ad-ver h2 {
+  font-size: 1.5rem;
+}
+.pp2 .p2-ad-ver {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: var(--sage-soft);
+  border-radius: var(--r-card);
+}
+.pp2 .p2-steps-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.pp2 .p2-steps-list li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 3rem;
+  margin-bottom: 1.25rem;
+}
+.pp2 .p2-steps-list li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font: 700 1rem var(--sans);
+}
+.pp2 .p2-steps-list h3 {
+  font-size: 1.125rem;
+  margin: 0 0 0.25rem;
+}
+.pp2 .p2-steps-list p {
+  margin: 0;
+}
+.pp2 .p2-ad-actions {
+  margin-top: 2rem;
+}
+.pp2 .p2-complete {
+  max-width: 45rem;
+}
+.pp2 .p2-earned {
+  margin: 1.25rem 0;
+}
+.pp2 .p2-stamps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  gap: 1rem;
+}
+.pp2 .p2-stamps li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.25rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.pp2 .p2-stamps small {
+  font-weight: 400;
+  color: var(--text-2);
+}
+.pp2 .p2-stamps li.is-locked svg {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+/* ------------------------------------------------------------------ My Passport, Memories, settings */
+.pp2 .p2-pp-head h1 {
+  margin-bottom: 0.25rem;
+}
+.pp2 .p2-ladder {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+}
+.pp2 .p2-ladder li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+}
+.pp2 .p2-ladder li.is-locked svg {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+.pp2 .p2-ladder small {
+  display: block;
+  color: var(--text-2);
+}
+.pp2 .p2-sync-line {
+  font-weight: 600;
+  color: var(--primary);
+  margin: 0.5rem 0 0;
+}
+.pp2 .p2-mems {
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+.pp2 .p2-mem {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+}
+.pp2 .p2-mem-tile {
+  display: grid;
+  place-items: center;
+  height: 5rem;
+  border-radius: var(--r-ctl);
+  background: var(--sage-soft);
+  color: var(--primary);
+}
+.pp2 .p2-mem-tile .p2-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+.pp2 .p2-mem-q {
+  margin: 0.25rem 0 0.5rem;
+  font: 500 1.125rem/1.45 var(--serif);
+}
+.pp2 .p2-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: var(--card);
+  border: 1px dashed var(--control);
+  border-radius: var(--r-card);
+}
+.pp2 .p2-empty .p2-icon {
+  width: 2rem;
+  height: 2rem;
+  color: var(--primary);
+}
+.pp2 .p2-settings-list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+.pp2 .p2-settings-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.pp2 .p2-settings-list li > div {
+  flex: 1 1 16rem;
+}
+.pp2 .p2-settings-list p {
+  margin: 0.125rem 0 0;
+}
+.pp2 .p2-danger {
+  background: var(--error) !important;
+  border-color: var(--error) !important;
+  color: #fff !important;
+}
+.pp2 .p2-edit-sec {
+  margin-top: 1.25rem;
+}
+
+/* ------------------------------------------------------------------ dialog (native <dialog>, focus starts on Cancel) */
+.p2-dialog {
+  max-width: min(32rem, calc(100vw - 2rem));
+  border: 1px solid var(--control, #7a8473);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  background: #fffcf6;
+  color: #333a31;
+  font-family: "Figtree", system-ui, sans-serif;
+}
+.p2-dialog::backdrop {
+  background: rgba(51, 58, 49, 0.55);
+}
+.p2-dialog h2 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.5rem;
+  margin: 0 0 0.75rem;
+}
+.p2-dialog .p2-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+/* ------------------------------------------------------------------ compact featured recommendation */
+.pp2 .p2-fx {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.pp2 .p2-fx-img {
+  width: 100%;
+  height: 8.5rem;
+  object-fit: cover;
+  aspect-ratio: auto;
+}
+.pp2 .p2-fx-body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+}
+.pp2 .p2-fx-body h2 {
+  font-size: 1.5rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.pp2 .p2-fx-syn {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.pp2 .p2-fx-why {
+  margin: 0;
+  gap: 0.125rem;
+  font-size: 0.9375rem;
+}
+.pp2 .p2-fx-actions {
+  margin-top: 0.375rem;
+}
+@media (max-width: 47.99em) {
+  .pp2 .p2-fx-syn,
+  .pp2 .p2-fx-why,
+  .pp2 .p2-fx .p2-feat-need,
+  .pp2 .p2-fx .p2-metarow {
+    display: none;
+  }
+}
+@media (min-width: 64em) {
+  .pp2 .p2-fx {
+    grid-template-columns: 38fr 62fr;
+  }
+  .pp2 .p2-fx-img,
+  .pp2 .p2-fx .p2-tile-img {
+    height: 100%;
+    min-height: 19rem;
+    aspect-ratio: auto;
+  }
+  .pp2 .p2-fx-body {
+    padding: 1.25rem 1.75rem;
+  }
+  .pp2 .p2-fx-body h2 {
+    font-size: 1.875rem;
+  }
+}
+.pp2 .p2-greet h1 {
+  font-size: 1.75rem;
+}
+@media (min-width: 64em) {
+  .pp2 .p2-greet h1 {
+    font-size: 2rem;
+  }
+}
+.pp2 .p2-ad-img.p2-tile-img {
+  aspect-ratio: auto;
+  height: 5.5rem;
+  flex-direction: row;
+  gap: 0.75rem;
+  max-height: none;
+}

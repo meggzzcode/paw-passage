@@ -63,3 +63,30 @@ Checked the written specification against `design-prototype/{app.js,styles.css}`
 ## 6. Handoff to the later worker
 
 Reuse `P2FeaturedAdventureCard` / `P2AdventureCard` with `fromPublicCard`; add `/memories` and the Explore destinations behind `nav-v2.ts`; quiz tiles and chips CSS exist (`p2-chip`, `p2-progress`; tiles not yet). Screenshots: `/tmp/claude-0/-home-user/fda9ad27-569d-5e7b-b498-88d7075dfab9/scratchpad/phase6/shots/w5a/`.
+
+# Phase 6 approved interface, part 2 (workstream 6b, W5b)
+
+Status: remaining approved screens built behind the same flag (`VITE_UI_V2`: surfaces `discover`, `previews`, `adventure`, `passport`, `memories`; `all` enables everything; default off keeps the old screens). Local build only. MOCKED: entitlement (Playwright fakes `/api/session`), sync endpoints, and in unit tests all fetches. Library data in the screenshots is the REAL local library served through the real handlers by a throwaway shim (`scratchpad/phase6/w5b-tools/api-shim.mjs`); screenshots of paid screens therefore contain real premium text and must stay private. No real provider was used.
+
+## Screens
+- `/discover` unpaid: five-screen quiz (`QuizV2`), clarification screen (max two questions, engine-supplied), personalized preview (`PreviewV2`, DOM order = Prompt 09 s28 sequence, compact bar logic, sticky offer column on desktop), honest no-match, Find another (excludes shown ids). Paid: Explore (`ExploreV2`: one pick with title and actions in the first viewport at 1440x900 and 390x844, mood chips, seven collections, saved, resume, quiet progress line); `?view=picked|all|saved` is the full library (`LibraryV2`).
+- `/previews` (+`?id=`), `/collections`, `/collections/$slug`: public projection only; paid visitors get links into the real adventure.
+- `/adventures/$id?v=<version>` (`AdventureDetailV2`): approved vertical order, version selection (only compatible versions), complete resolved version, rewards line, always-visible pause conditions, completion (`CompletionV2`, real earned diff, repeat gives no credit), copy-only sitter text for sitter-compatible versions, optional memory and the existing keepsake editor (unchanged).
+- `/passport` (`PassportV2`: StampArt/BadgeArt, ladder 1,5,10,20,30,40,50, 40 is text only via `milestoneDisplay`, edit profile `?edit=profile`, settings), `/memories` (`MemoriesV2`, exact sync line, neutral heart tile).
+- Account: `SettingsV2` uses `AccountSessionFlow` (sync first, unsaved / retry / cancel / export / discard with consequence). `writeProfile` calls `touchProfile()`.
+- State: `src/passport/v2-ui/` (quiz-state, draft-store on `pp.draft.v2`, profile-store on `pp.<tag>.profile.v2`, api, explore, resolve helpers). `pp.resume.v2` added to the shared-device and purge key lists.
+
+## What still needs W6 / others
+1. `GET /api/library/engine` (entitled, `{ok, engine: EngineLibrary}`) or an `engine` field on `/api/library/premium`: Explore's pick, version compatibility and the library filters need engine facts; without it the screens fail closed (no instructions shown).
+2. Optional `stamps` and `keepsake {family, theme}` per core on the premium response (stamp rewards and the keepsake style); absent, only rule stamps are derived.
+3. Public catalogue list items carry no `structured` facts, so public browse filters by collection only (time, setting and cost filters need `structured` in the list).
+4. Local Save: `lib-` ids only validate in a v3 Save. A fresh account's Save is still written as v2, and `repeatAdventure` ignores `lib-` ids (`progress.ts` ADV_RE), so repeats and several memories per adventure need the journal plumbing. The screens call the existing store API.
+
+## Image gaps
+Mapped or fallback pictures: Coffee for Two, Little Day Trip, Adventure Comes to You, Park Play Day (CC0 photo), Living Room Campout (cozy). Seven activities still have NO accurate picture (Nosework Night, Play Style Menu, Indoor Activity Arcade, Firsts Jar, Mystery Afternoon, Teach Me Something New, Seven Minutes Together): they show a neutral collection tile (logo and collection name), never "Illustration to come". No sourcing, no spend.
+
+## Accessibility and responsive
+Checked: semantic headings, labelled controls, native radios/checkboxes/dialog, focus-visible ring, dialog focus on Cancel/Retry, reduced motion (tokens), alt text, 44px targets by CSS. Measured: zero horizontal overflow at 1440 and 390 on every captured screen (320 and 768 not captured in this pass). axe-core is NOT installed locally and no dependency was added: automated axe, screen-reader, Safari, zoom and real-device checks carry to Phase 7.
+
+## Evidence
+Screenshots: `/tmp/claude-0/-home-user/fda9ad27-569d-5e7b-b498-88d7075dfab9/scratchpad/phase6/shots/w5b/` (numbers follow Prompt 09 s43; `-d` 1440x900, `-m` 390x844; `-first` viewport, `-full` page; 19b shows account B with account A's memory absent). Tests: `src/test/ui-v2b-logic.test.ts`, `ui-v2b-screens.test.tsx`. Assertions changed with reasons: gumroad-wiring (new approved AccessV2 records `purchase_confirmed` only after the server accepted the code), premium-client sign-out sentence (retired wording), account-wording `UI_PENDING` emptied, google-setup table rows for `/auth/verify`, `/memories`, `/adventures/$id`.

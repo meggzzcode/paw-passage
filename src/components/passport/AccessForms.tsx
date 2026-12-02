@@ -325,7 +325,7 @@ export function AccountPanel({ localRows }: { localRows?: ReactNode }) {
         ) : (
           <>
             <p className="ed-meta" id="signout-note">
-              Your progress stays on this device. The full Passport adventures are hidden here until
+              We'll save your latest changes first. The full Passport adventures are hidden here until
               you sign in again with your purchase code.
             </p>
             <div className="pa-row">

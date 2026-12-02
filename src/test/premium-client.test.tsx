@@ -445,7 +445,7 @@ describe("account panel", () => {
     await waitFor(() => expect(screen.getByTestId("unlocked").textContent).toBe("true"));
     fireEvent.click(screen.getByRole("button", { name: "Sign out of this device" }));
     expect(srv.s.signedOut).toBe(false); // needs a second, explicit click
-    expect(screen.getByText(/Your progress stays on this device/)).toBeInTheDocument();
+    expect(screen.getByText(/We'll save your latest changes first/)).toBeInTheDocument();
     expect(screen.getByText(/until you sign in again with your purchase code/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Yes, sign out of this device" }));
     await waitFor(() => expect(srv.s.signedOut).toBe(true));

@@ -42,6 +42,9 @@ import { KeepsakeUnlock } from "@/components/passport/KeepsakeUnlock";
 import { usePassport } from "@/passport/usePassport";
 import { track } from "@/passport/events";
 import { pageHead } from "@/lib/seo";
+import { uiV2 } from "@/design/ui-flag";
+import { PassportV2 } from "@/components/v2/PassportV2";
+import { useNavigate } from "@tanstack/react-router";
 import { NotificationSettings } from "@/components/passport/NotificationSettings";
 import { RestoreAccessCallout } from "@/components/passport/RestoreAccessCallout";
 import { PrintablesCard } from "@/components/printables/PrintablesIndex";
@@ -58,14 +61,32 @@ export const Route = createFileRoute("/passport")({
       path: "/passport",
       noindex: true,
     }),
-  validateSearch: (s: Record<string, unknown>): { view?: "upcoming"; plan?: string } => {
-    const out: { view?: "upcoming"; plan?: string } = {};
+  validateSearch: (
+    s: Record<string, unknown>,
+  ): { view?: "upcoming"; plan?: string; edit?: string } => {
+    const out: { view?: "upcoming"; plan?: string; edit?: string } = {};
+    if (s["edit"] === "profile") out.edit = "profile";
     if (s["view"] === "upcoming") out.view = "upcoming";
     if (typeof s["plan"] === "string" && /^pl-[a-z0-9]{8}$/.test(s["plan"])) out.plan = s["plan"];
     return out;
   },
-  component: PassportPage,
+  component: PassportRoute,
 });
+
+function PassportRoute() {
+  return uiV2("passport") ? <PassportV2Route /> : <PassportPage />;
+}
+
+function PassportV2Route() {
+  const { edit } = Route.useSearch();
+  const navigate = useNavigate({ from: "/passport" });
+  return (
+    <PassportV2
+      edit={edit}
+      onEdit={(e) => void navigate({ search: (e ? { edit: e } : {}) as never })}
+    />
+  );
+}
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 

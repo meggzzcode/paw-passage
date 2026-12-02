@@ -232,7 +232,12 @@ describe("buy button and analytics", () => {
         read(f).includes('"purchase_confirmed"'),
     );
     expect(users.sort()).toEqual(
-      ["src/components/passport/AccessForms.tsx", "src/passport/events.ts"].sort(),
+      [
+        "src/components/passport/AccessForms.tsx",
+        // approved sign-in screens (Phase 6 part 1): the same rule, the event is sent only after the server accepted the code
+        "src/components/site/v2/AccessV2.tsx",
+        "src/passport/events.ts",
+      ].sort(),
     );
     const forms = read("src/components/passport/AccessForms.tsx");
     expect(forms.indexOf("submitAccessCode")).toBeLessThan(forms.indexOf('"purchase_confirmed"'));

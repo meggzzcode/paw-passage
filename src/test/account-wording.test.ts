@@ -6,11 +6,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const RE = /progress stays on (this|the) device/i;
-const UI_PENDING = [
-  "src/components/passport/AccessForms.tsx",
-  "src/routes/privacy.tsx",
-  "src/test/premium-client.test.tsx", // asserts the AccessForms sentence; changes with it
-];
+const UI_PENDING: string[] = [];
 function walk(dir: string, out: string[] = []): string[] {
   for (const n of readdirSync(dir)) {
     if (n === "node_modules" || n === "dist" || n.startsWith(".")) continue;

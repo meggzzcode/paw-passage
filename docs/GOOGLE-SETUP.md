@@ -59,6 +59,9 @@ Priority: core = the pages we want to rank and convert; supporting = useful, hel
 | `/passport`                    | no        | no                             | `noindex, nofollow` | none       | The visitor's own Passport (private, local data)                                                                                                                             |
 | `/welcome`                     | no        | no                             | `noindex, nofollow` | none       | Post-purchase page                                                                                                                                                           |
 | `/restore-access`              | no        | no                             | `noindex, nofollow` | none       | Restore form                                                                                                                                                                 |
+| `/auth/verify`                 | no        | no                             | `noindex, nofollow` | none       | Sign-in link landing: token read from the fragment, never indexed|
+| `/memories`                    | no        | no                             | `noindex, nofollow` | none       | Signed-in memories and keepsakes; private|
+| `/adventures/$id`              | no        | no                             | `noindex, nofollow` | none       | One adventure for a signed-in customer; private, content comes from the entitled endpoint|
 | `/install`                     | no        | no                             | `noindex, nofollow` | none       | Install guide (PWA is paused); reachable by URL only                                                                                                                         |
 
 Not pages, and how they behave:

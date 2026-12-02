@@ -34,6 +34,7 @@ export const CUSTOMER_LOCAL_KEYS = [
   "pp.acct.lapsed.v1", // "the earlier sign-in expired" flag (shows the restore notice)
   "pp.draft.v2", // the anonymous recommendation draft (dog answers kept until sign-in merges or discards it)
   "pp.profile.v2", // the Phase 6 profile of an account-less visitor
+  "pp.resume.v2", // the adventure this account last opened (id only)
   "pp.profile.mirrored.v1", // (account-scoped in practice) copy of the profile last mirrored into the synced Save
   OWNER_KEY,
 ] as const;

@@ -50,6 +50,7 @@ export const UNSCOPED_CUSTOMER_KEYS = [
   "pp.acct.lapsed.v1",
   "pp.draft.v2",
   "pp.profile.v2",
+  "pp.resume.v2",
   "pp.profile.mirrored.v1",
   "pp.owner.v1",
 ] as const;

@@ -12,10 +12,17 @@
 // (titles, ids, instructions, twist, safety text, clue/reveal/objective/completion/memoryPrompt) taken from that folder:
 //   PREMIUM_DIR=<protected package folder>/adventures node scripts/check-leaks.mjs dist
 // Fragments are never printed in full (40 characters). Needs Node 22.18+ (imports the TypeScript fixture directly).
+// NEW LIBRARY (Phase 6): `--library-dir <folder>` (or LIBRARY_DIR; default .private/library-v2/generated when present) loads the premium
+// projection of the new adventure library (kept in the git-ignored local directory) and fails when any whole premium fragment or any
+// 12-word run of premium text appears, after decoding JSON/HTML escapes, in ANY scanned file: HTML, JS (including the service worker),
+// JSON (static data, saved API responses), sitemap/XML, source maps. Several directories may be given (e.g. dist .output/public).
+// Unlike the legacy markers, the library text is also searched for in source files (src/ must never hold it). A synthetic library fixture
+// is exercised by src/test/library-leak.test.ts. Fixture markers remain checked as before, so the scan still passes on a current build.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { syntheticPremium } from "../src/passport/fixtures/premium.synthetic.ts";
+import { fragmentsFrom, scanForLibraryText } from "../src/passport/library/leak-fragments.ts";
 
 const argv = process.argv.slice(2);
 const pdIdx = argv.indexOf("--premium-dir");
@@ -24,12 +31,21 @@ const BUNDLED_DIR = join(root, "private-content", "premium", "adventures");
 const premiumDir =
   (pdIdx >= 0 ? argv[pdIdx + 1] : process.env.PREMIUM_DIR) ||
   (existsSync(BUNDLED_DIR) ? BUNDLED_DIR : undefined);
-const dir = argv.find((a, i) => !a.startsWith("--") && (pdIdx < 0 || i !== pdIdx + 1));
+const ldIdx = argv.indexOf("--library-dir");
+const DEFAULT_LIB = join(root, ".private", "library-v2", "generated");
+const libraryDir =
+  (ldIdx >= 0 ? argv[ldIdx + 1] : process.env.LIBRARY_DIR) ||
+  (existsSync(join(DEFAULT_LIB, "premium-projection.json")) ? DEFAULT_LIB : undefined);
+const dirs = argv.filter(
+  (a, i) => !a.startsWith("--") && (pdIdx < 0 || i !== pdIdx + 1) && (ldIdx < 0 || i !== ldIdx + 1),
+);
+const dir = dirs[0];
 if (!dir) {
   console.error("usage: node scripts/check-leaks.mjs <build output dir> [--premium-dir <folder>]");
   process.exit(2);
 }
-const TEXT = /\.(?:js|mjs|cjs|ts|tsx|css|html|json|txt|xml|map|webmanifest|svg|md|yml|yaml)$/i;
+const TEXT =
+  /\.(?:js|mjs|cjs|ts|tsx|css|html|json|txt|xml|map|webmanifest|svg|md|yml|yaml|ndjson|csv)$/i;
 
 export const PREMIUM_TEXT_KEYS = [
   "clue",
@@ -93,12 +109,16 @@ function* walk(d) {
   }
 }
 
-const abs = resolve(dir);
-if (abs === join(root, "private-content") || abs.startsWith(join(root, "private-content") + sep)) {
-  console.error(
-    "Refusing: private-content is the server-only folder that is ALLOWED to hold premium text. Scan a build output, public/, content/ or src/.",
-  );
-  process.exit(2);
+const absDirs = dirs.map((d) => resolve(d));
+for (const abs of absDirs) {
+  const priv = join(root, "private-content");
+  const local = join(root, ".private");
+  if (abs === priv || abs.startsWith(priv + sep) || abs === local || abs.startsWith(local + sep)) {
+    console.error(
+      "Refusing: private-content and .private hold premium text by design. Scan a build output, public/, content/ or src/.",
+    );
+    process.exit(2);
+  }
 }
 const found = [];
 const ms = markers();
@@ -115,27 +135,50 @@ if (premiumDir) {
     process.exit(2);
   }
 }
-let files = 0;
-for (const f of walk(abs)) {
-  files++;
-  const text = readFileSync(f, "utf8");
-  // Source files (.ts/.tsx) legitimately hold the synthetic fixtures and test data, so only REAL premium fragments are checked there.
-  const isSource = /\.tsx?$/.test(f);
-  for (const m of isSource ? [] : ms)
-    if (text.includes(m))
-      found.push(`${f.replace(root + "/", "")}: contains fixture marker "${m.slice(0, 40)}"`);
-  for (const m of real)
-    if (text.includes(m))
-      found.push(
-        `${f.replace(root + "/", "")}: contains a REAL premium fragment (${m.length} chars, starts "${m.slice(0, 40)}")`,
-      );
-  for (const at of isSource ? [] : premiumInstructionHits(text))
-    found.push(
-      `${f.replace(root + "/", "")}: instructions array next to access:"premium" at offset ${at}`,
+let lib = null;
+if (libraryDir) {
+  try {
+    lib = fragmentsFrom(
+      JSON.parse(readFileSync(join(resolve(libraryDir), "premium-projection.json"), "utf8")),
     );
+  } catch (e) {
+    console.error(
+      `Library premium projection not readable in ${libraryDir}: run node scripts/content-ingest.mjs build`,
+    );
+    process.exit(2);
+  }
+  if (lib.exact.length === 0) {
+    console.error(`No premium fragments found in ${libraryDir}: empty projection?`);
+    process.exit(2);
+  }
+}
+let files = 0;
+for (const abs of absDirs) {
+  for (const f of walk(abs)) {
+    files++;
+    const text = readFileSync(f, "utf8");
+    // Source files (.ts/.tsx) legitimately hold the synthetic fixtures and test data, so only REAL premium fragments are checked there.
+    const isSource = /\.tsx?$/.test(f);
+    const rel = f.replace(root + "/", "");
+    for (const m of isSource ? [] : ms)
+      if (text.includes(m)) found.push(`${rel}: contains fixture marker "${m.slice(0, 40)}"`);
+    for (const m of real)
+      if (text.includes(m))
+        found.push(
+          `${rel}: contains a REAL premium fragment (${m.length} chars, starts "${m.slice(0, 40)}")`,
+        );
+    for (const at of isSource ? [] : premiumInstructionHits(text))
+      found.push(`${rel}: instructions array next to access:"premium" at offset ${at}`);
+    // the new library's text must appear nowhere, source files included
+    if (lib)
+      for (const h of scanForLibraryText(text, lib))
+        found.push(
+          `${rel}: contains NEW-LIBRARY premium text (${h.kind}, ${h.length} chars, starts "${h.start}")`,
+        );
+  }
 }
 if (files === 0) {
-  console.error(`No text files found in ${abs}: wrong directory?`);
+  console.error(`No text files found in ${absDirs.join(", ")}: wrong directory?`);
   process.exit(2);
 }
 if (found.length) {
@@ -143,5 +186,5 @@ if (found.length) {
   process.exit(1);
 }
 console.log(
-  `Leak check passed: ${files} files scanned, ${ms.length} fixture markers${premiumDir ? `, ${real.length} REAL premium fragments` : " (no premium folder given: real premium text NOT checked; set PREMIUM_DIR on the owner machine)"}, no premium instructions.`,
+  `Leak check passed: ${files} files scanned, ${ms.length} fixture markers${premiumDir ? `, ${real.length} REAL premium fragments` : " (no premium folder given: real premium text NOT checked; set PREMIUM_DIR on the owner machine)"}${lib ? `, ${lib.exact.length} new-library fragments + ${lib.runs.size} text runs` : " (new library not checked: no premium-projection.json; run node scripts/content-ingest.mjs build)"}, no premium instructions.`,
 );

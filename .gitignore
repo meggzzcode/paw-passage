@@ -54,3 +54,6 @@ content/premium/*.json
 
 # Tool-generated lockfile (project uses npm package-lock.json)
 bun.lock
+
+# Phase 6 local-only premium library output (never commit)
+/.private/

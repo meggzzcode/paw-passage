@@ -6,6 +6,8 @@ import { Container } from "@/components/shell/Container";
 import { AccessForm, LostCodeHelp } from "@/components/passport/AccessForms";
 import { useEntitlement } from "@/passport/useEntitlement";
 import { pageHead } from "@/lib/seo";
+import { uiV2 } from "@/design/ui-flag";
+import { AccessV2 } from "@/components/site/v2/AccessV2";
 
 export const Route = createFileRoute("/restore-access")({
   head: () =>
@@ -16,8 +18,13 @@ export const Route = createFileRoute("/restore-access")({
       path: "/restore-access",
       noindex: true,
     }),
-  component: RestoreAccess,
+  component: RestoreEntry,
 });
+
+/** Cutover guard (docs/PHASE6-UI.md). */
+function RestoreEntry() {
+  return uiV2("welcome") ? <AccessV2 variant="restore" /> : <RestoreAccess />;
+}
 
 function RestoreAccess() {
   const ent = useEntitlement();

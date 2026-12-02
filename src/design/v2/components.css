@@ -1,0 +1,684 @@
+/* Approved interface components (spec section 5). Scoped under .pp2; class names carry a p2- prefix. */
+
+/* buttons (3, 4, 5) */
+.pp2 .p2-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.375rem;
+  border-radius: var(--r-ctl);
+  font: 700 1rem/1.2 var(--sans);
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-align: center;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.pp2 .p2-btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.pp2 .p2-btn-primary:hover {
+  background: var(--primary-hover);
+  color: var(--on-primary);
+}
+.pp2 .p2-btn-primary:active,
+.pp2 .p2-btn-primary[aria-pressed="true"] {
+  background: var(--primary-press);
+}
+.pp2 .p2-btn-secondary {
+  background: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.pp2 .p2-btn-secondary:hover {
+  background: var(--sage-soft);
+  color: var(--primary-hover);
+}
+.pp2 .p2-btn[disabled],
+.pp2 .p2-btn[aria-disabled="true"] {
+  background: #e9e8e0;
+  color: #5a6155;
+  border-color: #e9e8e0;
+  cursor: not-allowed;
+}
+.pp2 .p2-btn-lg {
+  min-height: 3.25rem;
+  padding: 0.875rem 1.625rem;
+}
+.pp2 .p2-btn-block {
+  width: 100%;
+}
+.pp2 .p2-btn.is-loading {
+  position: relative;
+  color: transparent !important;
+  pointer-events: none;
+}
+.pp2 .p2-btn.is-loading::after {
+  content: "";
+  position: absolute;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 3px solid #fff;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: p2-spin 0.8s linear infinite;
+}
+@keyframes p2-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.pp2 .p2-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  color: var(--primary);
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.pp2 .p2-link-quiet {
+  color: var(--text-2);
+  font-weight: 500;
+}
+
+/* icon helper */
+.pp2 .p2-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+
+/* grids */
+.pp2 .p2-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+.pp2 .p2-grid > * {
+  min-width: 0;
+}
+.pp2 .p2-g4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.pp2 .p2-g3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.pp2 .p2-g2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (max-width: 62.5em) {
+  .pp2 .p2-g4,
+  .pp2 .p2-g3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 35em) {
+  .pp2 .p2-g4,
+  .pp2 .p2-g3 {
+    gap: 0.75rem;
+  }
+  .pp2 .p2-g2,
+  .pp2 .p2-g1m {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 22.5em) {
+  .pp2 .p2-g4,
+  .pp2 .p2-g3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* adventure card (6) */
+.pp2 .p2-card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+}
+.pp2 .p2-card:hover {
+  border-color: var(--control);
+}
+.pp2 .p2-card:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.pp2 .p2-card-flat {
+  box-shadow: none;
+}
+.pp2 .p2-card-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.pp2 .p2-card-gap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  background: var(--sage-soft);
+  color: var(--text-2);
+  font-size: 0.8125rem;
+  aspect-ratio: 4 / 3;
+}
+.pp2 .p2-card-body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  flex: 1;
+}
+.pp2 .p2-card h3 {
+  font-size: 1.25rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.pp2 .p2-card a.p2-stretch {
+  color: var(--text);
+  text-decoration: none;
+}
+.pp2 .p2-card a.p2-stretch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.pp2 .p2-hook {
+  font-size: 0.9375rem;
+  color: var(--text-2);
+  margin: 0;
+}
+.pp2 .p2-card-note {
+  font-size: 0.875rem;
+  color: var(--text-2);
+  margin: auto 0 0;
+}
+@media (max-width: 35em) {
+  .pp2 .p2-card-body {
+    padding: 0.75rem;
+  }
+  .pp2 .p2-card h3 {
+    font-size: 1.0625rem;
+  }
+  .pp2 .p2-hook {
+    font-size: 0.875rem;
+  }
+}
+.pp2 .p2-coll .p2-card-img {
+  aspect-ratio: 3 / 2;
+}
+.pp2 .p2-metarow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.875rem;
+  font-size: 0.84375rem;
+  color: var(--text-2);
+  margin: 0.125rem 0;
+  padding: 0;
+  list-style: none;
+}
+.pp2 .p2-metarow li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+}
+.pp2 .p2-metarow .p2-icon {
+  width: 1rem;
+  height: 1rem;
+}
+.pp2 .p2-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.78125rem;
+  font-weight: 700;
+  padding: 0.1875rem 0.625rem;
+  border-radius: 999px;
+  background: var(--sage-soft);
+  color: var(--text);
+}
+.pp2 .p2-pill-warn {
+  background: var(--caution-bg);
+  color: var(--caution-text);
+}
+.pp2 .p2-pill-done {
+  background: var(--primary);
+  color: #fff;
+}
+.pp2 .p2-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+/* featured adventure card (7): horizontal on desktop, landscape image above on mobile */
+.pp2 .p2-feat {
+  display: grid;
+  grid-template-columns: 44fr 56fr;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.pp2 .p2-feat-img {
+  width: 100%;
+  height: 100%;
+  min-height: 17.5rem;
+  object-fit: cover;
+  display: block;
+}
+.pp2 .p2-feat-body {
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.pp2 .p2-feat-body h3 {
+  font-size: 1.75rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.pp2 .p2-feat-kicker {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-2);
+}
+.pp2 .p2-feat-kicker b {
+  color: var(--primary);
+}
+.pp2 .p2-feat-desc {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.pp2 .p2-feat-hook {
+  display: none;
+  margin: 0;
+  color: var(--text-2);
+  line-height: 1.45;
+}
+.pp2 .p2-feat-need {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-2);
+}
+.pp2 .p2-feat-actions {
+  margin-top: 0.375rem;
+}
+@media (min-width: 64em) {
+  .pp2 .p2-feat {
+    min-height: 18.75rem;
+    max-height: 22.5rem;
+  }
+  .pp2 .p2-feat-img {
+    height: 0;
+    min-height: 100%;
+  }
+}
+@media (max-width: 63.99em) {
+  .pp2 .p2-feat {
+    grid-template-columns: 1fr;
+  }
+  .pp2 .p2-feat-img {
+    aspect-ratio: 16 / 9;
+    height: auto;
+    min-height: 0;
+    max-height: 13.75rem;
+    object-position: center 40%;
+  }
+  .pp2 .p2-feat-body {
+    padding: 0.875rem 1rem 1.125rem;
+    gap: 0.375rem;
+  }
+  .pp2 .p2-feat-body h3 {
+    font-size: 1.5rem;
+  }
+  .pp2 .p2-feat-desc {
+    display: none;
+  }
+  .pp2 .p2-feat-hook {
+    display: block;
+  }
+  .pp2 .p2-feat-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pp2 .p2-feat-actions .p2-btn {
+    width: 100%;
+  }
+}
+
+/* notices (10, 22) */
+.pp2 .p2-suit {
+  display: flex;
+  gap: 0.625rem;
+  align-items: flex-start;
+  background: var(--sage-soft);
+  border-radius: 0.75rem;
+  padding: 0.75rem 0.875rem;
+  font-size: 0.90625rem;
+  color: var(--text);
+}
+.pp2 .p2-suit .p2-icon {
+  margin-top: 0.125rem;
+  color: var(--primary);
+}
+.pp2 .p2-suit > div {
+  min-width: 0;
+}
+.pp2 .p2-suit p {
+  margin: 0;
+}
+.pp2 .p2-suit-caution {
+  background: var(--caution-bg);
+  color: var(--caution-text);
+}
+.pp2 .p2-suit-caution .p2-icon {
+  color: #7a5316;
+}
+.pp2 .p2-suit-error {
+  background: var(--error-bg);
+}
+.pp2 .p2-suit-error .p2-icon {
+  color: var(--error);
+}
+
+/* locked preview (11): neutral bars, never real text behind a blur */
+.pp2 .p2-locked {
+  border: 1px dashed var(--control);
+  border-radius: var(--r-card);
+  padding: 1.5rem;
+  background: var(--card);
+}
+.pp2 .p2-bars {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0 0 1.25rem;
+  filter: blur(2.5px);
+  opacity: 0.75;
+}
+.pp2 .p2-bars i {
+  display: block;
+  height: 0.75rem;
+  border-radius: 0.375rem;
+  background: var(--border);
+}
+.pp2 .p2-bars i:nth-child(2) {
+  width: 92%;
+}
+.pp2 .p2-bars i:nth-child(3) {
+  width: 78%;
+}
+.pp2 .p2-bars i:nth-child(4) {
+  width: 86%;
+}
+.pp2 .p2-bars i:nth-child(5) {
+  width: 55%;
+}
+
+/* forms (13, 22) */
+.pp2 .p2-label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.375rem;
+}
+.pp2 .p2-input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.625rem 0.875rem;
+  border: 2px solid var(--control);
+  border-radius: var(--r-ctl);
+  background: #fff;
+  font: 400 1rem var(--sans);
+  color: var(--text);
+}
+.pp2 .p2-input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+}
+.pp2 .p2-input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+.pp2 .p2-field-error {
+  color: var(--error);
+  font-weight: 600;
+  font-size: 0.90625rem;
+  margin: 0.375rem 0 0;
+  display: flex;
+  gap: 0.375rem;
+  align-items: flex-start;
+}
+.pp2 .p2-help {
+  font-size: 0.875rem;
+  color: var(--text-2);
+  margin: 0.375rem 0 0;
+}
+
+/* option tile and chip (12, 15), used by the quiz and filters in later work */
+.pp2 .p2-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.pp2 .p2-chip {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 2px solid var(--control);
+  background: var(--card);
+  font: 600 0.9375rem var(--sans);
+  color: var(--text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.pp2 .p2-chip:hover {
+  border-color: var(--primary);
+}
+.pp2 .p2-chip[aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.pp2 .p2-progress {
+  display: flex;
+  gap: 0.375rem;
+  margin: 0 0 0.5rem;
+}
+.pp2 .p2-progress i {
+  flex: 1;
+  height: 0.375rem;
+  border-radius: 3px;
+  background: var(--border);
+}
+.pp2 .p2-progress i.on {
+  background: var(--primary);
+}
+
+/* accordion (25) */
+.pp2 details.p2-acc {
+  border-bottom: 1px solid var(--border);
+}
+.pp2 details.p2-acc summary {
+  list-style: none;
+  cursor: pointer;
+  min-height: 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font: 600 1.125rem var(--sans);
+  padding: 0.625rem 0;
+}
+.pp2 details.p2-acc summary::-webkit-details-marker {
+  display: none;
+}
+.pp2 details.p2-acc summary::after {
+  content: "+";
+  font: 400 1.625rem var(--sans);
+  color: var(--primary);
+  flex: none;
+  width: 1.75rem;
+  text-align: center;
+}
+.pp2 details.p2-acc[open] summary::after {
+  content: "\2013";
+}
+.pp2 details.p2-acc .p2-ans {
+  padding: 0 0 1.125rem;
+  color: var(--text-2);
+  max-width: var(--read);
+}
+.pp2 details.p2-acc .p2-ans p:last-child {
+  margin-bottom: 0;
+}
+
+/* panels, ticks, steps, quotes */
+.pp2 .p2-panel {
+  background: var(--sage-soft);
+  border-radius: var(--r-card);
+  padding: 2rem;
+}
+.pp2 .p2-panel-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+@media (max-width: 35em) {
+  .pp2 .p2-panel {
+    padding: 1.5rem 1.25rem;
+  }
+}
+.pp2 .p2-price {
+  font: 600 3.5rem/1 var(--serif);
+  color: var(--text);
+}
+.pp2 .p2-ticks {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+}
+.pp2 .p2-ticks li {
+  display: flex;
+  gap: 0.625rem;
+  align-items: flex-start;
+}
+.pp2 .p2-ticks .p2-icon {
+  color: var(--primary);
+  margin-top: 0.1875rem;
+}
+.pp2 .p2-step {
+  display: flex;
+  gap: 0.875rem;
+}
+.pp2 .p2-num {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--sage-soft);
+  color: var(--primary-hover);
+  font: 600 1.25rem var(--serif);
+  display: grid;
+  place-items: center;
+}
+.pp2 .p2-tint .p2-num {
+  background: var(--card);
+}
+.pp2 .p2-quote {
+  margin: 0;
+  padding: 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+}
+.pp2 .p2-quote blockquote {
+  margin: 0;
+}
+.pp2 .p2-quote p {
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+.pp2 .p2-quote figcaption {
+  font-size: 0.875rem;
+  color: var(--text-2);
+}
+.pp2 .p2-stars {
+  display: inline-flex;
+  gap: 0.125rem;
+  color: var(--primary-hover);
+  margin-bottom: 0.5rem;
+}
+.pp2 .p2-stars .p2-icon {
+  width: 1rem;
+  height: 1rem;
+}
+.pp2 .p2-ex-label {
+  font-size: 0.78125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  margin: 0 0 0.125rem;
+}
+.pp2 .p2-two {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3rem;
+  align-items: start;
+}
+@media (max-width: 56.25em) {
+  .pp2 .p2-two {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+.pp2 .p2-ba {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.875rem;
+}
+.pp2 .p2-ba figure {
+  margin: 0;
+}
+.pp2 .p2-ba img {
+  border-radius: 0.75rem;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+.pp2 .p2-ba figcaption {
+  font-size: 0.84375rem;
+  color: var(--text-2);
+  margin-top: 0.375rem;
+  text-align: center;
+  font-weight: 600;
+}
+.pp2 .p2-cap {
+  font-size: 0.78125rem;
+  color: var(--text-2);
+  margin: 0.5rem 0.125rem 0;
+}

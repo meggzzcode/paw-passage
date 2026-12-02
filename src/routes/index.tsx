@@ -30,16 +30,30 @@ import { OFFER_POINTS } from "@/components/passport/purchase-copy";
 import { track } from "@/passport/events";
 import { WORLDS } from "@/passport/worlds";
 import "@/design/home-v9.css";
+import { uiV2 } from "@/design/ui-flag";
+import { HomeV2 } from "@/components/site/v2/HomeV2";
+import { LIBRARY_CLAIM_TEXT } from "@/design/library-claim";
 
 export const Route = createFileRoute("/")({
   head: () =>
-    pageHead({
-      title: `Dog Adventures, Free to Start | ${site.name}`,
-      description: `Find something fun to do together, whatever your day looks like. Your first adventure is free; the full Passport is ${price}, one time.`,
-      path: "/",
-    }),
-  component: Home,
+    uiV2("home")
+      ? pageHead({
+          title: `Dog Adventures to Do Together | ${site.name}`,
+          description: `Discover ${LIBRARY_CLAIM_TEXT} fun things to do with your dog. Take a quick quiz for a personalized preview, or get the Adventure Passport for ${price}, one time.`,
+          path: "/",
+        })
+      : pageHead({
+          title: `Dog Adventures, Free to Start | ${site.name}`,
+          description: `Find something fun to do together, whatever your day looks like. Your first adventure is free; the full Passport is ${price}, one time.`,
+          path: "/",
+        }),
+  component: HomeEntry,
 });
+
+/** Cutover guard (docs/PHASE6-UI.md): the approved homepage renders when the home surface is enabled for this build. */
+function HomeEntry() {
+  return uiV2("home") ? <HomeV2 /> : <Home />;
+}
 
 /**
  * One home page, two audiences. Server HTML and the first client render are the visitor page (hydration matches and the

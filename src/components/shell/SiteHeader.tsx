@@ -16,6 +16,8 @@ import {
   unlockCta,
 } from "./nav-items";
 import { linkProps, primaryLinks, useNavMode } from "./useNavMode";
+import { uiV2 } from "@/design/ui-flag";
+import { SiteHeaderV2 } from "@/components/site/v2/SiteHeaderV2";
 
 function MoreMenu() {
   const [open, setOpen] = useState(false);
@@ -130,7 +132,12 @@ function AccountMenu() {
   );
 }
 
+/** Cutover guard (docs/PHASE6-UI.md): the approved header renders when the shell surface is enabled for this build. */
 export function SiteHeader() {
+  return uiV2("shell") ? <SiteHeaderV2 /> : <LegacySiteHeader />;
+}
+
+function LegacySiteHeader() {
   const [open, setOpen] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   useEffect(() => setOpen(false), [pathname]);

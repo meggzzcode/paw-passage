@@ -6,6 +6,8 @@ import { AppLink } from "./AppLink";
 import { LogoMark } from "./Logo";
 import { unlockCta, restoreLink, type NavItem } from "./nav-items";
 import { linkProps, useNavMode } from "./useNavMode";
+import { uiV2 } from "@/design/ui-flag";
+import { SiteFooterV2 } from "@/components/site/v2/SiteFooterV2";
 
 type Group = { heading: string; links: readonly NavItem[] };
 
@@ -64,7 +66,12 @@ function groups(mode: string): Group[] {
   ];
 }
 
+/** Cutover guard (docs/PHASE6-UI.md). */
 export function SiteFooter() {
+  return uiV2("shell") ? <SiteFooterV2 /> : <LegacySiteFooter />;
+}
+
+function LegacySiteFooter() {
   const { mode } = useNavMode();
   return (
     <footer className="pp-footer no-print">

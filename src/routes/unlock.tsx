@@ -36,16 +36,26 @@ import "@/design/ux-detail.css";
 import "@/design/home-v9.css";
 import { FaqList } from "@/components/site/FaqList";
 import { PURCHASE_FAQ } from "@/components/site/faq-content";
+import { uiV2 } from "@/design/ui-flag";
+import { UnlockV2 } from "@/components/site/v2/UnlockV2";
+import { LIBRARY_CLAIM_TEXT } from "@/design/library-claim";
 
 export const Route = createFileRoute("/unlock")({
   head: () =>
     pageHead({
       title: `Get the Adventure Passport: ${price} Once`,
-      description: `Discover over ${LIBRARY_CLAIM_MIN} adventures, themed collections and creative photo keepsakes with the Adventure Passport. ${price}, one-time purchase.`,
+      description: uiV2("unlock")
+        ? `Discover ${LIBRARY_CLAIM_TEXT} adventures to do with your dog, personalized to you, with stamps, memories and photo keepsakes. ${price}, one-time purchase.`
+        : `Discover over ${LIBRARY_CLAIM_MIN} adventures, themed collections and creative photo keepsakes with the Adventure Passport. ${price}, one-time purchase.`,
       path: "/unlock",
     }),
-  component: Unlock,
+  component: UnlockEntry,
 });
+
+/** Cutover guard (docs/PHASE6-UI.md). */
+function UnlockEntry() {
+  return uiV2("unlock") ? <UnlockV2 /> : <Unlock />;
+}
 
 const ACTIVATE_ID = "activate-code";
 const ACTIVATE_HASH = `#${ACTIVATE_ID}`;

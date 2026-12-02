@@ -1,0 +1,80 @@
+window.LIB={
+ "A17": {
+  "title": "Park Play Day",
+  "hook": "Turn a park visit into a short play session: sniff first, one game, one teamwork moment, then rest.",
+  "syn": "A recreational session in a quiet park or other permitted outdoor space. Your dog begins with sniffing, plays one short game chosen for them (gentle toy play, a scent search or a low-impact target game), does one easy teamwork activity with you, and finishes with water and rest. Four editions; always on leash.",
+  "excerpt": "Pick a flat, quiet patch of grass, clip on a fixed-length leash and let your dog sniff for a few minutes before anything else. Then choose one short game they enjoy: a gentle toy roll, a scent search, or a familiar target touch. Stop while they still want more. The full guide gives each game step by step, plus one easy teamwork activity and a rest.",
+  "dur": "20-45 minutes including breaks",
+  "prep": "10 minutes",
+  "cost": "Free, using suitable items you already own",
+  "setting": "Quiet park or other permitted outdoor space",
+  "equip": "Fixed-length leash, harness or collar, water, bowl",
+  "suit": "Dog comfortable in a quiet park, on leash, with a familiar toy or familiar reward; not for puppies or recently adopted dogs without individualized veterinary guidance; guarding of toys or food, frustration with play or hot weather rule it out; mobility or pain concerns defer to veterinary advice",
+  "capture": "Your dog with their preferred game, whether a toy in mouth, nose in the grass or a target touch"
+ },
+ "A19": {
+  "title": "Nosework Night",
+  "hook": "Hide one favorite thing, then watch your dog work out where it went.",
+  "syn": "A home scent-search game in three levels. You start with an easy find in plain view, move to a short simple search in one room, and only try something slightly harder if the first two went smoothly. The find is the reward, and every level can be made easier on the spot.",
+  "excerpt": "Level one is nearly a gift: put a piece of your dog's food or a favorite toy down in plain sight, a few steps away, and let your dog walk to it. The skill is not in the hiding. It is in making the first few finds easy enough that your dog is sure the game pays off, then stopping while they still want more.",
+  "dur": "10-25 minutes",
+  "prep": "5 minutes",
+  "cost": "$0 using your dog's usual food or a toy they own; up to about $5 if you buy one small dog toy",
+  "setting": "Indoors in a familiar room, or a secure outdoor area you have judged suitable",
+  "equip": "A food portion from the dog's usual ration, or a familiar toy.",
+  "suit": "Dogs who enjoy food or a toy and are comfortable in the home. Not for dogs who guard food or toys, or who become frantic searching. Puppies and recently adopted dogs have their own short editions.",
+  "capture": "The nose-down moment just before the find."
+ },
+ "A29": {
+  "title": "Living Room Campout",
+  "hook": "A floor-level campsite, a toy hunt before dark, and a long unhurried evening on the rug.",
+  "syn": "Turn one corner of the living room into a low, open campsite: Your dog's own bed beside your blanket, nothing draped, zipped or suspended. A short toy hunt comes first, then your usual evening, with an optional familiar enrichment item and a dog who may choose any spot, or leave, at any time.",
+  "excerpt": "Camp starts on the floor, not with decorations. Lay your dog's bed and a spare blanket flat on a non-slip surface, keep every side open, then tuck three familiar toys at floor level while your dog watches the first one disappear. Let the hunt run at your dog's pace, and let them keep what they find. The rest of the evening is yours to settle into.",
+  "dur": "30 to 90 minutes including rest",
+  "prep": "About 10 minutes",
+  "cost": "$0 to $10 (only if you choose to add a spare washable blanket or a non-slip rug pad)",
+  "setting": "Indoors, in a room your dog already knows",
+  "equip": "Dog's own bed or blanket; owner blanket or cushions; familiar toys.",
+  "suit": "Not for puppies awaiting individual veterinary guidance (except the short gentle version), dogs not yet settled in a new home, dogs who guard toys or bedding, or dogs with pain or illness not yet discussed with a vet.",
+  "capture": "Your dog mid-hunt with a found toy, or settled on the bed with the camp around them."
+ },
+ "A11": {
+  "title": "The Little Day Trip",
+  "hook": "A half-day away from home built around one real thing your dog gets to do.",
+  "syn": "A practical itinerary you can adapt: choose a destination within easy driving distance, plan one main experience for your dog (a suitable trail, an open permitted green space, or a scent game), add an optional second stop, and build in a proper rest. Includes a flexible return and a plan B for when the place is not right.",
+  "excerpt": "Choose a destination by asking three questions: can I take your dog everywhere I plan to go, is the journey comfortable for them, and what is the one thing they get to do there? That last answer is the heart of the trip: a stretch of open ground to explore, a scent game, an unhurried trail. The full guide covers the itinerary, rests, supplies and what to do if the place is not right.",
+  "dur": "About 2-5 hours including travel and rest",
+  "prep": "20-30 minutes the day before (route, rules, weather, supplies)",
+  "cost": "$0-60 depending on version (parking, a snack for you; fuel not counted)",
+  "setting": "Destination away from the usual neighborhood, outdoors",
+  "equip": "Car and vehicle restraint already owned; leash, harness or collar, water, bowl, bags",
+  "suit": "Dog already comfortable riding in the car; fully healthy for the outing as individually advised; not suited to dogs distressed in cars, heat-vulnerable dogs on warm days, puppies or recently adopted dogs without individualized veterinary guidance, or dogs who dislike new places",
+  "capture": "Your dog at the primary stop, looking at a view or nose to the ground"
+ },
+ "A39": {
+  "title": "Adventure Comes to You",
+  "hook": "Three familiar things, one sunny window and a dog who gets to choose.",
+  "syn": "Not every dog wants, or is able, to go out today. Instead of asking your dog to move, you rearrange a small corner of home around what your dog already likes: a sunlit window, a well-loved object, a settled place beside you. Your dog decides what is worth investigating.",
+  "excerpt": "Start by looking at where your dog already spends time. Then bring one pleasant thing within easy reach there, not in front of the nose and not above it: a familiar toy, a warm patch of sun, your own quiet company. Sit a little way off and say nothing. How your dog approaches, or does not, tells you which of the options you prepared is worth building on.",
+  "dur": "5 to 20 minutes",
+  "prep": "5 minutes",
+  "cost": "Free",
+  "setting": "A comfortable familiar room, bed, rug or window spot at home",
+  "equip": "None",
+  "suit": "For dogs who are happier staying put today because of mobility, age, energy, weather, recovery plans or simple preference. If pain or illness may be involved, individualized veterinary advice decides what is suitable.",
+  "capture": "Your dog choosing one thing from the small selection."
+ },
+ "A01": {
+  "title": "Coffee for Two",
+  "hook": "A sniff around the block, a settled spot on the patio, one unhurried drink together.",
+  "syn": "A planned caf\u00e9 date for a dog who is already comfortable around everyday public spaces. You choose a quiet hour and a sensible table, start with a short sniffing stroll, set up a familiar resting spot, and end the moment the visit stops being easy for either of you.",
+  "excerpt": "Pick the quietest hour you can, then pick the table, not the caf\u00e9. The best spot is a corner or edge seat well away from the door, the queue and the route staff walk, with room for your dog to lie down without anyone stepping over them. Before you sit, give your dog a few minutes to sniff the surroundings at their own pace.",
+  "dur": "20\u201360 minutes, including a short sniffing walk",
+  "prep": "10 minutes (venue check, pack a familiar mat or blanket)",
+  "cost": "$0 with a thermos, or about $3\u201315 for a drink",
+  "setting": "Outdoor seating at a caf\u00e9 that allows dogs, or a quiet public bench",
+  "equip": "Leash you hold; familiar mat or blanket; water and a small bowl.",
+  "suit": "Dogs already comfortable around strangers passing by, other dogs at a distance, caf\u00e9 noise and sitting in public places. Not for dogs who are crowd-sensitive, reactive to unfamiliar people or dogs, or who struggle with heat. Puppies and recently adopted dogs: individualized veterinary guidance decides whether outings like this are appropriate.",
+  "capture": "Your dog lying on their mat beside your table with the drink in the foreground."
+ }
+};

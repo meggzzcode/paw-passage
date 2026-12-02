@@ -148,7 +148,8 @@ export function editionTuple(
     // a restricted diet prefers an independently suitable non-food version of the same core
     p.concerns.dietary === "yes" && usesFood(e) ? -1 : 0,
     -acq,
-    -e.costUsd[1],
+    // cost only ranks when the owner expressed a spending preference; otherwise cheaper is not "better"
+    t.spend === "none" || t.spend === "little" ? -e.costUsd[1] : 0,
   ];
 }
 export function cmpDesc(a: number[], b: number[]): number {
@@ -164,9 +165,17 @@ export function chooseEdition(
   evals: { e: EngineEdition; ev: EditionEval }[],
   p: ProfileV2,
   t: TodayV2,
+  seed = "",
 ): { e: EngineEdition; ev: EditionEval; tuple: number[] } {
   const scored = evals.map((x) => ({ ...x, tuple: editionTuple(core, x.e, x.ev, p, t) }));
-  scored.sort((a, b) => cmpDesc(a.tuple, b.tuple) || a.e.id.localeCompare(b.e.id));
+  // Equal tuples are separated by the seeded hash, NOT by id order: alphabetical ids ("accessible", "gentle", "indoor"...)
+  // correlate with the easier versions and would favour them systematically (measured in engine-v2-bias.test.ts).
+  scored.sort(
+    (a, b) =>
+      cmpDesc(a.tuple, b.tuple) ||
+      tieHash(seed, a.e.id) - tieHash(seed, b.e.id) ||
+      a.e.id.localeCompare(b.e.id),
+  );
   return scored[0]!;
 }
 export function coreTuple(editionTup: number[], coreId: string, h: History): Tuple {

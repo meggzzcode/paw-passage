@@ -34,7 +34,7 @@ Each edition is evaluated independently; verdicts eligible / conditional (minima
 12. Today's filters: time cap on the UPPER expected duration; setting; little = upper cost 20. **No extra spending** (strict): the resolved activity must be achievable with zero additional purchases. A cost range that only starts at zero proves nothing. Excluded: an authored minimum cost; required equipment still to acquire (owned suitable equipment never counts, whatever its price); a venue, entry or parking charge (asked as `fees`, bound to the edition, when a venue edition or a fee row may apply; a fee excludes, "no fee" passes). Not excluded: optional purchases, a car the owner has (fuel is not an additional purchase). Unknown ownership or fees clarify. An explicit zero-cost alternative in the same core wins. The reason "Nothing required for it needs to be bought." is only given when this evidence passed.
 
 ## 5. Pipeline and ranking (`recommend.ts`, `rank.ts`)
-Order: exclude unavailable; evaluate editions; classify; group by core (eligible needs at least one eligible edition; no incompatible base fallback); rank versions; best version; rank cores; factual reasons; clarification or no-match. Lexicographic tiers, higher wins: T1 today's intention (0 to 2), T2 enjoyed matches (0 to 2), T3 compatible motivators (food void with a restricted diet, toys void with a chewing concern), T4 practical fit (0 to 3: no acquisition, prep 15 or less, preferred setting, recentlyAdoptedOk for a getting-to-know dog), T5 novelty, T6 feedback. Ties: fnv1a(seed|core id), then id; seed = profile fingerprint + today + excluded ids + rotation, so renders are stable. Edition choice uses the same tiers, then fewest acquisitions, then lowest cost, then id.
+Order: exclude unavailable; evaluate editions; classify; group by core (eligible needs at least one eligible edition; no incompatible base fallback); rank versions; best version; rank cores; factual reasons; clarification or no-match. Lexicographic tiers, higher wins: T1 today's intention (0 to 2), T2 enjoyed matches (0 to 2), T3 compatible motivators (food void with a restricted diet, toys void with a chewing concern), T4 practical fit (0 to 3: no acquisition, prep 15 or less, preferred setting, recentlyAdoptedOk for a getting-to-know dog), T5 novelty, T6 feedback. Ties: fnv1a(seed|core id), then id; seed = profile fingerprint + today + excluded ids + rotation, so renders are stable. Edition choice uses the same tiers, then a non-food version for a restricted diet, then fewest acquisitions, then lower cost ONLY when the owner expressed a spending preference (none or little), then the seeded hash of the edition id (never alphabetical id order: see section 10).
 Feedback: "not for us" cores leave ordinary results (`suppressed`), stay in `mode: "browse"` with a flag, and return when the entry is removed from history. Completed cores go to `repeatable` ("Do it again", `mode: "repeat"`); when only repeats remain the state is `only_repeats`. Saved or started compatible cores lead the default list. "Find another" (`findAnother`, or `exclude`) never returns the shown core; with none left, state `no_match` reason `no_alternative`.
 Reasons: at most three, each carrying its `source` (a real answer or edition attribute), no enjoyment promises; a profile with no stated preferences gets no reasons. Conditions are generated from structured needs and prechecks (car, equipment to acquire, walking, pre-start checks).
 Result state: `match | needs_clarification (<=2 keys) | only_repeats | no_match` with `reason` (`none_eligible | filters_too_narrow | no_alternative | clarification_limit`), `relax` keys, and counts.
@@ -79,12 +79,12 @@ Ranking has no signal where nothing was stated, so the ordinary profile's pick r
 |---|---|---|---|---|---|
 | Ordinary adult | `lib-scenic-lunch-date-V-accessible-viewpoint`; The Scenic Lunch Date / Accessible viewpoint | none stated | leash, non-slip blanket, camp chair, water and bowl, usual food portion; checks: temperature and shade, gear, route and seating for you both | none | Outdoor 60-90 min, no concern or comfort fact conflicts, no purchase; the owner-ability row is disclosed as a check |
 | Puppy, outdoor clearance declined | `lib-play-style-menu-V-puppy`; The Play Style Menu / Appropriate puppy version | none stated | puppy-sized soft toy, usual ration; check: clear non-slip floor | none (the edition's vet row is satisfied by the stated "no health restriction"; flagged for review) | Lists puppy only, indoor, 10-12 minutes, no outdoor exposure so the declined clearance is irrelevant |
-| Senior, very limited movement | `lib-treasure-basket-V-bedside`; The Treasure Basket / Comfortable bedside version | It suits gentler movement, as you told us. | familiar items | none | dogMobility `any` (the only tier allowed for very limited movement), 5-10 minutes seated beside the bed |
+| Senior, very limited movement | `lib-treasure-basket-V-scent-objects`; The Treasure Basket / Familiar scent-object exploration | It suits gentler movement, as you told us. | two or three familiar hard-wearing objects | none (chewing was stated as no concern) | dogMobility `any` (the only tier allowed for very limited movement), indoor 5-15 minutes, minimal and calm |
 | Recently adopted, unknown facts | `lib-trick-of-the-day-V-food-free`; The Trick of the Day / Food-free appropriate reward | none stated | familiar toy or sniffing spot | none | Authored as `recentlyAdoptedOk`, indoor, 3-8 minutes, reward is play or a sniff, no unfamiliar exposure |
 | Food-restricted | `lib-a-day-for-them-V-low-budget`; A Day for Them / Low-budget celebration | none stated | items you own | none | Food-free capable (food only an optional example), no ration use, no purchase |
 | Guarding | `lib-little-nature-retreat-V-garden-edge`; The Little Nature Retreat / Short garden-edge exploration | none stated | lead, water and bowl; checks: gear, the garden hazard check printed with the version | none | Outdoor 15-30 minutes with no toy or food involved, so guarding is not engaged |
 | Busy owner (under 15 min, quick) | `lib-ten-minute-escape-V-indoor`; The Ten-Minute Escape / Comfortable indoor change-of-scene | You asked for a quick activity. It fits your time: up to 10 minutes. | none; check: the space is secure | none | Upper duration 10 minutes meets the strict cap; indoor, no materials |
-| Sitter | `lib-treasure-basket-V-bedside`; The Treasure Basket / Comfortable bedside version | This version is written for a sitter or caregiver. | familiar items | none | `sitterOk`; two familiar items by the bed, 5-10 minutes |
+| Sitter | `lib-treasure-basket-V-toy-exploration`; The Treasure Basket / Familiar toy exploration | This version is written for a sitter or caregiver. | two or three familiar toys | none (guarding was stated as no concern) | `sitterOk`; indoor 5-15 minutes, familiar toys only |
 | Skipped quiz | none; best conditional `lib-pick-our-break-V-two-gentle` (Pick Our Break) | none | none | one question: has your vet said gentle activities like this are fine? | Nothing is known, so no recommendation rests on unknowns; one question unlocks the nearest version |
 | Stacked constraints | none: no-match (`none_eligible`) | none | none | none | Puppy, very limited movement, restricted diet, getting-to-know, under 15 minutes, no spend, sitter and outdoor leave no version; no incompatible fallback is offered |
 
@@ -95,3 +95,71 @@ Ranking has no signal where nothing was stated, so the ordinary profile's pick r
 4. Unknown life stage is cleared only by the structural and text checks in section 4 item 2. `AGE_DEPENDENT` and `OWNER_MOVEMENT` are ids and short reasons derived from the resolved text; they must be re-verified (the local test does) whenever W1 re-resolves instructions.
 5. Ranking has no signal for a dog with no stated preferences: ordering is the stable tie-break, reasons are empty, and the doc does not present it as a personalised pick. Soft effects added to practical fit: gentler prefers minimal demand, very limited prefers calm, a version authored for a recently welcomed dog loses one point for a dog that is not recently welcomed, and a restricted diet prefers a non-food version.
 6. The live `engine.ts`, `quiz.ts`, `context.ts` and the Save schema are unchanged; Save v3 field registration (`PROFILE_SPEC`: note `owner.movement` replaces the earlier `owner.mobility`) and the server `DOG_ENUMS` are the integration step's job.
+
+## 10. Why a version won, and whether the engine favours the easiest version (consultant request)
+Factor vector of a version: `(intention, enjoyed, motivators, practical, diet, -acquisitions, -cost)`, compared left to right, higher wins; cost only ranks under a stated spending preference. A core's vector is its best version's first four factors plus novelty and feedback. Equal vectors are separated by a seeded hash (profile, today, excluded ids), never by id order or by demand. Hard gates (safety, materials, spending, caregiver, transport) are applied BEFORE any of this: only eligible versions are ranked.
+
+### 10.1 Per-profile inputs, pick and ranking (real library; generated by `engine-v2-bias.test.ts`)
+All profiles are adult, no concerns, not recently welcomed. The first row is the doc's reference adult (comfort not stated); the others state all five comfort dimensions as comfortable so that more versions are independently suitable. "Other versions" are the next eligible versions of the SAME core.
+
+**reference adult as simulated in the doc (comfort unknown)**
+- Inputs: intention not stated; interests not stated; motivators not stated; time not stated; spending not stated; transport not stated; owner movement not stated.
+- Selected adventure and version: The Scenic Lunch Date, `lib-scenic-lunch-date-V-accessible-viewpoint`. Reasons: none (nothing stated to match)
+- Top versions of this adventure: `accessible-viewpoint` (0, 0, 0, 2, 0, 0, 0) (minimal/calm, outdoor); `senior` (0, 0, 0, 2, 0, 0, 0) (minimal/calm, outdoor). Winner vs runner-up: identical on every factor: decided by the seeded hash, not by demand.
+
+**reference adult (nothing stated)**
+- Inputs: intention not stated; interests not stated; motivators not stated; time not stated; spending not stated; transport not stated; owner movement not stated.
+- Selected adventure and version: The Ten-Minute Escape, `lib-ten-minute-escape-V-near-home`. Reasons: none (nothing stated to match)
+- Top versions of this adventure: `indoor` (0, 0, 0, 2, 0, 0, 0) (minimal/calm, indoor); `near-home` (0, 0, 0, 2, 0, 0, 0) (low/moderate, outdoor). Winner vs runner-up: identical on every factor: decided by the seeded hash, not by demand.
+
+**searching and sniffing, food-motivated**
+- Inputs: intention not stated; interests sniffing, food_puzzles; motivators usual_food; time not stated; spending not stated; transport not stated; owner movement not stated.
+- Selected adventure and version: The Backyard Festival, `lib-backyard-festival-V-gentle`. Reasons: You told us your dog enjoys sniffing and exploring. / It uses usual food or familiar treats, which you said motivates your dog.
+- This adventure has one independently suitable version (`gentle` (0, 2, 1, 2, 0, 0, 0), minimal/calm); it won as a core: top three cores The Backyard Festival (0, 2, 1, 2), The Firsts Jar (0, 2, 1, 2), The Perfect Picnic (0, 2, 1, 2); ahead of the others by the stable hash where the vectors are equal.
+
+**play and toys, toy-motivated**
+- Inputs: intention not stated; interests toys; motivators toys, play_together; time not stated; spending not stated; transport not stated; owner movement not stated.
+- Selected adventure and version: The Mystery Afternoon, `lib-mystery-afternoon-V-short`. Reasons: You told us your dog enjoys playing with toys. / It uses playing together, which you said motivates your dog.
+- Top versions of this adventure: `indoor` (0, 1, 1, 2, 0, 0, 0) (minimal/moderate, indoor); `no-car` (0, 1, 1, 2, 0, 0, 0) (low/moderate, outdoor); `short` (0, 1, 1, 2, 0, 0, 0) (low/moderate, either). Winner vs runner-up: identical on every factor: decided by the seeded hash, not by demand.
+
+**exploring outings, active owner**
+- Inputs: intention outdoor_adventure; interests places, sniffing; motivators sniffing_exploring; time not stated; spending not stated; transport not stated; owner movement sustained walking yes, floor yes.
+- Selected adventure and version: The Dog-Friendly Event, `lib-dog-friendly-event-V-perimeter-visit`. Reasons: You asked for a little outdoor adventure. / You told us your dog enjoys going somewhere different. / It uses exploring and sniffing, which you said motivates your dog.
+- Top versions of this adventure: `perimeter-visit` (2, 2, 1, 3, 0, 0, 0) (minimal/calm, outdoor); `quiet-community-event` (2, 2, 1, 1, 0, 0, 0) (low/moderate, venue); `small-dog-oriented-event` (2, 2, 1, 1, 0, 0, 0) (low/moderate, venue). Winner vs runner-up: ahead on practical (3 vs 1).
+
+**cozy and quiet, relaxed owner**
+- Inputs: intention gentle_slow; interests quiet; motivators attention; time not stated; spending not stated; transport not stated; owner movement sustained walking no, floor no.
+- Selected adventure and version: Adventure Comes to You, `lib-adventure-comes-to-you-V-bedside`. Reasons: You asked for a gentle, slower experience. / You told us your dog enjoys quiet time together. / It uses attention and companionship, which you said motivates your dog.
+- This adventure has one independently suitable version (`bedside` (2, 1, 1, 2, 0, 0, 0), minimal/calm); it won as a core: top three cores Adventure Comes to You (2, 1, 1, 2), The Play Style Menu (2, 1, 1, 2), The Sitter's Favorite (2, 1, 1, 2); ahead of the others by the stable hash where the vectors are equal.
+
+**food-motivated, fun at home**
+- Inputs: intention fun_home; interests food_puzzles; motivators usual_food; time not stated; spending not stated; transport not stated; owner movement not stated.
+- Selected adventure and version: The Play Style Menu, `lib-play-style-menu-V-seated-owner`. Reasons: You asked for something fun at home. / You told us your dog enjoys finding food or solving puzzles. / It uses usual food or familiar treats, which you said motivates your dog.
+- Top versions of this adventure: `seated-owner` (2, 1, 1, 3, 0, 0, 0) (minimal/calm, indoor); `preference-unknown` (1, 1, 1, 3, 0, 0, 0) (low/calm, either). Winner vs runner-up: ahead on intention (2 vs 1).
+
+**toy-motivated, outdoor adventure**
+- Inputs: intention outdoor_adventure; interests toys, places; motivators toys; time not stated; spending not stated; transport not stated; owner movement sustained walking yes, floor yes.
+- Selected adventure and version: Park Play Day, `lib-park-play-day-V-scent-curious`. Reasons: You asked for a little outdoor adventure. / You told us your dog enjoys playing with toys. / It uses favorite toys, which you said motivates your dog.
+- Top versions of this adventure: `scent-curious` (2, 2, 1, 3, 0, 0, 0) (low/moderate, outdoor); `small-space-quiet-park` (2, 2, 0, 3, 0, 0, 0) (minimal/calm, outdoor). Winner vs runner-up: ahead on motivators (1 vs 0).
+
+The reference adult's pick (`lib-scenic-lunch-date-V-accessible-viewpoint`): nothing is stated, so every factor except practical fit is zero for every core and version; the three top cores tie on (0, 0, 0, 2) and are separated by the seeded hash, and inside the core `accessible-viewpoint` and `senior` have identical vectors (both minimal and calm, same cost) and are separated by the same hash. The pick therefore does NOT show a preference for the least demanding version; it shows that with no stated preference the order is arbitrary but stable. Practical fit (+1 for no acquisition, +1 for preparation of 15 minutes or less, +1 for a stated setting) is the only demand-adjacent factor and it is neutral between these versions.
+
+### 10.2 Is the easiest version systematically favoured? (measured)
+Over the real library, for every adventure with at least two independently eligible versions, compared with the least demanding eligible version (demand = physical demand, then engagement, then a long duration). "Chance" is the number of cores in which a uniformly random choice would pick a least-demanding version.
+
+| Profile | Cores with 2+ eligible versions | Winner is a least-demanding version | Chance expectation | Winner harder than an eligible alternative | Version with higher intention or motivator match lost |
+|---|---|---|---|---|---|
+| reference adult as simulated in the doc (comfort unknown) | 13 | 11 | 9.8 | 2 | 0 |
+| reference adult (nothing stated) | 27 | 17 | 16.4 | 10 | 0 |
+| searching and sniffing, food-motivated | 27 | 16 | 16.4 | 11 | 0 |
+| play and toys, toy-motivated | 27 | 12 | 16.4 | 15 | 0 |
+| exploring outings, active owner | 28 | 17 | 16.3 | 11 | 0 |
+| cozy and quiet, relaxed owner | 25 | 24 | 15.4 | 1 | 0 |
+| food-motivated, fun at home | 27 | 17 | 16.4 | 10 | 0 |
+| toy-motivated, outdoor adventure | 28 | 14 | 16.3 | 14 | 0 |
+
+Reading: for the profiles without a gentle intention the rate is at or near chance (11 to 17 against 10 to 16), and where several versions tie on every factor the winner is easier in 41 and harder in 39 cases in total, i.e. no systematic tilt. A version matching the stated intention or motivators never lost to a version matching less (0 in every profile; guaranteed by the tier order and asserted by the test). The cozy profile picks the least demanding version in 24 of 25 cores because it asked for a gentle, slower experience and states a relaxed owner: that is the stated intention working, not a bias.
+Limits stated honestly: an enjoyed activity (for example sniffing) is a property of the adventure, so it separates adventures, not the versions inside one; among versions of one adventure the stated interests act only through today's intention and motivator rewards. Hard gates and material prerequisites were not touched by any of this.
+
+### 10.3 Deficiency found and fixed (evidence)
+Before the fix, versions with equal factors were separated by alphabetical id, and cost ranked versions even when no spending preference was stated. Both favour the easier versions (names such as accessible, gentle, indoor sort first; cheaper versions are the simpler ones): among versions decided only by that tie-break, the winner was the easier one in 28 cases against 14 harder across the eight profiles (and 21 of 27 cores picked a least-demanding version for the nothing-stated adult against a chance expectation of 16). Fix (minimal): ties go to the seeded hash and cost ranks only under a stated spending preference (`rank.ts`). After the fix the figures above hold. Regression tests: `engine-v2-corrections.test.ts` ("version choice is not biased to easier versions": easy `a-` and demanding `z-` versions both win across cores, cost does not rank without a preference but does with one, a matching version beats an easier one) and the measurement in `engine-v2-bias.test.ts`.

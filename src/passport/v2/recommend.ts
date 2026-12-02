@@ -111,11 +111,16 @@ export function recommend(lib: EngineLibrary, input: RecommendInput): RecommendR
       if (x.ev.verdict === "incompatible" && x.ev.bad.length > 0 && x.ev.bad.every((b) => b.relax))
         nearMiss.push({ e: x.e, core });
     if (ok.length) {
-      const best = chooseEdition(core, ok, p, t);
+      const best = chooseEdition(core, ok, p, t, seed);
       const others = ok
         .filter((x) => x.e.id !== best.e.id)
-        .map((x) => ({ id: x.e.id, tup: chooseEdition(core, [x], p, t).tuple }))
-        .sort((a, b) => cmpDesc(a.tup, b.tup) || a.id.localeCompare(b.id))
+        .map((x) => ({ id: x.e.id, tup: chooseEdition(core, [x], p, t, seed).tuple }))
+        .sort(
+          (a, b) =>
+            cmpDesc(a.tup, b.tup) ||
+            tieHash(seed, a.id) - tieHash(seed, b.id) ||
+            a.id.localeCompare(b.id),
+        )
         .map((x) => x.id);
       eligible.push({
         coreId: core.id,

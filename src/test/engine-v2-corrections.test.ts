@@ -317,3 +317,64 @@ describe("serialisation", () => {
     ).toBe(false);
   });
 });
+
+describe("version choice is not biased to easier versions", () => {
+  const demand = (e: string): Partial<EngineEdition> =>
+    e === "a"
+      ? { physical: "minimal", engagement: "calm" }
+      : { physical: "moderate", engagement: "moderate" };
+  it("equal versions are separated by the seeded hash, not by alphabetical id (easy 'a-' and demanding 'z-' both win)", () => {
+    const cores = Array.from({ length: 16 }, (_, i) =>
+      core(`t${i}`, `A${10 + i}`, [
+        { id: `a-easy-${i}`, ...demand("a") },
+        { id: `z-hard-${i}`, ...demand("z") },
+      ]),
+    );
+    const p = profile(ADULT);
+    const r = recommend(lib(...cores), { profile: p.profile, today: p.today, now: NOW });
+    const winners = r.ranked.map((c) => c.editionId);
+    expect(winners.some((w) => w.startsWith("a-easy"))).toBe(true);
+    expect(winners.some((w) => w.startsWith("z-hard"))).toBe(true);
+    const again = recommend(lib(...cores), { profile: p.profile, today: p.today, now: NOW });
+    expect(again.ranked.map((c) => c.editionId)).toEqual(r.ranked.map((c) => c.editionId)); // still stable
+  });
+  it("cost ranks versions only when the owner expressed a spending preference", () => {
+    const l = lib(
+      core("c", "A01", [
+        { id: "x-dear", costUsd: [0, 18] },
+        { id: "x-cheap", costUsd: [0, 0] },
+      ]),
+    );
+    const none = profile(ADULT);
+    const ids = new Set<string>();
+    for (const rotation of [0, 1, 2, 3, 4, 5, 6, 7]) {
+      ids.add(
+        recommend(l, { profile: none.profile, today: none.today, now: NOW, rotation }).match!
+          .editionId,
+      );
+    }
+    expect(ids.size).toBe(2); // no spending preference: cheaper is not "better"
+    const little = profile(ADULT, { spend: "little" });
+    expect(
+      recommend(l, {
+        profile: little.profile,
+        today: little.today,
+        now: NOW,
+      }).match!.editionId.endsWith("x-cheap"),
+    ).toBe(true);
+  });
+  it("interests and intention are never outranked by an easier version", () => {
+    const l = lib(
+      core("c", "A01", [
+        { id: "x-easy", physical: "minimal", engagement: "calm", rewards: ["companionship"] },
+        { id: "x-fit", physical: "low", engagement: "moderate", rewards: ["toy", "play"] },
+      ]),
+    );
+    const p = profile({ ...ADULT, motivators: ["motivators.toys"] });
+    expect(
+      recommend(l, { profile: p.profile, today: p.today, now: NOW }).match!.editionId.endsWith(
+        "x-fit",
+      ),
+    ).toBe(true);
+  });
+});

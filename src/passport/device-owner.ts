@@ -9,7 +9,7 @@
 // Limits: the tag is not a secret and not a login; it is stored in plain text on the device. Someone with the device
 // unlocked can read the local save whatever this module does: "Sign out and clear this device" is the way to remove it.
 import { clearLocal } from "./local-store";
-import { getScope, purgeScope } from "./isolation";
+import { discardQuarantine, getScope, hasUnsynced, purgeScope } from "./isolation";
 import { clearPlansLocal } from "@/lib/plans";
 import { disableOnThisDevice, getLocalDeviceId } from "@/lib/notifications";
 
@@ -34,6 +34,7 @@ export const CUSTOMER_LOCAL_KEYS = [
   "pp.acct.lapsed.v1", // "the earlier sign-in expired" flag (shows the restore notice)
   "pp.draft.v2", // the anonymous recommendation draft (dog answers kept until sign-in merges or discards it)
   "pp.profile.v2", // the Phase 6 profile of an account-less visitor
+  "pp.profile.mirrored.v1", // (account-scoped in practice) copy of the profile last mirrored into the synced Save
   OWNER_KEY,
 ] as const;
 export const CUSTOMER_SESSION_KEYS = [
@@ -117,13 +118,19 @@ export function noteSessionOwner(tag: unknown): "none" | "claimed" | "same" | "c
 export const localBelongsToOther = (): boolean => getDeviceOwner() !== null;
 
 /** Removes every customer-specific record from this device (memory and storage). Anonymous preferences stay. */
-export function wipeCustomerData(): void {
+export function wipeCustomerData(opts: { includeHeldUnsynced?: boolean } = {}): void {
   const owners = new Set([getDeviceOwner(), getScope().tag]);
   clearLocal(); // removes pp.save.v1 and resets the in-memory save
   clearPlansLocal();
   // Account-scoped namespaces (pp.<tag>.*, see account-scope.ts): the earlier owner's and the one in scope are removed too
   // (after clearLocal, which rewrites an empty Save under the key in scope).
-  for (const tag of owners) if (tag) purgeScope(tag);
+  // Another account's changes that the server never confirmed stay isolated (held) unless the customer chose "clear this device".
+  for (const tag of owners)
+    if (tag)
+      purgeScope(tag, {
+        keepPending: !opts.includeHeldUnsynced && tag !== getScope().tag && hasUnsynced(tag),
+      });
+  if (opts.includeHeldUnsynced) discardQuarantine();
   try {
     for (const k of CUSTOMER_LOCAL_KEYS) window.localStorage.removeItem(k);
   } catch {
@@ -182,7 +189,7 @@ export async function removePushOnThisDevice(): Promise<void> {
  * The caller signs out of the server and calls clearEntitlement first.
  */
 export async function clearThisDevice(): Promise<void> {
-  wipeCustomerData();
+  wipeCustomerData({ includeHeldUnsynced: true });
   conflict = null;
   emit();
   try {

@@ -12,7 +12,7 @@ import {
 import { useEntitlement } from "./useEntitlement";
 import { CSRF_HEADER } from "@/lib/passport-api";
 import { planSyncBusy, subscribePlans, syncPlans } from "@/lib/plans";
-import { beginRequest, getScope, isCurrent, setUnsynced } from "./isolation";
+import { beginRequest, getScope, hasUnsynced, isCurrent, setUnsynced } from "./isolation";
 import { FOCUS_MIN_MS, SyncController, syncLabel, type SyncStatus } from "./sync";
 
 let controller: SyncController | null = null;
@@ -34,6 +34,7 @@ export function getSyncController(): SyncController {
       setUnsynced: (f) => {
         if (getScope().tag) setUnsynced(f);
       },
+      getUnsynced: () => hasUnsynced(),
       mergeRemote,
       getCsrf: () => getEntitlement().csrf,
       refreshCsrf,

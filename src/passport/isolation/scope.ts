@@ -19,6 +19,8 @@ export const getScope = (): { tag: string | null; epoch: number } => ({
   tag: state.tag,
   epoch: state.epoch,
 });
+/** Asks every scope subscriber (stores that cache per account) to re-read from storage; used after a restore wrote a cached key. */
+export const refreshScopeSubscribers = (): void => emit();
 export const subscribeScope = (fn: () => void): (() => void) => {
   listeners.add(fn);
   return () => listeners.delete(fn);
@@ -53,7 +55,7 @@ export function enterAccount(tag: string): "same" | "resumed" | "entered" | "swi
   let result: "resumed" | "entered" | "switched" = "entered";
   const previous = state.tag ?? state.parked;
   if (previous && previous !== tag) {
-    purgeAccountLocal(previous);
+    retireAccountLocal(previous);
     result = "switched";
   } else if (previous === tag) result = "resumed";
   state.epoch++;
@@ -85,11 +87,41 @@ export function hasUnsynced(tag: string | null = state.tag): boolean {
   }
 }
 
-function purgeAccountLocal(tag: string): void {
+function purgeAccountLocal(tag: string, keepPending = false): void {
   abortAllInflight();
   clearPrivateStores();
   revokeObjectUrls();
-  purgeScope(tag);
+  purgeScope(tag, { keepPending });
+}
+
+// Quarantine: an account whose session ended (or was replaced) while it had changes the server never confirmed. Everything private that
+// is only a cache is purged; the unsynced Save stays under the account's own namespace, unreadable to anyone else, until that account
+// signs in again (it then syncs) or the customer explicitly discards it. NEVER silently deleted, NEVER uploaded under another account.
+// There is no index key: held accounts are found by their persisted `pp.<tag>.unsynced.v1` flag.
+const FLAG_RE = /^pp\.([a-f0-9]{8,64})\.unsynced\.v1$/;
+/** Accounts (other than the one in scope) that still hold changes the server has not confirmed. Tags only, never content. */
+export function quarantinedTags(): string[] {
+  const out: string[] = [];
+  try {
+    for (let i = 0; i < window.localStorage.length; i++) {
+      const k = window.localStorage.key(i);
+      const m = k ? FLAG_RE.exec(k) : null;
+      if (m && m[1] !== state.tag && window.localStorage.getItem(k!) === "1") out.push(m[1]!);
+    }
+  } catch {
+    /* blocked storage */
+  }
+  return out;
+}
+/** Purge `tag`'s private cache; if it has unsynced work, that work is kept isolated instead of deleted. */
+function retireAccountLocal(tag: string): void {
+  purgeAccountLocal(tag, hasUnsynced(tag));
+}
+/** The customer explicitly discards held unsynced changes (all held accounts, or one). Returns how many keys were removed. */
+export function discardQuarantine(tag?: string): number {
+  let n = 0;
+  for (const t of quarantinedTags()) if (!tag || t === tag) n += purgeScope(t);
+  return n;
 }
 
 export type LeaveResult = { ok: true } | { ok: false; reason: "unsynced_choice_required" };
@@ -106,8 +138,9 @@ export function leaveAccount(opts: {
   if (tag && hasUnsynced(tag) && !opts.discardUnsynced)
     return { ok: false, reason: "unsynced_choice_required" };
   state.epoch++;
-  if (tag) purgeAccountLocal(tag);
-  else {
+  if (tag) {
+    purgeAccountLocal(tag);
+  } else {
     abortAllInflight();
     clearPrivateStores();
     revokeObjectUrls();
@@ -145,7 +178,7 @@ export function applyRemote(msg: {
   }
   if (msg.tag && msg.tag !== state.tag && (state.tag || state.parked)) {
     const prev = state.tag ?? state.parked!;
-    purgeAccountLocal(prev);
+    retireAccountLocal(prev);
     state.epoch++;
     state.tag = null;
     state.parked = null;

@@ -26,6 +26,7 @@ import {
   type Tolerant,
 } from "./save-v3/tolerant";
 import { upgradeLegacyProfile } from "./v2/profile-legacy";
+import { foldLocalProfile, restoreProfile } from "./profile-bridge";
 import {
   _resetScopeForTests,
   getScope,
@@ -82,7 +83,17 @@ export function getSave(): Save {
 }
 /** The Save as it goes on the wire and to storage: the v2 fields plus every field this app only carries. */
 export function getWireSave(): Save {
+  const folded = foldLocalProfile(extras); // the browser's v2 profile travels with the Save (profile-bridge.ts)
+  if (folded !== extras) {
+    extras = folded;
+    version = Math.max(3, version);
+  }
   return writeTolerant({ save: getSave(), extras, version });
+}
+/** The browser's v2 profile was written (profile-store.writeProfile): fold it into the Save now so it syncs without waiting for another edit. */
+export function touchProfile(): void {
+  getWireSave();
+  listeners.forEach((l) => l());
 }
 export const getSaveState = (): SaveState => state;
 export function subscribe(fn: () => void): () => void {
@@ -228,6 +239,7 @@ export function mergeRemote(remote: Save) {
   const m = mergeTolerant({ save: getSave(), extras, version }, incoming);
   const after = JSON.stringify(writeTolerant(m));
   if (after !== before) adopt(m);
+  restoreProfile(extras); // a profile saved on another device or browser comes back from the server copy
 }
 
 function adopt(m: Tolerant) {

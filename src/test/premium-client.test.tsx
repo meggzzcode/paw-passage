@@ -503,7 +503,8 @@ describe("account panel", () => {
     // A brief confirmation, as a status, in the same area.
     const ok = screen.getByTestId("signout-retry-ok");
     expect(ok).toHaveAttribute("role", "status");
-    expect(ok.textContent).toBe("You are signed out. Your progress stays on this device.");
+    // UPDATED (owner rule: the Passport is a server-side account, not device-only): the old sentence is retired.
+    expect(ok.textContent).toBe("You are signed out. Sign in again to see your Passport.");
     expect(screen.queryByRole("button", { name: "Retry" })).toBeNull();
     expect(srv.s.signedOut).toBe(true);
     expect(getEntitlement()).toMatchObject({ status: "free", signedIn: false, csrf: "" });

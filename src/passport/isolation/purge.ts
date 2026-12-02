@@ -50,6 +50,7 @@ export const UNSCOPED_CUSTOMER_KEYS = [
   "pp.acct.lapsed.v1",
   "pp.draft.v2",
   "pp.profile.v2",
+  "pp.profile.mirrored.v1",
   "pp.owner.v1",
 ] as const;
 export const SESSION_PRIVATE_KEYS = [
@@ -59,15 +60,33 @@ export const SESSION_PRIVATE_KEYS = [
   "pp.quiz.draft.v1",
 ] as const;
 
-/** Removes every `pp.<tag>.*` key, the legacy unscoped customer keys and the private session keys. Returns how many keys were removed. */
-export function purgeScope(tag: string): number {
+/** The only keys that hold UNSYNCED work (the Save, its unsynced flag and the profile mirror). Kept in quarantine, never purged silently. */
+export const PENDING_KEEP_SUFFIXES = [
+  "save.v1",
+  "unsynced.v1",
+  "profile.v2",
+  "profile.mirrored.v1",
+] as const;
+
+/**
+ * Removes every `pp.<tag>.*` key, the legacy unscoped customer keys and the private session keys. Returns how many keys were removed.
+ * `keepPending`: the account has changes the server has not confirmed. Only the keys that hold them (PENDING_KEEP_SUFFIXES) stay, isolated
+ * under the account's own namespace; they are unreadable to any other account and are uploaded only when THAT account signs in again.
+ */
+export function purgeScope(tag: string, opts: { keepPending?: boolean } = {}): number {
   let n = 0;
   try {
     const prefix = `pp.${tag}.`;
     const doomed: string[] = [];
     for (let i = 0; i < window.localStorage.length; i++) {
       const k = window.localStorage.key(i);
-      if (k && k.startsWith(prefix)) doomed.push(k);
+      if (!k || !k.startsWith(prefix)) continue;
+      if (
+        opts.keepPending &&
+        (PENDING_KEEP_SUFFIXES as readonly string[]).includes(k.slice(prefix.length))
+      )
+        continue;
+      doomed.push(k);
     }
     for (const k of [...doomed, ...UNSCOPED_CUSTOMER_KEYS]) {
       if (window.localStorage.getItem(k) !== null) n++;

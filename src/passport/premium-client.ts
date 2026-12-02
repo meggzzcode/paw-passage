@@ -34,7 +34,7 @@ export const LAPSED_FLAG = "pp.acct.lapsed.v1";
 export const SIGNOUT_PENDING_FLAG = "pp.acct.signout-pending.v1";
 export const SIGNOUT_FAILED_TEXT = "We couldn't fully sign you out on the server. Try again.";
 /** Confirmation shown for a few seconds when Retry finally completes a sign-out (plain sign-out, and the clear flow). */
-export const RETRY_SIGNED_OUT_TEXT = "You are signed out. Your progress stays on this device.";
+export const RETRY_SIGNED_OUT_TEXT = "You are signed out. Sign in again to see your Passport.";
 export const RETRY_CLEARED_TEXT = "This device is signed out and cleared.";
 export const RETRY_CONFIRM_MS = 6000;
 export const REVOKED_MESSAGE =

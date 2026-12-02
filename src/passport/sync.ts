@@ -63,6 +63,8 @@ export type SyncDeps = {
   current?: (token: unknown) => boolean;
   /** Reports unsynced work for the account in scope (the "sync first or discard" choice at sign-out reads it). */
   setUnsynced?: (flag: boolean) => void;
+  /** Whether the account in scope has unsynced work recorded from an EARLIER page load or session (the persisted flag). */
+  getUnsynced?: () => boolean;
   /** Merges a server Save into the local one (never replaces). Must not throw. */
   mergeRemote: (remote: Save) => void;
   getCsrf: () => string;
@@ -85,6 +87,9 @@ type PutResult =
   | { kind: "signedOut" }
   | { kind: "error" };
 
+export type SyncOutcome = "saved" | "nothing_pending" | "failed";
+export type SyncFailure = "offline" | "error" | "session_ended" | "inactive";
+
 export class SyncController {
   private status: SyncStatus = "off";
   private dirty = false;
@@ -95,6 +100,8 @@ export class SyncController {
   private timer: unknown = null;
   private running: Promise<void> | null = null;
   private again = false;
+  private confirmed: Save | null = null;
+  private lastFail: SyncFailure | null = null;
   private lastPullAt = 0;
   private listeners = new Set<() => void>();
   private snap: { status: SyncStatus; pending: boolean } = { status: "off", pending: false };
@@ -139,10 +146,71 @@ export class SyncController {
 
   // ---- lifecycle
 
+  /** The newest Save the server confirmed (a pull or an accepted write) in this run; null before the first confirmation. */
+  getConfirmed(): Save | null {
+    return this.confirmed;
+  }
+  /** Edits that do not notify (the browser's v2 profile is folded into the wire Save lazily) still count: compare with what the server confirmed. */
+  private refreshDirty() {
+    if (this.dirty || !this.confirmed) return;
+    try {
+      if (canon(this.wire()) !== canon(this.confirmed)) {
+        this.dirty = true;
+        this.localVersion++;
+        this.set(this.status === "offline" ? "offline" : "saving");
+      }
+    } catch {
+      /* unreadable: leave as is */
+    }
+  }
+  get pending(): boolean {
+    return this.dirty;
+  }
+  get lastFailure(): SyncFailure | null {
+    return this.lastFail;
+  }
+
+  /**
+   * Pushes pending changes and REPORTS what happened (sign-out and account switch decide on it). "saved": the server confirmed the
+   * newest local state. "nothing_pending": there was nothing to send. "failed": changes remain unsaved (offline, error, or the session
+   * ended); `lastFailure` says why. Never throws.
+   */
+  async syncNow(): Promise<SyncOutcome> {
+    this.lastFail = null;
+    if (!this.active) {
+      if (this.dirty) {
+        this.lastFail = "inactive";
+        return "failed";
+      }
+      return "nothing_pending";
+    }
+    this.refreshDirty();
+    const hadWork = this.dirty || this.status === "offline" || this.status === "error";
+    if (!hadWork) return "nothing_pending";
+    try {
+      for (let i = 0; i < 2 && this.dirty && this.active; i++) await this.flush();
+      if (!this.dirty && this.status !== "saved" && this.active) await this.pull(); // a failed first pull: confirm now
+    } catch {
+      /* fall through to the state check */
+    }
+    if (this.active && !this.dirty && this.status === "saved") return "saved";
+    if (!this.lastFail)
+      this.lastFail = !this.active
+        ? "session_ended"
+        : this.status === "offline"
+          ? "offline"
+          : "error";
+    return "failed";
+  }
+
   /** Entitled: pull the server copy, merge it in, and push anything the server lacks. */
   async start(): Promise<void> {
     if (this.active) return;
     this.active = true;
+    this.confirmed = null;
+    this.lastFail = null;
+    // Unsynced work remembered from an earlier load (e.g. changes made offline, then a reload) stays pending until the server confirms it.
+    this.dirty = this.d.getUnsynced?.() ?? false;
     this.set("idle");
     await this.pull();
   }
@@ -150,7 +218,8 @@ export class SyncController {
   /** Not entitled any more (or signed out): stop all work and say nothing. */
   stop() {
     this.active = false;
-    this.dirty = false;
+    // `dirty` is deliberately KEPT: stopping (sign-out, expiry) must not forget unsynced work or clear its persisted flag. start() resets it
+    // from the account that is then in scope; an explicit discard clears the account's flag through the isolation purge.
     this.again = false;
     if (this.timer) this.clearTimer(this.timer);
     this.timer = null;
@@ -216,6 +285,7 @@ export class SyncController {
       }
       if (!remote) return this.set("error");
       this.rev = rev;
+      this.confirmed = remote;
       this.applyRemote(remote);
       this.dirty = canon(this.wire()) !== canon(remote);
       if (this.dirty) await this.pushLoop();
@@ -245,6 +315,7 @@ export class SyncController {
       await this.running;
       return;
     }
+    this.refreshDirty();
     if (!this.dirty) return;
     this.running = this.pushLoop(opts.keepalive).finally(() => {
       this.running = null;
@@ -318,6 +389,7 @@ export class SyncController {
       if (r.kind === "retry") continue;
       // Confirmed by the server. It has already merged our Save with whatever the other device wrote.
       this.rev = r.rev;
+      this.confirmed = r.save;
       this.applyRemote(r.save);
       const local = this.wire();
       const changedMeanwhile = this.localVersion !== sentVersion;
@@ -331,6 +403,7 @@ export class SyncController {
   }
 
   private signedOut() {
+    this.lastFail = "session_ended";
     this.stop();
     this.d.onSignedOut();
   }

@@ -20,7 +20,7 @@ import { emptySaveV3 } from "../passport/save-v3/upgrade";
 import type { SaveV3 } from "../passport/save-v3/types";
 import { LEGACY_ALIASES } from "../passport/save-v3/legacy-alias";
 import { ORIGIN, SECRET, call } from "./auth-helpers";
-import { A, T0, v2Fixture, v3Fixture } from "./save-v3-fixtures";
+import { A, PROFILE_FIXTURE, T0, v2Fixture, v3Fixture } from "./save-v3-fixtures";
 
 describe("N-1 tolerant reader (rollback safety)", () => {
   it("the CURRENT reader rejects a v3 record: this is why the tolerant release ships first", () => {
@@ -126,7 +126,7 @@ describe("server endpoint, tolerant mode (the N-1 release; default)", () => {
     expect(older.status).toBe(200);
     const got = (await h.get(a)).json["save"] as SaveV3;
     expect(Object.keys(got.journal)).toContain("m-abcdefghijklmnop");
-    expect(got.profileV2?.data).toEqual({ note: "opaque" });
+    expect(got.profileV2?.data).toEqual(PROFILE_FIXTURE);
     expect(members(got.favorites)).toContain(A(7));
     expect(members(got.done)).toContain("lib-tug-together");
   });

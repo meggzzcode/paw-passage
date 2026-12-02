@@ -1,7 +1,7 @@
 // Runs live sync for an entitled visitor and exposes its state. One controller per page; free visitors never start it.
 import { useEffect, useSyncExternalStore } from "react";
 import { ownerConflictState, subscribeOwner } from "./device-owner";
-import { getSave, mergeRemote, subscribe as subscribeLocal } from "./local-store";
+import { getSave, getWireSave, mergeRemote, subscribe as subscribeLocal } from "./local-store";
 import {
   clearEntitlement,
   getEntitlement,
@@ -12,6 +12,7 @@ import {
 import { useEntitlement } from "./useEntitlement";
 import { CSRF_HEADER } from "@/lib/passport-api";
 import { planSyncBusy, subscribePlans, syncPlans } from "@/lib/plans";
+import { beginRequest, getScope, isCurrent, setUnsynced } from "./isolation";
 import { FOCUS_MIN_MS, SyncController, syncLabel, type SyncStatus } from "./sync";
 
 let controller: SyncController | null = null;
@@ -21,6 +22,18 @@ export function getSyncController(): SyncController {
     controller = new SyncController({
       fetch: (input, init) => fetch(input, init),
       getSave,
+      getWire: getWireSave,
+      // Shared-device guards: a response that arrives after the account in scope changed is dropped; unsynced work is flagged
+      // for the account in scope so sign-out can ask "sync first or discard".
+      begin: beginRequest,
+      current: (t) => {
+        const tok = t as ReturnType<typeof beginRequest>;
+        // No account in scope on either side (an older server that names no owner): behave as before.
+        return tok.tag === null && getScope().tag === null ? true : isCurrent(tok);
+      },
+      setUnsynced: (f) => {
+        if (getScope().tag) setUnsynced(f);
+      },
       mergeRemote,
       getCsrf: () => getEntitlement().csrf,
       refreshCsrf,

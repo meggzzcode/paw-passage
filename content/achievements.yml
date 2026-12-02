@@ -1,3 +1,9 @@
+# Count milestones and Collection Complete. `era` says when an entry is on the ladder:
+#   all    : on both the current (live) ladder and the new-library ladder
+#   legacy : the live ladder only. After the new-library cutover it is RETIRED but stays readable: people who earned it keep it
+#            (the server-written historical snapshot, docs/PHASE6-SAVE.md section 4) and see it as "earned earlier".
+#   v2     : the new-library ladder only (1, 5, 10, 20, 30, 40, 50). Not shown until the cutover flag VITE_LIBRARY_V2 is on.
+# src/passport/content.ts picks the active list; nothing here is ever an obligation to complete anything.
 achievements:
   - threshold: 1
     title: "First Footprint"
@@ -14,12 +20,33 @@ achievements:
   - threshold: 30
     title: "Trailblazing Duo"
     reward: "A collage keepsake built from your saved memories."
+  - threshold: 40
+    era: "v2"
+    title: "Seasoned Explorer"
+    reward: "A milestone card for forty different adventures together."
   - threshold: 50
     title: "Adventure Veteran"
     reward: "A certificate with your dog's name and your favorite adventures."
   - threshold: 75
+    era: "legacy"
     title: "Passport Master"
     reward: "A large keepsake card for the full journey so far."
   - kind: "collection-complete"
     title: "Collection Complete"
     reward: "A collection-complete keepsake for each collection you finish."
+
+# Approved definitions of three automatic stamps (docs/PHASE6-LEGACY.md, docs/PHASE6-SAVE.md section 4). The stamps themselves are in
+# stamps.yml; these are the rules the new-library derivation (src/passport/save-v3/rewards.ts) implements, in plain words.
+rewardRules:
+  - slug: "memory-maker"
+    title: "Memory Maker"
+    kind: "automatic"
+    rule: "Write a memory note on three different adventures you have completed. Repeats, empty notes and several notes on one adventure do not add up."
+  - slug: "adventure-legend"
+    title: "Adventure Legend"
+    kind: "automatic"
+    rule: "Reach every step of the milestone ladder (1, 5, 10, 20, 30, 40 and 50 different adventures) and finish at least one curated collection."
+  - slug: "beach-explorer"
+    title: "Beach Explorer"
+    kind: "historical"
+    rule: "No longer awarded. People who earned it before the new library keep it. It is never shown to anyone else."

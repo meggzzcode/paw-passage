@@ -2,7 +2,7 @@
 // Security rules: the customer id and entitlement come only from a verified magic-link redemption or the signed cookie;
 // the browser never names a customer, a redirect or a destination; every email request answers identically for known and
 // unknown addresses; tokens, emails and keys are never logged.
-import { migrate, type Save } from "../../passport/progress";
+import type { Save } from "../../passport/progress";
 import { accessCopyFor, type AccessCopy } from "./access-copy";
 import { customerIdForEmail, emailHash, linkEmail, normalizeEmail } from "./account-link";
 import { open, purchaseRefHash, seal } from "./crypto";
@@ -303,7 +303,7 @@ export function createAuthRoutes(ctx: AuthCtx) {
     const rec = r.rec;
     let local: Save | null = null;
     if (body["localSave"] !== undefined && body["localSave"] !== null) {
-      local = migrate(body["localSave"]);
+      local = ctx.store.codec.readIncoming(body["localSave"]); // v1, v2 or v3 per codec (never down-converted)
       if (!local) return no(400, "bad_local_save");
     }
     const needActive = (c: CustomerRecord) => c.entitlement.status === "active";

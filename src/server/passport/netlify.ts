@@ -9,10 +9,29 @@ import { selectProvider } from "./provider";
 import { selectEmailTransport } from "./email-resend";
 import { createGumroadSalesLookup } from "./purchase-email-lookup";
 import { syntheticPreviewsEnabled } from "./synthetic-previews";
+import { libraryV2Cached } from "./library-v2";
+import { libraryV2On, LIBRARY_V2_FLAG } from "../../passport/library-cutover";
+import { tolerantCodec, v3Codec, type SaveCodec } from "./save-codec";
 
 // Module-level so counters survive between requests handled by the same function instance.
 const accessLimiter = createRateLimiter({ windowMs: 60_000, max: 12 });
 const generalLimiter = createRateLimiter({ windowMs: 60_000, max: 120 });
+
+/**
+ * Save codec for this deploy. DEFAULT: the tolerant reader (N-1 release; v3 is read and carried through, never created).
+ * Save v3 WRITES need ALL of: PP_SAVE_V3_WRITES="on", the library runtime (for the reward context built at deploy time from W1's
+ * manifest) and PP_RELEASE_CUTOVER_AT (epoch ms; completions after it are not historical). Anything missing stays tolerant,
+ * so a half-configured deploy can never start writing v3. Rollback: unset the flag; v3 records stay readable and writable.
+ */
+export function selectSaveCodec(
+  env: Record<string, string | undefined>,
+  lib: ReturnType<typeof libraryV2Cached>,
+): SaveCodec {
+  if (env["PP_SAVE_V3_WRITES"] !== "on" || !lib) return tolerantCodec();
+  const cutoverAt = Number(env["PP_RELEASE_CUTOVER_AT"]);
+  if (!Number.isFinite(cutoverAt) || cutoverAt <= 0) return tolerantCodec();
+  return v3Codec({ cores: lib.rewardCores, cutoverAt });
+}
 
 export type NetlifyContextLike = { ip?: string; deploy?: { context?: string } };
 
@@ -22,7 +41,13 @@ export function handleNetlify(req: Request, context: NetlifyContextLike): Promis
   const strong = (name: string) =>
     new BlobsKV(getStore({ name, consistency: "strong" }) as unknown as BlobStoreLike);
   const email = selectEmailTransport(env, ctx);
+  const wantV2 = libraryV2On(process.env[LIBRARY_V2_FLAG]);
+  // The runtime file (about 1 MB) is read only when a flag needs it, once per function instance.
+  const lib = wantV2 || process.env["PP_SAVE_V3_WRITES"] === "on" ? libraryV2Cached() : null;
   const deps: ApiDeps = {
+    saveCodec: selectSaveCodec(process.env, lib),
+    // The new library is served only when the single cutover flag is on (default off: current behaviour).
+    libraryV2: wantV2 ? lib : null,
     emailTransport: email.transport,
     purchaseLookup: createGumroadSalesLookup({ env }),
     linkBase: env.AUTH_LINK_BASE_URL || process.env["URL"] || "",

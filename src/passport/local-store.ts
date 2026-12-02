@@ -7,8 +7,6 @@ import {
   createCollection,
   deleteCollection,
   emptySave,
-  merge,
-  migrate,
   recordRepeat,
   remove,
   removeFromCollection,
@@ -20,21 +18,57 @@ import {
   type Save,
   type TimedSet,
 } from "./progress";
+import {
+  mergeTolerant,
+  readTolerant,
+  splitTrusted,
+  writeTolerant,
+  type Tolerant,
+} from "./save-v3/tolerant";
+import { upgradeLegacyProfile } from "./v2/profile-legacy";
+import {
+  _resetScopeForTests,
+  getScope,
+  registerPrivateStore,
+  scopedKey,
+  subscribeScope,
+} from "./isolation";
 import type { CustomCollection, DogProfile, OwnerPrefs, SessionFilters } from "./profile";
 
+/** The legacy (unscoped) key. Still the key for a visitor with no account; a signed-in account uses its own namespace. */
 export const STORAGE_KEY = "pp.save.v1";
 export type SaveState = "saved" | "memory-only";
 
+/**
+ * Where the Save lives: no account in scope (a free visitor): the legacy key, exactly as before. A signed-in account (isolation scope
+ * tag, set by account-scope.ts from the server-confirmed owner): `pp.<tag>.save.v1`, so one account's records can never be read as
+ * another's. Switching accounts re-reads from the new key (see subscribeScope below) and the memory copy is cleared on purge.
+ */
+export function storageKey(): string {
+  const tag = getScope().tag;
+  return tag ? scopedKey(STORAGE_KEY, tag) : STORAGE_KEY;
+}
+
+// N-1 tolerant reader (docs/PHASE6-SAVE.md section 3): a v3 Save written by a newer app, or by the server, is read, edited and
+// written back WITHOUT losing the fields this app does not understand (`extras`). Without extras this behaves exactly like v2.
 let current: Save | null = null;
+let extras: Tolerant["extras"] = {};
+let version = 2;
 let state: SaveState = "saved";
 const listeners = new Set<() => void>();
 
 function read(): Save {
+  extras = {};
+  version = 2;
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(storageKey());
     if (raw) {
-      const upgraded = migrate(JSON.parse(raw) as unknown); // v1 saves are upgraded here
-      if (upgraded) return upgraded;
+      const t = readTolerant(JSON.parse(raw) as unknown); // v1 and v2 are upgraded here, v3 is carried through
+      if (t) {
+        extras = t.extras;
+        version = t.version;
+        return t.save;
+      }
     }
   } catch {
     state = "memory-only";
@@ -46,6 +80,10 @@ export function getSave(): Save {
   if (current === null) current = typeof window === "undefined" ? emptySave() : read();
   return current;
 }
+/** The Save as it goes on the wire and to storage: the v2 fields plus every field this app only carries. */
+export function getWireSave(): Save {
+  return writeTolerant({ save: getSave(), extras, version });
+}
 export const getSaveState = (): SaveState => state;
 export function subscribe(fn: () => void): () => void {
   listeners.add(fn);
@@ -55,7 +93,10 @@ export function subscribe(fn: () => void): () => void {
 function commit(next: Save) {
   current = next;
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    window.localStorage.setItem(
+      storageKey(),
+      JSON.stringify(writeTolerant({ save: next, extras, version })),
+    );
     state = "saved";
   } catch {
     state = "memory-only"; // never claim it was saved when it was not
@@ -153,7 +194,7 @@ export const deleteCustomCollection = (id: string, now = Date.now()) =>
   apply(deleteCollection(getSave(), id, now));
 
 /** Download-friendly export and a validated import that merges (never replaces) what is already here. */
-export const exportJson = (): string => JSON.stringify(getSave(), null, 2);
+export const exportJson = (): string => JSON.stringify(getWireSave(), null, 2);
 export function importJson(text: string): { ok: true } | { ok: false; error: string } {
   let parsed: unknown;
   try {
@@ -161,21 +202,45 @@ export function importJson(text: string): { ok: true } | { ok: false; error: str
   } catch {
     return { ok: false, error: "That file is not valid JSON." };
   }
-  const upgraded = migrate(parsed);
+  const upgraded = readTolerant(parsed);
   if (!upgraded) return { ok: false, error: "That file is not a Paws & Passage save." };
-  commit(merge(getSave(), { ...upgraded, rev: 0 }));
+  // An older export may carry the profile with `owner.mobility`: read it as `owner.movement`, conservatively (profile-legacy.ts).
+  const pv2 = upgraded.extras["profileV2"] as { data?: unknown } | undefined;
+  if (pv2 && typeof pv2 === "object" && pv2.data !== undefined)
+    upgraded.extras = {
+      ...upgraded.extras,
+      profileV2: { ...pv2, data: upgradeLegacyProfile(pv2.data) },
+    };
+  adopt(
+    mergeTolerant(
+      { save: getSave(), extras, version },
+      { ...upgraded, save: { ...upgraded.save, rev: 0 } },
+    ),
+  );
   return { ok: true };
 }
 
 /** Merges a Save that came from the server into this device's copy (never replaces). No-op when nothing new. */
 export function mergeRemote(remote: Save) {
-  const cur = getSave();
-  const next = merge(cur, { ...remote, rev: 0 });
-  if (JSON.stringify(next) !== JSON.stringify(cur)) commit(next);
+  // `remote` is the sync layer's already-validated wire Save (readTolerant + writeTolerant), as before: trusted, not re-validated.
+  const incoming = splitTrusted({ ...remote, rev: 0 });
+  const before = JSON.stringify(getWireSave());
+  const m = mergeTolerant({ save: getSave(), extras, version }, incoming);
+  const after = JSON.stringify(writeTolerant(m));
+  if (after !== before) adopt(m);
+}
+
+function adopt(m: Tolerant) {
+  extras = m.extras;
+  version = m.version;
+  commit(m.save);
 }
 
 export function clearLocal() {
+  extras = {};
+  version = 2;
   try {
+    window.localStorage.removeItem(storageKey());
     window.localStorage.removeItem(STORAGE_KEY);
   } catch {
     /* nothing stored or storage blocked */
@@ -183,9 +248,33 @@ export function clearLocal() {
   commit(emptySave());
 }
 
+/** The account in scope changed (sign-in, switch, sign-out, another tab): drop the memory copy and read the right key next time. */
+function rescope() {
+  current = null;
+  extras = {};
+  version = 2;
+  state = "saved";
+  listeners.forEach((l) => l());
+}
+const scopeSub = () => {
+  if (typeof window !== "undefined") subscribeScope(rescope);
+};
+if (typeof window !== "undefined") {
+  scopeSub();
+  registerPrivateStore(() => {
+    current = null;
+    extras = {};
+    version = 2;
+  });
+}
+
 /** Test helper: forget the in-memory copy so the next read goes to storage. */
 export function _resetForTests() {
+  _resetScopeForTests(); // the account in scope is part of this module's state (and clears its subscribers: re-subscribed below)
+  scopeSub();
   current = null;
+  extras = {};
+  version = 2;
   state = "saved";
   listeners.clear();
 }

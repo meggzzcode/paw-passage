@@ -303,7 +303,9 @@ describe("input limits", () => {
     const big = await call(h, "PUT", "/api/progress", {
       cookie: a.cookie,
       csrf: a.csrf,
-      body: { save: { pad: "x".repeat(70_000) } },
+      // UPDATED in the Phase 6 integration: the PUT /api/progress ceiling is 192 KB since Save v3 (save-v3/limits.ts MAX_SAVE_BODY_BYTES),
+      // so the oversized body must exceed that (it was 70,000 against the old 64 KB limit). Other routes keep 64 KB.
+      body: { save: { pad: "x".repeat(200_000) } },
     });
     expect(big.status).toBe(413);
     const arr = await h.api.handle(

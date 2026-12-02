@@ -48,6 +48,8 @@ export const UNSCOPED_CUSTOMER_KEYS = [
   "pp.acct.v1",
   "pp.acct.signout-pending.v1",
   "pp.acct.lapsed.v1",
+  "pp.draft.v2",
+  "pp.profile.v2",
   "pp.owner.v1",
 ] as const;
 export const SESSION_PRIVATE_KEYS = [

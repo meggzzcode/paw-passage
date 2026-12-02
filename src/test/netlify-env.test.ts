@@ -94,6 +94,8 @@ describe("every environment variable read by server code is documented", () => {
         "GUMROAD_PRODUCT_ID",
         "GUMROAD_SALES_API_VERIFIED",
         "GUMROAD_SALES_TOKEN",
+        "LAMBDA_TASK_ROOT",
+        "PP_SAVE_V3_WRITES",
         "RESEND_API_KEY",
         "URL",
         "NOTIFICATIONS_ENABLED",

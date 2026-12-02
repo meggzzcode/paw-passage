@@ -6,6 +6,7 @@ import { CSRF_HEADER } from "@/lib/passport-api";
 import { isStandalone } from "@/lib/pwa";
 import { collections, stamps } from "./content";
 import { noteSessionOwner, resetOwnerConflict } from "./device-owner";
+import { activateAccountScope, deactivateAccountScope, startAccountRuntime } from "./account-scope";
 import { signOutRequest } from "@/lib/passport-api";
 import { adventureSchema, type Adventure } from "./schema";
 
@@ -269,9 +270,10 @@ export function refreshEntitlement(opts: { force?: boolean; probe?: boolean } = 
         // Not right after a fresh activation (force): that is a blocked cookie, not an expiry.
         if (hasAccountFlag() && !opts.force) setLapsed(true); // this device was signed in before: say so, calmly, instead of showing the sales home
         setAccountFlag(false);
+        deactivateAccountScope(); // hide the account's local copy; the same account resumes it, another account purges it
         set(FREE);
       } else if (r.kind === "revoked") {
-        noteSessionOwner(r.owner);
+        activateAccountScope(r.owner, noteSessionOwner(r.owner));
         set({
           status: "revoked",
           premium: [],
@@ -281,7 +283,9 @@ export function refreshEntitlement(opts: { force?: boolean; probe?: boolean } = 
         });
       } else if (r.kind === "entitled") {
         setLapsed(false);
-        noteSessionOwner(r.owner); // a different customer than the one this device's local records belong to pauses sync
+        // A different customer than the one this device's local records belong to pauses sync; the account's own browser
+        // namespace (pp.<tag>.*) is entered either way, so one account never reads another's local copy.
+        activateAccountScope(r.owner, noteSessionOwner(r.owner));
         set({
           status: "entitled",
           premium: r.premium,
@@ -315,6 +319,8 @@ export function refreshEntitlement(opts: { force?: boolean; probe?: boolean } = 
 export function startEntitlement(): void {
   if (started || typeof window === "undefined") return;
   started = true;
+  // Other-tab sign-out and the bfcache/Back guard (private content hidden until the server confirms who this is).
+  startAccountRuntime(() => refreshEntitlement({ probe: true }));
   void refreshEntitlement({ probe: isStandalone() });
 }
 
@@ -331,6 +337,7 @@ export function clearEntitlement(opts: { expired?: boolean } = {}): void {
   setLapsed(!!opts.expired && hasAccountFlag()); // a deliberate sign-out is not an expiry
   setAccountFlag(false);
   resetOwnerConflict();
+  deactivateAccountScope();
   set(FREE);
 }
 

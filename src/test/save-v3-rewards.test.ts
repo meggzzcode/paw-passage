@@ -52,8 +52,11 @@ describe("ladder and naming", () => {
     expect(LADDER.find((l) => l.t === 40)!.title).toBe("Seasoned Explorer");
     const yml =
       readFileSync("content/achievements.yml", "utf8") + readFileSync("content/stamps.yml", "utf8");
-    expect(yml).not.toContain("Seasoned Explorer");
-    for (const t of [1, 5, 10, 20, 30, 50]) expect(yml).toContain(`threshold: ${t}`);
+    // UPDATED in the Phase 6 integration (reason: content/achievements.yml now carries the new ladder, so the name appears exactly
+    // once, on the era "v2" threshold-40 entry, and in no stamp). The old assertion pinned the pre-integration state.
+    expect(yml.match(/Seasoned Explorer/g)).toHaveLength(1);
+    expect(readFileSync("content/stamps.yml", "utf8")).not.toContain("Seasoned Explorer");
+    for (const t of [1, 5, 10, 20, 30, 40, 50]) expect(yml).toContain(`threshold: ${t}`);
   });
   it("milestones follow the unique count only", () => {
     for (const [n, expected] of [

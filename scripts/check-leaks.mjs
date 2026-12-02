@@ -23,6 +23,7 @@ import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { syntheticPremium } from "../src/passport/fixtures/premium.synthetic.ts";
 import { fragmentsFrom, scanForLibraryText } from "../src/passport/library/leak-fragments.ts";
+import { withoutPublicText } from "../src/passport/library/leak-public.ts";
 
 const argv = process.argv.slice(2);
 const pdIdx = argv.indexOf("--premium-dir");
@@ -146,6 +147,13 @@ if (libraryDir) {
       `Library premium projection not readable in ${libraryDir}: run node scripts/content-ingest.mjs build`,
     );
     process.exit(2);
+  }
+  // Text the public card projection carries by design is not premium-only (src/passport/library/leak-public.ts).
+  try {
+    const pub = join(resolve(libraryDir), "public-projection.json");
+    if (existsSync(pub)) lib = withoutPublicText(lib, JSON.parse(readFileSync(pub, "utf8"))).frags;
+  } catch {
+    /* no public projection: every premium fragment stays strict */
   }
   if (lib.exact.length === 0) {
     console.error(`No premium fragments found in ${libraryDir}: empty projection?`);

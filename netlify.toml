@@ -438,3 +438,54 @@
   for = "/offline.html"
   [headers.values]
     Cache-Control = "no-cache"
+
+# Phase 6: the new library's server-only runtime file (built by scripts/library-v2-runtime.mjs, git-ignored) travels INSIDE the API
+# function and nowhere else. A deploy without the file simply has no new library (the endpoints answer 503). It is never under
+# publish = "dist" or public/.
+[functions."api"]
+  included_files = [".private/library-v2/runtime/library-v2.json"]
+
+# Private (signed-in) HTML views: never stored by a browser, bfcache-restored page or shared cache. The pages are server rendered,
+# so the function also sends these headers; this block is the static-config statement of the same rule (src/passport/isolation/headers.ts
+# PRIVATE_ROUTES, pinned by a test).
+[[headers]]
+  for = "/passport"
+  [headers.values]
+    Cache-Control = "no-store"
+    Vary = "Cookie"
+
+[[headers]]
+  for = "/passport/*"
+  [headers.values]
+    Cache-Control = "no-store"
+    Vary = "Cookie"
+
+[[headers]]
+  for = "/memories"
+  [headers.values]
+    Cache-Control = "no-store"
+    Vary = "Cookie"
+
+[[headers]]
+  for = "/memories/*"
+  [headers.values]
+    Cache-Control = "no-store"
+    Vary = "Cookie"
+
+[[headers]]
+  for = "/collections/mine"
+  [headers.values]
+    Cache-Control = "no-store"
+    Vary = "Cookie"
+
+[[headers]]
+  for = "/discover"
+  [headers.values]
+    Cache-Control = "no-store"
+    Vary = "Cookie"
+
+[[headers]]
+  for = "/auth/verify"
+  [headers.values]
+    Cache-Control = "no-store"
+    Referrer-Policy = "no-referrer"

@@ -11,6 +11,14 @@ import {
   MIN_SECRET_LENGTH,
   REVERIFY_MS,
 } from "./config";
+import { handlePreviewRequest, PREVIEW_MAX_BODY_CHARS } from "./preview-v2";
+import {
+  catalogueDetail,
+  catalogueList,
+  premiumLibrary,
+  previewDepsFor,
+  type LibraryV2Runtime,
+} from "./library-v2";
 import { MATCH_MAX_BODY_BYTES, matchProfile, validateMatchBody } from "./match";
 import { PREVIEW_INDEX_KEY, parsePreviewIndex, type PreviewIndex } from "./previews";
 import { buildSyntheticPreviewIndex, SYNTHETIC_HEADER } from "./synthetic-previews";
@@ -79,6 +87,11 @@ export type ApiDeps = {
    * store holds no previews index, serve the built-in SYNTHETIC teaser catalogue instead of an empty one.
    */
   syntheticPreviews?: boolean;
+  /**
+   * The NEW library (server-only runtime data, library-v2.ts). Null or absent: the new endpoints answer 503 and nothing else changes.
+   * netlify.ts passes it only when the single cutover flag is on (docs/PHASE6-INTEGRATION.md section 2).
+   */
+  libraryV2?: LibraryV2Runtime | null;
   /** Passwordless email sign-in (Phase 6). Absent/null means email sign-in is off; the purchase-code path is unaffected. */
   emailTransport?: EmailTransport | null;
   /** Tier B purchase-email lookup. Absent means disabled (the only state in Phase 6). */
@@ -175,6 +188,9 @@ export function createApi(deps: ApiDeps) {
       "/api/premium/summary": ["GET"],
       "/api/previews": ["GET"],
       "/api/previews/match": ["POST"],
+      "/api/discovery/match": ["POST"],
+      "/api/library/catalogue": ["GET"],
+      "/api/library/premium": ["GET"],
       "/api/account/export": ["POST"],
       "/api/account/delete": ["POST"],
       ...authPaths,
@@ -196,6 +212,19 @@ export function createApi(deps: ApiDeps) {
       if (!deps.generalLimiter.allow(`g:${deps.ip ?? "unknown"}`))
         return fail(429, "rate_limited", {}, { "retry-after": "60" });
       return path === "/api/previews" ? await previews() : await previewMatch(req);
+    }
+
+    // Public and anonymous, stateless: the new engine's preview. Same-origin only, 120/min/IP (general limiter), nothing stored or logged.
+    if (path === "/api/discovery/match") {
+      if (!deps.generalLimiter.allow(`g:${deps.ip ?? "unknown"}`))
+        return fail(429, "rate_limited", {}, { "retry-after": "60" });
+      return await discoveryMatch(req);
+    }
+    // Public: the new library's PUBLIC projection (list, or one card with ?id=). Allow-listed card fields only.
+    if (path === "/api/library/catalogue") {
+      if (!deps.generalLimiter.allow(`g:${deps.ip ?? "unknown"}`))
+        return fail(429, "rate_limited", {}, { "retry-after": "60" });
+      return catalogue(req, url);
     }
 
     // Public and anonymous: whether notifications are on, and the public VAPID key. Nothing about any customer.
@@ -329,6 +358,8 @@ export function createApi(deps: ApiDeps) {
             : await putProgress(req, session);
         case "/api/premium/adventures":
           return await premium(session, cur.rec, dataKey);
+        case "/api/library/premium":
+          return await premiumV2(req, cur.rec, dataKey);
         case "/api/account/export":
           return exportData(cur.rec);
         default:
@@ -550,6 +581,75 @@ export function createApi(deps: ApiDeps) {
       );
     if (!fe.access.entitled) return fail(403, "not_entitled", { reason: fe.access.state });
     return json(200, { ok: true, adventures: await readPremium(deps.premium, deps.bundled) });
+  }
+
+  /** POST /api/discovery/match. Body is a strict ProfileV2 request, at most 4096 characters; never logged, never stored. */
+  async function discoveryMatch(req: Request) {
+    if (!sameOrigin(req)) return fail(403, "bad_origin");
+    if (!deps.libraryV2) return fail(503, "previews_unavailable", {}, { "retry-after": "60" });
+    let text: string;
+    try {
+      const len = Number(req.headers.get("content-length") ?? "0");
+      if (len > PREVIEW_MAX_BODY_CHARS * 4) return fail(413, "too_large");
+      text = await req.text();
+    } catch {
+      return fail(400, "bad_request");
+    }
+    if (text.length > PREVIEW_MAX_BODY_CHARS) return fail(413, "too_large");
+    const r = handlePreviewRequest(text, previewDepsFor(deps.libraryV2, now()));
+    return json(r.status, r.body, r.status === 503 ? { "retry-after": "60" } : {});
+  }
+
+  function catalogue(req: Request, url: URL) {
+    if (!deps.libraryV2) return fail(503, "library_unavailable", {}, { "retry-after": "60" });
+    const id = url.searchParams.get("id");
+    if (id !== null) {
+      const card = /^lib-[a-z0-9-]{1,100}$/.test(id) ? catalogueDetail(deps.libraryV2, id) : null;
+      if (!card) return fail(404, "not_found");
+      return json(200, { ok: true, card }, { "cache-control": "public, max-age=300" });
+    }
+    const l = catalogueList(deps.libraryV2);
+    if (req.headers.get("if-none-match") === l.etag)
+      return new Response(null, {
+        status: 304,
+        headers: { etag: l.etag, "cache-control": "public, max-age=300" },
+      });
+    return new Response(l.text, {
+      status: 200,
+      headers: {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "public, max-age=300",
+        etag: l.etag,
+        "x-content-type-options": "nosniff",
+      },
+    });
+  }
+
+  /** Entitled only (same checks as premium()). ETag for in-memory revalidation; never publicly cacheable. */
+  async function premiumV2(req: Request, rec0: CustomerRecord, dataKey: string) {
+    const fe = await freshEntitlement(rec0, dataKey);
+    if (fe.access.state === "verification_unavailable")
+      return fail(
+        503,
+        "verification_unavailable",
+        { reason: "verification_unavailable", graceEndedAt: fe.access.graceEndsAt },
+        { "retry-after": "300" },
+      );
+    if (!fe.access.entitled) return fail(403, "not_entitled", { reason: fe.access.state });
+    if (!deps.libraryV2) return fail(503, "library_unavailable", {}, { "retry-after": "60" });
+    const p = premiumLibrary(deps.libraryV2);
+    const base = {
+      "cache-control": "private, no-store",
+      etag: p.etag,
+      vary: "cookie",
+      "x-content-type-options": "nosniff",
+    };
+    if (req.headers.get("if-none-match") === p.etag)
+      return new Response(null, { status: 304, headers: base });
+    return new Response(p.text, {
+      status: 200,
+      headers: { ...base, "content-type": "application/json; charset=utf-8" },
+    });
   }
 
   /** Cacheable for 10 minutes. An unreadable store is a 503 the client treats as "unknown"; an empty one is zero. */

@@ -9,6 +9,7 @@
 // Limits: the tag is not a secret and not a login; it is stored in plain text on the device. Someone with the device
 // unlocked can read the local save whatever this module does: "Sign out and clear this device" is the way to remove it.
 import { clearLocal } from "./local-store";
+import { getScope, purgeScope } from "./isolation";
 import { clearPlansLocal } from "@/lib/plans";
 import { disableOnThisDevice, getLocalDeviceId } from "@/lib/notifications";
 
@@ -31,6 +32,8 @@ export const CUSTOMER_LOCAL_KEYS = [
   "pp.acct.v1", // "this browser has an account" flag
   "pp.acct.signout-pending.v1", // "the server could not record the sign-out" flag: no entitlement or sync until Retry succeeds
   "pp.acct.lapsed.v1", // "the earlier sign-in expired" flag (shows the restore notice)
+  "pp.draft.v2", // the anonymous recommendation draft (dog answers kept until sign-in merges or discards it)
+  "pp.profile.v2", // the Phase 6 profile of an account-less visitor
   OWNER_KEY,
 ] as const;
 export const CUSTOMER_SESSION_KEYS = [
@@ -40,13 +43,14 @@ export const CUSTOMER_SESSION_KEYS = [
   "pp.quiz.draft.v1", // an unfinished quiz draft (answers about the dog and the day)
 ] as const;
 /** Session-only keys that hold no customer data (campaign attribution tags, held until analytics is allowed). */
-export const ANONYMOUS_SESSION_KEYS = ["pp_campaign"] as const;
+export const ANONYMOUS_SESSION_KEYS = ["pp_campaign", "pp.auth.bus.v1"] as const;
 
 export const ANONYMOUS_PREFERENCE_KEYS = [
   "pp.hemisphere.v1",
   "pp.install.dismissedAt",
   "pp.install.detected",
   "pp.consent.v1",
+  "pp.anon-claimed.v1", // "the first account adopted the anonymous data" marker (holds an owner tag, no content)
 ] as const;
 
 // ---- the tag
@@ -114,8 +118,12 @@ export const localBelongsToOther = (): boolean => getDeviceOwner() !== null;
 
 /** Removes every customer-specific record from this device (memory and storage). Anonymous preferences stay. */
 export function wipeCustomerData(): void {
+  const owners = new Set([getDeviceOwner(), getScope().tag]);
   clearLocal(); // removes pp.save.v1 and resets the in-memory save
   clearPlansLocal();
+  // Account-scoped namespaces (pp.<tag>.*, see account-scope.ts): the earlier owner's and the one in scope are removed too
+  // (after clearLocal, which rewrites an empty Save under the key in scope).
+  for (const tag of owners) if (tag) purgeScope(tag);
   try {
     for (const k of CUSTOMER_LOCAL_KEYS) window.localStorage.removeItem(k);
   } catch {

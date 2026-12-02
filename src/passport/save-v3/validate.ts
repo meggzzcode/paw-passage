@@ -2,6 +2,8 @@
 // ("lib-...") are not legal in the v2 id pattern, so they are swapped for synthetic "adv-" ids before the v2 check runs.
 // This module changes no behaviour of progress.ts.
 import { validateSave } from "../progress";
+import { ProfileSchema } from "../v2/profile";
+import { upgradeLegacyProfile } from "../v2/profile-legacy";
 import {
   CANON_RE,
   MAX_ENTRY_TEXT,
@@ -27,6 +29,9 @@ export const V2_KEYS = [
   "starter",
 ] as const;
 export const V3_KEYS = ["journal", "earned", "legacy", "profileV2"] as const;
+
+/** The container schema number for ProfileV2 (the only one this release knows). */
+export const PROFILE_CONTAINER_SCHEMA = 1;
 
 export const isObj = (x: unknown): x is Record<string, unknown> =>
   !!x && typeof x === "object" && !Array.isArray(x);
@@ -207,6 +212,13 @@ export function validateSaveV3(s: unknown): string | null {
   }
   if ("profileV2" in s) {
     const p = s["profileV2"];
+    // Schema 1 is the Phase 6 ProfileV2 (src/passport/v2/profile.ts): the SAME strict zod definition the preview endpoint and the
+    // engine use, so client, Save and server agree on one validated shape. Bump PROFILE_CONTAINER_SCHEMA with any incompatible
+    // change to that schema; a schema number this reader does not know passes through unvalidated (N-1 rule).
+    if (isObj(p) && p["schema"] === PROFILE_CONTAINER_SCHEMA && isObj(p["data"])) {
+      if (!ProfileSchema.safeParse(upgradeLegacyProfile(p["data"])).success)
+        return "bad profile container";
+    }
     if (
       !isObj(p) ||
       !Number.isInteger(p["schema"]) ||

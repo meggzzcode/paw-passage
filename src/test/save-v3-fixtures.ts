@@ -3,7 +3,11 @@ import { add, emptySave, type Save } from "../passport/progress";
 import { addEntry } from "../passport/save-v3/journal";
 import { emptySaveV3 } from "../passport/save-v3/upgrade";
 import type { SaveV3 } from "../passport/save-v3/types";
+import { emptyProfile } from "../passport/v2/profile";
 
+// UPDATED in the Phase 6 integration: schema 1 of the profile container is now the strict shared ProfileV2 (src/passport/v2/profile.ts),
+// so the fixture is a valid profile instead of an arbitrary object (an unknown schema number would still be carried opaquely).
+export const PROFILE_FIXTURE = { ...emptyProfile(), name: "Opaque" };
 export const T0 = 1_700_000_000_000;
 const adv = (n: number) => `adv-${n.toString(36).padStart(6, "a")}`;
 export const A = (n: number) => adv(n);
@@ -35,7 +39,7 @@ export function v3Fixture(): SaveV3 {
     kind: "repeat",
     now: T0 + 70,
   });
-  s = { ...s, profileV2: { schema: 1, at: T0 + 80, data: { note: "opaque" } } };
+  s = { ...s, profileV2: { schema: 1, at: T0 + 80, data: PROFILE_FIXTURE } };
   s = { ...s, memories: { [A(1)]: { text: "a journal memory", at: T0 + 60 } } };
   return s;
 }

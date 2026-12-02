@@ -123,7 +123,10 @@ describe("a second customer on the same device", () => {
     await settle();
     expect(syncCalls(s)).toEqual([]); // nothing uploaded, nothing pulled and merged
     expect(screen.getByText(/someone else's progress/)).toBeInTheDocument();
-    expect(has(getSave().done, "adv-aaa111")).toBe(true); // still local only, until they choose
+    // UPDATED in the Phase 6 integration (shared-device isolation): B never READS A's records, even before choosing. A's Save sits in
+    // the legacy key untouched (kept local only) and is not in B's account namespace.
+    expect(has(getSave().done, "adv-aaa111")).toBe(false);
+    expect(window.localStorage.getItem("pp.save.v1")).toContain("adv-aaa111");
     // "Start fresh" is the primary choice
     fireEvent.click(screen.getByRole("button", { name: "Start fresh on this device" }));
     await waitFor(() => expect(syncCalls(s).length).toBeGreaterThan(0));
@@ -212,7 +215,10 @@ describe("customer A signs out, customer B activates on the same device (real ta
     cleanup();
     await renderUi(<AccessForm kind="activate" />);
     expect(window.localStorage.getItem(OWNER_KEY)).toBe(REAL_A); // A's progress and tag stay on the device after sign-out
-    expect(has(getSave().done, "adv-aaa111")).toBe(true);
+    // UPDATED in the Phase 6 integration: after sign-out A's progress is PARKED (kept on the device in A's own namespace, hidden from
+    // the signed-out view, resumed on A's next sign-in, purged if anyone else signs in): it is no longer readable by whoever is next.
+    expect(has(getSave().done, "adv-aaa111")).toBe(false);
+    expect(window.localStorage.getItem(`pp.${REAL_A}.save.v1`)).toContain("adv-aaa111");
 
     // B activates on the same device
     s.owner = REAL_B;
@@ -225,12 +231,15 @@ describe("customer A signs out, customer B activates on the same device (real ta
     expect(screen.getByText(/someone else's progress/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Start fresh on this device" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Keep it on this device only" })).toBeInTheDocument();
-    expect(has(getSave().done, "adv-aaa111")).toBe(true); // nothing removed until B chooses
+    // UPDATED in the Phase 6 integration: the isolation rule is "any other sign-in purges the parked account BEFORE the new one
+    // renders", so by the time B sees the choice A's namespace is already gone and B never reads it.
+    expect(has(getSave().done, "adv-aaa111")).toBe(false);
+    expect(window.localStorage.getItem(`pp.${REAL_A}.save.v1`)).toBeNull();
     expect(s.calls.filter((c) => c.method === "PUT")).toEqual([]);
 
     fireEvent.click(screen.getByRole("button", { name: "Start fresh on this device" }));
-    await waitFor(() => expect(has(getSave().done, "adv-aaa111")).toBe(false));
-    expect(window.localStorage.getItem(OWNER_KEY)).toBe(REAL_B);
+    await waitFor(() => expect(window.localStorage.getItem(OWNER_KEY)).toBe(REAL_B));
+    expect(has(getSave().done, "adv-aaa111")).toBe(false);
     expect(window.localStorage.getItem(ACCOUNT_FLAG)).toBe("1"); // B is still signed in: a reload must not look free
     expect(JSON.stringify({ ...window.localStorage })).not.toContain("Biscuit");
   });

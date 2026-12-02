@@ -1911,6 +1911,26 @@ content:
               type: text,
               required: true,
             }
+          - {
+              name: era,
+              label: "Which ladder (all = both; legacy = live ladder only, retired after the new library; v2 = new library only)",
+              type: select,
+              options: { values: [all, legacy, v2] },
+            }
+      - name: rewardRules
+        label: "Approved reward rules (plain words; the code implements these)"
+        type: object
+        list: true
+        fields:
+          - { name: slug, label: "Stamp code", type: string, required: true }
+          - { name: title, label: Title, type: string, required: true }
+          - {
+              name: kind,
+              label: Kind,
+              type: select,
+              options: { values: [automatic, historical] },
+            }
+          - { name: rule, label: "How it is earned (plain words)", type: text, required: true }
 
   # ------------------------------------------------------------ The Adventure Journal
   - name: journal

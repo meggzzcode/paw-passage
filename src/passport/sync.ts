@@ -1,7 +1,8 @@
 // Live sync for the paid Passport: pure controller logic with injected I/O, so it can be tested without a browser.
 // Rules: only runs when told the visitor is entitled (a free visitor never reaches this code); the server owns `rev`
 // and always merges, so a stale write loses nothing; "Saved" is shown only after the server confirmed it.
-import { merge, migrate, type Save } from "./progress";
+import type { Save } from "./progress";
+import { readTolerant, writeTolerant } from "./save-v3/tolerant";
 
 export type SyncStatus = "off" | "idle" | "saving" | "saved" | "offline" | "error";
 
@@ -52,6 +53,16 @@ export function canon(s: Save): string {
 export type SyncDeps = {
   fetch: (input: string, init?: RequestInit) => Promise<Response>;
   getSave: () => Save;
+  /** What goes on the wire: the Save plus every field this app only carries (N-1 tolerant reader). Defaults to getSave. */
+  getWire?: () => Save;
+  /**
+   * Shared-device guards (src/passport/isolation, wired in useSync). `begin` captures the account in scope when a request starts;
+   * `current` says whether the response may still be applied (same account, same epoch). Absent in tests: no check.
+   */
+  begin?: () => unknown;
+  current?: (token: unknown) => boolean;
+  /** Reports unsynced work for the account in scope (the "sync first or discard" choice at sign-out reads it). */
+  setUnsynced?: (flag: boolean) => void;
   /** Merges a server Save into the local one (never replaces). Must not throw. */
   mergeRemote: (remote: Save) => void;
   getCsrf: () => string;
@@ -70,6 +81,7 @@ type PutResult =
   | { kind: "offline" }
   | { kind: "retry" } // busy: try again shortly
   | { kind: "csrf" }
+  | { kind: "stale" } // the account in scope changed while the request ran: the response is dropped
   | { kind: "signedOut" }
   | { kind: "error" };
 
@@ -98,6 +110,7 @@ export class SyncController {
   private set(status: SyncStatus) {
     this.status = status;
     const pending = this.dirty;
+    this.report();
     if (this.snap.status !== status || this.snap.pending !== pending) {
       this.snap = { status, pending };
       this.listeners.forEach((l) => l());
@@ -110,6 +123,14 @@ export class SyncController {
     return this.lastPullAt;
   }
 
+  private wire = () => (this.d.getWire ?? this.d.getSave)();
+  private reported: boolean | null = null;
+  private report() {
+    if (this.d.setUnsynced && this.reported !== this.dirty) {
+      this.reported = this.dirty;
+      this.d.setUnsynced(this.dirty);
+    }
+  }
   private now = () => (this.d.now ?? Date.now)();
   private setTimer = (fn: () => void, ms: number) =>
     (this.d.setTimer ?? ((f, m) => setTimeout(f, m)))(fn, ms);
@@ -173,19 +194,22 @@ export class SyncController {
     const run = (async () => {
       this.lastPullAt = this.now();
       let res: Response;
+      const tok = this.d.begin?.();
       try {
         res = await this.d.fetch("/api/progress", { credentials: "same-origin" });
       } catch {
         this.set("offline");
         return;
       }
+      if (this.d.current && !this.d.current(tok)) return; // another account is in scope now: drop this response
       if (res.status === 401) return this.signedOut();
       if (!res.ok) return this.set("error");
       let remote: Save | null = null;
       let rev = 0;
       try {
         const b = (await res.json()) as { save?: unknown; rev?: unknown };
-        remote = migrate(b.save);
+        const t = readTolerant(b.save);
+        remote = t ? writeTolerant(t) : null;
         rev = typeof b.rev === "number" ? b.rev : (remote?.rev ?? 0);
       } catch {
         remote = null;
@@ -193,7 +217,7 @@ export class SyncController {
       if (!remote) return this.set("error");
       this.rev = rev;
       this.applyRemote(remote);
-      this.dirty = canon(this.d.getSave()) !== canon(remote);
+      this.dirty = canon(this.wire()) !== canon(remote);
       if (this.dirty) await this.pushLoop();
       else this.set("saved");
     })();
@@ -243,6 +267,7 @@ export class SyncController {
 
   private async put(save: Save, baseRev: number, keepalive?: boolean): Promise<PutResult> {
     let res: Response;
+    const tok = this.d.begin?.();
     try {
       res = await this.d.fetch("/api/progress", {
         method: "PUT",
@@ -254,13 +279,15 @@ export class SyncController {
     } catch {
       return { kind: "offline" };
     }
+    if (this.d.current && !this.d.current(tok)) return { kind: "stale" };
     if (res.status === 401) return { kind: "signedOut" };
     if (res.status === 403) return { kind: "csrf" };
     if (res.status === 503 || res.status === 429) return { kind: "retry" };
     if (!res.ok) return { kind: "error" };
     try {
       const b = (await res.json()) as { save?: unknown; rev?: unknown };
-      const server = migrate(b.save);
+      const t = readTolerant(b.save);
+      const server = t ? writeTolerant(t) : null;
       if (!server) return { kind: "error" };
       return { kind: "ok", save: server, rev: typeof b.rev === "number" ? b.rev : server.rev };
     } catch {
@@ -274,9 +301,10 @@ export class SyncController {
       if (!this.active) return;
       this.set("saving");
       const sentVersion = this.localVersion;
-      const sent = this.d.getSave();
+      const sent = this.wire();
       const r = await this.put(sent, this.rev, keepalive);
       if (!this.active) return;
+      if (r.kind === "stale") return;
       if (r.kind === "offline") return this.set("offline"); // dirty stays true: retried on resume
       if (r.kind === "signedOut") return this.signedOut();
       if (r.kind === "error") return this.set("error");
@@ -291,7 +319,7 @@ export class SyncController {
       // Confirmed by the server. It has already merged our Save with whatever the other device wrote.
       this.rev = r.rev;
       this.applyRemote(r.save);
-      const local = this.d.getSave();
+      const local = this.wire();
       const changedMeanwhile = this.localVersion !== sentVersion;
       const lacking = canon(local) !== canon(r.save);
       this.dirty = changedMeanwhile || lacking;

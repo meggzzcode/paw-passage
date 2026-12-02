@@ -414,7 +414,8 @@ describe("progress sync", () => {
   it("oversized payloads get 413, invalid saves 400", async () => {
     const h = setup();
     const a = await activate(h);
-    const big = { save: emptySave(), baseRev: 0, pad: "x".repeat(70_000) };
+    // Phase 6: the progress route's body ceiling is MAX_SAVE_BODY_BYTES (192 KB, Save v3 journal room); other routes stay at 64 KB.
+    const big = { save: emptySave(), baseRev: 0, pad: "x".repeat(200_000) };
     expect(
       (await call(h, "PUT", "/api/progress", { cookie: a.cookie!, csrf: a.csrf, body: big }))
         .status,

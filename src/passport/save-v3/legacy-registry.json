@@ -1,0 +1,1628 @@
+{
+  "v": 1,
+  "frozenAt": "565227a",
+  "count": 117,
+  "entries": {
+    "adv-1d9m2q": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure"],
+      "collections": [
+        "creative-companions",
+        "home-sweet-home",
+        "rainy-day-club",
+        "the-curious-explorer"
+      ],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": [
+        "H5 chew or stuffed-chew component",
+        "H7 dig-fill materials",
+        "fabric/cloth swallow risk (SD3)",
+        "string, ribbon or tape props"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-2t8c7d": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "playtime-champion"],
+      "collections": ["home-sweet-home", "rainy-day-club", "the-playful-pup"],
+      "relationship": "equivalent",
+      "successorId": "lib-tug-together",
+      "restrictionFlags": ["fabric/cloth swallow risk (SD3)"],
+      "restriction": "fabric_review"
+    },
+    "adv-3b9n5q": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "memory-maker", "trail-blazer"],
+      "collections": ["the-curious-explorer", "the-golden-years", "the-great-outdoors"],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": ["heights / climbing"],
+      "restriction": "component_held"
+    },
+    "adv-3w1m4a": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["beach-explorer", "first-adventure"],
+      "collections": [
+        "beach-days-and-waterside",
+        "road-trip-adventures",
+        "seasons-together",
+        "the-curious-explorer"
+      ],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": [
+        "H10 direct water contact (puddle, river, shore, bottle by water)",
+        "H5 chew or stuffed-chew component",
+        "fabric/cloth swallow risk (SD3)",
+        "hot surface / sand"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-4d2q6j": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["city-explorer", "first-adventure", "memory-maker"],
+      "collections": ["city-explorers", "doggy-date-club", "the-curious-explorer"],
+      "relationship": "incorporated",
+      "successorId": "lib-mystery-afternoon",
+      "restrictionFlags": [
+        "H10 direct water contact (puddle, river, shore, bottle by water)",
+        "H5 chew or stuffed-chew component"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-4k3z8f": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure", "memory-maker"],
+      "collections": [
+        "adventures-without-spending",
+        "creative-companions",
+        "home-sweet-home",
+        "the-curious-explorer",
+        "the-golden-years"
+      ],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": [
+        "fabric/cloth swallow risk (SD3)",
+        "flame, candle or lantern",
+        "string, ribbon or tape props"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-5b5d2u": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "memory-maker"],
+      "collections": ["home-sweet-home", "our-story", "the-golden-years"],
+      "relationship": "equivalent",
+      "successorId": "lib-best-day-reimagined",
+      "restrictionFlags": ["flame, candle or lantern"],
+      "restriction": "component_held"
+    },
+    "adv-5c9y3k": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure"],
+      "collections": [
+        "apartment-adventures",
+        "five-minute-wonders",
+        "home-sweet-home",
+        "rainy-day-club"
+      ],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": ["fabric/cloth swallow risk (SD3)"],
+      "restriction": "fabric_review"
+    },
+    "adv-5g9x4p": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "sunshine-seeker"],
+      "collections": ["the-curious-explorer", "the-golden-years", "the-great-outdoors"],
+      "relationship": "incorporated",
+      "successorId": "lib-an-accessible-day-out",
+      "restrictionFlags": ["fabric/cloth swallow risk (SD3)"],
+      "restriction": "fabric_review"
+    },
+    "adv-5h3n8z": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "road-tripper", "trail-blazer"],
+      "collections": [
+        "camping-companions",
+        "road-trip-adventures",
+        "seasons-together",
+        "the-great-outdoors"
+      ],
+      "relationship": "equivalent",
+      "successorId": "lib-scenic-lunch-date",
+      "restrictionFlags": ["H5 chew or stuffed-chew component", "fabric/cloth swallow risk (SD3)"],
+      "restriction": "component_held"
+    },
+    "adv-5m2q7v": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure"],
+      "collections": ["five-minute-wonders", "home-sweet-home", "rainy-day-club"],
+      "relationship": "incorporated",
+      "successorId": "lib-nosework-night",
+      "restrictionFlags": [],
+      "restriction": "open"
+    },
+    "adv-5t8m2c": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "memory-maker"],
+      "collections": ["creative-companions", "our-story", "puppys-first-chapter"],
+      "relationship": "incorporated",
+      "successorId": "lib-firsts-jar",
+      "restrictionFlags": [
+        "H5 chew or stuffed-chew component",
+        "H9 puppy exposure wording",
+        "fabric/cloth swallow risk (SD3)"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-6a3n7y": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "memory-maker"],
+      "collections": ["home-sweet-home", "our-story", "the-golden-years"],
+      "relationship": "incorporated",
+      "successorId": "lib-sniffari",
+      "restrictionFlags": [
+        "H10 direct water contact (puddle, river, shore, bottle by water)",
+        "hot surface / sand"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-6b9r1e": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "memory-maker", "playtime-champion"],
+      "collections": [
+        "birthday-and-gotcha-day",
+        "holidays-and-celebrations",
+        "home-sweet-home",
+        "our-story"
+      ],
+      "relationship": "incorporated",
+      "successorId": "lib-a-day-for-them",
+      "restrictionFlags": [
+        "H5 chew or stuffed-chew component",
+        "fabric/cloth swallow risk (SD3)",
+        "string, ribbon or tape props"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-6c8k3d": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "memory-maker"],
+      "collections": ["home-sweet-home", "puppys-first-chapter", "taste-and-treat"],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": ["H9 puppy exposure wording"],
+      "restriction": "component_held"
+    },
+    "adv-6d9p2s": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "memory-maker"],
+      "collections": ["creative-companions", "our-story", "the-golden-years"],
+      "relationship": "incorporated",
+      "successorId": "lib-best-day-reimagined",
+      "restrictionFlags": ["H7 dig-fill materials", "fabric/cloth swallow risk (SD3)"],
+      "restriction": "component_held"
+    },
+    "adv-6k2e8u": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "memory-maker"],
+      "collections": ["home-sweet-home", "the-golden-years"],
+      "relationship": "incorporated",
+      "successorId": "lib-adventure-comes-to-you",
+      "restrictionFlags": ["H7 dig-fill materials", "fabric/cloth swallow risk (SD3)"],
+      "restriction": "component_held"
+    },
+    "adv-6n4t2x": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "seasonal-explorer"],
+      "collections": ["five-minute-wonders", "seasons-together", "the-great-outdoors"],
+      "relationship": "incorporated",
+      "successorId": "lib-seasonal-day-out",
+      "restrictionFlags": ["fabric/cloth swallow risk (SD3)"],
+      "restriction": "fabric_review"
+    },
+    "adv-6p6e2t": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "memory-maker"],
+      "collections": ["holidays-and-celebrations", "home-sweet-home", "our-story"],
+      "relationship": "incorporated",
+      "successorId": "lib-a-day-for-them",
+      "restrictionFlags": ["flame, candle or lantern", "string, ribbon or tape props"],
+      "restriction": "component_held"
+    },
+    "adv-7f2m6r": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "memory-maker"],
+      "collections": ["doggy-date-club", "home-sweet-home", "rainy-day-club"],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": [
+        "H6 baked/frozen food recipe",
+        "fabric/cloth swallow risk (SD3)",
+        "string, ribbon or tape props"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-7h9t5j": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["city-explorer", "first-adventure"],
+      "collections": ["creative-companions", "the-curious-explorer", "the-great-outdoors"],
+      "relationship": "incorporated",
+      "successorId": "lib-sniffari",
+      "restrictionFlags": [],
+      "restriction": "open"
+    },
+    "adv-7r6u2x": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "sunshine-seeker"],
+      "collections": ["five-minute-wonders", "seasons-together"],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": ["fabric/cloth swallow risk (SD3)"],
+      "restriction": "fabric_review"
+    },
+    "adv-7v8b3n": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "memory-maker"],
+      "collections": ["creative-companions", "home-sweet-home", "rainy-day-club"],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": ["fabric/cloth swallow risk (SD3)", "string, ribbon or tape props"],
+      "restriction": "component_held"
+    },
+    "adv-8t3j9q": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure"],
+      "collections": ["camping-companions", "home-sweet-home", "the-curious-explorer"],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": [
+        "H8 sound-effect stations",
+        "enclosed or draped shelter",
+        "fabric/cloth swallow risk (SD3)",
+        "flame, candle or lantern"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-9k8t1n": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure"],
+      "collections": [
+        "apartment-adventures",
+        "home-sweet-home",
+        "rainy-day-club",
+        "the-curious-explorer",
+        "the-playful-pup"
+      ],
+      "relationship": "incorporated",
+      "successorId": "lib-seven-minutes-together",
+      "restrictionFlags": ["fabric/cloth swallow risk (SD3)", "string, ribbon or tape props"],
+      "restriction": "component_held"
+    },
+    "adv-9m2r5w": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["city-explorer", "first-adventure", "memory-maker"],
+      "collections": ["city-explorers", "creative-companions", "our-story", "the-great-outdoors"],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": [],
+      "restriction": "open"
+    },
+    "adv-9p4c7k": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "playtime-champion", "trail-blazer"],
+      "collections": ["seasons-together", "the-great-outdoors", "the-playful-pup"],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": ["H4 running or pace prescription", "novel surfaces / obstacle build"],
+      "restriction": "component_held"
+    },
+    "adv-9s4q7b": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["city-explorer", "first-adventure", "memory-maker"],
+      "collections": [
+        "city-explorers",
+        "five-minute-wonders",
+        "the-curious-explorer",
+        "the-golden-years"
+      ],
+      "relationship": "incorporated",
+      "successorId": "lib-sniffari",
+      "restrictionFlags": ["fabric/cloth swallow risk (SD3)"],
+      "restriction": "fabric_review"
+    },
+    "adv-9v7c2z": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure", "memory-maker"],
+      "collections": [
+        "doggy-date-club",
+        "home-sweet-home",
+        "rainy-day-club",
+        "rescue-and-new-beginnings",
+        "the-curious-explorer"
+      ],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": [
+        "H6 baked/frozen food recipe",
+        "enclosed or draped shelter",
+        "fabric/cloth swallow risk (SD3)"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-ai4eir": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "trail-blazer"],
+      "collections": [
+        "adventures-without-spending",
+        "city-explorers",
+        "five-minute-wonders",
+        "the-curious-explorer"
+      ],
+      "relationship": "incorporated",
+      "successorId": "lib-sniffari",
+      "restrictionFlags": [],
+      "restriction": "open"
+    },
+    "adv-ay6us9": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure"],
+      "collections": ["five-minute-wonders", "home-sweet-home", "rainy-day-club"],
+      "relationship": "incorporated",
+      "successorId": "lib-this-or-that",
+      "restrictionFlags": [
+        "enclosed or draped shelter",
+        "fabric/cloth swallow risk (SD3)",
+        "string, ribbon or tape props"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-c2h7v4": {
+      "lane": "free",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure", "sunshine-seeker"],
+      "collections": ["creative-companions", "home-sweet-home", "rainy-day-club"],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": ["H5 chew or stuffed-chew component", "fabric/cloth swallow risk (SD3)"],
+      "restriction": "component_held"
+    },
+    "adv-d29326": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "memory-maker", "playtime-champion"],
+      "collections": [
+        "home-sweet-home",
+        "rainy-day-club",
+        "the-curious-explorer",
+        "the-playful-pup"
+      ],
+      "relationship": "equivalent",
+      "successorId": "lib-hide-and-seek-together",
+      "restrictionFlags": [],
+      "restriction": "open"
+    },
+    "adv-d2m7os": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "memory-maker"],
+      "collections": [
+        "creative-companions",
+        "home-sweet-home",
+        "rainy-day-club",
+        "the-curious-explorer"
+      ],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": [
+        "fabric/cloth swallow risk (SD3)",
+        "flame, candle or lantern",
+        "string, ribbon or tape props"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-d8cz2k": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "memory-maker"],
+      "collections": [
+        "five-minute-wonders",
+        "home-sweet-home",
+        "rainy-day-club",
+        "the-curious-explorer"
+      ],
+      "relationship": "incorporated",
+      "successorId": "lib-our-indoor-discovery-trail",
+      "restrictionFlags": [
+        "H7 dig-fill materials",
+        "fabric/cloth swallow risk (SD3)",
+        "string, ribbon or tape props"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-d9g5p2": {
+      "lane": "free",
+      "status": "published",
+      "stamps": ["first-adventure"],
+      "collections": ["home-sweet-home", "our-story", "rainy-day-club"],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": [
+        "H7 dig-fill materials",
+        "fabric/cloth swallow risk (SD3)",
+        "string, ribbon or tape props"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-da7edc": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure"],
+      "collections": [
+        "home-sweet-home",
+        "rainy-day-club",
+        "rescue-and-new-beginnings",
+        "the-golden-years"
+      ],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": [
+        "H5 chew or stuffed-chew component",
+        "H7 dig-fill materials",
+        "fabric/cloth swallow risk (SD3)",
+        "string, ribbon or tape props"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-dmpb3u": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure", "night-owl"],
+      "collections": [
+        "after-hours",
+        "five-minute-wonders",
+        "home-sweet-home",
+        "rescue-and-new-beginnings",
+        "the-golden-years"
+      ],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": ["fabric/cloth swallow risk (SD3)", "flame, candle or lantern"],
+      "restriction": "component_held"
+    },
+    "adv-e0bc7m": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["city-explorer", "first-adventure", "trail-blazer"],
+      "collections": ["city-explorers", "the-curious-explorer", "the-great-outdoors"],
+      "relationship": "incorporated",
+      "successorId": "lib-an-accessible-day-out",
+      "restrictionFlags": ["novel surfaces / obstacle build"],
+      "restriction": "component_held"
+    },
+    "adv-e2paoq": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["city-explorer", "first-adventure"],
+      "collections": [
+        "city-explorers",
+        "little-splurges",
+        "taste-and-treat",
+        "the-curious-explorer"
+      ],
+      "relationship": "incorporated",
+      "successorId": "lib-market-morning",
+      "restrictionFlags": ["H6 baked/frozen food recipe"],
+      "restriction": "component_held"
+    },
+    "adv-e9alhe": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["city-explorer", "first-adventure", "road-tripper"],
+      "collections": ["city-explorers", "five-minute-wonders", "home-sweet-home"],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": ["H10 direct water contact (puddle, river, shore, bottle by water)"],
+      "restriction": "component_held"
+    },
+    "adv-eeinq0": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "seasonal-explorer"],
+      "collections": ["rainy-day-club", "seasons-together"],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": [
+        "H10 direct water contact (puddle, river, shore, bottle by water)",
+        "fabric/cloth swallow risk (SD3)",
+        "hot surface / sand"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-efxova": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "trail-blazer"],
+      "collections": ["the-curious-explorer", "the-golden-years", "the-great-outdoors"],
+      "relationship": "incorporated",
+      "successorId": "lib-quiet-escape",
+      "restrictionFlags": ["enclosed or draped shelter", "fabric/cloth swallow risk (SD3)"],
+      "restriction": "component_held"
+    },
+    "adv-ej0eya": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "trail-blazer"],
+      "collections": ["beach-days-and-waterside", "city-explorers", "the-great-outdoors"],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": ["H10 direct water contact (puddle, river, shore, bottle by water)"],
+      "restriction": "component_held"
+    },
+    "adv-ejbg17": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "seasonal-explorer", "trail-blazer"],
+      "collections": [
+        "five-minute-wonders",
+        "seasons-together",
+        "the-curious-explorer",
+        "the-great-outdoors"
+      ],
+      "relationship": "incorporated",
+      "successorId": "lib-sniffari",
+      "restrictionFlags": ["H6 baked/frozen food recipe", "string, ribbon or tape props"],
+      "restriction": "component_held"
+    },
+    "adv-elepow": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["city-explorer", "first-adventure", "trail-blazer"],
+      "collections": ["city-explorers", "our-story", "the-curious-explorer"],
+      "relationship": "incorporated",
+      "successorId": "lib-tourists-in-our-own-town",
+      "restrictionFlags": [],
+      "restriction": "open"
+    },
+    "adv-f3k8r2": {
+      "lane": "free",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure"],
+      "collections": ["creative-companions", "home-sweet-home", "rainy-day-club"],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": ["fabric/cloth swallow risk (SD3)", "string, ribbon or tape props"],
+      "restriction": "component_held"
+    },
+    "adv-f7z2w4": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "memory-maker", "playtime-champion"],
+      "collections": [
+        "doggy-date-club",
+        "rainy-day-club",
+        "the-curious-explorer",
+        "the-playful-pup"
+      ],
+      "relationship": "incorporated",
+      "successorId": "lib-two-person-team",
+      "restrictionFlags": ["fabric/cloth swallow risk (SD3)"],
+      "restriction": "fabric_review"
+    },
+    "adv-fc8r5m": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "seasonal-explorer", "trail-blazer"],
+      "collections": ["seasons-together", "the-curious-explorer", "the-great-outdoors"],
+      "relationship": "incorporated",
+      "successorId": "lib-seasonal-day-out",
+      "restrictionFlags": [
+        "H7 dig-fill materials",
+        "fabric/cloth swallow risk (SD3)",
+        "hot surface / sand"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-fq5j4e": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "memory-maker"],
+      "collections": ["doggy-date-club", "holidays-and-celebrations", "our-story"],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": ["fabric/cloth swallow risk (SD3)"],
+      "restriction": "fabric_review"
+    },
+    "adv-g5y7h2": {
+      "lane": "free",
+      "status": "published",
+      "stamps": ["city-explorer", "first-adventure", "trail-blazer"],
+      "collections": ["city-explorers", "the-curious-explorer", "the-great-outdoors"],
+      "relationship": "incorporated",
+      "successorId": "lib-tourists-in-our-own-town",
+      "restrictionFlags": ["string, ribbon or tape props"],
+      "restriction": "component_held"
+    },
+    "adv-g6t4m9": {
+      "lane": "free",
+      "status": "published",
+      "stamps": ["first-adventure", "memory-maker"],
+      "collections": ["creative-companions", "home-sweet-home", "rainy-day-club"],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": ["fabric/cloth swallow risk (SD3)", "string, ribbon or tape props"],
+      "restriction": "component_held"
+    },
+    "adv-h2w8p5": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "memory-maker", "road-tripper"],
+      "collections": ["home-sweet-home", "our-story", "the-curious-explorer"],
+      "relationship": "incorporated",
+      "successorId": "lib-our-first-little-getaway",
+      "restrictionFlags": ["fabric/cloth swallow risk (SD3)"],
+      "restriction": "fabric_review"
+    },
+    "adv-h3q6j8": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "seasonal-explorer", "trail-blazer"],
+      "collections": ["city-explorers", "seasons-together", "the-curious-explorer"],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": ["enclosed or draped shelter", "fabric/cloth swallow risk (SD3)"],
+      "restriction": "component_held"
+    },
+    "adv-h4s7k2": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure", "seasonal-explorer"],
+      "collections": [
+        "adventures-without-spending",
+        "home-sweet-home",
+        "rainy-day-club",
+        "seasons-together",
+        "the-golden-years"
+      ],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": ["fabric/cloth swallow risk (SD3)"],
+      "restriction": "fabric_review"
+    },
+    "adv-h5t4n7": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["city-explorer", "first-adventure", "memory-maker"],
+      "collections": ["after-hours", "city-explorers", "doggy-date-club", "seasons-together"],
+      "relationship": "incorporated",
+      "successorId": "lib-quiet-escape",
+      "restrictionFlags": ["flame, candle or lantern"],
+      "restriction": "component_held"
+    },
+    "adv-i8yy6z": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure", "memory-maker"],
+      "collections": ["home-sweet-home", "puppys-first-chapter", "rescue-and-new-beginnings"],
+      "relationship": "incorporated",
+      "successorId": "lib-our-indoor-discovery-trail",
+      "restrictionFlags": [
+        "enclosed or draped shelter",
+        "fabric/cloth swallow risk (SD3)",
+        "heights / climbing"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-ico6a3": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure"],
+      "collections": ["home-sweet-home", "the-curious-explorer", "the-golden-years"],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": [
+        "H5 chew or stuffed-chew component",
+        "fabric/cloth swallow risk (SD3)",
+        "novel surfaces / obstacle build"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-iu18cq": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure", "memory-maker"],
+      "collections": [
+        "birthday-and-gotcha-day",
+        "home-sweet-home",
+        "our-story",
+        "rescue-and-new-beginnings",
+        "the-curious-explorer"
+      ],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": [
+        "H5 chew or stuffed-chew component",
+        "enclosed or draped shelter",
+        "fabric/cloth swallow risk (SD3)"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-j4k9e1": {
+      "lane": "free",
+      "status": "published",
+      "stamps": ["first-adventure"],
+      "collections": ["home-sweet-home", "rainy-day-club", "taste-and-treat"],
+      "relationship": "incorporated",
+      "successorId": "lib-a-little-foodie-date",
+      "restrictionFlags": ["H6 baked/frozen food recipe", "fabric/cloth swallow risk (SD3)"],
+      "restriction": "component_held"
+    },
+    "adv-k3d9v2": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure"],
+      "collections": ["doggy-date-club", "little-splurges", "seasons-together", "the-golden-years"],
+      "relationship": "incorporated",
+      "successorId": "lib-mystery-afternoon",
+      "restrictionFlags": ["fabric/cloth swallow risk (SD3)"],
+      "restriction": "fabric_review"
+    },
+    "adv-k4b8h5": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure"],
+      "collections": ["city-explorers", "doggy-date-club", "little-splurges", "the-golden-years"],
+      "relationship": "equivalent",
+      "successorId": "lib-little-shopping-date",
+      "restrictionFlags": [],
+      "restriction": "open"
+    },
+    "adv-k7p3g6": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure"],
+      "collections": [
+        "doggy-date-club",
+        "five-minute-wonders",
+        "taste-and-treat",
+        "the-great-outdoors"
+      ],
+      "relationship": "incorporated",
+      "successorId": "lib-perfect-picnic",
+      "restrictionFlags": [],
+      "restriction": "open"
+    },
+    "adv-k7q2m9": {
+      "lane": "free",
+      "status": "published",
+      "stamps": ["first-adventure", "playtime-champion"],
+      "collections": [
+        "five-minute-wonders",
+        "home-sweet-home",
+        "rainy-day-club",
+        "the-playful-pup"
+      ],
+      "relationship": "incorporated",
+      "successorId": "lib-play-style-menu",
+      "restrictionFlags": [],
+      "restriction": "open"
+    },
+    "adv-k8s4n1": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure"],
+      "collections": [
+        "doggy-date-club",
+        "seasons-together",
+        "the-curious-explorer",
+        "the-great-outdoors"
+      ],
+      "relationship": "equivalent",
+      "successorId": "lib-mystery-afternoon",
+      "restrictionFlags": [],
+      "restriction": "open"
+    },
+    "adv-kbq7z3": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure"],
+      "collections": ["city-explorers", "our-story", "the-curious-explorer", "the-golden-years"],
+      "relationship": "incorporated",
+      "successorId": "lib-quiet-escape",
+      "restrictionFlags": [],
+      "restriction": "open"
+    },
+    "adv-l2k9w5": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure"],
+      "collections": [
+        "five-minute-wonders",
+        "home-sweet-home",
+        "rainy-day-club",
+        "the-curious-explorer"
+      ],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": [
+        "fabric/cloth swallow risk (SD3)",
+        "novel surfaces / obstacle build",
+        "string, ribbon or tape props"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-l4d7h3": {
+      "lane": "free",
+      "status": "published",
+      "stamps": ["first-adventure"],
+      "collections": ["creative-companions", "home-sweet-home", "rainy-day-club"],
+      "relationship": "incorporated",
+      "successorId": "lib-nosework-night",
+      "restrictionFlags": ["heights / climbing"],
+      "restriction": "component_held"
+    },
+    "adv-l4n7a2": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure", "playtime-champion"],
+      "collections": [
+        "five-minute-wonders",
+        "rainy-day-club",
+        "the-golden-years",
+        "the-playful-pup"
+      ],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": ["flame, candle or lantern", "string, ribbon or tape props"],
+      "restriction": "component_held"
+    },
+    "adv-l5c8m3": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "playtime-champion"],
+      "collections": [
+        "five-minute-wonders",
+        "home-sweet-home",
+        "rainy-day-club",
+        "the-playful-pup"
+      ],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": [
+        "H5 chew or stuffed-chew component",
+        "fabric/cloth swallow risk (SD3)",
+        "string, ribbon or tape props"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-l7p4z1": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "playtime-champion"],
+      "collections": [
+        "five-minute-wonders",
+        "home-sweet-home",
+        "rainy-day-club",
+        "the-playful-pup"
+      ],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": ["fabric/cloth swallow risk (SD3)"],
+      "restriction": "fabric_review"
+    },
+    "adv-m16g7x": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["city-explorer", "first-adventure", "seasonal-explorer", "sunshine-seeker"],
+      "collections": [
+        "city-explorers",
+        "doggy-date-club",
+        "seasons-together",
+        "the-curious-explorer"
+      ],
+      "relationship": "incorporated",
+      "successorId": "lib-little-nature-retreat",
+      "restrictionFlags": [],
+      "restriction": "open"
+    },
+    "adv-m17r2w": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["city-explorer", "first-adventure", "memory-maker"],
+      "collections": ["city-explorers", "creative-companions", "the-curious-explorer"],
+      "relationship": "incorporated",
+      "successorId": "lib-tourists-in-our-own-town",
+      "restrictionFlags": ["hot surface / sand"],
+      "restriction": "component_held"
+    },
+    "adv-m18s5k": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure", "night-owl"],
+      "collections": [
+        "adventures-without-spending",
+        "after-hours",
+        "home-sweet-home",
+        "the-golden-years"
+      ],
+      "relationship": "incorporated",
+      "successorId": "lib-quiet-escape",
+      "restrictionFlags": ["fabric/cloth swallow risk (SD3)"],
+      "restriction": "fabric_review"
+    },
+    "adv-m1c5b8": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure", "memory-maker", "road-tripper"],
+      "collections": [
+        "camping-companions",
+        "doggy-date-club",
+        "little-splurges",
+        "road-trip-adventures"
+      ],
+      "relationship": "incorporated",
+      "successorId": "lib-our-first-little-getaway",
+      "restrictionFlags": ["fabric/cloth swallow risk (SD3)", "flame, candle or lantern"],
+      "restriction": "component_held"
+    },
+    "adv-m53p4q": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["city-explorer", "first-adventure", "memory-maker", "trail-blazer"],
+      "collections": ["city-explorers", "our-story", "the-curious-explorer", "the-great-outdoors"],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": [],
+      "restriction": "open"
+    },
+    "adv-m5z1q7": {
+      "lane": "free",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure"],
+      "collections": ["creative-companions", "our-story", "the-golden-years"],
+      "relationship": "incorporated",
+      "successorId": "lib-where-our-story-started",
+      "restrictionFlags": ["fabric/cloth swallow risk (SD3)"],
+      "restriction": "fabric_review"
+    },
+    "adv-m6s4a1": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["beach-explorer", "first-adventure", "sunshine-seeker"],
+      "collections": ["beach-days-and-waterside", "doggy-date-club", "road-trip-adventures"],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": [
+        "H10 direct water contact (puddle, river, shore, bottle by water)",
+        "fabric/cloth swallow risk (SD3)",
+        "flame, candle or lantern",
+        "hot surface / sand"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-m8c9p3": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "night-owl", "road-tripper", "trail-blazer"],
+      "collections": [
+        "camping-companions",
+        "little-splurges",
+        "road-trip-adventures",
+        "the-great-outdoors"
+      ],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": [
+        "H2 camping/fire pit",
+        "enclosed or draped shelter",
+        "fabric/cloth swallow risk (SD3)",
+        "flame, candle or lantern"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-m9f2d7": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "playtime-champion", "trail-blazer"],
+      "collections": [
+        "little-splurges",
+        "rescue-and-new-beginnings",
+        "road-trip-adventures",
+        "the-great-outdoors",
+        "the-playful-pup"
+      ],
+      "relationship": "equivalent",
+      "successorId": "lib-a-field-of-our-own",
+      "restrictionFlags": ["fabric/cloth swallow risk (SD3)"],
+      "restriction": "fabric_review"
+    },
+    "adv-n8u3j5": {
+      "lane": "free",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure", "night-owl"],
+      "collections": ["camping-companions", "home-sweet-home", "rainy-day-club"],
+      "relationship": "equivalent",
+      "successorId": "lib-living-room-campout",
+      "restrictionFlags": [
+        "enclosed or draped shelter",
+        "fabric/cloth swallow risk (SD3)",
+        "flame, candle or lantern"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-nb4k7x": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure"],
+      "collections": [
+        "creative-companions",
+        "home-sweet-home",
+        "rainy-day-club",
+        "taste-and-treat"
+      ],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": [
+        "H6 baked/frozen food recipe",
+        "H7 dig-fill materials",
+        "fabric/cloth swallow risk (SD3)"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-nd9r2m": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure"],
+      "collections": ["doggy-date-club", "home-sweet-home", "our-story", "taste-and-treat"],
+      "relationship": "incorporated",
+      "successorId": "lib-a-little-foodie-date",
+      "restrictionFlags": ["fabric/cloth swallow risk (SD3)"],
+      "restriction": "fabric_review"
+    },
+    "adv-nf6t3q": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure"],
+      "collections": ["home-sweet-home", "seasons-together", "taste-and-treat"],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": [
+        "H6 baked/frozen food recipe",
+        "H7 dig-fill materials",
+        "fabric/cloth swallow risk (SD3)"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-or9d3m": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "playtime-champion"],
+      "collections": [
+        "home-sweet-home",
+        "puppys-first-chapter",
+        "rainy-day-club",
+        "the-playful-pup"
+      ],
+      "relationship": "incorporated",
+      "successorId": "lib-helpful-sidekick",
+      "restrictionFlags": [
+        "H5 chew or stuffed-chew component",
+        "H9 puppy exposure wording",
+        "fabric/cloth swallow risk (SD3)"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-p1w9b4": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure", "memory-maker"],
+      "collections": [
+        "adventures-without-spending",
+        "home-sweet-home",
+        "our-story",
+        "rescue-and-new-beginnings",
+        "the-gentle-soul"
+      ],
+      "relationship": "incorporated",
+      "successorId": "lib-where-our-story-started",
+      "restrictionFlags": ["fabric/cloth swallow risk (SD3)"],
+      "restriction": "fabric_review"
+    },
+    "adv-p2q6w9": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "memory-maker"],
+      "collections": [
+        "birthday-and-gotcha-day",
+        "holidays-and-celebrations",
+        "our-story",
+        "rescue-and-new-beginnings"
+      ],
+      "relationship": "equivalent",
+      "successorId": "lib-a-day-for-them",
+      "restrictionFlags": [
+        "fabric/cloth swallow risk (SD3)",
+        "flame, candle or lantern",
+        "string, ribbon or tape props"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-p4a7k2": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure", "memory-maker"],
+      "collections": ["creative-companions", "home-sweet-home", "our-story", "rainy-day-club"],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": [
+        "H3 handling/touch element",
+        "H5 chew or stuffed-chew component",
+        "H8 sound-effect stations",
+        "fabric/cloth swallow risk (SD3)",
+        "string, ribbon or tape props"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-p5t8j3": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure", "seasonal-explorer"],
+      "collections": [
+        "holidays-and-celebrations",
+        "home-sweet-home",
+        "rainy-day-club",
+        "seasons-together"
+      ],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": [
+        "H5 chew or stuffed-chew component",
+        "enclosed or draped shelter",
+        "fabric/cloth swallow risk (SD3)",
+        "flame, candle or lantern",
+        "string, ribbon or tape props"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-p6h2n8": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "seasonal-explorer"],
+      "collections": [
+        "holidays-and-celebrations",
+        "home-sweet-home",
+        "seasons-together",
+        "the-great-outdoors"
+      ],
+      "relationship": "incorporated",
+      "successorId": "lib-seasonal-day-out",
+      "restrictionFlags": ["H5 chew or stuffed-chew component", "fabric/cloth swallow risk (SD3)"],
+      "restriction": "component_held"
+    },
+    "adv-p7s3e6": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "memory-maker", "playtime-champion"],
+      "collections": [
+        "creative-companions",
+        "home-sweet-home",
+        "rainy-day-club",
+        "the-playful-pup"
+      ],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": ["H8 sound-effect stations", "fabric/cloth swallow risk (SD3)"],
+      "restriction": "component_held"
+    },
+    "adv-p9d4x7": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure", "seasonal-explorer"],
+      "collections": [
+        "doggy-date-club",
+        "holidays-and-celebrations",
+        "home-sweet-home",
+        "seasons-together"
+      ],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": [
+        "fabric/cloth swallow risk (SD3)",
+        "flame, candle or lantern",
+        "string, ribbon or tape props"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-q2w8n4": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "playtime-champion", "sunshine-seeker"],
+      "collections": ["our-story", "seasons-together", "the-great-outdoors", "the-playful-pup"],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": ["fabric/cloth swallow risk (SD3)"],
+      "restriction": "fabric_review"
+    },
+    "adv-q3p9v6": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "playtime-champion"],
+      "collections": [
+        "apartment-adventures",
+        "five-minute-wonders",
+        "home-sweet-home",
+        "rainy-day-club",
+        "the-playful-pup"
+      ],
+      "relationship": "incorporated",
+      "successorId": "lib-cup-game",
+      "restrictionFlags": ["fabric/cloth swallow risk (SD3)"],
+      "restriction": "fabric_review"
+    },
+    "adv-q4m7k2": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "playtime-champion"],
+      "collections": [
+        "apartment-adventures",
+        "five-minute-wonders",
+        "home-sweet-home",
+        "rainy-day-club",
+        "the-curious-explorer"
+      ],
+      "relationship": "incorporated",
+      "successorId": "lib-little-problem-solver",
+      "restrictionFlags": [
+        "H7 dig-fill materials",
+        "H8 sound-effect stations",
+        "enclosed or draped shelter",
+        "fabric/cloth swallow risk (SD3)"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-q6h5c3": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "playtime-champion"],
+      "collections": [
+        "doggy-date-club",
+        "five-minute-wonders",
+        "rainy-day-club",
+        "the-playful-pup"
+      ],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": ["H8 sound-effect stations", "fabric/cloth swallow risk (SD3)"],
+      "restriction": "component_held"
+    },
+    "adv-q6v2s9": {
+      "lane": "free",
+      "status": "published",
+      "stamps": ["first-adventure", "playtime-champion"],
+      "collections": ["home-sweet-home", "rainy-day-club", "the-playful-pup"],
+      "relationship": "equivalent",
+      "successorId": "lib-nosework-night",
+      "restrictionFlags": ["heights / climbing"],
+      "restriction": "component_held"
+    },
+    "adv-q7r4j5": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "trail-blazer"],
+      "collections": [
+        "our-story",
+        "seasons-together",
+        "the-curious-explorer",
+        "the-great-outdoors"
+      ],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": ["fabric/cloth swallow risk (SD3)"],
+      "restriction": "fabric_review"
+    },
+    "adv-q8w3c5": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "sunshine-seeker"],
+      "collections": ["the-curious-explorer", "the-gentle-soul", "the-great-outdoors"],
+      "relationship": "incorporated",
+      "successorId": "lib-little-nature-retreat",
+      "restrictionFlags": [
+        "H5 chew or stuffed-chew component",
+        "enclosed or draped shelter",
+        "fabric/cloth swallow risk (SD3)"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-r4w7fa": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure", "memory-maker"],
+      "collections": [
+        "apartment-adventures",
+        "home-sweet-home",
+        "puppys-first-chapter",
+        "the-curious-explorer"
+      ],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": [
+        "H7 dig-fill materials",
+        "H8 sound-effect stations",
+        "H9 puppy exposure wording",
+        "novel surfaces / obstacle build"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-r5t3jq": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure"],
+      "collections": [
+        "apartment-adventures",
+        "home-sweet-home",
+        "the-gentle-soul",
+        "the-golden-years"
+      ],
+      "relationship": "incorporated",
+      "successorId": "lib-adventure-comes-to-you",
+      "restrictionFlags": ["fabric/cloth swallow risk (SD3)"],
+      "restriction": "fabric_review"
+    },
+    "adv-r7m4dz": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure", "sunshine-seeker"],
+      "collections": [
+        "apartment-adventures",
+        "home-sweet-home",
+        "puppys-first-chapter",
+        "the-gentle-soul",
+        "the-golden-years"
+      ],
+      "relationship": "equivalent_edition_level",
+      "successorId": "lib-adventure-comes-to-you",
+      "restrictionFlags": ["fabric/cloth swallow risk (SD3)"],
+      "restriction": "fabric_review"
+    },
+    "adv-r8k2mx": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "playtime-champion"],
+      "collections": [
+        "doggy-date-club",
+        "home-sweet-home",
+        "puppys-first-chapter",
+        "the-playful-pup"
+      ],
+      "relationship": "incorporated",
+      "successorId": "lib-play-style-menu",
+      "restrictionFlags": [
+        "H5 chew or stuffed-chew component",
+        "H9 puppy exposure wording",
+        "enclosed or draped shelter",
+        "fabric/cloth swallow risk (SD3)"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-s2r6bq": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["city-explorer", "first-adventure", "memory-maker"],
+      "collections": ["city-explorers", "five-minute-wonders", "our-story", "the-curious-explorer"],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": [],
+      "restriction": "open"
+    },
+    "adv-s3d8f6": {
+      "lane": "free",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure", "playtime-champion"],
+      "collections": [
+        "five-minute-wonders",
+        "home-sweet-home",
+        "the-golden-years",
+        "the-playful-pup"
+      ],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": ["H3 handling/touch element"],
+      "restriction": "component_held"
+    },
+    "adv-t5s7w3": {
+      "lane": "free",
+      "status": "published",
+      "stamps": ["cozy-companion", "first-adventure", "sunshine-seeker"],
+      "collections": ["home-sweet-home", "seasons-together", "the-great-outdoors"],
+      "relationship": "incorporated",
+      "successorId": "lib-a-little-foodie-date",
+      "restrictionFlags": ["H5 chew or stuffed-chew component", "fabric/cloth swallow risk (SD3)"],
+      "restriction": "component_held"
+    },
+    "adv-u6r3k8": {
+      "lane": "free",
+      "status": "published",
+      "stamps": ["first-adventure", "sunshine-seeker"],
+      "collections": ["the-curious-explorer", "the-great-outdoors"],
+      "relationship": "incorporated",
+      "successorId": "lib-quiet-escape",
+      "restrictionFlags": ["fabric/cloth swallow risk (SD3)"],
+      "restriction": "fabric_review"
+    },
+    "adv-v7m2c8": {
+      "lane": "free",
+      "status": "published",
+      "stamps": ["city-explorer", "first-adventure", "road-tripper", "trail-blazer"],
+      "collections": ["city-explorers", "the-curious-explorer"],
+      "relationship": "incorporated",
+      "successorId": "lib-sniffari",
+      "restrictionFlags": [],
+      "restriction": "open"
+    },
+    "adv-vt7k3m": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "playtime-champion"],
+      "collections": ["home-sweet-home", "rainy-day-club", "the-playful-pup"],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": [
+        "H7 dig-fill materials",
+        "fabric/cloth swallow risk (SD3)",
+        "flame, candle or lantern"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-w9n5t6": {
+      "lane": "free",
+      "status": "published",
+      "stamps": ["city-explorer", "first-adventure", "road-tripper"],
+      "collections": ["city-explorers", "the-curious-explorer"],
+      "relationship": "equivalent",
+      "successorId": "lib-tourists-in-our-own-town",
+      "restrictionFlags": [],
+      "restriction": "open"
+    },
+    "adv-y6d1u9": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "night-owl", "seasonal-explorer"],
+      "collections": [
+        "after-hours",
+        "city-explorers",
+        "seasons-together",
+        "the-golden-years",
+        "the-great-outdoors"
+      ],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": [
+        "H10 direct water contact (puddle, river, shore, bottle by water)",
+        "fabric/cloth swallow risk (SD3)",
+        "flame, candle or lantern"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-z7c4v5": {
+      "lane": "free",
+      "status": "published",
+      "stamps": ["first-adventure"],
+      "collections": ["home-sweet-home", "the-great-outdoors", "the-playful-pup"],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": ["H6 baked/frozen food recipe", "fabric/cloth swallow risk (SD3)"],
+      "restriction": "component_held"
+    },
+    "adv-z7xpml": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "trail-blazer"],
+      "collections": [
+        "city-explorers",
+        "seasons-together",
+        "the-curious-explorer",
+        "the-great-outdoors"
+      ],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": ["enclosed or draped shelter", "fabric/cloth swallow risk (SD3)"],
+      "restriction": "component_held"
+    },
+    "adv-z8y06m": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["city-explorer", "first-adventure"],
+      "collections": [
+        "city-explorers",
+        "seasons-together",
+        "the-great-outdoors",
+        "the-playful-pup"
+      ],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": [],
+      "restriction": "open"
+    },
+    "adv-zeupws": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "playtime-champion"],
+      "collections": [
+        "home-sweet-home",
+        "rainy-day-club",
+        "the-curious-explorer",
+        "the-playful-pup"
+      ],
+      "relationship": "incorporated",
+      "successorId": "lib-big-ball-game",
+      "restrictionFlags": [],
+      "restriction": "open"
+    },
+    "adv-zexjil": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "memory-maker"],
+      "collections": [
+        "apartment-adventures",
+        "creative-companions",
+        "home-sweet-home",
+        "rainy-day-club",
+        "the-curious-explorer"
+      ],
+      "relationship": "legacy_only",
+      "successorId": null,
+      "restrictionFlags": [
+        "enclosed or draped shelter",
+        "fabric/cloth swallow risk (SD3)",
+        "hot surface / sand",
+        "string, ribbon or tape props"
+      ],
+      "restriction": "component_held"
+    },
+    "adv-zl0hcx": {
+      "lane": "premium",
+      "status": "published",
+      "stamps": ["first-adventure", "playtime-champion"],
+      "collections": ["home-sweet-home", "the-great-outdoors", "the-playful-pup"],
+      "relationship": "incorporated",
+      "successorId": "lib-nosework-night",
+      "restrictionFlags": ["H8 sound-effect stations"],
+      "restriction": "component_held"
+    }
+  }
+}

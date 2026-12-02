@@ -1,0 +1,321 @@
+{
+  "version": 1,
+  "reviewedOn": "2026-12-02",
+  "reviewer": "worker W4 (AI comparison; owner sign-off still required before release)",
+  "method": "Complete original (free yml or premium package JSON) and complete successor (resolved core steps plus every edition's steps, ending and safety text from the local premium projection) were read for all twelve pairs. Rubric: Equivalent only when central experience, owner role, dog role, the mechanics the legacy completion depends on, and completion meaning match, allowing differences in framing, props, optional embellishment and safety corrections. Anything else is Not equivalent; Insufficient evidence when the comparison cannot be defined from the records. Only Equivalent verdicts are approved; approval defaults to false and is owner-confirmable.",
+  "pairs": [
+    {
+      "legacyId": "adv-n8u3j5",
+      "successorRef": "A29",
+      "successorCore": "lib-living-room-campout",
+      "verdict": "equivalent",
+      "approved": true,
+      "dimensions": {
+        "central": "same",
+        "ownerRole": "same",
+        "dogRole": "same",
+        "mechanics": "similar",
+        "completion": "same",
+        "prerequisites": "same",
+        "safety": "differs",
+        "editions": "differs"
+      },
+      "reasons": [
+        "Same evening camp at home: short toy hunt, settle, dog chooses where to rest, quiet close.",
+        "Draped shelter and battery lantern are legacy-only and unsafe components; the successor lays the camp flat. This is a safety correction, not a different activity.",
+        "Two pitches collapse into the dog freely choosing a resting place; completion is calm time at the chosen spot in both."
+      ],
+      "basis": {
+        "legacy": "a63ac8be19245e16a4d4a51fa400909603263fcfe189929fbde4075da9fe65c0",
+        "successor": "08683d9eee34d662fe8bc3d23179c0a332da8e128ed880d657d4f5a386cd4d9b"
+      }
+    },
+    {
+      "legacyId": "adv-q6v2s9",
+      "successorRef": "A19",
+      "successorCore": "lib-nosework-night",
+      "verdict": "equivalent",
+      "approved": true,
+      "dimensions": {
+        "central": "same",
+        "ownerRole": "same",
+        "dogRole": "same",
+        "mechanics": "similar",
+        "completion": "same",
+        "prerequisites": "same",
+        "safety": "similar",
+        "editions": "similar"
+      },
+      "reasons": [
+        "Owner hides a favorite toy low in a room, stays quiet, dog finds it by nose, celebration, rest.",
+        "Legacy drag-trail with a worn sock and case-file framing is a prop and theme on the same nose find; successor levels one and two cover the same find.",
+        "Legacy completion is the dog finding the hidden item; same in the successor."
+      ],
+      "basis": {
+        "legacy": "43e6249e42462d52f47fa969b43ce21a691f57ff6026b10c386d293292550713",
+        "successor": "bccec9aef64a273f78b483e58b2c4804177f30ec828929e671ebb4bc7a8e1a3d"
+      }
+    },
+    {
+      "legacyId": "adv-w9n5t6",
+      "successorRef": "A10",
+      "successorCore": "lib-tourists-in-our-own-town",
+      "verdict": "equivalent",
+      "approved": true,
+      "dimensions": {
+        "central": "same",
+        "ownerRole": "same",
+        "dogRole": "same",
+        "mechanics": "similar",
+        "completion": "similar",
+        "prerequisites": "same",
+        "safety": "same",
+        "editions": "similar"
+      },
+      "reasons": [
+        "Three stops near home visited as tourists with unhurried dog sniffing, two of three still counts in both.",
+        "Legacy photo and written postcard are record-keeping that the successor leaves to the optional memory; successor adds a dedicated dog stop and a shared sit stop within the same outing.",
+        "Both adult and senior, short walk, outdoors."
+      ],
+      "basis": {
+        "legacy": "50052a61320cce7fed9a4ddbe33857f3ac1d357a80e802bf04df253c7c604539",
+        "successor": "f20f26ec4954c407ee04e9e243dde8a21b878d579cda317ec1e56dfbac0d750b"
+      }
+    },
+    {
+      "legacyId": "adv-2t8c7d",
+      "successorRef": "A21",
+      "successorCore": "lib-tug-together",
+      "verdict": "equivalent",
+      "approved": true,
+      "dimensions": {
+        "central": "same",
+        "ownerRole": "same",
+        "dogRole": "same",
+        "mechanics": "similar",
+        "completion": "same",
+        "prerequisites": "same",
+        "safety": "similar",
+        "editions": "similar"
+      },
+      "reasons": [
+        "Same tug game: low and still invitation, ten to fifteen second sideways rounds, still pause, trade, repeat two or three times, calm close; only for dogs who tug gently and swap.",
+        "Legacy harbor staging and the optional customs nose game are theme and an add-on; legacy completion counts after a single crossing, so the search is not required.",
+        "Legacy carry-and-trade edition matches the successor carry-and-trade edition."
+      ],
+      "basis": {
+        "legacy": "0f2734e48b4904a1be37ce8cea0c9d7766db885741e3969d5e905f4060f561a4",
+        "successor": "f5291ad455b85b87980a5efba5c2fc742417ea22f3a93f4195ad7b27d39b5dbd"
+      }
+    },
+    {
+      "legacyId": "adv-5b5d2u",
+      "successorRef": "A40",
+      "successorCore": "lib-best-day-reimagined",
+      "verdict": "equivalent",
+      "approved": true,
+      "dimensions": {
+        "central": "same",
+        "ownerRole": "same",
+        "dogRole": "same",
+        "mechanics": "same",
+        "completion": "same",
+        "prerequisites": "same",
+        "safety": "same",
+        "editions": "similar"
+      },
+      "reasons": [
+        "Both rebuild one favorite into a gentler land-based version at the dog's current pace, dog leads, sit afterwards.",
+        "Same senior focus, same vet check and low-impact limits.",
+        "Legacy card-filling is paperwork; the successor ends without recording."
+      ],
+      "basis": {
+        "legacy": "3809113cf7fc38e51358ef3d79db9b39ceb9961c6b9de4424a4d05bea2f00a30",
+        "successor": "cabed8510c7b4e2e1595f594b5f82365054def631c34be5db3934423dc5e2fa5"
+      }
+    },
+    {
+      "legacyId": "adv-5h3n8z",
+      "successorRef": "A06",
+      "successorCore": "lib-scenic-lunch-date",
+      "verdict": "insufficient_evidence",
+      "approved": false,
+      "dimensions": {
+        "central": "similar",
+        "ownerRole": "same",
+        "dogRole": "differs",
+        "mechanics": "differs",
+        "completion": "differs",
+        "prerequisites": "differs",
+        "safety": "differs",
+        "editions": "differs"
+      },
+      "reasons": [
+        "Both are a lunch outing at a view, but the legacy signature mechanic (a stuffed chew that appears only at the lookout) is a held component and its replacement is undecided, so the legacy experience that would be compared is not yet defined.",
+        "Legacy completion depends on the lookout item; successor completion is lunch at a checked destination with one separate activity and the dog's own portion.",
+        "Resolve after the owner decides whether the held chew ritual is replaced; until then no successor credit."
+      ],
+      "basis": {
+        "legacy": "2266ddb183f26e8e8db73756b4d97f8aeb3a136cdcd8cf75ebbf4fa3de2e05ae",
+        "successor": "e897620c37bfe2711632d482e86c190803d8275e210912fda86cfa295946e8e1"
+      }
+    },
+    {
+      "legacyId": "adv-d29326",
+      "successorRef": "A23",
+      "successorCore": "lib-hide-and-seek-together",
+      "verdict": "not_equivalent",
+      "approved": false,
+      "dimensions": {
+        "central": "similar",
+        "ownerRole": "differs",
+        "dogRole": "differs",
+        "mechanics": "differs",
+        "completion": "differs",
+        "prerequisites": "differs",
+        "safety": "similar",
+        "editions": "differs"
+      },
+      "reasons": [
+        "Legacy: owner lays a scent trail and hides in earshot, says nothing, the dog tracks the person; works in a fenced yard; welcome-home trail variation.",
+        "Successor: owner steps a few paces away, mostly in view, and calls the name once; indoor only; no trail.",
+        "Different dog task (tracking by scent versus answering a call) and different completion meaning, so they are distinct experiences."
+      ],
+      "basis": {
+        "legacy": "4bedd74cc9de66fa8a812f7631bee6d3a8f099269912397e9a3e7dec1511f7da",
+        "successor": "d65c47e6a713742427a3d67d1eaaa3914b389299353348af6bd94bce761f366e"
+      }
+    },
+    {
+      "legacyId": "adv-k4b8h5",
+      "successorRef": "A05",
+      "successorCore": "lib-little-shopping-date",
+      "verdict": "not_equivalent",
+      "approved": false,
+      "dimensions": {
+        "central": "differs",
+        "ownerRole": "differs",
+        "dogRole": "differs",
+        "mechanics": "differs",
+        "completion": "differs",
+        "prerequisites": "similar",
+        "safety": "similar",
+        "editions": "differs"
+      },
+      "reasons": [
+        "Legacy: nose-led walk between two or three book spots, the dog's lingering picks a book, a hidden-toy find, then reading aloud beside the dog.",
+        "Successor: one verified shop visit with reward check-ins and an optional pet-shop toy moment.",
+        "Different mechanics and completion meaning."
+      ],
+      "basis": {
+        "legacy": "d5f600a52c02b19fec2e34033c05a39f5345244a6668bfb3583267c3766dfe80",
+        "successor": "7eb87926c76fdb140359d4802de427704878d917ca808c35d641b851209d7a42"
+      }
+    },
+    {
+      "legacyId": "adv-k8s4n1",
+      "successorRef": "A07",
+      "successorCore": "lib-mystery-afternoon",
+      "verdict": "not_equivalent",
+      "approved": false,
+      "dimensions": {
+        "central": "similar",
+        "ownerRole": "differs",
+        "dogRole": "differs",
+        "mechanics": "differs",
+        "completion": "differs",
+        "prerequisites": "differs",
+        "safety": "similar",
+        "editions": "differs"
+      },
+      "reasons": [
+        "Legacy: one slip from an owner-written jar of pre-checked local outings, a dog veto with one redraw, an hour or two out, jar refilled weekly.",
+        "Successor: two draws from fixed lists (a dog activity and a shared stop), nothing obligatory, indoor and short editions exist.",
+        "Chance picks the plan in both, but the activity, the dog's role and the completion meaning differ."
+      ],
+      "basis": {
+        "legacy": "c86d0210361b5a00ca3caa2c5441a33563a687a90fd67ff6a8fb1c434f54896f",
+        "successor": "7d846b7036b38c88b56de8bde84c37d35f64fbbf350581ae25cd7d3d1100a316"
+      }
+    },
+    {
+      "legacyId": "adv-m9f2d7",
+      "successorRef": "A13",
+      "successorCore": "lib-a-field-of-our-own",
+      "verdict": "equivalent",
+      "approved": true,
+      "dimensions": {
+        "central": "same",
+        "ownerRole": "same",
+        "dogRole": "same",
+        "mechanics": "similar",
+        "completion": "same",
+        "prerequisites": "same",
+        "safety": "similar",
+        "editions": "similar"
+      },
+      "reasons": [
+        "Same visit to an exclusive secure field: leashed arrival, fence walk, let the dog land, owner does not direct, rest, leash on to leave.",
+        "Successor adds optional games and a private-garden edition and drops the long-line option; the free-exploration period is the same.",
+        "Completion is the dog exploring at their own pace in both."
+      ],
+      "basis": {
+        "legacy": "489c034e9d95271bbaa7d5202dd7b98a929aedde7976971431ff1462a97fd608",
+        "successor": "4e20b15baca6fb9f1c13aa3286abd3ed418ef1ea05a8b586f0434d701d84f120"
+      }
+    },
+    {
+      "legacyId": "adv-p2q6w9",
+      "successorRef": "A51",
+      "successorCore": "lib-a-day-for-them",
+      "verdict": "not_equivalent",
+      "approved": false,
+      "dimensions": {
+        "central": "similar",
+        "ownerRole": "differs",
+        "dogRole": "differs",
+        "mechanics": "differs",
+        "completion": "differs",
+        "prerequisites": "differs",
+        "safety": "differs",
+        "editions": "differs"
+      },
+      "reasons": [
+        "Legacy: a favorite stop, a deliberate new-to-them item, a welcome hunt at home and a read-aloud note.",
+        "Successor: built only from established favorites (active, comfortable, peaceful close) and no new item; a different safety posture.",
+        "A legacy completion includes the new experience and the note; the successor deliberately excludes them."
+      ],
+      "basis": {
+        "legacy": "25b417a12c19ec7de10d6df32ee309d91a9eac1d3417176dfcb04a01c0248838",
+        "successor": "80615560768a654e88b3b235b96964c18c1d274e0f42e5a1ff6d34a937d8e105"
+      }
+    },
+    {
+      "legacyId": "adv-r7m4dz",
+      "successorRef": "A39",
+      "successorCore": "lib-adventure-comes-to-you",
+      "edition": "lib-adventure-comes-to-you-V-window-view",
+      "verdict": "equivalent_edition_level",
+      "approved": true,
+      "dimensions": {
+        "central": "same",
+        "ownerRole": "same",
+        "dogRole": "same",
+        "mechanics": "similar",
+        "completion": "same",
+        "prerequisites": "same",
+        "safety": "differs",
+        "editions": "differs"
+      },
+      "reasons": [
+        "Edition level only: the window-view edition is the same settle-at-the-window experience (dog chooses to look, sniff, doze; owner seated beside).",
+        "Legacy feeder, scent-trail cloth and sighting tally are props and a game on top of that experience; legacy completion is a while spent in the hide.",
+        "The other two successor editions (bedside, object discovery) have no legacy counterpart, so equivalence is approved against the window-view edition only; the core is credited once."
+      ],
+      "basis": {
+        "legacy": "cb7b5cab1c37f67fa34b3ba384607cf666e52e0f2e1aef93afa73f04d71c633f",
+        "successor": "78fee35112e09efa2aa2271a0e4d6089718b1b777fa931ccf00bf3b76db0fca1"
+      }
+    }
+  ]
+}

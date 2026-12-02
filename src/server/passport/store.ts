@@ -1,8 +1,9 @@
 // Customer records. One record per customer plus a lookup from the purchase hash, both in the customers-<env> store.
 // Conflict rule: every write is a compare-and-set on the etag. On a lost race we re-read, re-apply the change on top of
 // the fresh record (progress goes through merge() from src/passport/progress.ts) and retry a bounded number of times.
-import { emptySave, merge, migrate, type Save } from "../../passport/progress";
+import type { Save } from "../../passport/progress";
 import { newCustomerId, stableStringify } from "./crypto";
+import { defaultSaveCodec, type SaveCodec } from "./save-codec";
 import type { KV } from "./kv";
 import { notifKey } from "./push-store";
 
@@ -58,9 +59,17 @@ const lookupKey = (hash: string) => `purchase/${hash}`;
 const sameSave = (a: Save, b: Save) =>
   stableStringify({ ...a, rev: 0 }) === stableStringify({ ...b, rev: 0 });
 
-/** Merge client progress into stored progress. The client can never set the server revision. */
-export function mergeProgress(stored: Save, incoming: Save): { save: Save; changed: boolean } {
-  const merged = merge(stored, { ...incoming, rev: 0 });
+/**
+ * Merge client progress into stored progress. The client can never set the server revision. The codec (save-codec.ts) decides how
+ * v2 and v3 records merge; the default is the tolerant reader, which keeps v2 behaviour and never drops unknown fields.
+ */
+export function mergeProgress(
+  stored: Save,
+  incoming: Save,
+  codec: SaveCodec = defaultSaveCodec,
+  now: number = Date.now(),
+): { save: Save; changed: boolean } {
+  const merged = codec.merge(stored, { ...incoming, rev: 0 }, now);
   if (sameSave(merged, stored)) return { save: stored, changed: false };
   return { save: { ...merged, rev: stored.rev + 1 }, changed: true };
 }
@@ -69,14 +78,15 @@ export class CustomerStore {
   constructor(
     private kv: KV,
     private now: () => number = Date.now,
+    readonly codec: SaveCodec = defaultSaveCodec,
   ) {}
 
   async get(id: string): Promise<{ rec: CustomerRecord; etag: string } | null> {
     const r = await this.kv.get(custKey(id));
     if (!r) return null;
     const rec = r.value as CustomerRecord;
-    // Older records hold a v1 Save: upgrade on read, so everything downstream (and every write) is v2.
-    return { rec: { ...rec, save: migrate(rec.save) ?? emptySave() }, etag: r.etag };
+    // Older records hold a v1 Save: upgrade on read. A v3 record is read through the codec, which never drops a field.
+    return { rec: { ...rec, save: this.codec.readStored(rec.save) }, etag: r.etag };
   }
 
   /** Read-modify-write with bounded retries. `fn` must be pure: it is re-run on the fresh record after a conflict. */
@@ -117,7 +127,9 @@ export class CustomerStore {
       if (found) {
         const id = (found.value as { cus: string }).cus;
         const out = await this.mutate(id, (rec) => {
-          const m = local ? mergeProgress(rec.save, local) : { save: rec.save };
+          const m = local
+            ? mergeProgress(rec.save, local, this.codec, this.now())
+            : { save: rec.save };
           const ent: Entitlement = { ...rec.entitlement, status, lastVerifiedAt: this.now() };
           if (codeSealed) ent.codeSealed = codeSealed;
           return { ...rec, save: m.save, entitlement: stamp(ent) };
@@ -129,8 +141,8 @@ export class CustomerStore {
       }
       const id = newCustomerId();
       const t = this.now();
-      const base = emptySave();
-      const save = local ? mergeProgress(base, local).save : base;
+      const base = this.codec.readStored(null);
+      const save = local ? mergeProgress(base, local, this.codec, t).save : base;
       const ent: Entitlement = {
         v: 1,
         purchaseRefHash: hash,
@@ -152,7 +164,7 @@ export class CustomerStore {
   /** Merge a progress write. Repeating the same write changes nothing (same rev, no write). */
   async applyProgress(id: string, incoming: Save) {
     return this.mutate(id, (rec) => {
-      const m = mergeProgress(rec.save, incoming);
+      const m = mergeProgress(rec.save, incoming, this.codec, this.now());
       return m.changed ? { ...rec, save: m.save } : null;
     });
   }

@@ -1,7 +1,9 @@
 // All /api/ endpoints as one framework-light handler: (Request) -> Response. The Netlify Function is a thin wrapper.
 // Security rules enforced here: the browser never names a customer (the id comes from the signed cookie only), raw
 // license codes are never logged or returned, every response is no-store, state changes need same-origin plus a CSRF header.
-import { migrate, validateSave, type Save } from "../../passport/progress";
+import type { Save } from "../../passport/progress";
+import { MAX_SAVE_BODY_BYTES } from "../../passport/save-v3/limits";
+import { SaveRejectedError, type SaveCodec } from "./save-codec";
 import {
   INVALID_REVOKE_COUNT,
   INVALID_REVOKE_SPAN_MS,
@@ -50,6 +52,8 @@ import {
 } from "./store";
 
 export type ApiDeps = {
+  /** How Saves are read and merged (save-codec.ts). Default: the tolerant reader (the N-1 release). */
+  saveCodec?: SaveCodec;
   customers: KV;
   premium: KV;
   /**
@@ -148,7 +152,7 @@ async function readBody(req: Request, max = MAX_BODY_BYTES): Promise<Record<stri
 export function createApi(deps: ApiDeps) {
   const now = deps.now ?? Date.now;
   const log = deps.log ?? defaultLog;
-  const store = new CustomerStore(deps.customers, now);
+  const store = new CustomerStore(deps.customers, now, deps.saveCodec);
   const notifLimiter = deps.notifLimiter ?? defaultNotifLimiter;
   const notif = createNotificationsApi({
     customers: deps.customers,
@@ -374,7 +378,7 @@ export function createApi(deps: ApiDeps) {
     if (!CODE_RE.test(code)) return fail(400, "invalid_code_format");
     let local: Save | null = null;
     if (body["localSave"] !== undefined && body["localSave"] !== null) {
-      local = migrate(body["localSave"]); // v1 or v2; always handled as v2
+      local = store.codec.readIncoming(body["localSave"]); // v1, v2 or v3 (per codec)
       if (!local) return fail(400, "bad_local_save");
     }
 
@@ -512,16 +516,19 @@ export function createApi(deps: ApiDeps) {
   }
 
   async function putProgress(req: Request, session: Session) {
-    const body = await readBody(req); // any id or customer field in the body is ignored: only the cookie names the customer
-    const incoming = migrate(body["save"]); // v1 or v2; always stored as v2
-    if (!incoming) {
-      const raw = body["save"] as { v?: unknown } | null | undefined;
-      return fail(400, "bad_save", {
-        detail: raw && raw.v === 2 ? (validateSave(raw) ?? "bad save") : "bad save",
-      });
-    }
+    const body = await readBody(req, MAX_SAVE_BODY_BYTES); // any id or customer field in the body is ignored: only the cookie names the customer
+    const incoming = store.codec.readIncoming(body["save"]); // v1/v2 always; v3 per codec (never down-converted, never field-dropping)
+    if (!incoming)
+      return fail(400, "bad_save", { detail: store.codec.invalidReason(body["save"]) });
     const baseRev = typeof body["baseRev"] === "number" ? body["baseRev"] : -1;
-    const out = await store.applyProgress(session.cus, incoming);
+    let out;
+    try {
+      out = await store.applyProgress(session.cus, incoming);
+    } catch (e) {
+      // The merged record would break a size limit: nothing is stored and nothing is dropped; the client keeps its copy.
+      if (e instanceof SaveRejectedError) return fail(413, "record_full", { detail: e.reason });
+      throw e;
+    }
     if (!out) return fail(401, "not_signed_in", {}, {}, [clearCookie()]);
     return json(200, {
       ok: true,

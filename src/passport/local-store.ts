@@ -25,6 +25,10 @@ import {
   writeTolerant,
   type Tolerant,
 } from "./save-v3/tolerant";
+import { libraryV2OnInBuild } from "./library-cutover";
+import { addEntry, deleteEntry, derivedMemories, editEntry, repeatCount } from "./save-v3/journal";
+import { newMemoryId } from "./save-v3/ids";
+import type { SaveV3 } from "./save-v3/types";
 import { upgradeLegacyProfile } from "./v2/profile-legacy";
 import { foldLocalProfile, restoreProfile } from "./profile-bridge";
 import {
@@ -58,6 +62,17 @@ let version = 2;
 let state: SaveState = "saved";
 const listeners = new Set<() => void>();
 
+/**
+ * With the new-library flag on, the Save is a v3 Save with a journal from the start, so `lib-` ids, repeat events and several memories
+ * per adventure are legal on the wire (the server's tolerant reader carries v3 either way). Off: nothing changes (v2 unless a newer
+ * record was read).
+ */
+function baseline() {
+  if (!libraryV2OnInBuild()) return;
+  version = Math.max(version, 3);
+  if (version === 3 && !("journal" in extras)) extras = { ...extras, journal: {} };
+}
+
 function read(): Save {
   extras = {};
   version = 2;
@@ -68,12 +83,14 @@ function read(): Save {
       if (t) {
         extras = t.extras;
         version = t.version;
+        baseline();
         return t.save;
       }
     }
   } catch {
     state = "memory-only";
   }
+  baseline();
   return emptySave();
 }
 
@@ -174,12 +191,77 @@ export function setFeedback(id: string, value: "liked" | "not-for-us" | null, no
   });
 }
 
-/** A repeat memory. Never counted as a new adventure. */
-export function repeatAdventure(id: string) {
+/** A repeat memory. Never counted as a new adventure. Library ids record a journal repeat event (a stable id, safe to retry); legacy ids raise the numeric count as before. */
+export function repeatAdventure(id: string, now = Date.now()) {
+  if (libraryV2OnInBuild() && id.startsWith("lib-")) {
+    getSave();
+    const next = addEntry(asV3(), { id: newMemoryId(), adventure: id, kind: "repeat", now });
+    commitJournal(next);
+    return;
+  }
   const s = getSave();
   const next = recordRepeat(s, id);
   if (next !== s) commit(next);
 }
+
+// ---- journal (flag on): several memories per adventure, each with a stable id
+const asV3 = (): SaveV3 => ({ ...getSave(), ...extras, v: 3 }) as unknown as SaveV3;
+function commitJournal(next: SaveV3) {
+  const journal = next.journal;
+  if (journal === (extras["journal"] as SaveV3["journal"] | undefined)) return;
+  extras = { ...extras, journal };
+  version = Math.max(version, 3);
+  // the v2 `memories` mirror shows the newest live memory per adventure, so an older app still sees one
+  const s = getSave();
+  commit({ ...s, memories: { ...s.memories, ...derivedMemories(journal) } });
+}
+/** Adds one more memory for an adventure (flag on). Returns its stable id, or null when the flag is off or the text is empty. */
+export function addMemory(adventure: string, text: string, now = Date.now()): string | null {
+  if (!libraryV2OnInBuild() || !text.trim()) return null;
+  getSave();
+  const id = newMemoryId();
+  commitJournal(addEntry(asV3(), { id, adventure, kind: "memory", text: text.trim(), now }));
+  return id;
+}
+export function editMemory(memoryId: string, text: string, now = Date.now()) {
+  if (!libraryV2OnInBuild()) return;
+  getSave();
+  commitJournal(editEntry(asV3(), memoryId, text, now));
+}
+export function removeMemory(memoryId: string, now = Date.now()) {
+  if (!libraryV2OnInBuild()) return;
+  getSave();
+  commitJournal(deleteEntry(asV3(), memoryId, now));
+}
+/** Live memories of one adventure, newest first (flag on); with the flag off, the single v2 memory if any. */
+export function listMemories(adventure: string): { id: string; text: string; at: number }[] {
+  const s = getSave();
+  const j = (extras["journal"] ?? {}) as SaveV3["journal"];
+  const out = Object.values(j)
+    .filter(
+      (e) =>
+        e.kind === "memory" &&
+        e.adventure === adventure &&
+        (e.deleted === 0 || e.edited > e.deleted),
+    )
+    .map((e) => ({ id: e.id, text: e.text, at: e.edited }))
+    .sort((a, b) => b.at - a.at);
+  if (out.length === 0 && s.memories[adventure])
+    return [
+      {
+        id: `m-legacy-${adventure}`,
+        text: s.memories[adventure].text,
+        at: s.memories[adventure].at,
+      },
+    ];
+  return out;
+}
+/** Repeat count of an adventure: journal repeat events plus the frozen numeric base. */
+export const repeatsOf = (adventure: string): number =>
+  repeatCount(
+    { journal: (extras["journal"] ?? {}) as SaveV3["journal"], repeats: getSave().repeats },
+    adventure,
+  );
 
 const apply = (next: Save) => {
   if (next !== getSave()) commit(next);
@@ -245,12 +327,14 @@ export function mergeRemote(remote: Save) {
 function adopt(m: Tolerant) {
   extras = m.extras;
   version = m.version;
+  baseline();
   commit(m.save);
 }
 
 export function clearLocal() {
   extras = {};
   version = 2;
+  baseline();
   try {
     window.localStorage.removeItem(storageKey());
     window.localStorage.removeItem(STORAGE_KEY);

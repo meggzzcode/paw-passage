@@ -269,3 +269,66 @@ describe("netlify.toml private-route headers and the function's runtime file", (
     expect(readFileSync(".gitignore", "utf8")).toMatch(/^\/\.private\/$/m);
   });
 });
+
+describe("engine facts, premium enrichment and public browse facts", () => {
+  const rt = (): LibraryV2Runtime => {
+    const r = runtime();
+    r.premium = r.premium.map((p) => ({
+      ...(p as object),
+      stamps: ["cozy-companion"],
+      keepsake: { family: "poster", theme: null },
+    }));
+    (r.publicProjection.cards as unknown as Record<string, unknown>[]).forEach((c) => {
+      c["structured"] = {
+        setting: "home",
+        durationMin: [10, 20],
+        prepMin: 0,
+        costUsd: [0, 0],
+        transport: "none",
+      };
+      c["requiredEquipment"] = "None needed";
+      c["additionalEquipmentCost"] = "$0";
+    });
+    return r;
+  };
+  it("GET /api/library/engine: 401 signed out, 200 with facts and no instruction text, ETag/304, no-store; 503 without the library", async () => {
+    const w = mk({ lib: rt() });
+    expect((await call(w, "GET", "/api/library/engine")).status).toBe(401);
+    const act = await call(w, "POST", "/api/access/activate", { body: { code: CODE } });
+    const cookie = act.res.headers.get("set-cookie")!.split(";")[0]!;
+    const r = await call(w, "GET", "/api/library/engine", { cookie });
+    expect(r.status).toBe(200);
+    expect(r.json["engine"].cores.length).toBe(3);
+    expect(JSON.stringify(r.json)).not.toContain(SECRET_STEP);
+    expect(r.res.headers.get("cache-control")).toContain("no-store");
+    const nm = await w.api.handle(
+      new Request(`${ORIGIN}/api/library/engine`, {
+        headers: { cookie, "if-none-match": r.res.headers.get("etag")! },
+      }),
+    );
+    expect(nm.status).toBe(304);
+    const off = mk();
+    const a2 = await call(off, "POST", "/api/access/activate", { body: { code: CODE } });
+    const c2 = a2.res.headers.get("set-cookie")!.split(";")[0]!;
+    expect((await call(off, "GET", "/api/library/engine", { cookie: c2 })).status).toBe(503);
+  });
+  it("premium entries carry stamps and keepsake {family, theme} (null theme = family default)", async () => {
+    const w = mk({ lib: rt() });
+    const act = await call(w, "POST", "/api/access/activate", { body: { code: CODE } });
+    const cookie = act.res.headers.get("set-cookie")!.split(";")[0]!;
+    const r = await call(w, "GET", "/api/library/premium", { cookie });
+    const e = r.json["library"][0];
+    expect(e.stamps).toEqual(["cozy-companion"]);
+    expect(e.keepsake).toEqual({ family: "poster", theme: null });
+  });
+  it("public list items carry structured facts, equipment flag, extra cost and life stages (facts only)", async () => {
+    const w = mk({ lib: rt() });
+    const l = await call(w, "GET", "/api/library/catalogue");
+    const it0 = l.json["items"][0];
+    expect(it0.structured).toMatchObject({ setting: "home", durationMin: [10, 20] });
+    expect(it0.needsEquipment).toBe(false);
+    expect(it0.additionalEquipmentCost).toBe("$0");
+    expect(Array.isArray(it0.lifeStages)).toBe(true);
+    expect(JSON.stringify(l.json)).not.toContain(SECRET_STEP);
+  });
+});

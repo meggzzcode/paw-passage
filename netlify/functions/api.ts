@@ -18,6 +18,7 @@ export const config = {
     "/api/discovery/match",
     "/api/library/catalogue",
     "/api/library/premium",
+    "/api/library/engine",
     "/api/auth/config",
     "/api/auth/signin/request",
     "/api/auth/first-access/request",

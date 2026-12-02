@@ -49,7 +49,16 @@ const runtime = {
   counts: manifest.counts,
   engine: buildEngineLibrary(cores, editions),
   publicProjection: read("public-projection.json"),
-  premium: read("premium-projection.json"),
+  // Premium entries gain the reward and keepsake facts of the same core (W1's mapping): stamps = the card-linked stamp map,
+  // keepsake = family plus the resolved theme (null when the library gave none: the client falls back to the family default).
+  premium: read("premium-projection.json").map((p) => {
+    const c = cores.find((x) => x.id === p.id);
+    return {
+      ...p,
+      stamps: c ? [...(c.stampMap ?? [])] : [],
+      keepsake: c ? { family: c.keepsake.family, theme: c.keepsake.themeResolved ?? null } : null,
+    };
+  }),
   rewardCores: coresFromProjection(cores),
 };
 mkdirSync(dirname(out), { recursive: true });

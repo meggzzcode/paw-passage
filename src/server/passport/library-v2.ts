@@ -81,12 +81,21 @@ type Memo = {
   lib: LibraryV2Runtime;
   list: string;
   premium: string;
+  engine: string;
   listTag: string;
   premiumTag: string;
+  engineTag: string;
 };
 let memo: Memo | undefined;
 function memoFor(lib: LibraryV2Runtime): Memo {
   if (memo?.lib === lib) return memo;
+  // life stages per core: the union over its engine editions (facts, no prose), so public browse can filter by life stage
+  const stages = new Map(
+    lib.engine.cores.map((c) => [
+      c.id,
+      [...new Set(c.editions.flatMap((e) => e.lifeStages))].sort(),
+    ]),
+  );
   const list = JSON.stringify({
     ok: true,
     version: lib.publicProjection.version,
@@ -101,11 +110,25 @@ function memoFor(lib: LibraryV2Runtime): Memo {
         duration: x["duration"],
         cost: x["cost"],
         setting: x["setting"],
+        // PUBLIC projection facts for browse filters (time, setting, extra cost, equipment) and the life-stage union from engine facts
+        structured: x["structured"],
+        additionalEquipmentCost: x["additionalEquipmentCost"],
+        needsEquipment: !/^\s*(none|no)\b/i.test(String(x["requiredEquipment"] ?? "")),
+        lifeStages: stages.get(String(x["id"])) ?? [],
       };
     }),
   });
   const premium = JSON.stringify({ ok: true, version: 1, library: lib.premium });
-  memo = { lib, list, premium, listTag: etagOf(list), premiumTag: etagOf(premium) };
+  const engine = JSON.stringify({ ok: true, version: 1, engine: lib.engine });
+  memo = {
+    lib,
+    list,
+    premium,
+    engine,
+    listTag: etagOf(list),
+    premiumTag: etagOf(premium),
+    engineTag: etagOf(engine),
+  };
   return memo;
 }
 
@@ -119,4 +142,9 @@ export const catalogueDetail = (lib: LibraryV2Runtime, id: string): PublicCard |
 export const premiumLibrary = (lib: LibraryV2Runtime) => {
   const m = memoFor(lib);
   return { text: m.premium, etag: m.premiumTag };
+};
+/** Engine facts (editions, dispositions, labels; NO instructions) for the client engine. Entitled delivery only. */
+export const engineLibrary = (lib: LibraryV2Runtime) => {
+  const m = memoFor(lib);
+  return { text: m.engine, etag: m.engineTag };
 };

@@ -74,6 +74,7 @@ try {
     "/api/previews",
     "/api/library/catalogue",
     "/api/library/premium",
+    "/api/library/engine",
     "/api/premium/adventures",
     "/api/progress",
     "/api/account/export",
@@ -113,7 +114,8 @@ try {
   for (const p of [
     "/api/session",
     "/api/progress",
-    "/api/library/catalogue",
+    "/api/premium/summary",
+    "/api/library/engine",
     "/api/premium/summary",
   ])
     others.push(await call("GET", p, { cookie }));

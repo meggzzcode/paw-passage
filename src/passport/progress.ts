@@ -16,6 +16,7 @@ import {
   SUPPLY_KEYS,
   WATER,
 } from "./schema";
+import { libraryV2OnInBuild } from "./library-cutover";
 import {
   ENJOY,
   KEEP_ITEMS,
@@ -75,7 +76,13 @@ export const MAX_ITEMS = 100;
 export const MAX_NAME_CHARS = 40;
 export const MAX_RECORD_CHARS = 60_000; // the whole record must stay under 64KB
 
-const ADV_RE = /^adv-[a-z0-9]{6}$/;
+// Adventure ids. Library ids (`lib-...`) are legal ONLY while the new-library flag is on (library-cutover.ts, evaluated at call time so
+// the build flag decides); with it off this is exactly the original pattern, so default behaviour is unchanged.
+const ADV_ONLY = /^adv-[a-z0-9]{6}$/;
+const ADV_OR_LIB = /^(?:adv-[a-z0-9]{6}|lib-[a-z0-9-]{3,70})$/;
+const ADV_RE = {
+  test: (id: string): boolean => (libraryV2OnInBuild() ? ADV_OR_LIB : ADV_ONLY).test(id),
+};
 const COL_RE = /^col-[a-z0-9]{8}$/;
 
 export const emptySet = (): TimedSet => ({ added: {}, removed: {} });

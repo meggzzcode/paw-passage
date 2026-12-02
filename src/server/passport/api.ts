@@ -16,6 +16,7 @@ import {
   catalogueDetail,
   catalogueList,
   premiumLibrary,
+  engineLibrary,
   previewDepsFor,
   type LibraryV2Runtime,
 } from "./library-v2";
@@ -191,6 +192,7 @@ export function createApi(deps: ApiDeps) {
       "/api/discovery/match": ["POST"],
       "/api/library/catalogue": ["GET"],
       "/api/library/premium": ["GET"],
+      "/api/library/engine": ["GET"],
       "/api/account/export": ["POST"],
       "/api/account/delete": ["POST"],
       ...authPaths,
@@ -359,7 +361,8 @@ export function createApi(deps: ApiDeps) {
         case "/api/premium/adventures":
           return await premium(session, cur.rec, dataKey);
         case "/api/library/premium":
-          return await premiumV2(req, cur.rec, dataKey);
+        case "/api/library/engine":
+          return await premiumV2(req, cur.rec, dataKey, path === "/api/library/engine");
         case "/api/account/export":
           return exportData(cur.rec);
         default:
@@ -625,8 +628,13 @@ export function createApi(deps: ApiDeps) {
     });
   }
 
-  /** Entitled only (same checks as premium()). ETag for in-memory revalidation; never publicly cacheable. */
-  async function premiumV2(req: Request, rec0: CustomerRecord, dataKey: string) {
+  /** Entitled only (same checks as premium()); `engineOnly` serves the engine facts (no instructions) instead. ETag for in-memory revalidation; never publicly cacheable. */
+  async function premiumV2(
+    req: Request,
+    rec0: CustomerRecord,
+    dataKey: string,
+    engineOnly = false,
+  ) {
     const fe = await freshEntitlement(rec0, dataKey);
     if (fe.access.state === "verification_unavailable")
       return fail(
@@ -637,7 +645,7 @@ export function createApi(deps: ApiDeps) {
       );
     if (!fe.access.entitled) return fail(403, "not_entitled", { reason: fe.access.state });
     if (!deps.libraryV2) return fail(503, "library_unavailable", {}, { "retry-after": "60" });
-    const p = premiumLibrary(deps.libraryV2);
+    const p = engineOnly ? engineLibrary(deps.libraryV2) : premiumLibrary(deps.libraryV2);
     const base = {
       "cache-control": "private, no-store",
       etag: p.etag,

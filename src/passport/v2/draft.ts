@@ -97,7 +97,7 @@ function entries(p: ProfileV2): Entry[] {
     ["dog", "lifeStage", p.lifeStage],
     ["dog", "recentlyWelcomed", p.recentlyWelcomed],
     ["dog", "ability", p.ability],
-    ["owner", "owner.mobility", p.owner.mobility],
+    ...Object.entries(p.owner.movement).map(([k, v]): Entry => ["owner", `owner.movement.${k}`, v]),
     ["owner", "owner.hasCar", p.owner.hasCar],
     ["preferences", "enjoy", p.enjoy.length ? [...p.enjoy].sort().join(",") : "unknown"],
     [
@@ -145,10 +145,11 @@ function fill(account: ProfileV2, draft: ProfileV2): { profile: ProfileV2; fille
   setIf("lifeStage");
   setIf("recentlyWelcomed");
   setIf("ability");
-  if (unk(p.owner.mobility) && !unk(draft.owner.mobility)) {
-    p.owner.mobility = draft.owner.mobility;
-    filled.push("owner.mobility");
-  }
+  for (const k of Object.keys(draft.owner.movement) as (keyof ProfileV2["owner"]["movement"])[])
+    if (unk(p.owner.movement[k]) && !unk(draft.owner.movement[k])) {
+      p.owner.movement[k] = draft.owner.movement[k];
+      filled.push(`owner.movement.${k}`);
+    }
   if (unk(p.owner.hasCar) && !unk(draft.owner.hasCar)) {
     p.owner.hasCar = draft.owner.hasCar;
     filled.push("owner.hasCar");
@@ -268,7 +269,9 @@ export function resolveConflict(
     if (f === "lifeStage") p.lifeStage = dp.lifeStage;
     else if (f === "recentlyWelcomed") p.recentlyWelcomed = dp.recentlyWelcomed;
     else if (f === "ability") p.ability = dp.ability;
-    else if (f === "owner.mobility") p.owner.mobility = dp.owner.mobility;
+    else if (f.startsWith("owner.movement."))
+      p.owner.movement[f.slice(15) as keyof ProfileV2["owner"]["movement"]] =
+        dp.owner.movement[f.slice(15) as keyof ProfileV2["owner"]["movement"]];
     else if (f === "owner.hasCar") p.owner.hasCar = dp.owner.hasCar;
     else if (f === "enjoy") {
       p.enjoy = [...dp.enjoy];

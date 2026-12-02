@@ -3,7 +3,7 @@
 // minimal clarification keys. Pure and deterministic. The pseudocode of the architecture is NOT followed where it conflicts:
 // every life-stage branch is braced, caregiver context really excludes, required skills, environment, food, mobility,
 // transport and equipment are all evaluated against the resolved edition.
-import { fact, equipmentState, lifeStageKnown } from "./facts.ts";
+import { carState, equipmentState, fact, lifeStageKnown, movementState } from "./facts.ts";
 import type { FactCtx, FactRes } from "./facts.ts";
 import type { EngineCore, EngineEdition } from "./library.ts";
 import type { ProfileV2, TodayV2 } from "./profile.ts";
@@ -16,7 +16,7 @@ export interface Bad {
   relax?: RelaxKey;
 }
 export interface Need {
-  kind: "equipment_acquire" | "equipment_have" | "car" | "owner_walking";
+  kind: "equipment_acquire" | "equipment_have" | "car" | "owner_movement";
   key: string;
 }
 export interface EditionEval {
@@ -59,13 +59,26 @@ export const ASK_PRIORITY = [
   "car_ok",
   "car_available",
   "secure_space",
-  "owner_mobility",
+  "owner_walking",
+  "owner_floor",
+  "owner_standing",
+  "owner_brief_walking",
+  "owner_stairs",
+  "fees",
 ];
 const askRank = (k: string) => {
   const i = ASK_PRIORITY.indexOf(k);
   return i >= 0 ? i : k.startsWith("skill:") ? 100 : k.startsWith("equip:") ? 110 : 120;
 };
 
+/** The version needs the dog to eat food (a ration, treats or a food reward) to go ahead. */
+export function usesFood(e: EngineEdition): boolean {
+  return (
+    e.exclusions.includes("food_restricted_no_ration_use") ||
+    !e.foodFreeOk ||
+    e.materials.some((m) => m.cls === "reward" && m.compat === "diet")
+  );
+}
 const ALL_STAGES = ["puppy", "young_adult", "adult", "mature", "senior"];
 /** Library stage labels a profile life stage accepts. "mature" is an adult not yet senior, so an adult dog accepts it. */
 export function acceptedLabels(ls: ProfileV2["lifeStage"]): string[] {
@@ -75,16 +88,27 @@ export function acceptedLabels(ls: ProfileV2["lifeStage"]): string[] {
   if (ls === "senior") return ["senior"];
   return [];
 }
-/** An edition depends on life stage unless it explicitly lists every stage and carries no puppy token. */
+/** An edition is independent of life stage ONLY when its actual prerequisites allow: it lists every stage AND carries no puppy
+ *  token AND its resolved text has no age-dependent condition (e.ageDependent) AND it is an indoor, minimal-demand version
+ *  (an outdoor, venue or car edition needs a puppy's outdoor clearance; a demanding one depends on age and joints). The
+ *  "all stages" label alone never clears an unknown life stage. */
 export function lifeStageDependent(e: EngineEdition): boolean {
   const all = ALL_STAGES.every((s) => e.lifeStages.includes(s as never));
   const puppyToken =
     e.exclusions.includes("puppy_before_vet_clearance") ||
     e.exclusions.includes("unvaccinated_puppy");
-  return !all || puppyToken;
+  const demanding =
+    e.physical === "moderate" || e.engagement === "active" || e.dogMobility === "full_only";
+  return (
+    !all ||
+    puppyToken ||
+    e.ageDependent !== null ||
+    e.setting !== "indoor" ||
+    e.transport === "car_required" ||
+    demanding
+  );
 }
 
-const OWNER_LEVEL = { seated: 0, "minimal-walking": 1, "short-walk": 2, "long-walk": 3 } as const;
 /** Time cap in minutes on the resolved edition's UPPER expected duration; null = no cap. */
 export function timeCap(t: TodayV2["time"]): number | null {
   return t === "lt15" ? 15 : t === "15_30" ? 30 : t === "30_60" ? 60 : null;
@@ -201,26 +225,43 @@ export function evaluateEdition(
     if (a.state === "unknown") ask.add("ability");
   }
 
-  // 4. owner mobility: unknown never blocks an ordinary edition; a full_only edition is not presented as accessible without it
-  const om = p.owner.mobility;
-  if (e.ownerMobility === "full_only") {
-    if (om === "unknown") ask.add("owner_mobility");
-    else if (OWNER_LEVEL[om] < OWNER_LEVEL["long-walk"]) bad.push({ code: "owner_mobility" });
-    else needs.push({ kind: "owner_walking", key: "longer_walking" });
+  // 4. owner movement: the resolved edition's ACTUAL requirements (owner-movement.ts); the coarse tier is never read as
+  //    "prolonged walking". Unresolved full_only editions ask; unknown ordinary requirements are disclosed, never silently cleared.
+  if (e.ownerMovement === null) {
+    const w = movementState(ctx, "sustained_walking");
+    if (w === "unknown") ask.add("owner_walking");
+    else if (w === "no") bad.push({ code: "owner_movement:unresolved_walking" });
+  } else {
+    for (const r of e.ownerMovement) {
+      const st = movementState(ctx, r.key);
+      if (st === "no") bad.push({ code: `owner_movement:${r.key}` });
+      else if (st === "unknown" && r.material)
+        ask.add(r.key === "sustained_walking" ? "owner_walking" : `owner_${r.key}`);
+      else needs.push({ kind: "owner_movement", key: r.key });
+    }
   }
 
-  // 5. transport
+  // 5. transport (today's circumstance wins; a stored "yes" for a car expires)
   if (e.transport === "car_required") {
-    if (p.owner.hasCar === "no") bad.push({ code: "transport_no_car" });
-    else if (today.transport === "home_walk" && !ignore.has("transport"))
+    if (today.transport === "home_walk" && !ignore.has("transport"))
       bad.push({ code: "transport_today", relax: "transport" });
-    else if (p.owner.hasCar !== "yes" && today.transport !== "car") ask.add("car_available");
+    else if (p.owner.hasCar === "no" && today.transport !== "car")
+      bad.push({ code: "transport_no_car" });
+    else if (carState(ctx) === "unknown") ask.add("car_available");
     needs.push({ kind: "car", key: "car" });
   }
 
   // 6. caregiver: a sitter's session only uses versions written for it
   if (today.caregiver === "sitter" && !e.sitterOk)
     bad.push({ code: "caregiver_not_sitter_compatible" });
+
+  // food: a restricted diet. Usual-food use may be confirmed by the owner ONLY where the edition explicitly allows it (the edition
+  // asks the question itself). Where the edition needs food and does not allow it the version is incompatible; a known
+  // incompatible answer is never overridden (fact "diet": an incompatible clarification wins).
+  const food = usesFood(e);
+  const allowsFoodUse = e.clarify.some((q) => q.clarifyKey === "diet" || q.also.includes("diet"));
+  if (p.concerns.dietary === "yes" && food && !allowsFoodUse)
+    bad.push({ code: "diet_not_substitutable" });
 
   // 7. exclusion tokens
   const tokenState: Record<string, FactRes> = {};
@@ -324,9 +365,10 @@ export function evaluateEdition(
     if (m.equipKey) {
       const own = equipmentState(ctx, m.equipKey);
       const notAcceptable = m.existingAcceptable === false;
+      const noSpend = today.spend === "none";
       if (own === "have" && !notAcceptable) needs.push({ kind: "equipment_have", key: m.equipKey });
-      else if (own === "unknown" && m.severity === "safety_critical" && !notAcceptable)
-        ask.add(`equip:${m.equipKey}`);
+      else if (own === "unknown" && !notAcceptable && (m.severity === "safety_critical" || noSpend))
+        ask.add(`equip:${m.equipKey}`); // ownership unknown: clarify (always for safety-critical, and whenever spending matters)
       else if (own === "none" || notAcceptable || own === "unknown") {
         if (m.acquisition !== "none" || own === "none") {
           needs.push({ kind: "equipment_acquire", key: m.equipKey });
@@ -342,7 +384,7 @@ export function evaluateEdition(
         const r = fact(ctx, "diet");
         need("diet", r);
         if (r.state === "unknown") ask.add("diet");
-        else if (r.state === "bad") materialConfirm("diet_use");
+        else if (r.state === "bad") bad.push({ code: "diet_incompatible" });
       } else if (k === "chewing") {
         const r = fact(ctx, "chewing");
         need("chewing", r);
@@ -389,8 +431,11 @@ export function evaluateEdition(
         needs.push({ kind: "equipment_acquire", key: ek });
         acquire.push(ek);
       }
-    } else if (q.kind === "precheck_safety" || q.kind === "precheck_practical")
+    } else if (q.kind === "precheck_safety" || q.kind === "precheck_practical") {
       prechecks.add(`row:${q.kind}`);
+      if (q.rule === "fees-policy") prechecks.add("fees_not_included");
+    } else if (q.kind === "owner_ability") prechecks.add("row:owner_ability");
+    // preference rows have no eligibility effect by design (disposition "none")
   }
 
   // 12. today's strict filters (explicit, non-flexible values only). Upper expected duration for the time cap.
@@ -400,8 +445,20 @@ export function evaluateEdition(
   if (today.spend && !ignore.has("spend")) {
     const sc = SPEND_CAP[today.spend] ?? null;
     if (sc === 0) {
-      // no extra spending: a mandatory cost or an item still to be acquired. Owned equipment never counts.
-      if (e.costUsd[0] > 0 || acquire.length > 0) bad.push({ code: "today_spend", relax: "spend" });
+      // No extra spending: the resolved activity must be achievable with ZERO additional purchases. A cost range that merely
+      // starts at zero proves nothing. Evidence considered: an authored minimum cost, required equipment still to acquire (owned
+      // suitable equipment never counts), venue, entry or parking charges (asked when they may apply). Optional purchases never
+      // exclude. Fuel is not an additional purchase for an owner who has a car.
+      if (e.costUsd[0] > 0) bad.push({ code: "today_spend:minimum_cost", relax: "spend" });
+      if (acquire.length > 0)
+        bad.push({ code: "today_spend:equipment_to_acquire", relax: "spend" });
+      const chargesPossible =
+        e.setting === "venue" || e.clarify.some((q) => q.rule === "fees-policy");
+      if (chargesPossible) {
+        const f = fact(ctx, "fees");
+        if (f.state === "bad") bad.push({ code: "today_spend:fee", relax: "spend" });
+        else if (f.state === "unknown") ask.add("fees");
+      }
     } else if (sc !== null && e.costUsd[1] > sc) {
       bad.push({ code: "today_spend", relax: "spend" });
     }

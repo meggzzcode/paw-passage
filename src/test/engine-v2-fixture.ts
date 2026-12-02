@@ -30,6 +30,7 @@ export const row = (o: Partial<EngineClarify> = {}): EngineClarify => ({
   severity: "safety_critical",
   ask: true,
   unknown: "conditional",
+  rule: null,
   ...o,
 });
 export function ed(id: string, core: string, o: Partial<EngineEdition> = {}): EngineEdition {
@@ -60,6 +61,8 @@ export function ed(id: string, core: string, o: Partial<EngineEdition> = {}): En
     environmentRequirements: [],
     materials: [],
     clarify: [],
+    ownerMovement: [],
+    ageDependent: null,
     ...o,
   };
 }

@@ -49,12 +49,12 @@ const othersNo =
     return { ...p, concerns: c };
   };
 export const PROFILES: Record<string, () => { profile: ProfileV2; today: TodayV2 }> = {
-  "reference adult, no concerns, no comfort stated": () => make(base),
+  "ordinary adult": () => make(base),
   "puppy without outdoor clearance": () =>
     make({ ...base, lifeStage: ["lifeStage.puppy"] }, {}, (p) =>
       answerAsk(p, "puppy_clear", "incompatible", NOW),
     ),
-  "senior with mobility limits": () =>
+  "senior with health restriction, vet advice unconfirmed": () =>
     make(
       {
         ...base,
@@ -65,7 +65,7 @@ export const PROFILES: Record<string, () => { profile: ProfileV2; today: TodayV2
       {},
       othersNo("health"),
     ),
-  "senior with mobility limits, vet advice confirmed": () =>
+  "senior with health restriction, vet advice confirmed": () =>
     make(
       {
         ...base,
@@ -76,12 +76,14 @@ export const PROFILES: Record<string, () => { profile: ProfileV2; today: TodayV2
       {},
       (p) => answerAsk(othersNo("health")(p), "vet_ok", "compatible", NOW),
     ),
+  "senior with very limited movement": () =>
+    make({ ...base, lifeStage: ["lifeStage.senior"], ability: ["ability.limited"] }, {}),
   "food-restricted": () =>
     make({ ...base, concerns: ["concerns.dietary"] }, {}, othersNo("dietary")),
   guarding: () => make({ ...base, concerns: ["concerns.guarding"] }, {}, othersNo("guarding")),
   "chewing / ingestion": () =>
     make({ ...base, concerns: ["concerns.chewing"] }, {}, othersNo("chewing")),
-  "recently adopted, facts unknown": () => make({ ...base, recent: ["recent.not_sure"] }),
+  "recently adopted, unknown facts": () => make({ ...base, recent: ["recent.not_sure"] }),
   "recently adopted, facts established": () =>
     make(
       {
@@ -148,7 +150,7 @@ describe.skipIf(!HAVE)("engine v2: representative simulations on the real librar
   });
 
   it("not for us suppresses the match from ordinary results, stays browsable, and clearing restores it", () => {
-    const { profile, today } = PROFILES["reference adult, no concerns, no comfort stated"]!();
+    const { profile, today } = PROFILES["ordinary adult"]!();
     const input = { profile, today, now: NOW };
     const top = recommend(lib, input).match!.coreId;
     const hidden = recommend(lib, { ...input, history: { notForUs: [top] } });
@@ -190,6 +192,20 @@ describe.skipIf(!HAVE)("engine v2: representative simulations on the real librar
           .slice(0, 3)
           .map((c) => `${c.ref} ${c.title} / ${c.editionName}`)
           .join(" | "),
+        pick: a.match
+          ? {
+              editionId: a.match.editionId,
+              core: a.match.title,
+              edition: a.match.editionName,
+              materials:
+                editions.find((e) => e.id === a.match!.editionId)?.materials.map((m) => m.text) ??
+                [],
+              prechecks: a.match.eval.prechecks,
+              needs: a.match.eval.needs,
+            }
+          : null,
+        bestConditional: a.conditional[0] ?? null,
+        pickAsks: a.ask,
         reasons: a.match?.reasons.map((r) => r.text) ?? [],
         conditions: a.match?.conditions ?? [],
         state: a.state,

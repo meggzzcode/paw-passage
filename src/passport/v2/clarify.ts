@@ -1,7 +1,7 @@
 // Clarification keys, canonical question copy and freshness rules (Prompt 09 sections 13 and 14).
 // Answers are stored as suitability ("compatible" / "incompatible"), so one canonical wording per key is enough and the
 // polarity of an edition's own question text never matters. Copy here is engine-authored, not library text.
-import type { ProfileV2 } from "./profile.ts";
+import type { ProfileV2, TodayV2 } from "./profile.ts";
 
 export const DAY_MS = 86_400_000;
 /** Never more than this many questions on one screen, and never more than this many clarification screens in a row. */
@@ -26,7 +26,8 @@ export const FRESHNESS: Readonly<Record<string, Policy>> = {
   life_stage: P("state", 120), // a puppy answer goes stale as the dog grows; other stages are re-checked yearly
   recentlyWelcomed: P("state", 60),
   ability: P("restriction", 180),
-  owner_mobility: P("restriction", 365),
+  hasCar: P("restriction", 180),
+  fees: P("activity", 14),
   car_available: P("temporary", 0),
   diet: P("restriction", 180),
   vet_ok: P("restriction", 180),
@@ -51,6 +52,7 @@ export const FRESHNESS: Readonly<Record<string, Policy>> = {
 export function policyFor(key: string): Policy {
   if (key.startsWith("skill:")) return P("restriction", 180);
   if (key.startsWith("equip:")) return P("restriction", 180);
+  if (key.startsWith("owner_")) return P("restriction", 365);
   return FRESHNESS[key] ?? P("restriction", 180); // an unknown key fails toward re-asking
 }
 
@@ -100,17 +102,32 @@ export const CLARIFY_COPY: Readonly<Record<string, ClarifyCopy>> = {
       { value: "not_sure", label: "Not sure" },
     ],
   },
-  owner_mobility: {
-    question: "How much walking suits you for this?",
-    options: [
-      { value: "seated", label: "Mostly seated" },
-      { value: "minimal-walking", label: "Minimal walking" },
-      { value: "short-walk", label: "A short walk" },
-      { value: "long-walk", label: "A longer walk" },
-      { value: "not_sure", label: "Not sure" },
-    ],
+  owner_sustained_walking: {
+    question: "Can you walk comfortably at your dog's pace for the length of this outing?",
+    options: YN("Yes", "No"),
   },
-  car_available: { question: "Can you use a car for this?", options: YN("Yes", "No") },
+  owner_walking: {
+    question: "Can you walk comfortably at your dog's pace for the length of this outing?",
+    options: YN("Yes", "No"),
+  },
+  owner_brief_walking: {
+    question: "Are short stretches of walking comfortable for you?",
+    options: YN("Yes", "No"),
+  },
+  owner_standing: {
+    question: "Is standing for a while comfortable for you?",
+    options: YN("Yes", "No"),
+  },
+  owner_floor: {
+    question: "Is sitting or kneeling on the floor comfortable for you?",
+    options: YN("Yes", "No"),
+  },
+  owner_stairs: { question: "Are stairs comfortable for you?", options: YN("Yes", "No") },
+  fees: {
+    question: "Is there no entry, parking or booking fee?",
+    options: YN("Yes, no fee", "No, there is a fee"),
+  },
+  car_available: { question: "Can you use a car today?", options: YN("Yes", "No") },
   diet: {
     question: "Can part of your dog's usual food be used for this?",
     options: YN("Yes", "No"),
@@ -191,7 +208,21 @@ export function copyFor(key: string): ClarifyCopy {
 }
 
 /** Profile-backed asks write the profile field; every other key writes a clarification entry. */
-const PROFILE_BACKED = new Set(["life_stage", "ability", "owner_mobility", "car_available"]);
+const PROFILE_BACKED = new Set(["life_stage", "ability"]);
+/** Where an answer is written. Today's car availability is a temporary circumstance (TodayV2), never stored in the profile. */
+export const ASK_TARGET = (key: string): "profile" | "today" =>
+  key === "car_available" ? "today" : "profile";
+/** Today's temporary answer to an ask (car availability). Pure. */
+export function answerTodayAsk(today: TodayV2, key: string, answer: string): TodayV2 {
+  if (key === "car_available" && answer === "compatible") return { ...today, transport: "car" };
+  if (key === "car_available" && answer === "incompatible")
+    return { ...today, transport: "home_walk" };
+  if (key === "car_available") {
+    const { transport: _t, ...rest } = today;
+    return rest;
+  }
+  return today;
+}
 
 /** Record the owner's answer to one ask. "not_sure" clears prior certainty (never writes a guess). Pure: returns a new profile. */
 export function answerAsk(
@@ -207,11 +238,26 @@ export function answerAsk(
     if (key === "life_stage")
       p.lifeStage = unknown ? "unknown" : (answer as ProfileV2["lifeStage"]);
     else if (key === "ability") p.ability = unknown ? "unknown" : (answer as ProfileV2["ability"]);
-    else if (key === "owner_mobility")
-      p.owner.mobility = unknown ? "unknown" : (answer as ProfileV2["owner"]["mobility"]);
-    else if (key === "car_available")
-      p.owner.hasCar = unknown ? "unknown" : answer === "compatible" ? "yes" : "no";
     p.updated[key === "life_stage" ? "lifeStage" : key] = now;
+    return p;
+  }
+  if (key.startsWith("owner_")) {
+    const mk = (
+      key === "owner_walking" ? "sustained_walking" : key.slice(6)
+    ) as keyof ProfileV2["owner"]["movement"];
+    if (mk in p.owner.movement) {
+      p.owner.movement[mk] =
+        answer === "compatible" ? "yes" : answer === "incompatible" ? "no" : "unknown";
+      p.updated[`owner_${mk}`] = now;
+    }
+    return p;
+  }
+  if (key.startsWith("equip:")) {
+    const ek = key.slice(6) as keyof ProfileV2["owner"]["equipment"];
+    if (answer === "not_sure") delete p.owner.equipment[ek];
+    else if (answer === "compatible" || answer === "incompatible")
+      p.owner.equipment[ek] = answer === "compatible" ? "have" : "none";
+    p.updated[key] = now;
     return p;
   }
   if (key.startsWith("skill:")) {

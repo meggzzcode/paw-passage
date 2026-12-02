@@ -11,13 +11,15 @@ export const RECENT_VALUES = [
   "unknown",
 ] as const;
 export const ABILITY_VALUES = ["full", "gentler", "limited", "unknown"] as const;
-export const OWNER_MOBILITY_VALUES = [
-  "seated",
-  "minimal-walking",
-  "short-walk",
-  "long-walk",
-  "unknown",
+/** What the OWNER can do, one tri-state per materially different movement (yes = can do, no = cannot, unknown). */
+export const MOVEMENT_KEYS = [
+  "standing",
+  "floor",
+  "brief_walking",
+  "sustained_walking",
+  "stairs",
 ] as const;
+export type MovementKey = (typeof MOVEMENT_KEYS)[number];
 export const COMFORT_DIMS = [
   "familiarIndoor",
   "quietOutdoor",
@@ -121,7 +123,14 @@ export const ProfileSchema = z
     motivatorsUnsure: z.boolean(),
     owner: z
       .object({
-        mobility: z.enum(OWNER_MOBILITY_VALUES),
+        movement: z
+          .object(
+            Object.fromEntries(MOVEMENT_KEYS.map((k) => [k, tri])) as Record<
+              MovementKey,
+              typeof tri
+            >,
+          )
+          .strict(),
         hasCar: tri,
         equipment: z.partialRecord(z.enum(EQUIPMENT_KEYS), z.enum(["have", "none"])),
       })
@@ -173,7 +182,17 @@ export function emptyProfile(): ProfileV2 {
     enjoyUnsure: false,
     motivators: [],
     motivatorsUnsure: false,
-    owner: { mobility: "unknown", hasCar: "unknown", equipment: {} },
+    owner: {
+      movement: {
+        standing: "unknown",
+        floor: "unknown",
+        brief_walking: "unknown",
+        sustained_walking: "unknown",
+        stairs: "unknown",
+      },
+      hasCar: "unknown",
+      equipment: {},
+    },
     skills: {},
     clarifications: {},
     updated: {},

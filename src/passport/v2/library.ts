@@ -2,6 +2,8 @@
 // edition facts, normalized material/clarification dispositions and the short edition label (customer-facing already).
 import type { CoreRecord, EditionRecord } from "../library/types.ts";
 import type { LifeStage } from "../library/vocab.ts";
+import { AGE_DEPENDENT, ownerRequirements } from "./owner-movement.ts";
+import type { OwnerReq } from "./owner-movement.ts";
 
 export interface EngineMaterial {
   key: string;
@@ -22,6 +24,8 @@ export interface EngineClarify {
   severity: "safety_critical" | "practical" | null;
   ask: boolean;
   unknown: "conditional" | "precheck" | "none" | null;
+  /** normalization rule id (e.g. fees-policy), used for fee and charge handling */
+  rule: string | null;
 }
 export interface EngineEdition {
   id: string;
@@ -50,6 +54,10 @@ export interface EngineEdition {
   environmentRequirements: string[];
   materials: EngineMaterial[];
   clarify: EngineClarify[];
+  /** resolved owner-movement requirements; null = unresolved (never cleared silently) */
+  ownerMovement: OwnerReq[] | null;
+  /** an age-dependent condition in the resolved text, or null */
+  ageDependent: string | null;
 }
 export interface EngineCore {
   id: string;
@@ -119,7 +127,10 @@ export function buildEngineLibrary(cores: CoreRecord[], editions: EditionRecord[
           severity: q.d?.severity ?? null,
           ask: q.d?.ask ?? false,
           unknown: q.d?.unknown ?? null,
+          rule: q.d?.rule ?? null,
         })),
+        ownerMovement: ownerRequirements(e.id, e.ownerMobility),
+        ageDependent: AGE_DEPENDENT[e.id] ?? null,
       }));
     out.push({
       id: c.id,

@@ -4,7 +4,7 @@
 //   T4 practical fit (0..3)                T5 novelty (1 not completed, 0 completed)   T6 feedback (+1 liked, -1 not for us)
 // Ties: fnv1a(seed|coreId) ascending, then coreId. No randomness, no per-render variation.
 import type { EditionEval } from "./eligibility.ts";
-import { timeCap } from "./eligibility.ts";
+import { timeCap, usesFood } from "./eligibility.ts";
 import type { EngineCore, EngineEdition } from "./library.ts";
 import { fnv1a, profileFingerprint } from "./profile.ts";
 import type { ProfileV2, TodayV2 } from "./profile.ts";
@@ -125,7 +125,12 @@ export function practicalFit(e: EngineEdition, ev: EditionEval, p: ProfileV2, t:
   const ps = preferredSetting(p, t);
   if (ps && (e.setting === ps || e.setting === "either")) n++;
   if (p.recentlyWelcomed === "getting_to_know" && e.recentlyAdoptedOk) n++;
-  return Math.min(3, n);
+  // soft effects promised by the quiz mapping: gentler prefers minimal physical demand, very limited prefers calm
+  if (p.ability === "gentler" && e.physical === "minimal") n++;
+  if (p.ability === "limited" && e.engagement === "calm") n++;
+  // a version authored for a recently welcomed dog does not fit a dog that is not recently welcomed
+  if (p.recentlyWelcomed === "not_recent" && e.clarify.some((q) => q.clarifyKey === "settled")) n--;
+  return Math.max(0, Math.min(3, n));
 }
 export function editionTuple(
   core: EngineCore,
@@ -140,6 +145,8 @@ export function editionTuple(
     Math.min(2, enjoyedMatches(core, p).length),
     motivatorMatches(e, p).length > 0 ? 1 : 0,
     practicalFit(e, ev, p, t),
+    // a restricted diet prefers an independently suitable non-food version of the same core
+    p.concerns.dietary === "yes" && usesFood(e) ? -1 : 0,
     -acq,
     -e.costUsd[1],
   ];
@@ -227,10 +234,10 @@ export function buildReasons(
     });
   if (t.spend === "none") {
     if (e.costUsd[1] === 0) r.push({ code: "cost", text: "No extra cost.", source: "today.spend" });
-    else if (e.costUsd[0] === 0)
+    else
       r.push({
         code: "cost",
-        text: "It can be done without extra spending.",
+        text: "Nothing required for it needs to be bought.",
         source: "today.spend",
       });
   }
@@ -283,6 +290,13 @@ export const EQUIP_LABEL: Readonly<Record<string, string>> = {
   large_ball: "a large ball",
   duplicate_toy: "a second matching toy",
 };
+const MOVE_TEXT: Record<string, string> = {
+  standing: "This version involves some standing.",
+  floor: "This version has you sit or kneel on the floor.",
+  brief_walking: "This version involves short stretches of walking.",
+  sustained_walking: "This version involves walking at your dog's pace for the whole outing.",
+  stairs: "This version involves stairs.",
+};
 const PRECHECK_TEXT: Record<string, string> = {
   heat_check: "Check the temperature and shade before you start.",
   secure_space_check: "Check that the space is secure before you start.",
@@ -290,6 +304,8 @@ const PRECHECK_TEXT: Record<string, string> = {
   weather_check: "Check the weather before you start.",
   materials_check: "Check your leash and gear are in good condition.",
   "row:precheck_safety": "Complete the short safety check listed with this version.",
+  "row:owner_ability": "Check the route, seating and surfaces suit you both before you go.",
+  fees_not_included: "Entry, parking or booking fees are not included in the activity.",
   "row:precheck_practical": "Confirm the practical details (venue, route, access) before you go.",
 };
 /** Essential prerequisites shown with a match: structured facts only, never premium text. */
@@ -298,7 +314,7 @@ export function buildConditions(ev: EditionEval): string[] {
   for (const n of ev.needs) {
     if (n.kind === "car") c.push("A car is needed.");
     if (n.kind === "equipment_acquire") c.push(`You will need ${EQUIP_LABEL[n.key] ?? n.key}.`);
-    if (n.kind === "owner_walking") c.push("This version involves comfortable longer walking.");
+    if (n.kind === "owner_movement" && MOVE_TEXT[n.key]) c.push(MOVE_TEXT[n.key]!);
   }
   for (const k of ev.prechecks) if (PRECHECK_TEXT[k]) c.push(PRECHECK_TEXT[k]!);
   return [...new Set(c)];

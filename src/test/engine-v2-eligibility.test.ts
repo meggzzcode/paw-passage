@@ -69,17 +69,25 @@ describe("caregiver, skills, food, mobility, transport", () => {
         newPlacesSensitive: "no",
       },
     }));
-    const tok = { exclusions: ["food_restricted_no_ration_use"] };
-    expect(ev(tok, diet).verdict).toBe("incompatible");
+    const allows = [row({ kind: "quiz_fact", clarifyKey: "diet" })];
+    const tok = { exclusions: ["food_restricted_no_ration_use"], clarify: allows };
+    expect(ev(tok, diet).verdict).toBe("conditional"); // the edition itself asks whether usual food may be used
     const confirmed = { ...diet, profile: answerAsk(diet.profile, "diet", "compatible", NOW) };
     expect(ev(tok, confirmed).verdict).toBe("eligible");
+    const refused = { ...diet, profile: answerAsk(diet.profile, "diet", "incompatible", NOW) };
+    expect(ev(tok, refused).verdict).toBe("incompatible"); // a known incompatible answer is never overridden
+    // an edition that needs food and does not allow substitution is incompatible even with a compatible confirmation
+    const silent = { exclusions: ["food_restricted_no_ration_use"] };
+    expect(ev(silent, diet).verdict).toBe("incompatible");
+    expect(ev(silent, confirmed).verdict).toBe("incompatible");
     const m = {
       materials: [
         mat({ cls: "reward", compat: "diet", severity: "safety_critical", unknown: "ask_compat" }),
       ],
     };
-    expect(ev(m, diet).ask).toContain("diet_use");
-    expect(ev(m, diet).verdict).toBe("conditional");
+    expect(ev({ ...m, clarify: allows }, diet).ask).toContain("diet");
+    expect(ev({ ...m, clarify: allows }, diet).verdict).toBe("conditional");
+    expect(ev(m, diet).verdict).toBe("incompatible"); // food needed, substitution not allowed
     expect(ev(m, profile(ADULT)).verdict).toBe("eligible");
   });
   it("dog and owner mobility", () => {
@@ -91,11 +99,32 @@ describe("caregiver, skills, food, mobility, transport", () => {
     expect(
       ev({ dogMobility: "reduced_ok" }, profile({ ...ADULT, ability: ["ability.not_sure"] })).ask,
     ).toContain("ability");
-    expect(ev({ ownerMobility: "full_only" }).ask).toContain("owner_mobility"); // not presented as accessible without the fact
-    const set = (m: "seated" | "long-walk") =>
-      profile(ADULT, {}, (p) => ({ ...p, owner: { ...p.owner, mobility: m } }));
-    expect(ev({ ownerMobility: "full_only" }, set("seated")).verdict).toBe("incompatible");
-    expect(ev({ ownerMobility: "full_only" }, set("long-walk")).verdict).toBe("eligible");
+    // the coarse tier is NOT read as prolonged walking: only the resolved requirements count
+    const unresolved: Partial<EngineEdition> = { ownerMobility: "full_only", ownerMovement: null };
+    expect(ev(unresolved).ask).toContain("owner_walking"); // unresolved: never cleared silently
+    const set = (k: string, v: "yes" | "no") =>
+      profile(ADULT, {}, (p) => ({
+        ...p,
+        owner: { ...p.owner, movement: { ...p.owner.movement, [k]: v } },
+      }));
+    expect(ev(unresolved, set("sustained_walking", "no")).verdict).toBe("incompatible");
+    expect(ev(unresolved, set("sustained_walking", "yes")).verdict).toBe("eligible");
+    const brief: Partial<EngineEdition> = {
+      ownerMobility: "full_only",
+      ownerMovement: [{ key: "brief_walking" as const, material: false }],
+    };
+    expect(ev(brief).verdict).toBe("eligible"); // ordinary requirement: disclosed, not asked
+    expect(ev(brief).needs.some((n) => n.kind === "owner_movement")).toBe(true);
+    expect(ev(brief, set("brief_walking", "no")).verdict).toBe("incompatible");
+    expect(ev(brief, set("sustained_walking", "no")).verdict).toBe("eligible"); // cannot walk far, but this version needs only brief walking
+    const sustained: Partial<EngineEdition> = {
+      ownerMovement: [{ key: "sustained_walking" as const, material: true }],
+    };
+    expect(ev(sustained).ask).toContain("owner_walking");
+    const floor: Partial<EngineEdition> = {
+      ownerMovement: [{ key: "floor" as const, material: false }],
+    };
+    expect(ev(floor, set("floor", "no")).verdict).toBe("incompatible");
     expect(ev({ ownerMobility: "limited_ok" }).verdict).toBe("eligible");
   });
   it("transport", () => {

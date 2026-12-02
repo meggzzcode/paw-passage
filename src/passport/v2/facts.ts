@@ -103,10 +103,11 @@ export function fact(ctx: FactCtx, key: string): FactRes {
         clar(ctx, "chewing"),
       ]);
     case "diet": {
-      // a restricted diet is not by itself incompatible with an activity: the owner can confirm the usual food is usable
+      // a restricted diet is not by itself incompatible: where an edition explicitly allows usual-food use the owner can confirm it
+      // (eligibility.ts rejects restricted diets for editions that need food and do not allow it); an incompatible answer always wins
       const c = clar(ctx, "diet");
       if (c.state === "bad") return c;
-      if (p.concerns.dietary === "yes") return c.state === "ok" ? c : R("bad");
+      if (p.concerns.dietary === "yes") return c.state === "ok" ? c : UNKNOWN; // restricted: usual food unconfirmed
       return combine([profileFresh(ctx, "diet", triOk(p.concerns.dietary)), c]);
     }
     case "vet_ok": {
@@ -143,8 +144,40 @@ export function fact(ctx: FactCtx, key: string): FactRes {
   }
 }
 
-/** Equipment the owner states: have, none, or unknown (never inferred from a preference). */
+/** Equipment the owner states: have, none, or unknown (never inferred from a preference). A "have" older than its freshness
+ *  window is unknown again: owned equipment can change. */
 export function equipmentState(ctx: FactCtx, key: string): "have" | "none" | "unknown" {
   const v = ctx.profile.owner.equipment[key as keyof ProfileV2["owner"]["equipment"]];
-  return v ?? "unknown";
+  if (!v) return "unknown";
+  if (v === "have") {
+    const at = ctx.profile.updated[`equip:${key}`];
+    const pol = policyFor(`equip:${key}`);
+    if (at !== undefined && pol.ttlDays !== null && ctx.now - at > pol.ttlDays * DAY_MS)
+      return "unknown";
+  }
+  return v;
+}
+/** Car ownership: today's explicit transport choice wins; a stored "yes" expires, a stored "no" stands until edited. */
+export function carState(ctx: FactCtx): "yes" | "no" | "unknown" {
+  if (ctx.today.transport === "car") return "yes";
+  if (ctx.today.transport === "home_walk") return "no";
+  const v = ctx.profile.owner.hasCar;
+  if (v === "yes") {
+    const at = ctx.profile.updated["hasCar"];
+    const pol = policyFor("hasCar");
+    if (at !== undefined && pol.ttlDays !== null && ctx.now - at > pol.ttlDays * DAY_MS)
+      return "unknown";
+  }
+  return v;
+}
+/** Owner movement ability: a stored "yes" expires (365 days); "no" stands until edited. */
+export function movementState(ctx: FactCtx, key: string): "yes" | "no" | "unknown" {
+  const v = ctx.profile.owner.movement[key as keyof ProfileV2["owner"]["movement"]] ?? "unknown";
+  if (v === "yes") {
+    const at = ctx.profile.updated[`owner_${key}`];
+    const pol = policyFor(`owner_${key}`);
+    if (at !== undefined && pol.ttlDays !== null && ctx.now - at > pol.ttlDays * DAY_MS)
+      return "unknown";
+  }
+  return v;
 }

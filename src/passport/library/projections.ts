@@ -4,6 +4,7 @@
 import type { RawCore } from "./parse.ts";
 import type { CoreRecord, EditionRecord, Issue, PublicCard } from "./types.ts";
 import { overlapRun, wordCount } from "./text.ts";
+import { lifeStageMatch } from "./lifestage.ts";
 
 /** Keys that must never appear in a public object (extends the existing previews.ts list with the library's own field names). */
 export const PUBLIC_FORBIDDEN_KEYS = [
@@ -128,6 +129,7 @@ export function eligibilityProjection(cores: CoreRecord[], editions: EditionReco
           id: e.id,
           lifeStages: e.lifeStages,
           lifeStagesCode: e.lifeStagesCode,
+          lifeStageMatch: lifeStageMatch(e.lifeStages),
           dogMobility: e.dogMobility,
           ownerMobility: e.ownerMobility,
           setting: e.setting,

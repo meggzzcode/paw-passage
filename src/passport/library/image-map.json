@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "note": "Maps core or edition ids to EXISTING asset paths. status mapped needs an existing file and accurateSubject true; status gap is an explicit, allowed gap (no placeholder art is shipped). New assets are added here later; do not source images in this file's pipeline.",
+  "excludedAssets": {
+    "src/assets/concept/puppy.jpg": "dog splashing in a puddle: implies direct water contact (held activity); never on an adventure card",
+    "src/assets/everyday/puppy.jpg": "same image as concept/puppy.jpg"
+  },
+  "entries": {
+    "lib-coffee-for-two": {
+      "status": "mapped",
+      "asset": "src/assets/concept/date.jpg",
+      "accurateSubject": true,
+      "note": "cafe table date with a dog"
+    },
+    "lib-little-day-trip": {
+      "status": "mapped",
+      "asset": "src/assets/concept/trail.jpg",
+      "accurateSubject": true,
+      "note": "outdoor outing with a dog"
+    },
+    "lib-adventure-comes-to-you": {
+      "status": "mapped",
+      "asset": "src/assets/concept/cozy.jpg",
+      "accurateSubject": true,
+      "note": "gentle shared moment at home"
+    },
+    "lib-nosework-night": {
+      "status": "gap",
+      "note": "no scent-search image; being sourced separately"
+    },
+    "lib-play-style-menu": {
+      "status": "gap",
+      "note": "no toy-play image; being sourced separately"
+    },
+    "lib-indoor-activity-arcade": {
+      "status": "gap",
+      "note": "no stations or indoor-play image; being sourced separately"
+    },
+    "lib-firsts-jar": {
+      "status": "gap",
+      "note": "no first-experience image; being sourced separately"
+    },
+    "lib-park-play-day": {
+      "status": "gap",
+      "note": "no actual outdoor play image; being sourced separately"
+    },
+    "lib-mystery-afternoon": {
+      "status": "gap",
+      "note": "additional gap found by this mapping: no accurate existing image"
+    },
+    "lib-teach-me-something-new": {
+      "status": "gap",
+      "note": "additional gap found by this mapping: no learning or training image"
+    },
+    "lib-living-room-campout": {
+      "status": "gap",
+      "note": "additional gap found by this mapping: cozy.jpg is a couch scene, not a floor campsite"
+    },
+    "lib-seven-minutes-together": {
+      "status": "gap",
+      "note": "additional gap found by this mapping: no short-break image"
+    }
+  }
+}

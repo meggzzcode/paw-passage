@@ -157,3 +157,33 @@ export const ID_CORE_RE = /^lib-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const ID_EDITION_RE = /^(lib-[a-z0-9]+(?:-[a-z0-9]+)*)-V-([a-z0-9]+(?:-[a-z0-9]+)*)$/;
 export const REF_RE = /^A\d{2}$/;
 export const LEGACY_ID_RE = /^adv-[a-z0-9]{6}$/;
+
+/** Editions withheld from the initial release by owner or consultant decision. They stay in the canonical editorial source and in the
+ *  local records as `held` (not rejected); a core stays available only through its other, independently compatible editions. */
+export const EDITION_HOLDS: Readonly<Record<string, string>> = {
+  "lib-our-first-little-getaway-V-ground-floor":
+    "overnight accommodation component (decision: held for the initial release)",
+  "lib-our-first-little-getaway-V-accessible-low-demand":
+    "unresolved overnight component: the edition's own duration is 'a half day or one night'",
+};
+
+/** Customer-facing life-stage options (Prompt 07 quiz, life stage question): puppy, young adult, adult, senior, not sure.
+ *  `mature` exists only in the editorial vocabulary; it is never a customer option. */
+export const CUSTOMER_LIFE_STAGES = ["puppy", "young_adult", "adult", "senior", "unknown"] as const;
+export type CustomerLifeStage = (typeof CUSTOMER_LIFE_STAGES)[number];
+
+/** Primary commercial cards: the twelve-candidate preview pool (A22 replaced by A20). The image map must cover each: mapped or an explicit gap. */
+export const PRIMARY_CARD_REFS = [
+  "A01",
+  "A07",
+  "A11",
+  "A17",
+  "A18",
+  "A19",
+  "A20",
+  "A29",
+  "A37",
+  "A39",
+  "A44",
+  "A50",
+] as const;

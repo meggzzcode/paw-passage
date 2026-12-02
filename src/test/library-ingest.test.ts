@@ -371,9 +371,10 @@ describe("fail closed on unmapped requirements and held-component hits", () => {
       ask: true,
       unknown: "conditional",
     });
-    expect(
-      classifyClarify("Does the vet allow the usual food as a prize?"),
-    ).toMatchObject({ key: "diet", also: ["vet_ok"] });
+    expect(classifyClarify("Does the vet allow the usual food as a prize?")).toMatchObject({
+      key: "diet",
+      also: ["vet_ok"],
+    });
     expect(classifyMaterial("zzz unknown thing")).toBeNull();
     expect(classifyClarify("Zorp the glarb?")).toBeNull();
   });
@@ -467,5 +468,132 @@ describe("legacy mapping inventory", () => {
         (i) => i.code === "legacy_count",
       ),
     ).toBe(true);
+  });
+});
+
+describe("editorial holds by decision", () => {
+  it("holds an edition (not rejected), keeps the core available through another edition", () => {
+    const b = build(synthLibrary(), { holds: { "lib-alpha-V-two": "test hold" } });
+    const e = ed(b, "lib-alpha-V-two");
+    expect(e.availability).toBe("held");
+    expect(e.rejected).toBe(false);
+    expect(e.issues.map((i) => i.code)).toEqual(["held_by_decision"]);
+    expect(core(b, "A01").availability).toBe("available");
+    expect(b.eligibility.flatMap((c) => c.editions.map((x) => x.id))).not.toContain(
+      "lib-alpha-V-two",
+    );
+    expect(b.premium.flatMap((c) => c.editions.map((x) => x.id))).not.toContain("lib-alpha-V-two");
+  });
+  it("a core whose only editions are held is not available", () => {
+    const b = build(synthLibrary(), { holds: { "lib-delta-V-one": "test hold" } });
+    expect(core(b, "A20").customerVisible).toBe(false);
+  });
+});
+
+describe("compact sequences", () => {
+  it("splits losslessly and merges only the declared continuation clauses", async () => {
+    const { splitProseSequence } = await import("../passport/library/normalize");
+    const r = splitProseSequence(
+      "do the first thing, then the second thing, and a third thing. Note.",
+      "x",
+    );
+    expect(r.steps).toEqual(["do the first thing", "the second thing", "a third thing"]);
+    expect(r.lossless).toBe(true);
+    const m = splitProseSequence(
+      "alpha beta, gamma delta, epsilon zeta.",
+      "lib-where-our-story-started-V-accessible-gentle",
+    );
+    expect(m.steps).toEqual(["alpha beta, gamma delta", "epsilon zeta"]);
+    expect(m.lossless).toBe(true);
+  });
+});
+
+describe("life stage mapping", () => {
+  it("maps customer options to editorial values without collapsing", async () => {
+    const { lifeStageMatch } = await import("../passport/library/lifestage");
+    expect(lifeStageMatch(["young_adult", "adult", "mature", "senior"])).toEqual({
+      puppy: "no",
+      young_adult: "direct",
+      adult: "direct",
+      senior: "direct",
+      unknown: "ask",
+    });
+    expect(lifeStageMatch(["mature", "senior"])).toEqual({
+      puppy: "no",
+      young_adult: "no",
+      adult: "conditional",
+      senior: "direct",
+      unknown: "ask",
+    });
+    expect(lifeStageMatch(["young_adult", "adult"]).senior).toBe("no");
+    expect(lifeStageMatch(["puppy", "young_adult", "adult", "mature", "senior"]).unknown).toBe(
+      "qualifies",
+    );
+    expect(lifeStageMatch([]).unknown).toBe("ask");
+  });
+  it("is present in the eligibility projection for every available edition", () => {
+    for (const c of build().eligibility)
+      for (const e of c.editions)
+        expect(Object.keys(e.lifeStageMatch)).toEqual([
+          "puppy",
+          "young_adult",
+          "adult",
+          "senior",
+          "unknown",
+        ]);
+  });
+});
+
+describe("image map", () => {
+  const b = build();
+  const map = {
+    version: 1 as const,
+    excludedAssets: { "bad.jpg": "implies an unsuitable activity" },
+    entries: {} as Record<
+      string,
+      { status: "mapped" | "gap"; asset?: string; accurateSubject?: boolean }
+    >,
+  };
+  const run = (entries: typeof map.entries, exists = () => true) =>
+    import("../passport/library/images").then((m) =>
+      m.checkImageMap(b.cores, { ...map, entries }, exists, ["A01", "A20"]),
+    );
+  it("fails loudly when a primary card has no entry, accepts mapped and explicit gaps", async () => {
+    expect((await run({})).errors).toHaveLength(2);
+    const ok = await run({
+      "lib-alpha": { status: "mapped", asset: "a.jpg", accurateSubject: true },
+      "lib-delta": { status: "gap" },
+    });
+    expect(ok.errors).toEqual([]);
+    expect(ok.gaps).toEqual(["lib-delta"]);
+  });
+  it("rejects a missing, excluded or non-accurate asset", async () => {
+    expect(
+      (
+        await run({
+          "lib-alpha": { status: "mapped", asset: "a.jpg", accurateSubject: true },
+          "lib-delta": { status: "mapped", asset: "bad.jpg", accurateSubject: true },
+        })
+      ).errors.join(),
+    ).toContain("excluded");
+    expect(
+      (
+        await run({
+          "lib-alpha": { status: "mapped", asset: "a.jpg", accurateSubject: false },
+          "lib-delta": { status: "gap" },
+        })
+      ).errors.join(),
+    ).toContain("accurate");
+    expect(
+      (
+        await run(
+          {
+            "lib-alpha": { status: "mapped", asset: "a.jpg", accurateSubject: true },
+            "lib-delta": { status: "gap" },
+          },
+          () => false,
+        )
+      ).errors.join(),
+    ).toContain("does not exist");
   });
 });

@@ -13,6 +13,7 @@ import { loadRegistry } from "../src/passport/library/registry.ts";
 import { checkLedger, ledgerJson, mergeLedger } from "../src/passport/library/ledger.ts";
 import { driftCheck } from "../src/passport/library/ledger.ts";
 import { HELD_REVIEWS } from "../src/passport/library/held-reviews.ts";
+import { checkImageMap } from "../src/passport/library/images.ts";
 import { LEGACY_EQUIVALENCE_APPROVALS } from "../src/passport/library/legacy-approvals.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -36,6 +37,10 @@ const b = buildLibrary(md, {
   heldReviews: HELD_REVIEWS,
   legacyApprovals: LEGACY_EQUIVALENCE_APPROVALS,
 });
+const imageMap = JSON.parse(
+  readFileSync(join(root, "src", "passport", "library", "image-map.json"), "utf8"),
+);
+const imageCheck = checkImageMap(b.cores, imageMap, (a) => existsSync(join(root, a)));
 const committed = existsSync(ledgerPath)
   ? JSON.parse(readFileSync(ledgerPath, "utf8"))
   : { version: 1, cores: [], editions: [], legacy: [] };
@@ -50,6 +55,9 @@ function summary() {
     console.log(
       `  ${s.id.padEnd(26)} target ${s.target}  visible ${s.cores.customerVisible}  (avail ${s.cores.available} pend ${s.cores.pending} held ${s.cores.held} excluded ${s.cores.excludedByDecision})  editions ${s.editions.available}/${s.editions.total}`,
     );
+  console.log(
+    `images: ${imageCheck.mapped.length} primary mapped, ${imageCheck.gaps.length} explicit gaps (${imageCheck.gaps.join(" ")}), ${imageCheck.errors.length} errors`,
+  );
   console.log(
     `customer-visible cores: ${b.claims.availableCores} (target 52); "50+" supportable: ${b.claims.claim50Plus}`,
   );
@@ -89,6 +97,7 @@ if (cmd === "build") {
       `identity ledger: ${led.added.length} new id(s) not recorded (run build --update-ledger and commit)`,
     );
   if (b.global.length) fails.push(`validation: ${b.global.length} global issue(s)`);
+  if (imageCheck.errors.length) fails.push(`image map: ${imageCheck.errors.join("; ")}`);
   if (b.claims.milestoneMargin < 0) fails.push("milestone 50 unreachable");
   summary();
   if (fails.length) {

@@ -7,10 +7,11 @@ import type { MetaCore, MetaEdition } from "./schema.ts";
 import { classifyClarify, classifyMaterial, textKey } from "./maps.ts";
 import { scanText, reviewKey } from "./held-scan.ts";
 import type { HeldReviews } from "./held-scan.ts";
-import { unresolvedTokens } from "./text.ts";
+import { unresolvedTokens, wordCount } from "./text.ts";
 import {
   CORE_STATUS_VALUES,
   COLLECTION_NAME_MAP,
+  EDITION_HOLDS,
   EDITION_STATUS_MAP,
   EXCLUDED_REFS,
   ID_EDITION_RE,
@@ -37,14 +38,32 @@ function normCollection(name: string): CollectionId | null {
   return COLLECTION_NAME_MAP[name.trim()] ?? null;
 }
 
-export function splitProseSequence(s: string): string[] {
-  // Compact editions give "Resolved sequence: a, b, c, d. Notes." The first sentence is the sequence; its comma-separated clauses are the steps.
-  const first = s.split(/(?<=[.!?])\s+/)[0] ?? s;
-  return first
-    .replace(/[.]$/, "")
-    .split(/[,;]\s+(?:and |then )?/)
+/** Compact editions: clause indexes (1-based, before merging) that continue the previous clause rather than start a new step, after
+ *  reading the original sentence. Formatting only: no wording is added or removed beyond a leading "then"/"and". */
+export const COMPACT_MERGES: Readonly<Record<string, readonly number[]>> = {
+  "lib-where-our-story-started-V-accessible-gentle": [2],
+  "lib-backyard-festival-V-gentle": [2],
+};
+export function splitProseSequence(
+  s: string,
+  editionId = "",
+): { steps: string[]; lossless: boolean } {
+  // Compact editions give "Resolved sequence: a, b, c. Notes." The first sentence is the sequence; its comma or semicolon separated clauses are the steps.
+  const first = (s.split(/(?<=[.!?])\s+/)[0] ?? s).replace(/[.]$/, "");
+  const clauses = first
+    .split(/[,;]\s+/)
     .map((x) => x.trim())
     .filter(Boolean);
+  const merge = new Set(COMPACT_MERGES[editionId] ?? []);
+  const merged: string[] = [];
+  clauses.forEach((c, i) => {
+    if (merge.has(i + 1) && merged.length) merged[merged.length - 1] += ", " + c;
+    else merged.push(c);
+  });
+  let stripped = 0;
+  const steps = merged.map((c) => c.replace(/^(?:then|and)\s+/i, () => (stripped++, "")));
+  const lossless = wordCount(steps.join(" ")) + stripped === wordCount(first);
+  return { steps, lossless };
 }
 
 export function resolveInstructions(
@@ -61,11 +80,13 @@ export function resolveInstructions(
     steps = ed.steps.map((s) => ({ n: s.n, heading: s.heading, body: s.body }));
   } else if (ed.proseSequence) {
     form = "prose_clauses";
-    steps = splitProseSequence(ed.proseSequence).map((b, i) => ({
-      n: i + 1,
-      heading: null,
-      body: b,
-    }));
+    const sp = splitProseSequence(ed.proseSequence, ed.id);
+    if (!sp.lossless)
+      issues.push({
+        code: "compact_not_lossless",
+        detail: "clauses do not reproduce the original sequence",
+      });
+    steps = sp.steps.map((b, i) => ({ n: i + 1, heading: null, body: b }));
     const rest = ed.proseSequence
       .split(/(?<=[.!?])\s+/)
       .slice(1)
@@ -151,6 +172,8 @@ function optionalItemIsConditional(sectionC: string, ed: RawEdition): boolean {
 }
 
 export interface NormalizeContext {
+  /** Edition holds by decision (default: EDITION_HOLDS). */
+  holds?: Readonly<Record<string, string>>;
   registry: Registry;
   heldReviews: HeldReviews;
 }
@@ -173,6 +196,7 @@ export function normalizeLibrary(p: ParsedLibrary, ctx: NormalizeContext): Norma
   const cores: CoreRecord[] = [];
   const editions: EditionRecord[] = [];
   const heldScan: NormalizeResult["heldScan"] = [];
+  const holds = ctx.holds ?? EDITION_HOLDS;
   const seenCore = new Set<string>();
   const seenEd = new Set<string>();
   const seenRef = new Set<string>();
@@ -368,6 +392,7 @@ export function normalizeLibrary(p: ParsedLibrary, ctx: NormalizeContext): Norma
       let availability: Availability = declared ?? "held";
       const rejected = ei.length > 0 || declared === null;
       if (rejected) availability = "held";
+      else if (holds[re.id]) availability = "held";
       else if (declared === "available" && pending.length) availability = "pending_verification";
       edRecs.push({
         id: re.id,
@@ -377,7 +402,11 @@ export function normalizeLibrary(p: ParsedLibrary, ctx: NormalizeContext): Norma
         declared: em?.status ?? "(missing)",
         availability,
         rejected,
-        issues: [...ei, ...(declared === "available" && !rejected ? pending : [])],
+        issues: [
+          ...ei,
+          ...(holds[re.id] ? [{ code: "held_by_decision", detail: holds[re.id]! }] : []),
+          ...(declared === "available" && !rejected && !holds[re.id] ? pending : []),
+        ],
         lifeStages: em?.life_stages ?? [],
         lifeStagesCode: [...new Set((em?.life_stages ?? []).map((s) => LIFE_STAGE_TO_CODE[s]))],
         dogMobility: em?.dog_mobility ?? "",

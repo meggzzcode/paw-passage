@@ -4,7 +4,15 @@ import type { DeployContext, Env } from "./config";
 
 export type VerifyStatus =
   "valid" | "invalid" | "refunded" | "disputed" | "revoked" | "unavailable";
-export type VerifyResult = { status: VerifyStatus; purchaseRef?: string };
+/** How the sale is classified, recorded server-side for later reporting only (never sent to analytics here). */
+export type SaleKind = "verified_sale" | "complimentary" | "test" | "unclassified";
+export type VerifyResult = {
+  status: VerifyStatus;
+  purchaseRef?: string;
+  /** Purchase email taken from the provider's own response (trusted). Never from the client. Absent when not supplied. */
+  purchaseEmail?: string;
+  saleKind?: SaleKind;
+};
 export interface CheckoutProvider {
   readonly name: string;
   verify(code: string): Promise<VerifyResult>;
@@ -90,8 +98,22 @@ export function createGumroadProvider(opts: {
       }
       const p = b.purchase ?? {};
       const ref = p["id"] ?? p["sale_id"];
-      const out = (status: VerifyStatus): VerifyResult =>
-        typeof ref === "string" && ref ? { status, purchaseRef: ref } : { status };
+      const pe = p["email"] ?? b.purchase?.["purchase_email"];
+      const price = p["price"];
+      const saleKind: SaleKind =
+        p["test"] === true
+          ? "test"
+          : typeof price === "number"
+            ? price > 0
+              ? "verified_sale"
+              : "complimentary"
+            : "unclassified";
+      const out = (status: VerifyStatus): VerifyResult => ({
+        status,
+        saleKind,
+        ...(typeof ref === "string" && ref ? { purchaseRef: ref } : {}),
+        ...(typeof pe === "string" && pe.includes("@") ? { purchaseEmail: pe } : {}),
+      });
       if (p["refunded"] === true) return out("refunded");
       if (p["chargebacked"] === true || (p["disputed"] === true && p["dispute_won"] !== true))
         return out("disputed");
@@ -108,6 +130,11 @@ const TEST_SAFE_CONTEXTS = ["dev", "deploy-preview", "branch-deploy"];
 export class TestProvider implements CheckoutProvider {
   readonly name = "test";
   private overrides = new Map<string, VerifyStatus>();
+  private emails = new Map<string, string | null>();
+  /** Test helper: the purchase email the "provider" reports for a code (null = provider supplies none). */
+  setEmail(code: string, email: string | null): void {
+    this.emails.set(code, email);
+  }
   constructor(env: Env, deployContext: DeployContext) {
     if (
       env.PP_ALLOW_TEST_PROVIDER !== "1" ||
@@ -137,9 +164,16 @@ export class TestProvider implements CheckoutProvider {
             : kind === "REVOKED"
               ? "revoked"
               : "unavailable");
-    return status === "unavailable" || status === "invalid"
-      ? { status }
-      : { status, purchaseRef: ref };
+    if (status === "unavailable" || status === "invalid") return { status };
+    const email = this.emails.has(code)
+      ? this.emails.get(code)
+      : `${(m?.[2] ?? "x").toLowerCase()}@example.test`;
+    return {
+      status,
+      purchaseRef: ref,
+      saleKind: "test",
+      ...(email ? { purchaseEmail: email } : {}),
+    };
   }
 }
 

@@ -6,6 +6,8 @@ import { customersStoreName, premiumStoreName, withPreviewDefaults, type Env } f
 import { BlobsKV, type BlobStoreLike } from "./kv";
 import { createRateLimiter } from "./limits";
 import { selectProvider } from "./provider";
+import { selectEmailTransport } from "./email-resend";
+import { createGumroadSalesLookup } from "./purchase-email-lookup";
 import { syntheticPreviewsEnabled } from "./synthetic-previews";
 
 // Module-level so counters survive between requests handled by the same function instance.
@@ -19,7 +21,11 @@ export function handleNetlify(req: Request, context: NetlifyContextLike): Promis
   const env = withPreviewDefaults(process.env as Env, ctx);
   const strong = (name: string) =>
     new BlobsKV(getStore({ name, consistency: "strong" }) as unknown as BlobStoreLike);
+  const email = selectEmailTransport(env, ctx);
   const deps: ApiDeps = {
+    emailTransport: email.transport,
+    purchaseLookup: createGumroadSalesLookup({ env }),
+    linkBase: env.AUTH_LINK_BASE_URL || process.env["URL"] || "",
     customers: strong(customersStoreName(ctx)),
     premium: strong(premiumStoreName(ctx)),
     bundled: bundledLibrary(),

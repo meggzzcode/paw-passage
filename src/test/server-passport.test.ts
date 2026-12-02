@@ -539,10 +539,10 @@ describe("premium delivery and revocation", () => {
       h.clock.t += DAY + 1000;
       await premiumStatus(h, a.cookie!);
       h.provider.setStatus(GOOD, "unavailable");
-      for (let i = 0; i < 4; i++) {
-        h.clock.t += DAY + 1000;
-        expect(await premiumStatus(h, a.cookie!)).toBe(200);
-      }
+      // Phase 6: one outage check inside the 72 h grace (measured from the last SUCCESS) is still served. The old test
+      // looped 4 days; that is now beyond the grace (see auth-magic-link.test.ts for the full grace rules).
+      h.clock.t += DAY + 1000;
+      expect(await premiumStatus(h, a.cookie!)).toBe(200);
       expect((await entitlement(h))["invalidChecks"]).toBe(1);
       h.provider.setStatus(GOOD, "invalid");
       h.clock.t += DAY + 1000;
@@ -550,15 +550,23 @@ describe("premium delivery and revocation", () => {
       expect((await entitlement(h))["invalidChecks"]).toBe(2);
     });
 
-    it("a legitimate customer keeps access through a long outage", async () => {
+    // Phase 6 (section 19) replaces the unbounded outage tolerance: access continues for 72 h after the last SUCCESSFUL
+    // verification, then premium pauses (503) without revoking anything; a returning provider restores access.
+    it("a legitimate customer keeps access for 72 h of outage, then pauses without being revoked, and recovers", async () => {
       const h = setup();
       const a = await activate(h);
       h.provider.setStatus(GOOD, "unavailable");
-      for (let i = 0; i < 10; i++) {
+      for (let i = 0; i < 2; i++) {
         h.clock.t += DAY + 1000;
         expect(await premiumStatus(h, a.cookie!)).toBe(200);
       }
+      for (let i = 0; i < 8; i++) {
+        h.clock.t += DAY + 1000;
+        expect(await premiumStatus(h, a.cookie!)).toBe(503);
+      }
       expect((await entitlement(h))["status"]).toBe("active");
+      h.provider.setStatus(GOOD, "valid");
+      expect(await premiumStatus(h, a.cookie!)).toBe(200);
     });
 
     it.each(["refunded", "disputed", "revoked"] as const)(
@@ -715,7 +723,7 @@ describe("Gumroad adapter (shapes confirmed 2026-11-28, see gumroad-provider.tes
   it("posts the code in the body, never in the URL, without incrementing uses", async () => {
     const f = reply({ success: true, purchase: { id: "sale1" } });
     const r = await mk(f).verify("SECRETKEY-1234");
-    expect(r).toEqual({ status: "valid", purchaseRef: "sale1" });
+    expect(r).toEqual({ status: "valid", purchaseRef: "sale1", saleKind: "unclassified" });
     const [url, init] = f.mock.calls[0]!;
     expect(String(url)).toBe("https://api.gumroad.com/v2/licenses/verify");
     expect(String(url)).not.toContain("SECRETKEY");

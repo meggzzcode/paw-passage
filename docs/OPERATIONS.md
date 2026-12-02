@@ -110,17 +110,27 @@ Affiliate links are limited to verified Amazon products.
 
 ## Environment variables (names only; set in the Netlify UI, never in files)
 
-| Name                          | Where                         | Purpose                                                                                                     |
-| ----------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `SESSION_SECRET`              | Netlify, Functions scope      | Signs sessions and CSRF tokens. At least 32 characters or the API answers 503.                              |
-| `PP_DATA_KEY`                 | Netlify, Functions scope      | Keys the purchase lookup hash and seals stored codes. Set once before the first customer; never change.     |
-| `GUMROAD_PRODUCT_ID`          | Netlify, Functions scope      | Which Gumroad product a license code must belong to                                                         |
-| `PP_ALLOW_TEST_PROVIDER`      | Preview and dev contexts only | `1` enables the test provider; ignored in production                                                        |
-| `CONTEXT`                     | Set by Netlify (do not set)   | `production` selects the production stores; anything else uses `customers-preview` and `premium-preview`    |
-| (retired) `VITE_CHECKOUT_URL` | not used                      | The public Gumroad link is now `checkoutUrl` in `content/settings.yml` (Pages CMS). See `GUMROAD-SETUP.md`. |
-| `SHOW_DRAFTS`                 | Preview deploys only          | Shows draft guides. The build refuses `true` on the live site.                                              |
-| `NETLIFY_AUTH_TOKEN`          | Your terminal only            | Used by the premium scripts                                                                                 |
-| `SITE_ID`                     | Your terminal only            | Used by the premium scripts                                                                                 |
+| Name                                 | Where                         | Purpose                                                                                                     |
+| ------------------------------------ | ----------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `SESSION_SECRET`                     | Netlify, Functions scope      | Signs sessions and CSRF tokens. At least 32 characters or the API answers 503.                              |
+| `PP_DATA_KEY`                        | Netlify, Functions scope      | Keys the purchase lookup hash and seals stored codes. Set once before the first customer; never change.     |
+| `GUMROAD_PRODUCT_ID`                 | Netlify, Functions scope      | Which Gumroad product a license code must belong to                                                         |
+| `PP_ALLOW_TEST_PROVIDER`             | Preview and dev contexts only | `1` enables the test provider; ignored in production                                                        |
+| `URL`                                | Set by Netlify (do not set)   | Site origin; the fallback for `AUTH_LINK_BASE_URL` when building emailed sign-in links                      |
+| `RESEND_API_KEY`                     | Netlify, Functions scope      | Secret. Resend key for sign-in emails (send-only scope). Phase 7; see `PHASE6-AUTH.md` section 7            |
+| `AUTH_EMAIL_FROM`                    | Netlify, Functions scope      | Sender, on a verified Resend domain, for sign-in emails                                                     |
+| `AUTH_EMAIL_REPLY_TO`                | Netlify, Functions scope      | Optional reply-to for sign-in emails                                                                        |
+| `AUTH_EMAIL_ENABLED`                 | Netlify, Functions scope      | Exactly `true` turns real sign-in email sending on. Absent means email sign-in is off                       |
+| `AUTH_EMAIL_TRANSPORT`               | Preview and dev contexts only | `mock` uses the in-memory transport (no email is sent). Ignored in production                               |
+| `AUTH_LINK_BASE_URL`                 | Netlify, Functions scope      | Public origin placed in emailed links (never taken from the request)                                        |
+| `AUTH_PURCHASE_EMAIL_LOOKUP_ENABLED` | Netlify, Functions scope      | Tier B switch. Leave unset until Phase 7 verification (`PHASE6-AUTH.md` section 6)                          |
+| `GUMROAD_SALES_API_VERIFIED`         | Netlify, Functions scope      | Must equal `phase7-verified` for Tier B to run. Set only after the verification procedure passed            |
+| `GUMROAD_SALES_TOKEN`                | Netlify, Functions scope      | Secret. Gumroad access token with view-sales scope only, for Tier B                                         |
+| `CONTEXT`                            | Set by Netlify (do not set)   | `production` selects the production stores; anything else uses `customers-preview` and `premium-preview`    |
+| (retired) `VITE_CHECKOUT_URL`        | not used                      | The public Gumroad link is now `checkoutUrl` in `content/settings.yml` (Pages CMS). See `GUMROAD-SETUP.md`. |
+| `SHOW_DRAFTS`                        | Preview deploys only          | Shows draft guides. The build refuses `true` on the live site.                                              |
+| `NETLIFY_AUTH_TOKEN`                 | Your terminal only            | Used by the premium scripts                                                                                 |
+| `SITE_ID`                            | Your terminal only            | Used by the premium scripts                                                                                 |
 
 Notification variables (`NOTIFICATIONS_ENABLED`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`) are in `NOTIFICATIONS.md`; what to rotate when ownership changes is in `TRANSFER-INVENTORY.md`. Rotating `SESSION_SECRET` signs everyone out. Rotating `PP_DATA_KEY` breaks purchase lookups and the stored-code re-check, so treat it as permanent. If either leaks, set a new `SESSION_SECRET` immediately and plan `PP_DATA_KEY` migration with a developer.
 

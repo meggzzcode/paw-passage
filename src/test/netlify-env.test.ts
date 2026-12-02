@@ -84,8 +84,18 @@ describe("every environment variable read by server code is documented", () => {
   it("finds the expected set (update the docs when this list changes)", () => {
     expect([...used].sort()).toEqual(
       [
+        "AUTH_EMAIL_ENABLED",
+        "AUTH_EMAIL_FROM",
+        "AUTH_EMAIL_REPLY_TO",
+        "AUTH_EMAIL_TRANSPORT",
+        "AUTH_LINK_BASE_URL",
+        "AUTH_PURCHASE_EMAIL_LOOKUP_ENABLED",
         "CONTEXT",
         "GUMROAD_PRODUCT_ID",
+        "GUMROAD_SALES_API_VERIFIED",
+        "GUMROAD_SALES_TOKEN",
+        "RESEND_API_KEY",
+        "URL",
         "NOTIFICATIONS_ENABLED",
         "PP_ALLOW_TEST_PROVIDER",
         "PP_DATA_KEY",

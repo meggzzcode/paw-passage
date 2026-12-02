@@ -6,6 +6,8 @@ import { newCustomerId, stableStringify } from "./crypto";
 import type { KV } from "./kv";
 import { notifKey } from "./push-store";
 
+import type { SaleKind } from "./provider";
+
 export type EntitlementStatus = "active" | "refunded" | "disputed" | "revoked";
 export type Entitlement = {
   v: 1;
@@ -20,10 +22,28 @@ export type Entitlement = {
    * like "invalid" for everyone, so a single answer never revokes; see recordInvalidRecheck. Reset by "valid".
    */
   invalidChecks?: number;
+  /** Time of the last SUCCESSFUL ("valid") provider verification. The 72-hour outage grace is measured from here; failed or "invalid" checks never move it. Absent on older records (falls back to lastVerifiedAt). */
+  lastSuccessAt?: number;
+  /** Verified sale vs complimentary vs test, from the provider's data at activation. Server-side only, for later reporting. */
+  saleKind?: SaleKind;
+  /** AES-GCM sealed purchase email from the provider's response (trusted), used only to send the email-link proof. */
+  purchaseEmailSealed?: string;
   /** When the current run of consecutive "invalid" answers began. Only meaningful while invalidChecks > 0. */
   firstInvalidAt?: number;
 };
-export type CustomerRecord = { v: 1; id: string; save: Save; entitlement: Entitlement };
+/** Verified sign-in email. `hash` is the HMAC key of the email index entry; the plain address is never stored here. */
+export type EmailLink = {
+  hash: string;
+  linkedAt: number;
+  source: "provider_purchase_email" | "self_declared_verified";
+};
+export type CustomerRecord = {
+  v: 1;
+  id: string;
+  save: Save;
+  entitlement: Entitlement;
+  emailLink?: EmailLink;
+};
 
 export const MAX_RETRIES = 6;
 export class ConflictError extends Error {
@@ -84,7 +104,14 @@ export class CustomerStore {
     codeSealed: string | undefined,
     local: Save | null,
     status: EntitlementStatus,
+    extra: { saleKind?: SaleKind; purchaseEmailSealed?: string } = {},
   ): Promise<{ rec: CustomerRecord; created: boolean }> {
+    const stamp = (e: Entitlement): Entitlement => ({
+      ...e,
+      ...(status === "active" ? { lastSuccessAt: this.now() } : {}),
+      ...(extra.saleKind ? { saleKind: extra.saleKind } : {}),
+      ...(extra.purchaseEmailSealed ? { purchaseEmailSealed: extra.purchaseEmailSealed } : {}),
+    });
     for (let i = 0; i < MAX_RETRIES; i++) {
       const found = await this.kv.get(lookupKey(hash));
       if (found) {
@@ -93,7 +120,7 @@ export class CustomerStore {
           const m = local ? mergeProgress(rec.save, local) : { save: rec.save };
           const ent: Entitlement = { ...rec.entitlement, status, lastVerifiedAt: this.now() };
           if (codeSealed) ent.codeSealed = codeSealed;
-          return { ...rec, save: m.save, entitlement: ent };
+          return { ...rec, save: m.save, entitlement: stamp(ent) };
         });
         if (out) return { rec: out.rec, created: false };
         // Lookup points at a missing record (partial earlier failure): fall through and repair it below.
@@ -112,7 +139,7 @@ export class CustomerStore {
         lastVerifiedAt: t,
       };
       if (codeSealed) ent.codeSealed = codeSealed;
-      const rec: CustomerRecord = { v: 1, id, save, entitlement: ent };
+      const rec: CustomerRecord = { v: 1, id, save, entitlement: stamp(ent) };
       const made = await this.kv.create(custKey(id), rec);
       if (!made.ok) continue;
       const link = await this.kv.create(lookupKey(hash), { v: 1, cus: id });
@@ -145,7 +172,11 @@ export class CustomerStore {
   async recordValidRecheck(id: string) {
     return this.mutate(id, (rec) => {
       const { invalidChecks: _c, firstInvalidAt: _f, ...rest } = rec.entitlement;
-      return { ...rec, entitlement: { ...rest, status: "active", lastVerifiedAt: this.now() } };
+      const t = this.now();
+      return {
+        ...rec,
+        entitlement: { ...rest, status: "active", lastVerifiedAt: t, lastSuccessAt: t },
+      };
     });
   }
 
@@ -188,6 +219,7 @@ export class CustomerStore {
     const cur = await this.get(id);
     if (!cur) return false;
     await this.kv.delete(lookupKey(cur.rec.entitlement.purchaseRefHash));
+    if (cur.rec.emailLink) await this.kv.delete(`email/${cur.rec.emailLink.hash}`);
     await this.kv.delete(custKey(id));
     return true;
   }

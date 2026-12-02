@@ -17,6 +17,10 @@ import { createNotificationsApi, type NotifEnv } from "./notifications-api";
 import { PushConflictError } from "./push-store";
 import type { KV } from "./kv";
 import { createRateLimiter, type RateLimiter } from "./limits";
+import { authPaths, createAuthRoutes, authConfig, type AuthResult } from "./auth-routes";
+import { disabledLookup, type PurchaseEmailLookup } from "./purchase-email-lookup";
+import type { EmailTransport } from "./email-resend";
+import { decideAccess, type AccessDecision } from "./entitlement-policy";
 import type { CheckoutProvider } from "./provider";
 import { normalizeLicenseKey } from "./provider";
 import {
@@ -71,6 +75,14 @@ export type ApiDeps = {
    * store holds no previews index, serve the built-in SYNTHETIC teaser catalogue instead of an empty one.
    */
   syntheticPreviews?: boolean;
+  /** Passwordless email sign-in (Phase 6). Absent/null means email sign-in is off; the purchase-code path is unaffected. */
+  emailTransport?: EmailTransport | null;
+  /** Tier B purchase-email lookup. Absent means disabled (the only state in Phase 6). */
+  purchaseLookup?: PurchaseEmailLookup;
+  /** Public origin used in emailed links. Chosen by the server from the environment, never from the request. */
+  linkBase?: string;
+  /** Test hook: replaces the constant-time padding delay. */
+  sleep?: (ms: number) => Promise<void>;
 };
 
 // Module-level so counters survive between requests handled by the same function instance.
@@ -161,6 +173,7 @@ export function createApi(deps: ApiDeps) {
       "/api/previews/match": ["POST"],
       "/api/account/export": ["POST"],
       "/api/account/delete": ["POST"],
+      ...authPaths,
     };
     const allowed = routes[path] ?? notif.methods(path);
     if (!allowed) return fail(404, "not_found");
@@ -193,6 +206,21 @@ export function createApi(deps: ApiDeps) {
       }
     }
 
+    if (path === "/api/auth/config") {
+      if (!deps.generalLimiter.allow(`g:${deps.ip ?? "unknown"}`))
+        return fail(429, "rate_limited", {}, { "retry-after": "60" });
+      return fromAuth({
+        status: 200,
+        body: {
+          ok: true,
+          ...authConfig({
+            lookup: deps.purchaseLookup ?? disabledLookup,
+            transport: deps.emailTransport ?? null,
+          }),
+        },
+      });
+    }
+
     const secret = deps.secret;
     if (!secret || secret.length < MIN_SECRET_LENGTH) {
       log("server_misconfigured", { reason: "session_secret" });
@@ -201,7 +229,7 @@ export function createApi(deps: ApiDeps) {
     const dataKey =
       deps.dataKey && deps.dataKey.length >= MIN_SECRET_LENGTH ? deps.dataKey : secret;
 
-    const isAccess = path.startsWith("/api/access/");
+    const isAccess = path.startsWith("/api/access/") || path.startsWith("/api/auth/");
     const limiter = isAccess ? deps.accessLimiter : deps.generalLimiter;
     if (!limiter.allow(`${isAccess ? "a" : "g"}:${deps.ip ?? "unknown"}`))
       return fail(429, "rate_limited", {}, { "retry-after": "60" });
@@ -209,7 +237,15 @@ export function createApi(deps: ApiDeps) {
     if (STATE_CHANGING.has(method) && !sameOrigin(req)) return fail(403, "bad_origin");
 
     try {
-      if (isAccess)
+      // Anonymous email-auth endpoints (the signed-in link request is handled below, after the session checks).
+      if (path.startsWith("/api/auth/") && path !== "/api/auth/email/link") {
+        const auth = authFor(req, secret, dataKey, false);
+        if (path === "/api/auth/redeem")
+          return fromAuth(method === "GET" ? auth.redeemGet() : await auth.redeem());
+        if (path === "/api/auth/signin/request") return fromAuth(await auth.signinRequest());
+        return fromAuth(await auth.firstAccessRequest());
+      }
+      if (path.startsWith("/api/access/"))
         return await access(
           req,
           path.endsWith("/restore") ? "restore" : "activate",
@@ -258,6 +294,12 @@ export function createApi(deps: ApiDeps) {
       const cur = await store.get(session.cus);
       if (!cur) return fail(401, "not_signed_in", {}, {}, [clearCookie()]);
 
+      if (path === "/api/auth/email/link") {
+        const f = await freshEntitlement(cur.rec, dataKey);
+        if (!f.access.entitled) return fail(403, "not_entitled", { reason: f.access.state });
+        return fromAuth(await authFor(req, secret, dataKey, true).linkRequest(session, f.rec));
+      }
+
       if (
         path.startsWith("/api/push/") ||
         path.startsWith("/api/notifications") ||
@@ -265,8 +307,7 @@ export function createApi(deps: ApiDeps) {
       ) {
         // Customers only: an active entitlement, and the customer is always the one named by the cookie.
         const ent = await freshEntitlement(cur.rec, dataKey);
-        if (ent.entitlement.status !== "active")
-          return fail(403, "not_entitled", { reason: ent.entitlement.status });
+        if (!ent.access.entitled) return fail(403, "not_entitled", { reason: ent.access.state });
         if (STATE_CHANGING.has(method) && !notifLimiter.allow(`n:${session.cus}`))
           return fail(429, "rate_limited", {}, { "retry-after": "60" });
         const r = await notif.handle(path, method, session.cus, dataKey, (max) =>
@@ -296,6 +337,29 @@ export function createApi(deps: ApiDeps) {
       log("unhandled_error", { name: e instanceof Error ? e.name : "unknown" }); // message omitted on purpose
       return fail(500, "server_error");
     }
+  }
+
+  function fromAuth(r: AuthResult): Response {
+    return json(r.status, r.body, r.headers ?? {}, r.cookies ?? []);
+  }
+
+  function authFor(req: Request, secret: string, dataKey: string, _signedIn: boolean) {
+    return createAuthRoutes({
+      customers: deps.customers,
+      store,
+      provider: deps.provider,
+      lookup: deps.purchaseLookup ?? disabledLookup,
+      transport: deps.emailTransport ?? null,
+      secret,
+      dataKey,
+      now,
+      ip: deps.ip,
+      linkBase: deps.linkBase || new URL(req.url).origin,
+      log,
+      freshAccess: (rec) => freshEntitlement(rec, dataKey),
+      ...(deps.sleep ? { sleep: deps.sleep } : {}),
+      body: () => readBody(req),
+    });
   }
 
   /** Verifies a code with the provider and maps it to a response. The code itself goes nowhere else. */
@@ -339,7 +403,10 @@ export function createApi(deps: ApiDeps) {
       return fail(403, reason, { reason }, {}, []);
     }
 
-    const { rec, created } = await store.activate(hash, seal(dataKey, code), local, "active");
+    const { rec, created } = await store.activate(hash, seal(dataKey, code), local, "active", {
+      ...(v.saleKind ? { saleKind: v.saleKind } : {}),
+      ...(v.purchaseEmail ? { purchaseEmailSealed: seal(dataKey, v.purchaseEmail) } : {}),
+    });
     const t = now();
     const { token, exp, sid } = signSession(secret, rec.id, t);
     const reason = created ? "activated" : kind === "restore" ? "restored" : "already_active";
@@ -360,14 +427,25 @@ export function createApi(deps: ApiDeps) {
     );
   }
 
-  /** Re-checks with the provider at most once per 24h. Unavailable never changes anything. */
-  async function freshEntitlement(rec: CustomerRecord, dataKey: string): Promise<CustomerRecord> {
+  /**
+   * Re-checks with the provider at most once per 24h (when due). Returns the freshest record plus the access decision.
+   * Outage policy (entitlement-policy.ts): an unreachable provider changes no stored state; the customer keeps access
+   * for up to 72 h after the last SUCCESSFUL verification, then pauses (never revoked by an outage).
+   */
+  async function freshEntitlement(
+    rec: CustomerRecord,
+    dataKey: string,
+  ): Promise<{ rec: CustomerRecord; access: AccessDecision }> {
     const ent = rec.entitlement;
-    if (ent.status !== "active" || now() - ent.lastVerifiedAt < REVERIFY_MS) return rec;
+    const done = (r: CustomerRecord, outage = false) => ({
+      rec: r,
+      access: decideAccess(r.entitlement, now(), outage),
+    });
+    if (ent.status !== "active" || now() - ent.lastVerifiedAt < REVERIFY_MS) return done(rec);
     const code = ent.codeSealed ? open(dataKey, ent.codeSealed) : null;
-    if (!code) return rec;
+    if (!code) return done(rec);
     const v = await deps.provider.verify(code);
-    if (v.status === "unavailable") return rec;
+    if (v.status === "unavailable") return done(rec, true);
     // "invalid" on a RE-check: Gumroad answers the same for a wrong product id as for an unknown key, so one answer never
     // revokes. Count consecutive answers (valid resets, unavailable changes nothing) and revoke after
     // INVALID_REVOKE_COUNT of them spanning INVALID_REVOKE_SPAN_MS. The log line carries no code.
@@ -381,13 +459,13 @@ export function createApi(deps: ApiDeps) {
       log("entitlement_recheck_invalid", { count: cur.entitlement.invalidChecks ?? 0 });
       if (out?.changed && cur.entitlement.status !== "active")
         log("entitlement_revoked", { reason: "invalid" });
-      return cur;
+      return done(cur);
     }
-    if (v.status === "valid") return (await store.recordValidRecheck(rec.id))?.rec ?? rec;
+    if (v.status === "valid") return done((await store.recordValidRecheck(rec.id))?.rec ?? rec);
     const status: EntitlementStatus = v.status;
     log("entitlement_revoked", { reason: status });
     const out = await store.setEntitlement(rec.id, { status, lastVerifiedAt: now() });
-    return out?.rec ?? rec;
+    return done(out?.rec ?? rec);
   }
 
   async function sessionInfo(
@@ -396,8 +474,9 @@ export function createApi(deps: ApiDeps) {
     secret: string,
     dataKey: string,
   ) {
-    const rec = await freshEntitlement(rec0, dataKey);
-    const active = rec.entitlement.status === "active";
+    const fe = await freshEntitlement(rec0, dataKey);
+    const rec = fe.rec;
+    const active = fe.access.entitled;
     // Sliding renewal: only for a signed-in, not-revoked (checked in handle) customer whose entitlement is still active
     // after the fresh provider check, and only when due. Same sid, so a sign-out marker still covers the new cookie.
     // One extra strong read of the marker right before issuing, so a sign-out that landed while this request ran is
@@ -419,7 +498,10 @@ export function createApi(deps: ApiDeps) {
         ok: true,
         authenticated: true,
         entitled: active,
-        status: rec.entitlement.status,
+        status:
+          fe.access.state === "verification_unavailable" ? fe.access.state : rec.entitlement.status,
+        accessState: fe.access.state,
+        ...(fe.access.graceEndsAt ? { graceEndsAt: fe.access.graceEndsAt } : {}),
         csrf: csrfFor(secret, session),
         owner: ownerTagFor(secret, session.cus),
         expiresAt: renewed ? renewed.exp : session.exp,
@@ -451,9 +533,15 @@ export function createApi(deps: ApiDeps) {
   }
 
   async function premium(_s: Session, rec0: CustomerRecord, dataKey: string) {
-    const rec = await freshEntitlement(rec0, dataKey);
-    if (rec.entitlement.status !== "active")
-      return fail(403, "not_entitled", { reason: rec.entitlement.status });
+    const fe = await freshEntitlement(rec0, dataKey);
+    if (fe.access.state === "verification_unavailable")
+      return fail(
+        503,
+        "verification_unavailable",
+        { reason: "verification_unavailable", graceEndedAt: fe.access.graceEndsAt },
+        { "retry-after": "300" },
+      );
+    if (!fe.access.entitled) return fail(403, "not_entitled", { reason: fe.access.state });
     return json(200, { ok: true, adventures: await readPremium(deps.premium, deps.bundled) });
   }
 

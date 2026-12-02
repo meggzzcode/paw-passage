@@ -169,7 +169,16 @@ describe("premium e2e: protected API response shape", () => {
     );
     const ses = await a.session();
     expect(Object.keys(ses.json).sort()).toEqual(
-      ["authenticated", "csrf", "entitled", "expiresAt", "ok", "owner", "status"].sort(),
+      [
+        "accessState",
+        "authenticated",
+        "csrf",
+        "entitled",
+        "expiresAt",
+        "ok",
+        "owner",
+        "status",
+      ].sort(),
     );
     const prem = await a.premium();
     expect(Object.keys(prem.json).sort()).toEqual(["adventures", "ok"]);

@@ -9,6 +9,17 @@ export type Env = {
   VAPID_PUBLIC_KEY?: string;
   VAPID_PRIVATE_KEY?: string;
   VAPID_SUBJECT?: string;
+  /** Email sign-in (Phase 6). All server-side only; see docs/PHASE6-AUTH.md section 7. */
+  RESEND_API_KEY?: string; // secret
+  AUTH_EMAIL_FROM?: string; // e.g. "Paws & Passage <access@mail.example.com>" (verified sending domain)
+  AUTH_EMAIL_REPLY_TO?: string;
+  AUTH_EMAIL_ENABLED?: string; // exactly "true" turns real sending on
+  AUTH_EMAIL_TRANSPORT?: string; // "mock" (non-production only): in-memory transport, no network
+  AUTH_LINK_BASE_URL?: string; // public site origin used in emailed links (never taken from the request)
+  /** Tier B (Gumroad Sales API purchase-email lookup). DISABLED until Phase 7 verification. */
+  AUTH_PURCHASE_EMAIL_LOOKUP_ENABLED?: string;
+  GUMROAD_SALES_API_VERIFIED?: string; // must equal "phase7-verified"
+  GUMROAD_SALES_TOKEN?: string; // secret, scope view_sales only
 };
 
 export type DeployContext =

@@ -302,14 +302,21 @@ describe("renewal never revives a dead session", () => {
     expect(lib.status).toBe(403);
   });
 
-  it("an unreachable provider changes nothing: renewal still happens for an active customer", async () => {
+  // Phase 6: an outage longer than the 72 h grace pauses access (no renewal, nothing revoked or cleared); when the provider
+  // answers again the same cookie works and renews.
+  it("an outage beyond the 72 h grace pauses without revoking; recovery restores access and renewal", async () => {
     const w = world();
     const s = await signIn(w);
     w.provider.setStatus(CODE, "unavailable");
     w.clock.t += 20 * DAY;
     const r = await call(w, "GET", "/api/session", { cookie: s.cookie });
-    expect(r.json["entitled"]).toBe(true);
-    expect(setCookie(r)).not.toBeNull();
+    expect(r.json["entitled"]).toBe(false);
+    expect(r.json["status"]).toBe("verification_unavailable");
+    expect(setCookie(r)).toBeNull();
+    w.provider.setStatus(CODE, "valid");
+    const back = await call(w, "GET", "/api/session", { cookie: s.cookie });
+    expect(back.json["entitled"]).toBe(true);
+    expect(setCookie(back)).not.toBeNull();
   });
 
   it("unauthenticated, forged, expired and legacy v1 requests never receive a session cookie", async () => {

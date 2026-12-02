@@ -86,3 +86,69 @@ Real: all server logic and code paths in this file (handlers, ETag, rate limitin
 Authentication contract status (docs/PHASE6-AUTH.md section 2 is authoritative; no change here): the UI calls `GET /api/auth/config` for the sign-in copy, `POST /api/auth/signin/request` for the email, `POST /api/access/activate` or `/api/access/restore` for the key path, `POST /api/auth/email/link` after activation, `GET`/`POST /api/auth/redeem` from the verify page (token from the URL fragment, `localSave` only when the local records are not another customer's), and `GET /api/session` for identity, grace state and the `owner` tag. This worker made the redeem path accept v3 local saves and registered the paths in the function config. The verify page and the sign-in screens are W5a's.
 
 Remaining interface dependencies: (1) the UI must call `activateAccountScope`-driven flows only through `premium-client` (already wired) and decide the sign-out wording and whether to call `leaveAccount` with the "sync first or discard" choice (parking currently never asks); (2) badge art for 40; (3) the new surfaces must read `libraryV2OnInBuild()` / `VITE_LIBRARY_V2` and call `/api/discovery/match`, `/api/library/catalogue`, `/api/library/premium`; (4) how the runtime file reaches a production deploy (Phase 7); (5) `docs/OPERATIONS.md` gained a short env-var section because a test requires every variable documented; (6) a possible dependency check of `src/components/ui/v2` and `src/components/v2` type errors, which belong to W5a.
+
+## 10. Flag guard, truth table and the approved cutover (owner-approved decisions)
+
+Nothing in this section activates a production flag. All flags default OFF and the default is exactly the current production experience.
+
+### 10.1 The guard
+
+One pure module, `src/passport/flag-guard.ts`, used in three places: the function at run time (`netlify.ts`: library endpoints and the Save codec), `scripts/check-flags.mjs` (run first by `npm run build`; an inconsistent combination FAILS THE BUILD, so the previous deploy keeps serving and nothing is published half-on), and the tests. It fails closed: anything inconsistent behaves as fully off (endpoints answer 503 or are not served, the tolerant Save reader stays, the key path is untouched).
+
+| Flag                                                                                        | Build time or run time                                                | Meaning                                                                                                                |
+| ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `VITE_UI_V2`                                                                                | build (client) and, if set on the function, run                       | `all` (or `1`/`true`) = new interface; a surface list (`home,shell`) counts as PARTIAL and is refused with the library |
+| `VITE_LIBRARY_V2`                                                                           | build (achievements ladder, client) and run time (function endpoints) | new library                                                                                                            |
+| `PP_SAVE_V3_WRITES`                                                                         | run                                                                   | `on` asks the server to write Save v3                                                                                  |
+| `PP_RELEASE_CUTOVER_AT`                                                                     | run                                                                   | epoch ms of the release (needed for v3)                                                                                |
+| library runtime file                                                                        | run (shipped in the function)                                         | must be present for the new endpoints and for v3                                                                       |
+| `AUTH_EMAIL_ENABLED` + `RESEND_API_KEY` + `AUTH_EMAIL_FROM`                                 | run                                                                   | email sign-in; incomplete = off (key path only)                                                                        |
+| `AUTH_PURCHASE_EMAIL_LOOKUP_ENABLED` + `GUMROAD_SALES_API_VERIFIED=phase7-verified` + token | run                                                                   | Tier B; incomplete = off                                                                                               |
+
+Truth table (pinned by `src/test/integration-flag-guard.test.ts`, which also sweeps every combination of the four main switches):
+
+| Requested                                              | Library endpoints | v3 writes      | Build                                                   |
+| ------------------------------------------------------ | ----------------- | -------------- | ------------------------------------------------------- |
+| nothing                                                | off               | off            | pass (today)                                            |
+| UI only                                                | off               | off            | FAIL (`ui_without_library`)                             |
+| library only                                           | off               | off            | FAIL (`library_without_ui`)                             |
+| UI list (partial) + library                            | off               | off            | FAIL (`ui_partial`)                                     |
+| UI all + library, runtime file present                 | ON                | off            | pass                                                    |
+| UI all + library, runtime file missing                 | off (503)         | off            | pass build, runtime refuses (`library_runtime_missing`) |
+| v3 flag without UI and library                         | off               | off            | FAIL (`v3_without_library`)                             |
+| UI + library + v3, no or bad cutover time              | ON                | off (tolerant) | pass build, runtime refuses v3                          |
+| UI + library + v3 + cutover time, runtime file present | ON                | ON             | pass                                                    |
+| cutover time alone                                     | off               | off            | FAIL (`cutover_time_without_library`)                   |
+| email or Tier B enabled but incomplete                 | unchanged         | unchanged      | pass; that feature stays off                            |
+
+Purchase continuity: in every row the purchase-key path (`/api/access/activate`, `/restore`) and existing entitlement checks are unchanged; no row exposes premium content without a verified entitlement.
+
+### 10.2 Approved production cutover: order, verification, rollback
+
+Prerequisite (Phase 7): the runtime file reaches the function by a private route (10.4), the preview deploy has passed the full verification, the owner has signed off the open content and wording decisions. Order (each step is a separate deploy; do the verification before the next step):
+
+1. **Tolerant reader only (flags: none).** Deploy this code with every flag off. Verify: current site unchanged (spot check the main pages, activation and restore with a test code on a preview), `check-flags` prints "all flags off", the leak scan passes, a v3 body sent to a preview is accepted and returned intact (no `bad_save`). Soak at least the cookie lifetime (30 days) so older open tabs update.
+2. **Library runtime file present, flags still off.** Deploy with the file shipped. Verify: new endpoints still 503/not served, `leak-verify-build` passes on the real build, function size and cold start acceptable.
+3. **Cutover: set `VITE_UI_V2=all` and `VITE_LIBRARY_V2=on` TOGETHER and rebuild** (build-time flags need a new build; the function reads the same variable at run time, so set it for both build and functions). Verify on a preview first, then production: discovery match returns a recommendation, catalogue lists the public cards, `/api/library/premium` is 401 signed out and 403 for a non-customer, 200 for a test customer; the leak scan on the production build; a purchase-key activation and a magic-link sign-in end to end with test accounts; achievements show the new ladder.
+4. **Save v3 writes: set `PP_RELEASE_CUTOVER_AT` (now) and `PP_SAVE_V3_WRITES=on`** (run-time only, no rebuild). Verify: a test customer's first save gets the server-derived earned snapshot once, a memory written on two devices keeps both, an older open tab does not lose fields, record size within limits.
+5. After 30 days retire the tolerant path (separate decision).
+
+Rollback combination (any step): unset `PP_SAVE_V3_WRITES` first (instant, run time), then unset `VITE_UI_V2` and `VITE_LIBRARY_V2` together and redeploy (a deploy of the previous commit is equivalent). Data written under v3 is NOT deleted or converted: the tolerant reader still validates the v2 fields and carries every v3 field (journal, earned, legacy marker, profileV2) through every read, merge and write, so a rolled-back server and an older client keep the record intact and a later re-enable continues from it. What a rolled-back (v2-only) experience shows: v2 fields and the mirrored latest memory per adventure; journal-only entries and repeat entries are not displayed but are preserved. The ladder reverts to the live one; historical holders keep what the snapshot recorded. Verification after rollback: the site matches today, a v3 test record round-trips, no `bad_save`.
+
+### 10.3 Not done, by instruction
+
+No production flag is set anywhere in the repository (no `.env`, no `netlify.toml` value). The five failing tests listed in the report (price literal, buy button, no-emoji, auth route docs table, shared-device resume key) are left for final integration after the interface worker finishes.
+
+### 10.4 Phase 7 feasibility checklist: preferred production delivery of the library
+
+The real library is never committed to this public repository and the local git-ignored handling stays. Preferred route to evaluate, with no new database, storage, CMS or deployment service:
+
+- [ ] A private GitHub repository holds the protected library, or holds the protected source from which the generated artifacts are reproducibly built (the ingest pipeline is deterministic and its manifest records hashes, so a rebuild can be verified byte for byte).
+- [ ] The existing Netlify build can read that private repository (deploy key or token stored only as a Netlify build environment secret, scope read-only) and runs the ingest and `scripts/library-v2-runtime.mjs` before the normal build. Decide whether the existing `private-content/premium` precedent (tracked, public repo) is replaced by this.
+- [ ] The runtime file is packaged server-only: shipped by `included_files` into the `api` function, absent from `dist/`, `public/`, the SSR bundle and every source map (the leak verification asserts this on the real production build).
+- [ ] Delivery stays entitlement-protected: only `/api/library/premium` returns premium text, behind the same session, CSRF, entitlement and 72-hour grace checks; unauthenticated responses are scanned clean (`leak-scan-api`).
+- [ ] No premium content in public browser assets, previews, caches, analytics, logs or error pages; response headers are no-store/private.
+- [ ] The build fails closed when the private source is unreachable (it must not silently ship a deploy without the library while the cutover flags are on: the guard turns the endpoints off, but the build step itself should also stop).
+- [ ] Build credits and time stay within the plan; the `ignore` rule in `netlify.toml` is re-tested with `scripts/test-netlify-ignore.mjs` if it changes.
+- [ ] Rotation and access: who can read the private repository, how a leaked token is revoked, how history is kept private (never made public).
+- [ ] Rehearse the whole path on a deploy preview with synthetic content first, then with the real content on a protected branch deploy, before production.

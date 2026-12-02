@@ -172,8 +172,20 @@ describe("cutover flag and Save codec selection (default off, fail closed)", () 
       "tolerant",
     );
     expect(
-      selectSaveCodec({ PP_SAVE_V3_WRITES: "on", PP_RELEASE_CUTOVER_AT: "1800000000000" }, l).mode,
+      // UPDATED: v3 now also needs the new library AND new UI flags on (single flag guard, flag-guard.ts).
+      selectSaveCodec(
+        {
+          PP_SAVE_V3_WRITES: "on",
+          PP_RELEASE_CUTOVER_AT: "1800000000000",
+          VITE_LIBRARY_V2: "on",
+          VITE_UI_V2: "all",
+        },
+        l,
+      ).mode,
     ).toBe("v3");
+    expect(
+      selectSaveCodec({ PP_SAVE_V3_WRITES: "on", PP_RELEASE_CUTOVER_AT: "1800000000000" }, l).mode,
+    ).toBe("tolerant");
     expect(
       selectSaveCodec({ PP_SAVE_V3_WRITES: "1", PP_RELEASE_CUTOVER_AT: "1800000000000" }, l).mode,
     ).toBe("tolerant");

@@ -378,3 +378,58 @@ describe("version choice is not biased to easier versions", () => {
     ).toBe(true);
   });
 });
+
+describe("stated motivators select between materially different versions", () => {
+  const toyPlay = { rewards: ["toy", "play"] };
+  const toyOnly = { rewards: ["toy", "companionship"] };
+  const foodSearch = { rewards: ["food_usual", "sniffing"] };
+  const pick = (
+    l: ReturnType<typeof lib>,
+    m: string[],
+    extra: (p: ReturnType<typeof profile>["profile"]) => ReturnType<typeof profile>["profile"] = (
+      p,
+    ) => p,
+  ) => {
+    const p = profile({ ...ADULT, motivators: m.map((x) => `motivators.${x}`) }, {}, extra);
+    return recommend(l, { profile: p.profile, today: p.today, now: NOW }).match!.editionId;
+  };
+  it("a version serving MORE of the stated motivators beats one serving fewer (a binary match let the hash decide)", () => {
+    const l = lib(
+      core("m", "A01", [
+        { id: "x-toy-only", ...toyOnly },
+        { id: "x-toy-play", ...toyPlay },
+      ]),
+    );
+    expect(pick(l, ["toys", "play_together"]).endsWith("x-toy-play")).toBe(true);
+  });
+  it("toy-motivated and food-motivated owners get different versions of the same adventure", () => {
+    const l = lib(
+      core("m", "A01", [
+        { id: "x-food", ...foodSearch },
+        { id: "x-toy", ...toyOnly },
+      ]),
+    );
+    expect(pick(l, ["toys"]).endsWith("x-toy")).toBe(true);
+    expect(pick(l, ["usual_food"]).endsWith("x-food")).toBe(true);
+  });
+  it("a food motivator never selects a food version for a restricted diet; unknown motivators change nothing", () => {
+    const l = lib(
+      core("m", "A01", [
+        { id: "x-food", ...foodSearch, foodFreeOk: true },
+        { id: "x-toy", ...toyOnly },
+      ]),
+    );
+    const dietYes = (p: ReturnType<typeof profile>["profile"]) => ({
+      ...p,
+      concerns: { ...p.concerns, dietary: "yes" as const },
+    });
+    const p = profile({ ...ADULT, motivators: ["motivators.usual_food"] }, {}, dietYes);
+    const r = recommend(l, { profile: p.profile, today: p.today, now: NOW });
+    expect(r.ranked[0]!.tuple[2]).toBe(0); // food motivator voided: no tilt toward food
+    const a = profile({ ...ADULT, motivators: ["motivators.unsure"] });
+    const b = profile(ADULT);
+    const ra = recommend(l, { profile: a.profile, today: a.today, now: NOW }).ranked[0]!.tuple;
+    const rb = recommend(l, { profile: b.profile, today: b.today, now: NOW }).ranked[0]!.tuple;
+    expect(ra).toEqual(rb);
+  });
+});

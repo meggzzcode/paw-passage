@@ -1,6 +1,6 @@
 // Deterministic, transparent ranking. Hard eligibility (eligibility.ts) always comes first; this file only orders candidates
 // that already passed it. Lexicographic tiers, compared in this order (higher wins):
-//   T1 today's explicit intention (0..2)   T2 enjoyed-activity matches (0..2)   T3 compatible motivators (0..1)
+//   T1 today's explicit intention (0..2)   T2 enjoyed-activity matches (0..2)   T3 compatible motivators matched (count)
 //   T4 practical fit (0..3)                T5 novelty (1 not completed, 0 completed)   T6 feedback (+1 liked, -1 not for us)
 // Ties: fnv1a(seed|coreId) ascending, then coreId. No randomness, no per-render variation.
 import type { EditionEval } from "./eligibility.ts";
@@ -143,7 +143,7 @@ export function editionTuple(
   return [
     intentionScore(core, e, t),
     Math.min(2, enjoyedMatches(core, p).length),
-    motivatorMatches(e, p).length > 0 ? 1 : 0,
+    motivatorMatches(e, p).length, // how many stated, compatible motivators the version serves (not merely "any")
     practicalFit(e, ev, p, t),
     // a restricted diet prefers an independently suitable non-food version of the same core
     p.concerns.dietary === "yes" && usesFood(e) ? -1 : 0,

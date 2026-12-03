@@ -1,7 +1,8 @@
 // Adventure detail (Prompt 09 sections 29 and 31, design specification 6.9): one vertical reading order, the COMPLETE resolved
 // version (title, intro, practical row, materials, suitability, steps, stopping conditions, ending, capture moment all come from
 // the ONE compatible version selected), no tabs between the customer and the instructions, "Know when to pause" always visible.
-// Fails closed: without engine facts, or with no compatible version, no instructions are shown.
+// Engine facts come from GET /api/library/engine. If they cannot be loaded, or no version is compatible, no instructions are shown
+// (an honest message instead; the steps are never shown for an unchecked version).
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { AppLink } from "@/components/shell/AppLink";
@@ -34,7 +35,7 @@ import { earnedFor, newlyEarned } from "@/passport/v2-ui/rewards-ui";
 import {
   isSaved,
   markComplete,
-  setMemory,
+  addMemoryFor,
   toggleSaved,
   type CompletionKind,
 } from "@/passport/v2-ui/save-actions";
@@ -299,7 +300,11 @@ function Detail({
   return (
     <>
       {head}
-      {core.intro && <p className="p2-lead p2-intro">{n(core.intro)}</p>}
+      {core.intro && (
+        <p className="p2-lead p2-intro">
+          <RichText text={n(core.intro)} />
+        </p>
+      )}
       <P2MetaRow practical={practical} />
       {rewards.length > 0 && (
         <p className="p2-meta">Rewards in this version: {rewards.join(", ")}.</p>
@@ -376,7 +381,14 @@ function Detail({
             <b>Check whether this suits your dog.</b> You know them best.{" "}
             {card?.essentialSuitability ?? ""}
           </p>
-          {ins?.safety && <p>{n(ins.safety)}</p>}
+          {ins?.safety &&
+            n(ins.safety)
+              .split(/\s+-\s+(?=\*\*)/)
+              .map((t) => (
+                <p key={t}>
+                  <RichText text={t} />
+                </p>
+              ))}
           {conditions.length > 0 && (
             <ul className="p2-plain">
               {conditions.map((c) => (
@@ -396,12 +408,18 @@ function Detail({
 
       <section aria-labelledby="steps-h" className="p2-ad-sec">
         <h2 id="steps-h">The adventure</h2>
-        {ins?.form === "inherits_core" && ins.specifics && <p>{n(ins.specifics)}</p>}
+        {ins?.form === "inherits_core" && ins.specifics && (
+          <p>
+            <RichText text={n(ins.specifics)} />
+          </p>
+        )}
         <ol className="p2-steps-list">
           {steps.map((s) => (
             <li key={s.n}>
               {s.heading && <h3>{s.heading}</h3>}
-              <p>{n(s.body)}</p>
+              <p>
+                <RichText text={n(s.body)} />
+              </p>
             </li>
           ))}
         </ol>
@@ -412,7 +430,9 @@ function Detail({
           <h2 id="pause-h">Know when to pause</h2>
           <ul className="p2-plain">
             {ins.pause.map((p) => (
-              <li key={p}>{n(p)}</li>
+              <li key={p}>
+                <RichText text={n(p)} />
+              </li>
             ))}
           </ul>
         </section>
@@ -420,13 +440,17 @@ function Detail({
       {ins?.ending && (
         <section aria-labelledby="end-h" className="p2-ad-sec">
           <h2 id="end-h">A natural ending</h2>
-          <p>{n(ins.ending)}</p>
+          <p>
+            <RichText text={n(ins.ending)} />
+          </p>
         </section>
       )}
       {ins?.capture && (
         <section aria-labelledby="cap-h" className="p2-ad-sec">
           <h2 id="cap-h">A moment worth capturing</h2>
-          <p>{n(ins.capture)}</p>
+          <p>
+            <RichText text={n(ins.capture)} />
+          </p>
           <p className="p2-meta">Totally optional. It is never needed to finish.</p>
         </section>
       )}
@@ -621,7 +645,7 @@ function CompletionV2({
           variant="secondary"
           disabled={!memory.trim()}
           onClick={() => {
-            setMemory(core.id, memory);
+            addMemoryFor(core.id, memory);
             setMsg("Memory saved.");
           }}
         >

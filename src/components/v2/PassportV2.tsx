@@ -18,6 +18,7 @@ import { milestoneDisplay } from "@/passport/milestone-assets";
 import { usePassport } from "@/passport/usePassport";
 import { HISTORICAL_ONLY_STAMPS, LADDER, visibleStamps } from "@/passport/save-v3/rewards";
 import { useProfileV2, writeProfile } from "@/passport/v2-ui/profile-store";
+import { repeatCountOf } from "@/passport/v2-ui/save-actions";
 import { earnedFor } from "@/passport/v2-ui/rewards-ui";
 import { ProfileEditorV2 } from "./ProfileEditorV2";
 import { SettingsV2 } from "./SettingsV2";
@@ -240,7 +241,7 @@ function PaidPassport({
         {current.length ? (
           <ul className="p2-plain">
             {current.map((i) => {
-              const r = save.repeats[i] ?? 0;
+              const r = repeatCountOf(i);
               return (
                 <li key={i}>
                   <AppLink to={`/adventures/${i}`} className="p2-link">

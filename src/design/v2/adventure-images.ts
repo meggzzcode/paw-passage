@@ -27,7 +27,8 @@ const IMAGES: Readonly<Record<string, AdventureImage>> = {
   // accurate local fallbacks for image-map gaps (W5a, listed in docs/PHASE6-UI.md)
   "lib-park-play-day": {
     src: "/examples/detective-photo.webp",
-    alt: "A dog with a ball in tall grass outdoors",
+    alt: "Illustrative image: a dog resting in grass outdoors",
+    label: ILLUSTRATIVE,
   },
   "lib-living-room-campout": {
     src: cozyImg as string,

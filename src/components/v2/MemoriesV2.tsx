@@ -11,7 +11,13 @@ import { loadKeepsakeEditor } from "@/components/passport/keepsake-loader";
 import { has, members } from "@/passport/progress";
 import { usePassport } from "@/passport/usePassport";
 import { keepsakeAdventure } from "@/passport/v2-ui/keepsake-adventure";
-import { setMemory } from "@/passport/v2-ui/save-actions";
+import {
+  addMemoryFor,
+  editMemoryEntry,
+  repeatCountOf,
+  useMemoryEntries,
+  type MemoryEntry,
+} from "@/passport/v2-ui/save-actions";
 import { MEMORIES_SYNC_LINE } from "@/passport/v2-ui/wording";
 import { useProfileV2 } from "@/passport/v2-ui/profile-store";
 import { Page, Status, useEntitledData } from "./shared";
@@ -75,10 +81,8 @@ function PaidMemories() {
   const [status, setStatus] = useState("");
   const premium = ent.status === "ready" ? ent.data.premium : [];
   const titles = useMemo(() => new Map(premium.map((p) => [p.id, p])), [premium]);
-  const entries = Object.entries(save.memories)
-    .map(([id, m]) => ({ id, ...m }))
-    .sort((a, b) => b.at - a.at);
-  const without = members(save.done).filter((i) => titles.has(i) && !save.memories[i]);
+  const entries = useMemoryEntries();
+  const doneIds = members(save.done).filter((i) => titles.has(i));
   const dog = profile.name?.trim() || undefined;
   const open = keep ? titles.get(keep) : undefined;
 
@@ -100,7 +104,7 @@ function PaidMemories() {
       ) : (
         <ul className="p2-mems">
           {entries.map((m) => {
-            const t = titles.get(m.id);
+            const t = titles.get(m.adventure);
             return (
               <li key={m.id} className="p2-mem">
                 <div className="p2-mem-tile" aria-hidden="true">
@@ -109,8 +113,7 @@ function PaidMemories() {
                 <div className="p2-mem-body">
                   <p className="p2-meta">
                     {fmt(m.at)}
-                    {has(save.done, m.id) ? "" : ""}
-                    {(save.repeats[m.id] ?? 0) > 0 && <span className="p2-pill"> Done again</span>}
+                    {repeatCountOf(m.adventure) > 0 && <span className="p2-pill"> Done again</span>}
                   </p>
                   <h2 className="p2-h-small">{t?.title ?? "An earlier adventure"}</h2>
                   {editing === m.id ? (
@@ -129,7 +132,7 @@ function PaidMemories() {
                       <div className="p2-actions">
                         <P2Button
                           onClick={() => {
-                            setMemory(m.id, draft);
+                            editMemoryEntry(m as MemoryEntry, draft);
                             setEditing(null);
                             setStatus("Memory saved.");
                           }}
@@ -160,8 +163,8 @@ function PaidMemories() {
                         <button
                           type="button"
                           className="p2-quiet"
-                          aria-expanded={keep === m.id}
-                          onClick={() => setKeep(keep === m.id ? null : m.id)}
+                          aria-expanded={keep === m.adventure}
+                          onClick={() => setKeep(keep === m.adventure ? null : m.adventure)}
                         >
                           Make a keepsake
                         </button>
@@ -175,7 +178,7 @@ function PaidMemories() {
         </ul>
       )}
 
-      {without.length > 0 && (
+      {doneIds.length > 0 && (
         <section className="p2-panel" aria-labelledby="addm-h">
           <h2 id="addm-h">Add a memory</h2>
           <div className="p2-field">
@@ -189,7 +192,7 @@ function PaidMemories() {
               onChange={(e) => setAddFor(e.target.value)}
             >
               <option value="">Choose one</option>
-              {without.map((i) => (
+              {doneIds.map((i) => (
                 <option key={i} value={i}>
                   {titles.get(i)?.title}
                 </option>
@@ -212,7 +215,7 @@ function PaidMemories() {
           <P2Button
             disabled={!addFor || !draft.trim()}
             onClick={() => {
-              setMemory(addFor, draft);
+              addMemoryFor(addFor, draft);
               setDraft("");
               setAddFor("");
               setStatus("Memory saved.");
@@ -234,7 +237,7 @@ function PaidMemories() {
             <Editor
               adventure={keepsakeAdventure(open)}
               dogName={dog}
-              memory={save.memories[open.id]?.text}
+              memory={entries.find((e) => e.adventure === open.id)?.text}
             />
           </Suspense>
         ) : (

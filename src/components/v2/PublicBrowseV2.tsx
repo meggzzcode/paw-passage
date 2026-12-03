@@ -82,9 +82,32 @@ function Browse({
   const { state, retry } = useCatalogue();
   const { mode } = useNavMode();
   const paid = mode === "paid";
+  const [time, setTime] = useState<string>("");
+  const [setting, setSetting] = useState<string>("");
+  const [free, setFree] = useState(false);
   const items =
     state.status === "ok"
-      ? state.data.items.filter((i) => !collection || i.collection === collection)
+      ? state.data.items.filter((i) => {
+          if (collection && i.collection !== collection) return false;
+          const st = i.structured;
+          if (!st) return !time && !setting && !free;
+          if (time) {
+            const hi = st.durationMin[1];
+            if (
+              time === "lt15"
+                ? hi > 15
+                : time === "15_30"
+                  ? hi > 30
+                  : time === "30_60"
+                    ? hi > 60
+                    : hi <= 60
+            )
+              return false;
+          }
+          if (setting && st.setting !== setting && st.setting !== "either") return false;
+          if (free && st.costUsd[1] > 0) return false;
+          return true;
+        })
       : [];
   return (
     <Page>
@@ -116,6 +139,47 @@ function Browse({
             {c.title}
           </button>
         ))}
+      </div>
+      <div className="p2-chips" role="group" aria-label="Filter by time, setting and cost">
+        {(
+          [
+            ["lt15", "Under 15 min"],
+            ["15_30", "Up to 30 min"],
+            ["30_60", "Up to an hour"],
+            ["long", "Longer"],
+          ] as const
+        ).map(([v, l]) => (
+          <button
+            key={v}
+            type="button"
+            className="p2-chip"
+            aria-pressed={time === v}
+            onClick={() => setTime(time === v ? "" : v)}
+          >
+            {time === v && <V2Icon name="check" />}
+            {l}
+          </button>
+        ))}
+        {(["indoor", "outdoor"] as const).map((v) => (
+          <button
+            key={v}
+            type="button"
+            className="p2-chip"
+            aria-pressed={setting === v}
+            onClick={() => setSetting(setting === v ? "" : v)}
+          >
+            {setting === v && <V2Icon name="check" />}
+            {v === "indoor" ? "Indoors" : "Outdoors"}
+          </button>
+        ))}
+        <button
+          type="button"
+          className="p2-chip"
+          aria-pressed={free}
+          onClick={() => setFree(!free)}
+        >
+          {free && <V2Icon name="check" />}No extra cost
+        </button>
       </div>
       {state.status === "loading" && (
         <div className="p2-skel" aria-busy="true" role="status" aria-label="Loading adventures" />
@@ -279,7 +343,7 @@ export function CollectionsIndexV2() {
         <h1>Our collections</h1>
         <p className="p2-lead">Seven ways to spend time together.</p>
       </header>
-      <ul className="p2-collgrid">
+      <ul className="p2-xcollgrid">
         {COLLECTIONS.map((c) => (
           <li key={c.slug}>
             <AppLink className="p2-coll-link" to={`/collections/${c.slug}`}>

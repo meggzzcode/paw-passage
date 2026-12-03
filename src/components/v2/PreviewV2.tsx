@@ -136,15 +136,12 @@ export function PreviewV2({
       <div className="p2-pv-suit" ref={suit}>
         <P2Notice kind="caution">
           <p>
-            <b>Check whether this suits your dog.</b>
+            <b>Check whether this suits your dog.</b> {suitability}
           </p>
-          {suitability && <p>{suitability}</p>}
           {conditions.length > 0 && (
-            <ul className="p2-plain">
-              {conditions.map((c) => (
-                <li key={c}>{c}</li>
-              ))}
-            </ul>
+            <p>
+              <b>Before you start:</b> {conditions.join(" ")}
+            </p>
           )}
         </P2Notice>
       </div>

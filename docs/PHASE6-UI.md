@@ -90,3 +90,40 @@ Checked: semantic headings, labelled controls, native radios/checkboxes/dialog, 
 
 ## Evidence
 Screenshots: `/tmp/claude-0/-home-user/fda9ad27-569d-5e7b-b498-88d7075dfab9/scratchpad/phase6/shots/w5b/` (numbers follow Prompt 09 s43; `-d` 1440x900, `-m` 390x844; `-first` viewport, `-full` page; 19b shows account B with account A's memory absent). Tests: `src/test/ui-v2b-logic.test.ts`, `ui-v2b-screens.test.tsx`. Assertions changed with reasons: gumroad-wiring (new approved AccessV2 records `purchase_confirmed` only after the server accepted the code), premium-client sign-out sentence (retired wording), account-wording `UI_PENDING` emptied, google-setup table rows for `/auth/verify`, `/memories`, `/adventures/$id`.
+
+# Phase 6 approved interface, part 3 (W5b2: paid integration, preview measurement, real-server evidence)
+
+Status: the screens now run end to end on the real endpoints. MOCKED vs REAL: the screenshots in `scratchpad/phase6/shots/w5b-real/` were taken from a production-mode build (`VITE_UI_V2=all VITE_LIBRARY_V2=on npm run build:node`, built Nitro server for the pages) behind a small local front server that sends `/api/*` to the REAL `createApi` handler with the real library runtime file. Differences from production: in-memory stores instead of Netlify Blobs, the local TestProvider (`TEST-VALID-ABC12345` / `...46`), no email transport, no real Gumroad. The session is a real signed cookie issued by the real `/welcome` activation flow; nothing about entitlement is faked in the browser. The dog profile (name "Biscuit", adult, dietary none) is a synthetic profile written to the account-scoped profile key after activation; completions and memories were made through the screens. One screenshot (18) forces `/api/session` to fail to show the account error state. The paid shots contain real premium text: keep them private.
+
+## Integrated end to end (shims removed)
+- `GET /api/library/engine` feeds Explore (the real recommended pick through the v2 engine, client side), version compatibility on the detail page, and the library filters. Unpaid previews use the server `POST /api/discovery/match` as before.
+- Detail: the complete resolved version (materials, "Before we begin", suitability and safety, numbered steps, pause conditions, ending, optional capture). Switching the version changes the practical row, materials, steps, pause conditions and rewards together (one edition drives all of them). `**bold**` markers in library text are rendered (previously the safety text showed raw asterisks) in intro, safety, steps, pause, ending and capture.
+- Completion: `markComplete` uses `lib-` ids; a second completion is a journal repeat (no new unique credit); each "Save memory" adds a new memory (`addMemory`), the Memories screen lists several per adventure and edits one by its entry id (`editMemoryEntry`). Tested in `src/test/ui-v2-integration.test.ts`.
+- Public browse filters by the public `structured` facts (time, setting, no extra cost). Premium `stamps` and `keepsake {family, theme}` feed My Passport and the keepsake editor.
+- Explore greeting: with a dog name "What shall we do with [name] today?", else "Ready for a little adventure?". No owner-name field.
+
+## Preview hierarchy and first purchase CTA position (390x844)
+The adventure title is the page heading; the only text above it is the small label "Your adventure match". There is no other title above it. Measured (page top to the first "Unlock" button, real resolved previews, adult synthetic draft and three others):
+
+| Preview | CTA top | CTA bottom |
+| --- | --- | --- |
+| Adventure Comes to You | 768 | 820 |
+| Teach Me Something New | 821 | 873 |
+| Seven Minutes Together | 1002 | 1054 |
+| Coffee for Two | 1019 | 1071 |
+
+Before this pass the same four read 874, 929, 1119 and 1130. Specific cause found: the token layer sets every heading with `.pp2.pp2.pp2 h2` specificity, so the preview's own `h2` size rules never applied and every preview heading rendered at 28 px (two wrapped lines each). Fixed with matching specificity (reasons heading 17 px, taste/benefits 22 px, title 28 px), tighter gaps, the suitability heading merged into its first sentence and the generic "before you start" checks joined into one sentence. Two previews remain above 950 px because their essential suitability text is long (Coffee for Two: 9 lines of authored suitability; Seven Minutes Together: five-line "what you'll need" plus long suitability). Nothing safety-related is hidden or shrunk (body 15-16 px, notes 14 px, image caption 13 px); the mobile purchase bar is kept.
+
+## Images
+Seven gaps remain with the neutral collection tile and no sourcing: Mystery Afternoon, Play Style Menu, Nosework Night, Teach Me Something New, Indoor Activity Arcade, Seven Minutes Together, Firsts Jar. Existing mapping for the two others (NOT approved: `image-map.json` still lists both as gaps):
+- Park Play Day: `public/examples/detective-photo.webp` (credit in docs/IMAGE-CREDITS.md: Rodion Kutsaev, Unsplash/Wikimedia). It shows a dog resting in grass, NOT a dog with a ball; the alt text in `adventure-images.ts` was corrected to "a dog resting in grass outdoors" and labelled "Illustrative image". `src/components/site/v2/home-content.ts` (not owned by this worker) still says "A dog with a ball in tall grass" in two alt strings.
+- Living Room Campout: `src/assets/concept/cozy.jpg`; `image-map.json` itself notes it is a couch scene, not a floor campsite.
+Rendered cards at 390 and 1280: `shots/w5b/images/`.
+
+## Presentation review (Prompt 09A) and SOURCE-content deficiencies
+Presentation fixes made: raw markdown markers in the safety notice, the version tile duration wrapping mid-label, the "Done again" pill spacing, memory plumbing. Genuine source-content deficiencies (library not edited; observed on the adventures sampled in the real-server run, A Little Foodie Date, Coffee for Two, Seven Minutes Together and a few others, not audited across the whole library):
+1. "Before we begin" repeats the materials already listed under "What you'll need" (Required, Optional, Items you may already have, Additional purchases) as one block per adventure, so the same list appears twice on the detail page.
+2. The safety text packs "Safety conditions", "Natural stopping point" and other items into one string joined by " - "; split on that separator here, but the source should carry a list.
+3. Several intros are written to the owner as a method statement ("The date uses Biscuit's own regular meal and nothing else, so you can sit back") rather than an invitation; a few "what you'll need" lines say only "None".
+4. "A moment worth capturing" instructions sometimes describe filming set-up in detail; it is correctly optional in the screen, but the source reads as a task.
+5. Generic checks ("Check your leash and gear...", "Confirm the practical details...") are appended to many adventures regardless of setting.

@@ -20,6 +20,7 @@ import { Route as EditorialStandardsRouteImport } from './routes/editorial-stand
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as HowWeWriteAdventuresRouteImport } from './routes/how-we-write-adventures'
 import { Route as InstallRouteImport } from './routes/install'
+import { Route as MemoriesRouteImport } from './routes/memories'
 import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as OurStoryRouteImport } from './routes/our-story'
 import { Route as PassportRouteImport } from './routes/passport'
@@ -32,6 +33,8 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ThingsToDoWithYourDogRouteImport } from './routes/things-to-do-with-your-dog'
 import { Route as UnlockRouteImport } from './routes/unlock'
 import { Route as WelcomeRouteImport } from './routes/welcome'
+import { Route as AdventuresIdRouteImport } from './routes/adventures.$id'
+import { Route as AuthVerifyRouteImport } from './routes/auth.verify'
 import { Route as CollectionsIndexRouteImport } from './routes/collections.index'
 import { Route as CollectionsSlugRouteImport } from './routes/collections.$slug'
 import { Route as GearIndexRouteImport } from './routes/gear.index'
@@ -100,6 +103,11 @@ const InstallRoute = InstallRouteImport.update({
   path: '/install',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MemoriesRoute = MemoriesRouteImport.update({
+  id: '/memories',
+  path: '/memories',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MethodologyRoute = MethodologyRouteImport.update({
   id: '/methodology',
   path: '/methodology',
@@ -158,6 +166,16 @@ const UnlockRoute = UnlockRouteImport.update({
 const WelcomeRoute = WelcomeRouteImport.update({
   id: '/welcome',
   path: '/welcome',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdventuresIdRoute = AdventuresIdRouteImport.update({
+  id: '/adventures/$id',
+  path: '/adventures/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthVerifyRoute = AuthVerifyRouteImport.update({
+  id: '/auth/verify',
+  path: '/auth/verify',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CollectionsIndexRoute = CollectionsIndexRouteImport.update({
@@ -233,6 +251,7 @@ export interface FileRoutesByFullPath {
   '/faq': typeof FaqRoute
   '/how-we-write-adventures': typeof HowWeWriteAdventuresRoute
   '/install': typeof InstallRoute
+  '/memories': typeof MemoriesRoute
   '/methodology': typeof MethodologyRoute
   '/our-story': typeof OurStoryRoute
   '/passport': typeof PassportRoute
@@ -245,6 +264,8 @@ export interface FileRoutesByFullPath {
   '/things-to-do-with-your-dog': typeof ThingsToDoWithYourDogRoute
   '/unlock': typeof UnlockRoute
   '/welcome': typeof WelcomeRoute
+  '/adventures/$id': typeof AdventuresIdRoute
+  '/auth/verify': typeof AuthVerifyRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/gear/$category': typeof GearCategoryRoute
   '/guides/$slug': typeof GuidesSlugRoute
@@ -270,6 +291,7 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRoute
   '/how-we-write-adventures': typeof HowWeWriteAdventuresRoute
   '/install': typeof InstallRoute
+  '/memories': typeof MemoriesRoute
   '/methodology': typeof MethodologyRoute
   '/our-story': typeof OurStoryRoute
   '/passport': typeof PassportRoute
@@ -282,6 +304,8 @@ export interface FileRoutesByTo {
   '/things-to-do-with-your-dog': typeof ThingsToDoWithYourDogRoute
   '/unlock': typeof UnlockRoute
   '/welcome': typeof WelcomeRoute
+  '/adventures/$id': typeof AdventuresIdRoute
+  '/auth/verify': typeof AuthVerifyRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/gear/$category': typeof GearCategoryRoute
   '/guides/$slug': typeof GuidesSlugRoute
@@ -308,6 +332,7 @@ export interface FileRoutesById {
   '/faq': typeof FaqRoute
   '/how-we-write-adventures': typeof HowWeWriteAdventuresRoute
   '/install': typeof InstallRoute
+  '/memories': typeof MemoriesRoute
   '/methodology': typeof MethodologyRoute
   '/our-story': typeof OurStoryRoute
   '/passport': typeof PassportRoute
@@ -320,6 +345,8 @@ export interface FileRoutesById {
   '/things-to-do-with-your-dog': typeof ThingsToDoWithYourDogRoute
   '/unlock': typeof UnlockRoute
   '/welcome': typeof WelcomeRoute
+  '/adventures/$id': typeof AdventuresIdRoute
+  '/auth/verify': typeof AuthVerifyRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/gear/$category': typeof GearCategoryRoute
   '/guides/$slug': typeof GuidesSlugRoute
@@ -347,6 +374,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/how-we-write-adventures'
     | '/install'
+    | '/memories'
     | '/methodology'
     | '/our-story'
     | '/passport'
@@ -359,6 +387,8 @@ export interface FileRouteTypes {
     | '/things-to-do-with-your-dog'
     | '/unlock'
     | '/welcome'
+    | '/adventures/$id'
+    | '/auth/verify'
     | '/collections/$slug'
     | '/gear/$category'
     | '/guides/$slug'
@@ -384,6 +414,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/how-we-write-adventures'
     | '/install'
+    | '/memories'
     | '/methodology'
     | '/our-story'
     | '/passport'
@@ -396,6 +427,8 @@ export interface FileRouteTypes {
     | '/things-to-do-with-your-dog'
     | '/unlock'
     | '/welcome'
+    | '/adventures/$id'
+    | '/auth/verify'
     | '/collections/$slug'
     | '/gear/$category'
     | '/guides/$slug'
@@ -421,6 +454,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/how-we-write-adventures'
     | '/install'
+    | '/memories'
     | '/methodology'
     | '/our-story'
     | '/passport'
@@ -433,6 +467,8 @@ export interface FileRouteTypes {
     | '/things-to-do-with-your-dog'
     | '/unlock'
     | '/welcome'
+    | '/adventures/$id'
+    | '/auth/verify'
     | '/collections/$slug'
     | '/gear/$category'
     | '/guides/$slug'
@@ -459,6 +495,7 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRoute
   HowWeWriteAdventuresRoute: typeof HowWeWriteAdventuresRoute
   InstallRoute: typeof InstallRoute
+  MemoriesRoute: typeof MemoriesRoute
   MethodologyRoute: typeof MethodologyRoute
   OurStoryRoute: typeof OurStoryRoute
   PassportRoute: typeof PassportRoute
@@ -471,6 +508,8 @@ export interface RootRouteChildren {
   ThingsToDoWithYourDogRoute: typeof ThingsToDoWithYourDogRoute
   UnlockRoute: typeof UnlockRoute
   WelcomeRoute: typeof WelcomeRoute
+  AdventuresIdRoute: typeof AdventuresIdRoute
+  AuthVerifyRoute: typeof AuthVerifyRoute
   CollectionsSlugRoute: typeof CollectionsSlugRoute
   GearCategoryRoute: typeof GearCategoryRoute
   GuidesSlugRoute: typeof GuidesSlugRoute
@@ -564,6 +603,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InstallRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/memories': {
+      id: '/memories'
+      path: '/memories'
+      fullPath: '/memories'
+      preLoaderRoute: typeof MemoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/methodology': {
       id: '/methodology'
       path: '/methodology'
@@ -646,6 +692,20 @@ declare module '@tanstack/react-router' {
       path: '/welcome'
       fullPath: '/welcome'
       preLoaderRoute: typeof WelcomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/adventures/$id': {
+      id: '/adventures/$id'
+      path: '/adventures/$id'
+      fullPath: '/adventures/$id'
+      preLoaderRoute: typeof AdventuresIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/verify': {
+      id: '/auth/verify'
+      path: '/auth/verify'
+      fullPath: '/auth/verify'
+      preLoaderRoute: typeof AuthVerifyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/collections/': {
@@ -747,6 +807,7 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRoute,
   HowWeWriteAdventuresRoute: HowWeWriteAdventuresRoute,
   InstallRoute: InstallRoute,
+  MemoriesRoute: MemoriesRoute,
   MethodologyRoute: MethodologyRoute,
   OurStoryRoute: OurStoryRoute,
   PassportRoute: PassportRoute,
@@ -759,6 +820,8 @@ const rootRouteChildren: RootRouteChildren = {
   ThingsToDoWithYourDogRoute: ThingsToDoWithYourDogRoute,
   UnlockRoute: UnlockRoute,
   WelcomeRoute: WelcomeRoute,
+  AdventuresIdRoute: AdventuresIdRoute,
+  AuthVerifyRoute: AuthVerifyRoute,
   CollectionsSlugRoute: CollectionsSlugRoute,
   GearCategoryRoute: GearCategoryRoute,
   GuidesSlugRoute: GuidesSlugRoute,

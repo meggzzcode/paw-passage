@@ -2,8 +2,8 @@
 //   POST /api/discovery/match      public, stateless preview match (no account, nothing stored)
 //   GET  /api/library/catalogue    public projection: list, or ?id=<core id> for one public card (no instructions, ever)
 //   GET  /api/library/premium      ENTITLED: resolved premium projection ({ok, version, library: PremiumCore[]})
-//   GET  /api/library/engine       ENTITLED, NOT YET BUILT: engine facts ({ok, engine: EngineLibrary}); the paid Explore pick and
-//                                  version compatibility need it (see docs/PHASE6-UI.md "what still needs W6")
+//   GET  /api/library/engine       ENTITLED: engine facts ({ok, engine: EngineLibrary}); the paid Explore pick, version
+//                                  compatibility and the library filters run the v2 engine over it client-side
 // Premium data lives in memory only (never localStorage/sessionStorage/IndexedDB/Cache API), is tied to a request epoch so a late
 // answer for a previous account is dropped, and is emptied on sign-out through registerPrivateStore.
 import type { PublicCard } from "@/passport/library/types";
@@ -132,6 +132,14 @@ export type CatalogueItem = {
   duration: string;
   cost: string;
   setting: string;
+  /** PUBLIC structured facts (when the server provides them): used only for the browse filters. */
+  structured?: {
+    setting: string;
+    durationMin: [number, number];
+    prepMin: number;
+    costUsd: [number, number];
+    transport: string;
+  };
 };
 export type Catalogue = {
   items: CatalogueItem[];
@@ -159,6 +167,17 @@ export function loadCatalogue(): Promise<CatalogueResult> {
           duration: String(x["duration"] ?? ""),
           cost: String(x["cost"] ?? ""),
           setting: String(x["setting"] ?? ""),
+          ...(isObj(x["structured"]) && Array.isArray(x["structured"]["durationMin"])
+            ? {
+                structured: {
+                  setting: String(x["structured"]["setting"] ?? "either"),
+                  durationMin: pair(x["structured"]["durationMin"], [0, 0]),
+                  prepMin: Number(x["structured"]["prepMin"] ?? 0),
+                  costUsd: pair(x["structured"]["costUsd"], [0, 0]),
+                  transport: String(x["structured"]["transport"] ?? "none"),
+                },
+              }
+            : {}),
         }));
       const collections = Array.isArray(j["collections"])
         ? (j["collections"] as unknown[])

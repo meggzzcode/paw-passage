@@ -170,8 +170,7 @@ function ExploreHome({
   return (
     <>
       <header className="p2-greet">
-        <h1>Ready for a little adventure?</h1>
-        <p className="p2-lead">What shall you and {dog ?? "your dog"} do together today?</p>
+        <h1>{dog ? `What shall we do with ${dog} today?` : "Ready for a little adventure?"}</h1>
       </header>
 
       {pick && card && pickEdition ? (
@@ -295,7 +294,7 @@ function ExploreHome({
 
       <section className="p2-sect-s" aria-labelledby="coll-h">
         <h2 id="coll-h">Our collections</h2>
-        <ul className="p2-collgrid">
+        <ul className="p2-xcollgrid">
           {COLLECTIONS.map((c) => (
             <li key={c.slug}>
               <AppLink className="p2-coll-link" to={`/collections/${c.slug}`}>

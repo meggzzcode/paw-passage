@@ -46,7 +46,7 @@ export function parseLibraryV2(raw: unknown): LibraryV2Runtime | null {
   return r.success ? (raw as LibraryV2Runtime) : null;
 }
 
-export const RUNTIME_RELATIVE = [".private", "library-v2", "runtime", "library-v2.json"] as const;
+export const RUNTIME_RELATIVE = ["private-content", "library-v2", "runtime.json"] as const;
 
 /** Reads the runtime file from the function root (Netlify included_files) or the working directory. Absent means null. */
 export function loadLibraryV2(

@@ -151,4 +151,4 @@ Details and the release sequence: `docs/PHASE6-INTEGRATION.md`. Names only; none
 - `VITE_LIBRARY_V2` (build and function environment, same name): the single cutover flag for the new adventure library. Absent or any value other than `1`, `on`, `true` or `all` means the current library everywhere.
 - `PP_SAVE_V3_WRITES`: `on` lets the server write Save v3. It also needs the library runtime file and `PP_RELEASE_CUTOVER_AT` (epoch milliseconds of the release; completions after it are not historical). Anything missing keeps the tolerant reader (reads v3, never creates it). Unset it to roll back; nothing is deleted.
 - `PP_RELEASE_CUTOVER_AT`: see above.
-- `LAMBDA_TASK_ROOT`: set by Netlify; the function looks there for the server-only library runtime file (`.private/library-v2/runtime/library-v2.json`, shipped through `included_files`).
+- `LAMBDA_TASK_ROOT`: set by Netlify; the function looks there for the server-only library runtime file (`private-content/library-v2/runtime.json`, shipped through `included_files`).

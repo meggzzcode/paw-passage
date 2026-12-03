@@ -61,7 +61,10 @@ describe("content/premium is never read by the site build", () => {
   it("the build output folder and Netlify config never publish content/", () => {
     const toml = readFileSync(join(REPO, "netlify.toml"), "utf8");
     expect(toml).not.toMatch(/publish\s*=\s*"content/);
-    expect(toml).not.toMatch(/included_files[^\n]*content/);
+    // The preview-delivery artifact (docs/PREVIEW-DELIVERY.md) is the one allowed included file under private-content/library-v2.
+    expect(toml).not.toMatch(
+      /included_files[^\n]*(?<!private-)content(?!\/library-v2\/runtime\.json)/,
+    );
   });
 
   it("scripts/check-leaks.mjs scans only the directory it is given (build output), never content/", () => {
@@ -78,10 +81,11 @@ describe("private-content/premium stays server-only", () => {
       (p) => /\.(?:ts|tsx)$/.test(p) && !p.includes(join("src", "test")),
     );
 
-  it("only src/server/passport/bundled-library.ts imports private-content", () => {
+  it("only the two server modules (bundled-library.ts, library-v2.ts: preview-delivery artifact path) reference private-content", () => {
     const users = sourceFiles().filter((f) => /private-content/.test(readFileSync(f, "utf8")));
     expect(users.map((f) => f.replace(REPO + "/", ""))).toEqual([
       "src/server/passport/bundled-library.ts",
+      "src/server/passport/library-v2.ts",
     ]);
   });
 
@@ -148,7 +152,7 @@ describe("private-content/premium stays server-only", () => {
     expect(files.length).toBeGreaterThan(100);
     for (const f of files)
       expect(f).toMatch(
-        /^private-content\/premium\/(?:adventures\/adv-[a-z0-9]{6}\.json|index\.ts|previews-index\.json|README\.md)$/,
+        /^private-content\/premium\/(?:adventures\/adv-[a-z0-9]{6}\.json|index\.ts|previews-index\.json|README\.md)$|^private-content\/library-v2\/runtime\.json$/,
       );
   });
 });

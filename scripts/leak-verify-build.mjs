@@ -59,7 +59,7 @@ step("build output scan (client, static JSON, sw.js, maps, SSR server)", () =>
   run("check-leaks.mjs", outputs),
 );
 
-const rtFile = join(root, ".private", "library-v2", "runtime", "library-v2.json");
+const rtFile = join(root, "private-content", "library-v2", "runtime.json");
 if (existsSync(rtFile)) {
   step("function bundle does not inline the new library", () => {
     const tmp = mkdtempSync(join(tmpdir(), "pp-fn-"));
@@ -97,6 +97,6 @@ if (existsSync(rtFile)) {
   step("API responses (real handler, test provider)", () => run("leak-scan-api.mjs", []));
 } else
   console.log(
-    "SKIP function bundle and API checks: no .private runtime file (node scripts/library-v2-runtime.mjs)",
+    "SKIP function bundle and API checks: no private-content runtime file (node scripts/library-v2-runtime.mjs)",
   );
 process.exit(failed ? 1 : 0);

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds the SERVER-ONLY runtime file of the new library from the generated artifacts (docs/PHASE6-INTEGRATION.md section 1):
 //   node scripts/library-v2-runtime.mjs [--generated <dir>] [--out <file>]
-// Default input .private/library-v2/generated (git-ignored), default output .private/library-v2/runtime/library-v2.json (git-ignored).
+// Default input .private/library-v2/generated (git-ignored), default output private-content/library-v2/runtime.json (TRACKED for the engineering-branch preview delivery, docs/PREVIEW-DELIVERY.md; server-only, never under public/).
 // The file holds the engine facts (no instructions), the public cards, the premium projection and the reward cores. It is read only
 // by src/server/passport/library-v2.ts at run time (Netlify `included_files`), never imported by a route, component or src/lib,
 // never written under public/ or dist/. Refuses to run when the generated manifest hashes do not match the files.
@@ -23,9 +23,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const argv = process.argv.slice(2);
 const opt = (n, d) => (argv.includes(n) ? argv[argv.indexOf(n) + 1] : d);
 const gen = resolve(opt("--generated", join(root, ".private", "library-v2", "generated")));
-const out = resolve(
-  opt("--out", join(root, ".private", "library-v2", "runtime", "library-v2.json")),
-);
+const out = resolve(opt("--out", join(root, "private-content", "library-v2", "runtime.json")));
 if (!existsSync(join(gen, "manifest.json"))) {
   console.error("library-v2-runtime: no generated manifest in " + gen);
   process.exit(2);

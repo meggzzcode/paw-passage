@@ -14,7 +14,7 @@ import { fragmentsFrom, scanForLibraryText } from "../src/passport/library/leak-
 import { withoutPublicText } from "../src/passport/library/leak-public.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const runtime = join(root, ".private", "library-v2", "runtime", "library-v2.json");
+const runtime = join(root, "private-content", "library-v2", "runtime.json");
 if (!existsSync(runtime)) {
   console.error("leak-scan-api: no runtime file; run node scripts/library-v2-runtime.mjs");
   process.exit(2);

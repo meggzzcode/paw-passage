@@ -263,7 +263,7 @@ describe("netlify.toml private-route headers and the function's runtime file", (
   });
   it("ships the library runtime only inside the api function, never under the publish directory", () => {
     expect(toml).toMatch(
-      /\[functions\."api"\]\s*\n\s*included_files = \[".private\/library-v2\/runtime\/library-v2\.json"\]/,
+      /\[functions\."api"\]\s*\n\s*included_files = \["private-content\/library-v2\/runtime\.json"\]/,
     );
     expect(toml).toContain('publish = "dist"');
     expect(readFileSync(".gitignore", "utf8")).toMatch(/^\/\.private\/$/m);

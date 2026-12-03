@@ -4,7 +4,7 @@ Status: wired and locally verified. Everything here ran against MOCKED stores (i
 
 ## 1. The new library on the server (task 1 and 6)
 
-- `scripts/library-v2-runtime.mjs` reads the generated artifacts (`.private/library-v2/generated`, git-ignored), refuses to run if a manifest hash does not match, and writes ONE server-only file `.private/library-v2/runtime/library-v2.json` (engine facts without instructions, the public projection, the premium projection, the reward cores).
+- `scripts/library-v2-runtime.mjs` reads the generated artifacts (`.private/library-v2/generated`, git-ignored), refuses to run if a manifest hash does not match, and writes ONE server-only file `private-content/library-v2/runtime.json` (engine facts without instructions, the public projection, the premium projection, the reward cores).
 - `netlify.toml` ships that file inside the `api` function only (`[functions."api"] included_files`). It is never under `dist/` or `public/`, never imported by a route, component or `src/lib` (a test pins this), and the function bundle does NOT inline it (the leak check bundles the function and proves it). A deploy without the file simply has no new library and the new endpoints answer 503. Getting the file into a production deploy (the repository is git-based, the file is untracked) is a Phase 7 decision: a private build step, or the same Blobs override the existing premium library uses. Nothing here decides it.
 - `src/server/passport/library-v2.ts` loads it once per instance and exposes the three views. `api.ts` mounts:
 

@@ -22,9 +22,10 @@ export const HERO_LEAD = `Discover ${LIBRARY_CLAIM_TEXT} fun things to do togeth
  * Every use is listed in docs/PHASE6-UI.md.
  */
 export const IMAGE_FALLBACKS = {
-  "park-play-day": "detective-photo.webp: CC0 dog with a ball outdoors, no owner in frame",
+  "park-play-day":
+    "none: neutral tile; detective-photo.webp shows a dog in grass with no ball, so it does not show play",
   "nosework-night": "none: neutral tile, no existing picture shows a voluntary search",
-  "living-room-campout": "cozy.jpg: illustrative, owner-confirmed, a dog settled at home",
+  "living-room-campout": "none: neutral tile; cozy.jpg is a couch scene, not a floor campsite",
 } as const;
 
 export const EXAMPLE_ADVENTURES: readonly PublicAdventureView[] = [
@@ -39,10 +40,7 @@ export const EXAMPLE_ADVENTURES: readonly PublicAdventureView[] = [
       cost: "Free",
       preparation: "10 min prep",
     },
-    image: {
-      src: "/examples/detective-photo.webp",
-      alt: "A dog with a ball in tall grass outdoors",
-    },
+    image: null,
   },
   {
     id: "example-nosework-night",
@@ -68,10 +66,7 @@ export const EXAMPLE_ADVENTURES: readonly PublicAdventureView[] = [
       cost: "$0-10",
       preparation: "10 min prep",
     },
-    image: {
-      src: cozyImg as string,
-      alt: "Illustrative image: a dog settled on a blanket at home",
-    },
+    image: null,
   },
   {
     id: "example-little-day-trip",
@@ -152,7 +147,7 @@ export const COLLECTIONS = [
     title: "Play, Learn & Bond",
     line: "Interactive fun and shared learning, from scent games to new tricks.",
     img: "/examples/detective-photo.webp",
-    alt: "A dog playing with a ball in tall grass",
+    alt: "A dog in tall grass outdoors",
   },
   {
     slug: "cozy-days-in",

@@ -1,5 +1,5 @@
 // Image for an adventure, from the content pipeline's image map (src/passport/library/image-map.json: existing assets only, no
-// new sourcing) plus the accurate local fallbacks W5a recorded for the gap activities (docs/PHASE6-UI.md section 3).
+// new sourcing) ; every gap activity (including Park Play Day and Living Room Campout, whose earlier stand-in photos did not show the activity) stays a gap.
 // null means "no accurate picture": the screens then draw a neutral collection tile (never claimed art, never "Illustration to come").
 import cozyImg from "@/assets/concept/cozy.jpg";
 import dateImg from "@/assets/concept/date.jpg";
@@ -24,27 +24,18 @@ const IMAGES: Readonly<Record<string, AdventureImage>> = {
     alt: "Illustrative image: a dog settled on a blanket at home",
     label: ILLUSTRATIVE,
   },
-  // accurate local fallbacks for image-map gaps (W5a, listed in docs/PHASE6-UI.md)
-  "lib-park-play-day": {
-    src: "/examples/detective-photo.webp",
-    alt: "Illustrative image: a dog resting in grass outdoors",
-    label: ILLUSTRATIVE,
-  },
-  "lib-living-room-campout": {
-    src: cozyImg as string,
-    alt: "Illustrative image: a dog settled on a blanket at home",
-    label: ILLUSTRATIVE,
-  },
 };
 
-/** The nine activities the image map still lists as gaps. Eight show a neutral collection tile; they are reported, not disguised. */
+/** The nine activities the image map lists as gaps: all show a neutral collection tile; they are reported, not disguised. */
 export const IMAGE_GAPS_WITHOUT_FALLBACK = [
   "lib-nosework-night",
   "lib-play-style-menu",
   "lib-indoor-activity-arcade",
   "lib-firsts-jar",
   "lib-mystery-afternoon",
+  "lib-park-play-day",
   "lib-teach-me-something-new",
+  "lib-living-room-campout",
   "lib-seven-minutes-together",
 ] as const;
 

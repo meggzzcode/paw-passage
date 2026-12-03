@@ -8,13 +8,13 @@ The old site stays live until coordinated release. Each surface chooses its inte
 
 `VITE_UI_V2` = empty (default, old interface everywhere) | `all` | comma list of `shell,home,unlock,welcome`.
 
-| Surface | Guard location | Old behaviour when off |
-| --- | --- | --- |
-| `shell` (header, footer, paid nav) | `SiteHeader` / `SiteFooter` in `components/shell` delegate to `SiteHeaderV2` / `SiteFooterV2` | unchanged (`LegacySiteHeader/Footer`) |
-| `home` (`/`) | `HomeEntry` in `routes/index.tsx`; SEO title/description also switch | unchanged |
-| `unlock` (`/unlock`) | `UnlockEntry` in `routes/unlock.tsx`; meta description switches (title still accurate) | unchanged |
-| `welcome` (`/welcome`, `/restore-access`) | component choice in each route | unchanged |
-| `/auth/verify` | new route, no guard (only new sign-in emails link there) | n/a |
+| Surface                                   | Guard location                                                                                | Old behaviour when off                |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------- |
+| `shell` (header, footer, paid nav)        | `SiteHeader` / `SiteFooter` in `components/shell` delegate to `SiteHeaderV2` / `SiteFooterV2` | unchanged (`LegacySiteHeader/Footer`) |
+| `home` (`/`)                              | `HomeEntry` in `routes/index.tsx`; SEO title/description also switch                          | unchanged                             |
+| `unlock` (`/unlock`)                      | `UnlockEntry` in `routes/unlock.tsx`; meta description switches (title still accurate)        | unchanged                             |
+| `welcome` (`/welcome`, `/restore-access`) | component choice in each route                                                                | unchanged                             |
+| `/auth/verify`                            | new route, no guard (only new sign-in emails link there)                                      | n/a                                   |
 
 All new CSS is scoped under `.pp2` with `p2-` class names, so loading it does not restyle old pages. The release step is: set `VITE_UI_V2=all` on the production build, then delete the old branches. Existing tests keep passing because the default build is the old interface; new behaviour has its own tests (`src/test/ui-v2.test.tsx`, `ui-v2-library-claim.test.ts`). No existing assertion was changed.
 
@@ -31,26 +31,26 @@ All new CSS is scoped under `.pp2` with `p2-` class names, so loading it does no
 
 ## 3. Image gaps and fallbacks (flagged)
 
-The image map from W1 marks nine activities as gaps (Mystery Afternoon, Park Play Day, Play Style Menu, Nosework Night, Teach Me Something New, Living Room Campout, Indoor Activity Arcade, Seven Minutes Together, Firsts Jar). Used on these pages: Park Play Day shows `detective-photo.webp` (CC0, dog with a ball outdoors, no owner); Living Room Campout shows `cozy.jpg` (illustrative); Nosework Night shows the neutral "Illustration to come" tile because no existing picture shows a voluntary search. The other six do not appear on these pages. No new images were sourced. Listed in code as `IMAGE_FALLBACKS` in `home-content.ts`. Other pictures: the existing concept images, journal photos (Zach Lucero, liane may credits remain via the footer "Photo credits" link) and keepsake examples.
+The image map from W1 marks nine activities as gaps (Mystery Afternoon, Park Play Day, Play Style Menu, Nosework Night, Teach Me Something New, Living Room Campout, Indoor Activity Arcade, Seven Minutes Together, Firsts Jar). Final state: all nine stay explicit gaps and show a neutral tile (no stand-in photo): `detective-photo.webp` shows a dog in grass with no ball and `cozy.jpg` is a couch scene, so neither is used for Park Play Day or Living Room Campout. The other six do not appear on these pages. No new images were sourced. Listed in code as `IMAGE_FALLBACKS` in `home-content.ts`. Other pictures: the existing concept images, journal photos (Zach Lucero, liane may credits remain via the footer "Photo credits" link) and keepsake examples.
 
 ## 4. Spec versus prototype (07A verification)
 
 Checked the written specification against `design-prototype/{app.js,styles.css}` and `assets/ui`. Limitation: only four 07A UI screenshots were transferred (`explore, match, passport, quiz`); the folder `screenshots/07a/` the spec cites is absent, so 07A screenshots could not be compared one by one. Text and CSS were compared instead.
 
-| Item | Specification | Prototype | Followed |
-| --- | --- | --- | --- |
-| Compact featured card | 44/56 horizontal, image 300-360 px, CTA inside 1440x900; mobile image max 220 px | `.feat` CSS matches | both agree; built |
-| Paid nav Explore / My Passport / Memories | yes, bottom nav 64 px | matches | built |
-| "Lovely words from dog lovers." | yes | yes | built |
-| Mobile preview sequence | 20.1: label, headline, 16:9 image, title, synopsis, details, equipment, reasons, CTA, taste, locked block, second CTA, secondary actions | match page is one grid collapsing at 900 px; order differs slightly | spec (for the later worker) |
-| Comfort question "comfortable / uncomfortable / not sure" | spec 9: six-option multi-select, unselected = unknown, "Not sure" exclusive; no per-item negative | same multi-select, no "uncomfortable" option | neither contains the three-state per-item form; flag for the quiz worker, spec followed |
-| "No extra cost" wording | absent | absent (uses "Free", "$0-5", quiz "No extra spending") | cost shown from library cost fields; needs owner wording if required |
-| Mobile purchase bar | absent (only a bottom nav for paid users) | absent | not built |
-| Sign in destination | route map: `/welcome`, `/restore-access` = code recovery | `#/welcome` | spec |
-| Access FAQs | conditional on Phase 5 | tagged "conditional" | wording follows real capability via `/api/auth/config` |
-| Font sizes | rem required (20.5) | px | spec (rem) |
-| Prototype check glyph in chips | n/a | text check mark | icons only (no-glyph test) |
-| Example screenshots | mock "Sam/Juno" data | same | used, labelled "Example screens with sample data"; regenerate from the real build before release (Prompt 09 s27) |
+| Item                                                      | Specification                                                                                                                            | Prototype                                                           | Followed                                                                                                         |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Compact featured card                                     | 44/56 horizontal, image 300-360 px, CTA inside 1440x900; mobile image max 220 px                                                         | `.feat` CSS matches                                                 | both agree; built                                                                                                |
+| Paid nav Explore / My Passport / Memories                 | yes, bottom nav 64 px                                                                                                                    | matches                                                             | built                                                                                                            |
+| "Lovely words from dog lovers."                           | yes                                                                                                                                      | yes                                                                 | built                                                                                                            |
+| Mobile preview sequence                                   | 20.1: label, headline, 16:9 image, title, synopsis, details, equipment, reasons, CTA, taste, locked block, second CTA, secondary actions | match page is one grid collapsing at 900 px; order differs slightly | spec (for the later worker)                                                                                      |
+| Comfort question "comfortable / uncomfortable / not sure" | spec 9: six-option multi-select, unselected = unknown, "Not sure" exclusive; no per-item negative                                        | same multi-select, no "uncomfortable" option                        | neither contains the three-state per-item form; flag for the quiz worker, spec followed                          |
+| "No extra cost" wording                                   | absent                                                                                                                                   | absent (uses "Free", "$0-5", quiz "No extra spending")              | cost shown from library cost fields; needs owner wording if required                                             |
+| Mobile purchase bar                                       | absent (only a bottom nav for paid users)                                                                                                | absent                                                              | not built                                                                                                        |
+| Sign in destination                                       | route map: `/welcome`, `/restore-access` = code recovery                                                                                 | `#/welcome`                                                         | spec                                                                                                             |
+| Access FAQs                                               | conditional on Phase 5                                                                                                                   | tagged "conditional"                                                | wording follows real capability via `/api/auth/config`                                                           |
+| Font sizes                                                | rem required (20.5)                                                                                                                      | px                                                                  | spec (rem)                                                                                                       |
+| Prototype check glyph in chips                            | n/a                                                                                                                                      | text check mark                                                     | icons only (no-glyph test)                                                                                       |
+| Example screenshots                                       | mock "Sam/Juno" data                                                                                                                     | same                                                                | used, labelled "Example screens with sample data"; regenerate from the real build before release (Prompt 09 s27) |
 
 ## 5. Deviations and resolved ambiguities
 
@@ -69,6 +69,7 @@ Reuse `P2FeaturedAdventureCard` / `P2AdventureCard` with `fromPublicCard`; add `
 Status: remaining approved screens built behind the same flag (`VITE_UI_V2`: surfaces `discover`, `previews`, `adventure`, `passport`, `memories`; `all` enables everything; default off keeps the old screens). Local build only. MOCKED: entitlement (Playwright fakes `/api/session`), sync endpoints, and in unit tests all fetches. Library data in the screenshots is the REAL local library served through the real handlers by a throwaway shim (`scratchpad/phase6/w5b-tools/api-shim.mjs`); screenshots of paid screens therefore contain real premium text and must stay private. No real provider was used.
 
 ## Screens
+
 - `/discover` unpaid: five-screen quiz (`QuizV2`), clarification screen (max two questions, engine-supplied), personalized preview (`PreviewV2`, DOM order = Prompt 09 s28 sequence, compact bar logic, sticky offer column on desktop), honest no-match, Find another (excludes shown ids). Paid: Explore (`ExploreV2`: one pick with title and actions in the first viewport at 1440x900 and 390x844, mood chips, seven collections, saved, resume, quiet progress line); `?view=picked|all|saved` is the full library (`LibraryV2`).
 - `/previews` (+`?id=`), `/collections`, `/collections/$slug`: public projection only; paid visitors get links into the real adventure.
 - `/adventures/$id?v=<version>` (`AdventureDetailV2`): approved vertical order, version selection (only compatible versions), complete resolved version, rewards line, always-visible pause conditions, completion (`CompletionV2`, real earned diff, repeat gives no credit), copy-only sitter text for sitter-compatible versions, optional memory and the existing keepsake editor (unchanged).
@@ -77,18 +78,22 @@ Status: remaining approved screens built behind the same flag (`VITE_UI_V2`: sur
 - State: `src/passport/v2-ui/` (quiz-state, draft-store on `pp.draft.v2`, profile-store on `pp.<tag>.profile.v2`, api, explore, resolve helpers). `pp.resume.v2` added to the shared-device and purge key lists.
 
 ## What still needs W6 / others
+
 1. `GET /api/library/engine` (entitled, `{ok, engine: EngineLibrary}`) or an `engine` field on `/api/library/premium`: Explore's pick, version compatibility and the library filters need engine facts; without it the screens fail closed (no instructions shown).
 2. Optional `stamps` and `keepsake {family, theme}` per core on the premium response (stamp rewards and the keepsake style); absent, only rule stamps are derived.
 3. Public catalogue list items carry no `structured` facts, so public browse filters by collection only (time, setting and cost filters need `structured` in the list).
 4. Local Save: `lib-` ids only validate in a v3 Save. A fresh account's Save is still written as v2, and `repeatAdventure` ignores `lib-` ids (`progress.ts` ADV_RE), so repeats and several memories per adventure need the journal plumbing. The screens call the existing store API.
 
 ## Image gaps
+
 Mapped or fallback pictures: Coffee for Two, Little Day Trip, Adventure Comes to You, Park Play Day (CC0 photo), Living Room Campout (cozy). Seven activities still have NO accurate picture (Nosework Night, Play Style Menu, Indoor Activity Arcade, Firsts Jar, Mystery Afternoon, Teach Me Something New, Seven Minutes Together): they show a neutral collection tile (logo and collection name), never "Illustration to come". No sourcing, no spend.
 
 ## Accessibility and responsive
+
 Checked: semantic headings, labelled controls, native radios/checkboxes/dialog, focus-visible ring, dialog focus on Cancel/Retry, reduced motion (tokens), alt text, 44px targets by CSS. Measured: zero horizontal overflow at 1440 and 390 on every captured screen (320 and 768 not captured in this pass). axe-core is NOT installed locally and no dependency was added: automated axe, screen-reader, Safari, zoom and real-device checks carry to Phase 7.
 
 ## Evidence
+
 Screenshots: `/tmp/claude-0/-home-user/fda9ad27-569d-5e7b-b498-88d7075dfab9/scratchpad/phase6/shots/w5b/` (numbers follow Prompt 09 s43; `-d` 1440x900, `-m` 390x844; `-first` viewport, `-full` page; 19b shows account B with account A's memory absent). Tests: `src/test/ui-v2b-logic.test.ts`, `ui-v2b-screens.test.tsx`. Assertions changed with reasons: gumroad-wiring (new approved AccessV2 records `purchase_confirmed` only after the server accepted the code), premium-client sign-out sentence (retired wording), account-wording `UI_PENDING` emptied, google-setup table rows for `/auth/verify`, `/memories`, `/adventures/$id`.
 
 # Phase 6 approved interface, part 3 (W5b2: paid integration, preview measurement, real-server evidence)
@@ -96,6 +101,7 @@ Screenshots: `/tmp/claude-0/-home-user/fda9ad27-569d-5e7b-b498-88d7075dfab9/scra
 Status: the screens now run end to end on the real endpoints. MOCKED vs REAL: the screenshots in `scratchpad/phase6/shots/w5b-real/` were taken from a production-mode build (`VITE_UI_V2=all VITE_LIBRARY_V2=on npm run build:node`, built Nitro server for the pages) behind a small local front server that sends `/api/*` to the REAL `createApi` handler with the real library runtime file. Differences from production: in-memory stores instead of Netlify Blobs, the local TestProvider (`TEST-VALID-ABC12345` / `...46`), no email transport, no real Gumroad. The session is a real signed cookie issued by the real `/welcome` activation flow; nothing about entitlement is faked in the browser. The dog profile (name "Biscuit", adult, dietary none) is a synthetic profile written to the account-scoped profile key after activation; completions and memories were made through the screens. One screenshot (18) forces `/api/session` to fail to show the account error state. The paid shots contain real premium text: keep them private.
 
 ## Integrated end to end (shims removed)
+
 - `GET /api/library/engine` feeds Explore (the real recommended pick through the v2 engine, client side), version compatibility on the detail page, and the library filters. Unpaid previews use the server `POST /api/discovery/match` as before.
 - Detail: the complete resolved version (materials, "Before we begin", suitability and safety, numbered steps, pause conditions, ending, optional capture). Switching the version changes the practical row, materials, steps, pause conditions and rewards together (one edition drives all of them). `**bold**` markers in library text are rendered (previously the safety text showed raw asterisks) in intro, safety, steps, pause, ending and capture.
 - Completion: `markComplete` uses `lib-` ids; a second completion is a journal repeat (no new unique credit); each "Save memory" adds a new memory (`addMemory`), the Memories screen lists several per adventure and edits one by its entry id (`editMemoryEntry`). Tested in `src/test/ui-v2-integration.test.ts`.
@@ -103,25 +109,30 @@ Status: the screens now run end to end on the real endpoints. MOCKED vs REAL: th
 - Explore greeting: with a dog name "What shall we do with [name] today?", else "Ready for a little adventure?". No owner-name field.
 
 ## Preview hierarchy and first purchase CTA position (390x844)
+
 The adventure title is the page heading; the only text above it is the small label "Your adventure match". There is no other title above it. Measured (page top to the first "Unlock" button, real resolved previews, adult synthetic draft and three others):
 
-| Preview | CTA top | CTA bottom |
-| --- | --- | --- |
-| Adventure Comes to You | 768 | 820 |
-| Teach Me Something New | 821 | 873 |
-| Seven Minutes Together | 1002 | 1054 |
-| Coffee for Two | 1019 | 1071 |
+| Preview                | CTA top | CTA bottom |
+| ---------------------- | ------- | ---------- |
+| Adventure Comes to You | 768     | 820        |
+| Teach Me Something New | 821     | 873        |
+| Seven Minutes Together | 1002    | 1054       |
+| Coffee for Two         | 1019    | 1071       |
 
 Before this pass the same four read 874, 929, 1119 and 1130. Specific cause found: the token layer sets every heading with `.pp2.pp2.pp2 h2` specificity, so the preview's own `h2` size rules never applied and every preview heading rendered at 28 px (two wrapped lines each). Fixed with matching specificity (reasons heading 17 px, taste/benefits 22 px, title 28 px), tighter gaps, the suitability heading merged into its first sentence and the generic "before you start" checks joined into one sentence. Two previews remain above 950 px because their essential suitability text is long (Coffee for Two: 9 lines of authored suitability; Seven Minutes Together: five-line "what you'll need" plus long suitability). Nothing safety-related is hidden or shrunk (body 15-16 px, notes 14 px, image caption 13 px); the mobile purchase bar is kept.
 
 ## Images
+
 Seven gaps remain with the neutral collection tile and no sourcing: Mystery Afternoon, Play Style Menu, Nosework Night, Teach Me Something New, Indoor Activity Arcade, Seven Minutes Together, Firsts Jar. Existing mapping for the two others (NOT approved: `image-map.json` still lists both as gaps):
-- Park Play Day: `public/examples/detective-photo.webp` (credit in docs/IMAGE-CREDITS.md: Rodion Kutsaev, Unsplash/Wikimedia). It shows a dog resting in grass, NOT a dog with a ball; the alt text in `adventure-images.ts` was corrected to "a dog resting in grass outdoors" and labelled "Illustrative image". `src/components/site/v2/home-content.ts` (not owned by this worker) still says "A dog with a ball in tall grass" in two alt strings.
+
+- Park Play Day and Living Room Campout: earlier stand-in photos were REMOVED in the final verification pass (the photos did not show the activity); both are neutral gaps like the other seven. The home example cards and `adventure-images.ts` now carry no image for them.
 - Living Room Campout: `src/assets/concept/cozy.jpg`; `image-map.json` itself notes it is a couch scene, not a floor campsite.
-Rendered cards at 390 and 1280: `shots/w5b/images/`.
+  Rendered cards at 390 and 1280: `shots/w5b/images/`.
 
 ## Presentation review (Prompt 09A) and SOURCE-content deficiencies
+
 Presentation fixes made: raw markdown markers in the safety notice, the version tile duration wrapping mid-label, the "Done again" pill spacing, memory plumbing. Genuine source-content deficiencies (library not edited; observed on the adventures sampled in the real-server run, A Little Foodie Date, Coffee for Two, Seven Minutes Together and a few others, not audited across the whole library):
+
 1. "Before we begin" repeats the materials already listed under "What you'll need" (Required, Optional, Items you may already have, Additional purchases) as one block per adventure, so the same list appears twice on the detail page.
 2. The safety text packs "Safety conditions", "Natural stopping point" and other items into one string joined by " - "; split on that separator here, but the source should carry a list.
 3. Several intros are written to the owner as a method statement ("The date uses Biscuit's own regular meal and nothing else, so you can sit back") rather than an invitation; a few "what you'll need" lines say only "None".
